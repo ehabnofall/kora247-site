@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /akhbar.html
+
+Sitemap: https://kora247.online/sitemap.xml
