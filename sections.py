@@ -30,11 +30,17 @@ def page_shell(active, title, desc, h1, inner):
     return set_title(nav_active(HEAD, active), title, desc) + body + FOOT
 
 # ---------------- home ----------------
-HOME_IDS = ["salah-trabzon", "ghazl-ahly", "zamalek-masry", "zed-asyut", "abuqir-smouha", "results", "real-arsenal", "barca-city",
+HOME_IDS = ["salah-trabzon", "zamalek-masry", "pyramids-petrojet", "zed-asyut", "abuqir-smouha", "results", "real-arsenal", "barca-city",
             "marmoush", "africa-rank", "egypt-cup-status", "league-cup-status", "egypt-afcon-qual", "mohtarfeen"]
 NEWEST = list(reversed(NEW))
-hero = next((a for a in NEWEST if a.get('hero')), BYID["pyramids-petrojet"])
-HOME_IDS = [a['id'] for a in NEWEST if a['id'] != hero['id']] + [i for i in HOME_IDS if i != hero['id']] + (['pyramids-petrojet'] if hero['id'] != 'pyramids-petrojet' else [])
+# Owner rule: the big top story on the home page is ALWAYS about Al Ahly or Zamalek.
+def big_club(a):
+    t = a.get('title', '')
+    return a.get('club') in ('ahly', 'zamalek') or 'الأهلي' in t or 'الزمالك' in t
+hero = (next((a for a in NEWEST if a.get('hero') and big_club(a)), None)
+        or next((a for a in NEWEST if big_club(a)), None)
+        or BYID["ghazl-ahly"])
+HOME_IDS = [a['id'] for a in NEWEST if a['id'] != hero['id']] + [i for i in HOME_IDS if i != hero['id']] + (['ghazl-ahly'] if hero['id'] != 'ghazl-ahly' else [])
 def sec_ids(sec, old):
     return [a['id'] for a in NEWEST if a.get('section') == sec] + old
 pros_cards = [("محمد صلاح", "طرابزون سبور – تركيا", "صناعة هدف في الفوز على يابلونيتس", "salah-trabzon"),
