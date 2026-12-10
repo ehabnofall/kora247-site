@@ -22,6 +22,7 @@ Owner: BOBOS (Egyptian singer/composer). Always reply to him in **Egyptian Arabi
 - `sitemap.xml` is rebuilt automatically; Google Search Console (owner's account) reads it, so new pages get indexed without extra steps.
 
 ## Owner's rules (he insisted on these)
+- **MOST IMPORTANT (owner, 11 Dec 2026): every headline must be a HOOK** that makes people want to open the story — in formal Arabic, short (about 6–12 words), strongest fact first: a name people care about + the surprising/decisive detail (a late winner, a record, a first, a red card that changed the game, a number, a crisis, a comeback). Use tension, contrast or an open question that the story answers ("… فهل يطيح بالأهلي من الصدارة؟"), active verbs (يقلب، يُسقط، يُشعل، ينقذ، يحسم). It must stay TRUE: no lies, no promises the story does not deliver, no fake "عاجل", no ALL-hype with no fact. Avoid flat titles like "نتيجة مباراة X وY". The card image h1 and the Facebook post's first line use the same hook.
 - **Formal Arabic (فصحى)** like professional news sites. No colloquial Egyptian in articles or images.
 - **Every news item has its own page**; no other articles open under it.
 - Match reports must be **detailed**: scorers with minutes and assists, how goals were scored, cards (yellow/red) with minutes, injuries, VAR decisions, saves, missed chances, substitutions, lineups when available, possession/stats when a source publishes them. Never invent a number; leave out what you cannot verify.
