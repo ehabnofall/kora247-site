@@ -1,0 +1,82 @@
+# Executed after sections.py: legal pages, footer links, sitemap.
+import re, glob, os
+FB = "https://www.facebook.com/kora247online"
+TODAY_ISO = "2026-12-11"
+P = lambda t: f'<p style="margin: 0; line-height: 2; font-size: 17px; color: #e0e0e0">{t}</p>'
+H = lambda t: f'<h2 style="margin: 10px 0 0; font-size: 22px; font-weight: 900; color: #ff7a7a">{t}</h2>'
+UL = lambda items: '<ul style="margin: 0; padding-right: 22px; line-height: 2; font-size: 17px; color: #e0e0e0">' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>'
+UPD = f'<div style="color: #9a9a9a; font-size: 14px">آخر تحديث: 11 ديسمبر 2026</div>'
+
+LEGAL = {
+"about": ("من نحن", "تعرف على موقع Kora247.online المتخصص في أخبار الكرة المصرية.", [
+  P("Kora247.online موقع إخباري رياضي مصري متخصص في كرة القدم المصرية، يقدم لزواره على مدار الساعة أخبار الدوري المصري الممتاز وكأس مصر وكأس الرابطة، ونتائج المباريات وجداول الترتيب، وأخبار اللاعبين المصريين المحترفين في الخارج، ومسيرة المنتخبات المصرية، إلى جانب أبرز أخبار الأندية والمنتخبات العالمية التي تحظى بشعبية في مصر."),
+  H("رسالتنا"), P("نسعى إلى تقديم المعلومة الرياضية بدقة وسرعة، وبأسلوب مهني واضح، مع مراجعة النتائج والأرقام قبل نشرها، وتصحيح أي خطأ فور اكتشافه."),
+  H("سياستنا التحريرية"), UL(["نكتب أخبارنا وتقاريرنا بأسلوبنا الخاص، ولا ننسخ محتوى المواقع الأخرى.", "نعتمد على مصادر موثوقة ونتحقق من النتائج والأهداف والأرقام قبل النشر.", "نفصل بين الخبر والرأي، ولا ننشر الشائعات أو ما يمس الحياة الخاصة للاعبين.", "الصور المنشورة على الموقع تصميمات خاصة بالموقع."]),
+  H("تواصل معنا"), P(f'يسعدنا تلقي ملاحظاتكم واقتراحاتكم عبر <a href="contact.html" style="color: #ff7a7a; text-decoration: underline">صفحة اتصل بنا</a>.')]),
+"contact": ("اتصل بنا", "طرق التواصل مع فريق موقع Kora247.online.", [
+  P("نرحب بتواصلكم معنا لأي استفسار أو ملاحظة أو تصحيح لمعلومة منشورة، أو لطلبات التعاون والإعلان."),
+  H("صفحتنا على فيسبوك"), P(f'يمكنكم مراسلتنا مباشرة عبر صفحة الموقع الرسمية على فيسبوك: <a href="{FB}" target="_blank" rel="noopener" style="color: #ff7a7a; text-decoration: underline">Kora247.Online</a>'),
+  H("طلبات التصحيح"), P("إذا لاحظتم خطأ في نتيجة أو اسم أو رقم منشور على الموقع، يُرجى إرسال رابط الصفحة مع توضيح الخطأ، وسنراجعه ونصححه في أسرع وقت."),
+  H("حقوق الملكية"), P('لطلبات إزالة محتوى يتعلق بحقوق الملكية الفكرية، يُرجى مراجعة <a href="copyright.html" style="color: #ff7a7a; text-decoration: underline">صفحة حقوق الملكية الفكرية</a>.')]),
+"privacy": ("سياسة الخصوصية", "سياسة الخصوصية لموقع Kora247.online وكيفية التعامل مع بيانات الزوار.", [
+  UPD, P("نحترم خصوصية زوار موقع Kora247.online، وتوضح هذه الصفحة نوع المعلومات التي قد تُجمع عند استخدام الموقع وكيفية التعامل معها."),
+  H("المعلومات التي نجمعها"), P("لا يطلب الموقع من زواره التسجيل أو إدخال أي بيانات شخصية لتصفح المحتوى. وكأي موقع على الإنترنت، قد تسجل خوادم الاستضافة بيانات تقنية تلقائية مثل عنوان IP ونوع المتصفح ووقت الزيارة، لأغراض تشغيل الموقع وحمايته."),
+  H("ملفات تعريف الارتباط (الكوكيز)"), P("لا يستخدم الموقع حاليًا ملفات تعريف ارتباط للتتبع أو الإعلان. وفي حال استخدام خدمات إعلانية أو تحليلية من أطراف ثالثة مستقبلًا، مثل Google AdSense أو Google Analytics، فقد تستخدم هذه الخدمات ملفات تعريف الارتباط لعرض إعلانات تناسب اهتمامات الزائر أو لقياس عدد الزيارات، وسيتم تحديث هذه الصفحة لتوضيح ذلك."),
+  P('ويمكن للزائر التحكم في ملفات تعريف الارتباط أو حذفها من إعدادات المتصفح، كما يمكنه إدارة الإعلانات المخصصة من خلال <a href="https://adssettings.google.com" target="_blank" rel="noopener" style="color: #ff7a7a; text-decoration: underline">إعدادات الإعلانات في Google</a>.'),
+  H("أزرار المشاركة والروابط الخارجية"), P("تتيح أزرار المشاركة نشر روابط الأخبار على فيسبوك وواتساب وماسنجر وإكس وتيليجرام، ولا تُفعَّل إلا عند الضغط عليها. وتخضع هذه المواقع لسياسات الخصوصية الخاصة بها."),
+  H("حماية الأطفال"), P("المحتوى رياضي عام، ولا نجمع عن قصد أي بيانات شخصية من الأطفال."),
+  H("التعديلات"), P("قد نحدّث هذه السياسة من وقت لآخر، ويُعد استمرار استخدام الموقع بعد التحديث موافقة على السياسة المعدلة."),
+  H("التواصل"), P('لأي استفسار حول الخصوصية، تواصلوا معنا عبر <a href="contact.html" style="color: #ff7a7a; text-decoration: underline">صفحة اتصل بنا</a>.')]),
+"terms": ("شروط الاستخدام", "شروط استخدام موقع Kora247.online.", [
+  UPD, P("باستخدامك موقع Kora247.online فإنك توافق على الشروط التالية:"),
+  UL(["المحتوى المنشور على الموقع لأغراض إخبارية وإعلامية عامة.", "نبذل أقصى جهد للتأكد من دقة النتائج والمعلومات، لكننا لا نضمن خلوها التام من الأخطاء، ونصحح أي خطأ فور العلم به.", "يُسمح بمشاركة روابط الأخبار على مواقع التواصل الاجتماعي، ولا يُسمح بنسخ المقالات أو الصور كاملة وإعادة نشرها دون إذن مسبق.", "لا يتحمل الموقع مسؤولية محتوى المواقع الخارجية التي قد تُذكر أو يُشار إليها.", "يحتفظ الموقع بحق تعديل هذه الشروط في أي وقت."])]),
+"copyright": ("حقوق الملكية الفكرية", "سياسة حقوق الملكية الفكرية وطلبات إزالة المحتوى في موقع Kora247.online.", [
+  UPD, P("جميع النصوص والتقارير والتصميمات المنشورة على موقع Kora247.online، بما فيها الشعار والصور المصممة الخاصة بالأخبار، مملوكة للموقع ومحمية بموجب قوانين حقوق الملكية الفكرية."),
+  H("استخدام محتوى الموقع"), UL(["يُسمح بالاقتباس المحدود من الأخبار مع ذكر اسم الموقع ووضع رابط مباشر للخبر الأصلي.", "لا يُسمح بنسخ المقالات كاملة أو إعادة نشر الصور المصممة أو الشعار دون إذن كتابي مسبق."]),
+  H("العلامات التجارية"), P("أسماء الأندية والمنتخبات والبطولات وشعاراتها علامات مملوكة لأصحابها، ويقتصر ذكرها على الاستخدام الإخباري."),
+  H("طلبات إزالة المحتوى"), P(f'نحترم حقوق الملكية الفكرية للآخرين. إذا كنت ترى أن محتوى منشورًا على الموقع ينتهك حقوقك، يُرجى مراسلتنا عبر <a href="{FB}" target="_blank" rel="noopener" style="color: #ff7a7a; text-decoration: underline">صفحتنا على فيسبوك</a> مع إرفاق:'),
+  UL(["رابط الصفحة التي تحتوي على المحتوى محل الشكوى.", "وصف للعمل المحمي وما يثبت ملكيتك له.", "وسيلة للتواصل معك."]),
+  P("وسنراجع الطلب ونتخذ الإجراء المناسب، بما في ذلك إزالة المحتوى عند ثبوت الانتهاك، في أقرب وقت ممكن.")]),
+}
+
+FOOTLINKS = '<div style="display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px">' + ''.join(
+    f'<a href="{k}.html" style="color: #cfcfcf">{t}</a>' for k, t in [("about", "من نحن"), ("contact", "اتصل بنا"), ("privacy", "سياسة الخصوصية"), ("terms", "شروط الاستخدام"), ("copyright", "حقوق الملكية الفكرية")]) + '</div>'
+COPY = '<div style="width: 100%; color: #8a8a8a; font-size: 13px">© 2026 Kora247.online – جميع الحقوق محفوظة</div>'
+
+for k, (title, desc, blocks) in LEGAL.items():
+    inner = '<div style="display: flex; flex-direction: column; gap: 14px">' + ''.join(blocks) + '</div>'
+    open(f'{SITE}/{k}.html', 'w', encoding='utf-8').write(page_shell('__none__', f'{title} | Kora247', desc, title, inner))
+
+# add footer links + copyright to every page
+for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html'):
+    if f.endswith('akhbar.html'): continue
+    s = open(f, encoding='utf-8').read()
+    if 'privacy.html' in s and 'جميع الحقوق محفوظة' in s: continue
+    s = s.replace('<span>أخبار الكرة المصرية على مدار الساعة</span>\n</div>', '<span>أخبار الكرة المصرية على مدار الساعة</span>\n' + FOOTLINKS + '\n' + COPY + '\n</div>', 1)
+    open(f, 'w', encoding='utf-8').write(s)
+
+# sitemap + robots
+pages = ['index.html', 'league.html', 'table.html', 'cup.html', 'league-cup.html', 'pros.html', 'national.html', 'world.html'] + [f'news/{a["id"]}.html' for a in ALL] + [f'{k}.html' for k in LEGAL]
+def loc(p): return 'https://kora247.online/' + ('' if p == 'index.html' else p)
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+for p in pages:
+    img = ''
+    if p.startswith('news/'):
+        a = BYID[p[5:-5]]
+        img = f'<image:image><image:loc>https://kora247.online/assets/news/{a["card"]}-{D}.jpg</image:loc></image:image>'
+    pr = '1.0' if p == 'index.html' else ('0.8' if p.startswith('news/') or p in ('league.html', 'table.html') else ('0.3' if p[:-5] in LEGAL else '0.7'))
+    lm = BYID[p[5:-5]].get('date_iso', TODAY_ISO) if p.startswith('news/') else TODAY_ISO
+    sm += f'<url><loc>{loc(p)}</loc><lastmod>{lm}</lastmod><priority>{pr}</priority>{img}</url>\n'
+sm += '</urlset>\n'
+open(f'{SITE}/sitemap.xml', 'w', encoding='utf-8').write(sm)
+open(f'{SITE}/robots.txt', 'w').write('User-agent: *\nAllow: /\nDisallow: /akhbar.html\n\nSitemap: https://kora247.online/sitemap.xml\n')
+
+# canonical links
+for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html'):
+    if f.endswith('akhbar.html'): continue
+    s = open(f, encoding='utf-8').read()
+    if 'rel="canonical"' in s: continue
+    rel = os.path.relpath(f, SITE).replace(os.sep, '/')
+    s = s.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<link rel="canonical" href="{loc(rel)}">', 1)
+    open(f, 'w', encoding='utf-8').write(s)
+print('legal + sitemap built', len(pages))
