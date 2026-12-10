@@ -42,6 +42,13 @@ a{color:#f2f2f2;text-decoration:none}a:hover{color:#ff3b3b}
 .ksheen{animation:sheen 5s ease-in-out 2.4s infinite both;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%) 160% 0/250% 100% no-repeat;mix-blend-mode:overlay;pointer-events:none}
 .kk{animation-name:kick;background:radial-gradient(circle,#fff 0,rgba(255,80,80,.8) 35%,transparent 70%);border-radius:50%}
 header{overflow:hidden}
+@keyframes flym{0.0%{transform:translate(-40.0px,260.0px) rotate(0deg) scale(3.400);opacity:0.00;filter:blur(7.00px)}2.92%{transform:translate(-11.3px,225.3px) rotate(88deg) scale(3.204);opacity:0.35;filter:blur(6.43px)}5.83%{transform:translate(12.0px,194.3px) rotate(173deg) scale(3.017);opacity:0.69;filter:blur(5.88px)}8.75%{transform:translate(30.4px,166.8px) rotate(253deg) scale(2.837);opacity:1.00;filter:blur(5.36px)}11.67%{transform:translate(44.4px,142.4px) rotate(330deg) scale(2.667);opacity:1.00;filter:blur(4.86px)}14.58%{transform:translate(54.5px,120.8px) rotate(403deg) scale(2.504);opacity:1.00;filter:blur(4.39px)}17.5%{transform:translate(61.2px,102.0px) rotate(472deg) scale(2.350);opacity:1.00;filter:blur(3.94px)}20.42%{transform:translate(64.9px,85.5px) rotate(538deg) scale(2.204);opacity:1.00;filter:blur(3.51px)}23.33%{transform:translate(66.2px,71.1px) rotate(600deg) scale(2.067);opacity:1.00;filter:blur(3.11px)}26.25%{transform:translate(65.3px,58.7px) rotate(658deg) scale(1.938);opacity:1.00;filter:blur(2.73px)}29.17%{transform:translate(62.7px,48.1px) rotate(713deg) scale(1.817);opacity:1.00;filter:blur(2.38px)}32.08%{transform:translate(58.8px,39.0px) rotate(763deg) scale(1.704);opacity:1.00;filter:blur(2.05px)}35.0%{transform:translate(53.8px,31.2px) rotate(810deg) scale(1.600);opacity:1.00;filter:blur(1.75px)}37.92%{transform:translate(48.0px,24.7px) rotate(853deg) scale(1.504);opacity:1.00;filter:blur(1.47px)}40.83%{transform:translate(41.8px,19.3px) rotate(893deg) scale(1.417);opacity:1.00;filter:blur(1.22px)}43.75%{transform:translate(35.5px,14.8px) rotate(928deg) scale(1.337);opacity:1.00;filter:blur(0.98px)}46.67%{transform:translate(29.1px,11.1px) rotate(960deg) scale(1.267);opacity:1.00;filter:blur(0.78px)}49.58%{transform:translate(23.1px,8.1px) rotate(988deg) scale(1.204);opacity:1.00;filter:blur(0.60px)}52.5%{transform:translate(17.4px,5.7px) rotate(1012deg) scale(1.150);opacity:1.00;filter:blur(0.44px)}55.42%{transform:translate(12.4px,3.8px) rotate(1033deg) scale(1.104);opacity:1.00;filter:blur(0.30px)}58.33%{transform:translate(8.1px,2.4px) rotate(1050deg) scale(1.067);opacity:1.00;filter:blur(0.19px)}61.25%{transform:translate(4.6px,1.3px) rotate(1063deg) scale(1.038);opacity:1.00;filter:blur(0.11px)}64.17%{transform:translate(2.1px,0.6px) rotate(1072deg) scale(1.017);opacity:1.00;filter:blur(0.05px)}67.08%{transform:translate(0.5px,0.1px) rotate(1078deg) scale(1.004);opacity:1.00;filter:blur(0.01px)}70.0%{transform:translate(0.0px,0.0px) rotate(1080deg) scale(1.000);opacity:1.00;filter:blur(0.00px)}78%{transform:translate(0,0) rotate(1080deg) scale(1.16)}87%{transform:translate(0,0) rotate(1080deg) scale(.95)}100%{transform:translate(0,0) rotate(1080deg) scale(1);opacity:1;filter:blur(0)}}
+.kb,.kf,.kr,.ks i,.ksh,.kk,.kspin,.ksheen{animation-play-state:paused}
+.go .kb,.go .kf,.go .kr,.go .ks i,.go .ksh,.go .kk,.go .kspin,.go .ksheen{animation-play-state:running}
+.kb{animation-duration:2.8s}.kf,.kr,.ks i,.ksh,.kk{animation-duration:2.8s}.kspin{animation-delay:2.8s,2.8s}
+.stage{cursor:pointer}
+@media (max-width:700px){.kb{animation-name:flym}}
+
 @media (max-width:420px){.stage{zoom:.85}}
 @media (prefers-reduced-motion:reduce){.kb,.kspin{animation:none}.kg,.kf,.kr,.ks,.kk{display:none}}
 </style>
@@ -65,7 +72,7 @@ header{overflow:hidden}
 </div>
 <div style="display: flex; align-items: center; gap: 12px">
 <label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden">بحث</label>
-<input id="q" placeholder="ابحث عن لاعب أو فريق…" style="font-family: inherit; font-size: 15px; padding: 10px 16px; border: 2px solid #d9d9d9; border-radius: 999px; width: 240px">
+<input id="q" placeholder="ابحث عن لاعب أو فريق…" style="font-family: inherit; font-size: 15px; padding: 10px 16px; border: 2px solid #d9d9d9; border-radius: 999px; width: 240px; max-width: calc(100vw - 170px); box-sizing: border-box">
 <a href="#live" class="b3d" style="white-space: nowrap; font-weight: 800; padding: 10px 20px; border-radius: 999px; font-size: 15px">● مباشر</a>
 </div>
 </div>
@@ -273,5 +280,18 @@ header{overflow:hidden}
 </div>
 </footer>
 </div>
+<script>
+(function(){
+  function go(){document.documentElement.classList.add('go');}
+  var started=false;
+  function start(){if(started)return;started=true;setTimeout(go,350);}
+  if(document.readyState==='complete')start();else window.addEventListener('load',start);
+  setTimeout(start,4000);
+  document.addEventListener('click',function(e){
+    var st=e.target.closest&&e.target.closest('.stage'); if(!st)return;
+    var c=st.cloneNode(true); st.parentNode.replaceChild(c,st);
+  });
+})();
+</script>
 </body>
 </html>
