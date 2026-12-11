@@ -100,12 +100,12 @@ window.k247Notify=function(){
  if(ios&&!standalone){location.href='/app.html#notify';return;}
  OneSignalDeferred.push(function(OneSignal){OneSignal.Notifications.requestPermission();});
 };
-/* visitor counter */
-(function(){var el=document.getElementById('k247-visitor');if(!el)return;var B='https://abacus.jasoncameron.dev/',NS='kora247.online/visitors',mine=null;
-try{mine=localStorage.getItem('k247_vn');}catch(x){}
-function show(t){el.textContent=t;el.style.display='block';}
-if(!mine){fetch(B+'hit/'+NS).then(function(r){return r.json();}).then(function(d){if(d.value){try{localStorage.setItem('k247_vn',d.value);}catch(x){}show('👋 أنت الزائر رقم '+Number(d.value).toLocaleString('ar-EG'));}}).catch(function(){});}
-else{fetch(B+'get/'+NS).then(function(r){return r.json();}).then(function(d){if(d.value)show('👥 عدد زوار الموقع: '+Number(d.value).toLocaleString('ar-EG')+' – وأنت الزائر رقم '+Number(mine).toLocaleString('ar-EG'));}).catch(function(){});}
+/* visitor counter: every visit counts (once per browser session, so moving between pages is one visit) */
+(function(){var el=document.getElementById('k247-visitor');if(!el)return;var B='https://abacus.jasoncameron.dev/',NS='kora247.online/visitors',n=null;
+try{n=sessionStorage.getItem('k247_visit');}catch(x){}
+function show(v){el.textContent='👋 أنت الزائر رقم '+Number(v).toLocaleString('ar-EG');el.style.display='block';}
+if(n){show(n);return;}
+fetch(B+'hit/'+NS).then(function(r){return r.json();}).then(function(d){if(d.value){try{sessionStorage.setItem('k247_visit',d.value);}catch(x){}show(d.value);}}).catch(function(){});
 })();
 var dp; window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var b=document.getElementById('k247-install');if(b)b.style.display='inline-block';});
 window.k247Install=function(){if(dp){dp.prompt();dp=null;}};
