@@ -21,6 +21,9 @@ Owner: BOBOS (Egyptian singer/composer). Always reply to him in **Egyptian Arabi
 - Update data when it changes: league table `TABLE_FULL`, latest results `TODAY`/`YESTERDAY`, `DATE_AR` in `data.py`; round fixtures `R11` in `sections.py`; cup bracket, League Cup groups, national team tables in `articles2.py`.
 - `sitemap.xml` is rebuilt automatically; Google Search Console (owner's account) reads it, so new pages get indexed without extra steps.
 
+## Phone app (PWA)
+- `app.py` (run by build.py) makes manifest.webmanifest, sw.js, app.js, news.json (all story ids, newest first, used for the unread badge on the app icon), icons and the install page `app.html` (footer link «📲 حمّل التطبيق» on every page). Nothing to do by hand: every build refreshes news.json.
+
 ## Owner's rules (he insisted on these)
 - **MOST IMPORTANT (owner, 11 Dec 2026): every headline must be a HOOK** that makes people want to open the story — in formal Arabic, short (about 6–12 words), strongest fact first: a name people care about + the surprising/decisive detail (a late winner, a record, a first, a red card that changed the game, a number, a crisis, a comeback). Use tension, contrast or an open question that the story answers ("… فهل يطيح بالأهلي من الصدارة؟"), active verbs (يقلب، يُسقط، يُشعل، ينقذ، يحسم). It must stay TRUE: no lies, no promises the story does not deliver, no fake "عاجل", no ALL-hype with no fact. Avoid flat titles like "نتيجة مباراة X وY". The card image h1 and the Facebook post's first line use the same hook.
 - **Top story on the home page = Al Ahly or Zamalek ONLY** (owner, 11 Dec 2026). Never put Pyramids or any other club as the big story; their news go in the strip below. Mark Ahly/Zamalek stories with club="ahly"/"zamalek" and give hero=True to the most important one. sections.py enforces this.

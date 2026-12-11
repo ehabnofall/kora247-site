@@ -1,0 +1,110 @@
+# Executed after legal.py: phone app (PWA) files, install page, unread-news badge.
+import json, glob, os
+P = lambda t: f'<p style="margin: 0; line-height: 2; font-size: 17px; color: #e0e0e0">{t}</p>'
+from PIL import Image
+
+# icons from the transparent logo on the brand's dark background
+logo = Image.open(f'{SITE}/assets/logo-clear.png').convert('RGBA')
+for size in (192, 512):
+    bg = Image.new('RGBA', (size, size), (13, 13, 15, 255))
+    w = int(size * .86); h = int(logo.height * w / logo.width)
+    bg.alpha_composite(logo.resize((w, h), Image.LANCZOS), ((size - w) // 2, (size - h) // 2))
+    bg.convert('RGB').save(f'{SITE}/assets/icon-{size}.png')
+bg = Image.new('RGBA', (180, 180), (13, 13, 15, 255))
+w = 156; h = int(logo.height * w / logo.width)
+bg.alpha_composite(logo.resize((w, h), Image.LANCZOS), (12, (180 - h) // 2))
+bg.convert('RGB').save(f'{SITE}/assets/apple-touch-icon.png')
+
+manifest = {
+  "name": "Kora247 – أخبار الكرة المصرية", "short_name": "Kora247", "id": "/", "start_url": "/?app=1", "scope": "/",
+  "display": "standalone", "dir": "rtl", "lang": "ar", "background_color": "#0d0d0f", "theme_color": "#0d0d0f",
+  "description": "أخبار الكرة المصرية لحظة بلحظة: الدوري، الكأس، المنتخبات، والمحترفون.",
+  "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+            {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}
+open(f'{SITE}/manifest.webmanifest', 'w', encoding='utf-8').write(json.dumps(manifest, ensure_ascii=False, indent=1))
+
+# list of all stories (newest first) used to count the unread ones
+ids = [a['id'] for a in reversed(NEW)] + [a['id'] for a in ARTICLES + ART2]
+open(f'{SITE}/news.json', 'w').write(json.dumps({"ids": ids}))
+
+SW = r"""// Kora247 service worker: offline pages + unread badge
+const C = 'k247-v1';
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['/', '/assets/logo-clear.png', '/assets/icon-192.png']))); });
+self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch', e => {
+  const r = e.request;
+  if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  if (r.mode === 'navigate' || r.url.endsWith('news.json')) {
+    e.respondWith(fetch(r).then(res => { const cp = res.clone(); caches.open(C).then(c => c.put(r, cp)); return res; }).catch(() => caches.match(r).then(m => m || caches.match('/'))));
+  }
+});
+async function readList() { const c = await caches.open('k247-state'); const m = await c.match('/__read'); return m ? m.json() : null; }
+self.addEventListener('message', async e => {
+  if (e.data && e.data.read) { const c = await caches.open('k247-state'); await c.put('/__read', new Response(JSON.stringify(e.data.read))); }
+});
+async function updateBadge() {
+  const read = await readList(); if (!read || !self.navigator.setAppBadge) return;
+  const d = await (await fetch('/news.json', {cache: 'no-store'})).json();
+  const n = d.ids.filter(i => !read.includes(i)).length;
+  n ? self.navigator.setAppBadge(n) : self.navigator.clearAppBadge();
+}
+self.addEventListener('periodicsync', e => { if (e.tag === 'k247-news') e.waitUntil(updateBadge()); });
+self.addEventListener('push', e => e.waitUntil(updateBadge()));
+"""
+open(f'{SITE}/sw.js', 'w').write(SW)
+
+APPJS = r"""(function(){
+var K='k247_read', read;
+try{read=JSON.parse(localStorage.getItem(K)||'null');}catch(x){read=null;}
+var m=location.pathname.match(/\/news\/([a-z0-9-]+)\.html$/);
+function save(){try{localStorage.setItem(K,JSON.stringify(read));}catch(x){}
+ if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({read:read});}
+fetch('/news.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+ if(!read){read=d.ids.slice();}            /* first visit: start from zero */
+ if(m&&read.indexOf(m[1])<0)read.push(m[1]);
+ save();
+ var n=d.ids.filter(function(i){return read.indexOf(i)<0;}).length;
+ if(navigator.setAppBadge){n?navigator.setAppBadge(n).catch(function(){}):navigator.clearAppBadge().catch(function(){});}
+ var b=document.getElementById('k247-unread'); if(b){b.textContent=n?n:'';b.style.display=n?'inline-block':'none';}
+}).catch(function(){});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').then(function(reg){
+ if(reg.periodicSync){navigator.permissions.query({name:'periodic-background-sync'}).then(function(p){if(p.state==='granted')reg.periodicSync.register('k247-news',{minInterval:3600000}).catch(function(){});}).catch(function(){});}
+}).catch(function(){});}
+var dp; window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var b=document.getElementById('k247-install');if(b)b.style.display='inline-block';});
+window.k247Install=function(){if(dp){dp.prompt();dp=null;}};
+})();
+"""
+open(f'{SITE}/app.js', 'w').write(APPJS)
+
+# install-instructions page
+B = lambda t: f'<div style="background: #17171a; border: 1px solid #2a2a2e; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">{t}</div>'
+OL = lambda items: '<ol style="margin: 0; padding-right: 22px; line-height: 2.1; font-size: 17px; color: #e0e0e0">' + ''.join(f'<li>{i}</li>' for i in items) + '</ol>'
+H3 = lambda t: f'<h2 style="margin: 0; font-size: 22px; font-weight: 900; color: #ff7a7a">{t}</h2>'
+inner = '<div style="display: flex; flex-direction: column; gap: 18px">' + ''.join([
+  P('يمكنك تثبيت موقع Kora247.online على شاشة هاتفك ليعمل كتطبيق مستقل بأيقونته الخاصة، يفتح بلمسة واحدة دون شريط المتصفح، ويظهر على أيقونته رقم بعدد الأخبار الجديدة التي لم تقرأها بعد.'),
+  '<div><button id="k247-install" onclick="k247Install()" class="b3d" style="display: none; font-family: inherit; font-size: 17px; font-weight: 800; padding: 12px 26px; border-radius: 999px; border: 0; cursor: pointer">📲 ثبّت التطبيق الآن</button></div>',
+  B(H3('على آيفون (Safari)') + OL(['افتح الموقع <b>kora247.online</b> من متصفح <b>Safari</b>.', 'اضغط زر <b>المشاركة</b> (المربع الذي يخرج منه سهم لأعلى) أسفل الشاشة.', 'مرّر القائمة واختر <b>إضافة إلى الشاشة الرئيسية</b> (Add to Home Screen).', 'اضغط <b>إضافة</b>، وستظهر أيقونة Kora247 على شاشتك.', 'افتح التطبيق من الأيقونة الجديدة دائمًا، لا من المتصفح.'])),
+  B(H3('على أندرويد (Chrome)') + OL(['افتح الموقع <b>kora247.online</b> من متصفح <b>Chrome</b>.', 'إذا ظهر زر <b>ثبّت التطبيق الآن</b> في هذه الصفحة فاضغطه، أو اضغط النقاط الثلاث أعلى الشاشة.', 'اختر <b>تثبيت التطبيق</b> (Install app) أو <b>إضافة إلى الشاشة الرئيسية</b>.', 'أكّد التثبيت، وستجد أيقونة Kora247 بين تطبيقاتك.'])),
+  B(H3('على الكمبيوتر (Chrome أو Edge)') + OL(['افتح الموقع، ثم اضغط أيقونة التثبيت في نهاية شريط العنوان.', 'اختر <b>تثبيت</b>، وسيفتح الموقع في نافذة مستقلة كبرنامج.'])),
+  B(H3('عدّاد الأخبار على الأيقونة') + P('يظهر على أيقونة التطبيق رقم بعدد الأخبار الجديدة التي لم تفتحها، ويقل الرقم كلما قرأت خبرًا. يعمل العداد على أندرويد والكمبيوتر، وعلى آيفون بنظام iOS 16.4 أو أحدث بعد تثبيت التطبيق على الشاشة الرئيسية.')),
+]) + '</div>'
+open(f'{SITE}/app.html', 'w', encoding='utf-8').write(page_shell('__none__', 'حمّل تطبيق Kora247 على هاتفك | Kora247', 'طريقة تثبيت موقع Kora247.online كتطبيق على آيفون وأندرويد والكمبيوتر.', 'حمّل تطبيق Kora247 على هاتفك', inner))
+
+P = lambda t: f'<p style="margin: 0; line-height: 2; font-size: 17px; color: #e0e0e0">{t}</p>'
+# inject into every page: manifest, theme colour, iOS app tags, app.js, footer link
+HEADTAGS = ('<link rel="manifest" href="/manifest.webmanifest">\n<meta name="theme-color" content="#0d0d0f">\n'
+            '<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n'
+            '<meta name="apple-mobile-web-app-title" content="Kora247">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
+            '<script src="/app.js" defer></script>\n')
+APPLINK = '<a href="app.html" style="color: #ff7a7a; font-weight: 800">📲 حمّل التطبيق</a>'
+def inject_app():
+  for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html'):
+    if f.endswith('akhbar.html') or 'google' in os.path.basename(f): continue
+    s = open(f, encoding='utf-8').read()
+    if 'manifest.webmanifest' not in s:
+        s = s.replace('</head>', HEADTAGS + '</head>', 1)
+    if 'href="app.html"' not in s:
+        s = s.replace('<a href="about.html" style="color: #cfcfcf">من نحن</a>', APPLINK + '<a href="about.html" style="color: #cfcfcf">من نحن</a>', 1)
+    open(f, 'w', encoding='utf-8').write(s)
+  print('app tags added')
+print('app files built')

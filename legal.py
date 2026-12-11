@@ -56,7 +56,7 @@ for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html'):
     open(f, 'w', encoding='utf-8').write(s)
 
 # sitemap + robots
-pages = ['index.html', 'league.html', 'table.html', 'cup.html', 'league-cup.html', 'pros.html', 'national.html', 'world.html'] + [f'news/{a["id"]}.html' for a in ALL] + [f'{k}.html' for k in LEGAL]
+pages = ['index.html', 'league.html', 'table.html', 'cup.html', 'league-cup.html', 'pros.html', 'national.html', 'world.html'] + [f'news/{a["id"]}.html' for a in ALL] + [f'{k}.html' for k in LEGAL] + ['app.html']
 def loc(p): return 'https://kora247.online/' + ('' if p == 'index.html' else p)
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for p in pages:
