@@ -1,0 +1,39 @@
+"""Fetch today's matches and the Egyptian league table from API-Football.
+Runs in GitHub Actions; the key comes from the repository secret API_FOOTBALL_KEY (never stored in the repo)."""
+import json, os, urllib.request, datetime
+
+KEY = os.environ.get("API_FOOTBALL_KEY", "")
+BASE = "https://v3.football.api-sports.io/"
+CAIRO = datetime.timezone(datetime.timedelta(hours=2))
+now = datetime.datetime.now(CAIRO)
+
+def get(path):
+    req = urllib.request.Request(BASE + path, headers={"x-apisports-key": KEY})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+out = {"updated": now.strftime("%Y-%m-%d %H:%M"), "errors": {}}
+# 1) all of today's matches worldwide (one call)
+d = get(f"fixtures?date={now:%Y-%m-%d}&timezone=Africa/Cairo")
+out["errors"]["fixtures"] = d.get("errors")
+out["fixtures"] = [{
+    "id": f["fixture"]["id"], "time": f["fixture"]["date"][11:16], "status": f["fixture"]["status"]["short"],
+    "elapsed": f["fixture"]["status"]["elapsed"], "league_id": f["league"]["id"], "league": f["league"]["name"],
+    "country": f["league"]["country"], "round": f["league"].get("round"),
+    "home": f["teams"]["home"]["name"], "away": f["teams"]["away"]["name"],
+    "gh": f["goals"]["home"], "ga": f["goals"]["away"]} for f in d.get("response", [])]
+# 2) Egyptian Premier League table (league 233); try the current season
+season = now.year if now.month >= 8 else now.year - 1
+t = get(f"standings?league=233&season={season}")
+out["errors"]["standings"] = t.get("errors")
+rows = []
+for lg in t.get("response", []):
+    for grp in lg["league"]["standings"]:
+        for r in grp:
+            a = r["all"]
+            rows.append({"rank": r["rank"], "team": r["team"]["name"], "p": a["played"], "w": a["win"], "d": a["draw"],
+                         "l": a["lose"], "gf": a["goals"]["for"], "ga": a["goals"]["against"], "gd": r["goalsDiff"], "pts": r["points"]})
+out["egypt_table"] = rows
+out["egypt_season"] = season
+json.dump(out, open("live/data.json", "w"), ensure_ascii=False)
+print("fixtures", len(out["fixtures"]), "table rows", len(rows), "errors", out["errors"])

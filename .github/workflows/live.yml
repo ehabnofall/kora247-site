@@ -1,0 +1,21 @@
+name: Live scores
+on:
+  schedule:
+    - cron: "7 * * * *"   # every hour (free plan: 100 requests a day, this uses 2 per run)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: live
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/fetch_live.py
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      - run: |
+          git config user.name "Kora247"
+          git config user.email "noreply@kora247.online"
+          git add live/data.json
+          git diff --cached --quiet || (git commit -m "Live scores update" && git pull --rebase -q origin main && git push)
