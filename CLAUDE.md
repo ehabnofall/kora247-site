@@ -68,3 +68,7 @@ Owner: BOBOS (Egyptian singer/composer). Always reply to him in **Egyptian Arabi
 - Ask the owner before changing the look of the site. Never type passwords or verification codes; if a site asks for a login, stop and tell him.
 - Facebook page "Kora247.Online": news may be posted without asking (daily news exception), but never post on the page "Really ?".
 - Commit author: `Kora247 <noreply@kora247.online>`.
+
+
+## !! WEBFETCH CACHE TRAP (found 11 Dec 22:00)
+WebFetch of https://www.masrawy.com/sports returns a STALE stored copy from November. ALWAYS add a cache-busting query, e.g. https://www.masrawy.com/sports?d=YYYYMMDD-HHMM (current Cairo time). Check that article URLs contain today's date (/details/YYYY/MM/DD/). Same trick for youm7/filgoal. This was why hourly runs published nothing.
