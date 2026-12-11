@@ -8,8 +8,24 @@ def strip_item(a):
 <span style="font-size: 17px; font-weight: 800; line-height: 1.6">{E(a["title"])}</span>
 </div></a>'''
 
+DEF_ISO, DEF_AR = "2026-12-10", "الخميس 10 ديسمبر 2026"
+DAYJS = ('<script>(function(){function d(o){var t=new Date(Date.now()+2*3600e3-o*864e5);return t.toISOString().slice(0,10);}'
+         'var a=d(0),b=d(1);document.querySelectorAll("[data-day]").forEach(function(h){var v=h.getAttribute("data-day");'
+         'if(v===a)h.firstChild.textContent="أخبار اليوم";else if(v===b)h.firstChild.textContent="أخبار أمس";});})();</script>')
 def strip(ids):
-    return '<div style="display: flex; flex-direction: column; gap: 10px">' + ''.join(strip_item(BYID[i]) for i in ids) + '</div>'
+    arts = [BYID[i] for i in ids]
+    order = sorted(range(len(arts)), key=lambda k: (arts[k].get('date_iso') or DEF_ISO), reverse=True)
+    out, cur = [], None
+    for k in order:
+        a = arts[k]; iso = a.get('date_iso') or DEF_ISO
+        if iso != cur:
+            if cur is not None: out.append('</div>')
+            cur = iso
+            out.append(f'<div data-day="{iso}" style="display: flex; align-items: center; gap: 10px; margin-top: 6px; color: #ff7a7a; font-weight: 900; font-size: 18px"><span>أخبار {E(a.get("date_ar") or DEF_AR)}</span><span style="flex: 1; height: 1px; background: #2a2a2e"></span><span style="color: #8a8a8a; font-size: 13px; font-weight: 700">{E(a.get("date_ar") or DEF_AR)}</span></div>')
+            out.append('<div style="display: flex; flex-direction: column; gap: 10px">')
+        out.append(strip_item(a))
+    if cur is not None: out.append('</div>')
+    return '<div style="display: flex; flex-direction: column; gap: 10px">' + ''.join(out) + '</div>' + DAYJS
 
 def box(title, inner):
     return f'<section style="display: flex; flex-direction: column; gap: 14px">{h2(title)}{inner}</section>'
