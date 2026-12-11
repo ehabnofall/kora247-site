@@ -2,7 +2,8 @@ name: IndexNow ping
 on:
   push:
     branches: [main]
-    paths: ["**.html"]
+    paths: ["*.html", "news/**", "maqalat/**", "news-sitemap.xml"]
+  workflow_dispatch: {}
 permissions:
   contents: read
 jobs:
