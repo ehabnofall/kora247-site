@@ -24,6 +24,11 @@ Owner: BOBOS (Egyptian singer/composer). Always reply to him in **Egyptian Arabi
 ## Phone app (PWA)
 - `app.py` (run by build.py) makes manifest.webmanifest, sw.js, app.js, news.json (all story ids, newest first, used for the unread badge on the app icon), icons and the install page `app.html` (footer link «📲 حمّل التطبيق» on every page). Nothing to do by hand: every build refreshes news.json.
 
+## Google indexing — DAILY (owner, 11 Dec 2026)
+- Every day, request indexing in Google Search Console (owner's Chrome, property https://kora247.online/) for each NEW page of that day, newest/most important first: open https://search.google.com/search-console?resource_id=https%3A%2F%2Fkora247.online%2F , type the page URL in «Inspect any URL», Enter, wait ~10 s, press «REQUEST INDEXING», wait ~40 s for «Indexing requested», Dismiss. Google allows only ~10 requests a day, so: each hourly run requests its own new story pages (max 2 per run); the 23:40 run requests any of the day's pages still missing, until the quota message appears.
+- Keep the log below up to date (one line per day).
+- Log: 11 Dec 2026 – requested: home, ghazl-ahly, zamalek-masry, salah-trabzon, pyramids-petrojet, results, league.html, table.html, marmoush, egypt-cup-status, real-arsenal. STILL TO REQUEST: zed-asyut, abuqir-smouha, africa-rank, mohtarfeen, league-cup-status, egypt-afcon-qual, barca-city, cup.html, league-cup.html, pros.html, national.html, world.html, app.html.
+
 ## Facebook link preview
 - Before posting a new story to Facebook, open https://developers.facebook.com/tools/debug/?q=<story URL> in the owner's Chrome and press «Scrape Again» so the preview shows the new image and hook. Share tags (og:*) are added to every page by app.py. fb:app_id is optional; ignore that warning.
 
