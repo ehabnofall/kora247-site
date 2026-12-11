@@ -117,7 +117,7 @@ article.news img{width:100%;height:auto;display:block}
 
 <main style="max-width: 1000px; margin: 0 auto; padding: 28px 18px; display: flex; flex-direction: column; gap: 30px">
 <h1 style="margin: 0; font-size: 30px; font-weight: 900; border-right: 6px solid #d90f0f; padding-right: 12px">مباريات اليوم والنتائج المباشرة</h1>
-<div style="display: flex; flex-direction: column; gap: 22px"><div id="live-up" style="color: #9a9a9a; font-size: 14px"></div><div id="live-box" style="display: flex; flex-direction: column; gap: 16px"></div><h2 id="live-th" style="margin: 10px 0 0; font-size: 24px; font-weight: 900; border-right: 6px solid #d90f0f; padding-right: 10px">جدول الدوري المصري الممتاز</h2><div id="live-table"></div></div><script>
+<div style="display: flex; flex-direction: column; gap: 22px"><div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between"><div id="live-up" style="color: #9a9a9a; font-size: 14px"></div><button id="snd-btn" onclick="k247Snd()" class="n3d" style="font-family: inherit; font-weight: 800; font-size: 15px; padding: 10px 16px; border-radius: 999px; border: 0; cursor: pointer"></button></div><div id="live-box" style="display: flex; flex-direction: column; gap: 16px"></div><h2 id="live-th" style="margin: 10px 0 0; font-size: 24px; font-weight: 900; border-right: 6px solid #d90f0f; padding-right: 10px">جدول الدوري المصري الممتاز</h2><div id="live-table"></div></div><script>
 (function(){
 var OWN=[{"rank": 1, "team": "بيراميدز", "p": 10, "w": 10, "d": 0, "l": 0, "gf": 23, "ga": 4, "gd": 19, "pts": 30}, {"rank": 2, "team": "الأهلي", "p": 10, "w": 7, "d": 2, "l": 1, "gf": 17, "ga": 9, "gd": 8, "pts": 23}, {"rank": 3, "team": "الزمالك", "p": 10, "w": 7, "d": 2, "l": 1, "gf": 14, "ga": 6, "gd": 8, "pts": 23}, {"rank": 4, "team": "سيراميكا كليوباترا", "p": 10, "w": 6, "d": 1, "l": 3, "gf": 15, "ga": 9, "gd": 6, "pts": 19}, {"rank": 5, "team": "الاتحاد السكندري", "p": 10, "w": 4, "d": 4, "l": 2, "gf": 12, "ga": 9, "gd": 3, "pts": 16}, {"rank": 6, "team": "المقاولون العرب", "p": 10, "w": 4, "d": 3, "l": 3, "gf": 13, "ga": 9, "gd": 4, "pts": 15}, {"rank": 7, "team": "البنك الأهلي", "p": 10, "w": 4, "d": 3, "l": 3, "gf": 13, "ga": 10, "gd": 3, "pts": 15}, {"rank": 8, "team": "مودرن سبورت", "p": 10, "w": 4, "d": 3, "l": 3, "gf": 12, "ga": 10, "gd": 2, "pts": 15}, {"rank": 9, "team": "زد", "p": 10, "w": 4, "d": 3, "l": 3, "gf": 11, "ga": 10, "gd": 1, "pts": 15}, {"rank": 10, "team": "المصري", "p": 10, "w": 3, "d": 4, "l": 3, "gf": 11, "ga": 11, "gd": 0, "pts": 13}, {"rank": 11, "team": "سموحة", "p": 10, "w": 3, "d": 3, "l": 4, "gf": 6, "ga": 7, "gd": -1, "pts": 12}, {"rank": 12, "team": "الشرقية إنبي", "p": 10, "w": 3, "d": 2, "l": 5, "gf": 14, "ga": 18, "gd": -4, "pts": 11}, {"rank": 13, "team": "طلائع الجيش", "p": 10, "w": 2, "d": 4, "l": 4, "gf": 7, "ga": 13, "gd": -6, "pts": 10}, {"rank": 14, "team": "غزل المحلة", "p": 10, "w": 3, "d": 1, "l": 6, "gf": 7, "ga": 13, "gd": -6, "pts": 10}, {"rank": 15, "team": "وادي دجلة", "p": 10, "w": 1, "d": 6, "l": 3, "gf": 10, "ga": 12, "gd": -2, "pts": 9}, {"rank": 16, "team": "القناة", "p": 10, "w": 1, "d": 6, "l": 3, "gf": 11, "ga": 14, "gd": -3, "pts": 9}, {"rank": 17, "team": "منتخب السويس", "p": 10, "w": 2, "d": 3, "l": 5, "gf": 11, "ga": 17, "gd": -6, "pts": 9}, {"rank": 18, "team": "أبو قير للأسمدة", "p": 10, "w": 2, "d": 2, "l": 6, "gf": 4, "ga": 12, "gd": -8, "pts": 8}, {"rank": 19, "team": "بترول أسيوط", "p": 10, "w": 1, "d": 3, "l": 6, "gf": 4, "ga": 12, "gd": -8, "pts": 6}, {"rank": 20, "team": "الجونة", "p": 10, "w": 0, "d": 3, "l": 7, "gf": 6, "ga": 16, "gd": -10, "pts": 3}];
 var TOP={233:'الدوري المصري',714:'كأس مصر',895:'كأس الرابطة المصرية',12:'دوري أبطال أفريقيا',20:'الكونفدرالية الأفريقية',2:'دوري أبطال أوروبا',3:'الدوري الأوروبي',39:'الدوري الإنجليزي',140:'الدوري الإسباني',135:'الدوري الإيطالي',78:'الدوري الألماني',61:'الدوري الفرنسي',307:'الدوري السعودي',203:'الدوري التركي',6:'كأس أمم أفريقيا',1:'كأس العالم',29:'تصفيات أفريقيا لكأس العالم',10:'مباريات ودية دولية'};
@@ -135,7 +135,18 @@ function row(f){var live=LIVE[f.status],sc=(f.gh==null?'–':f.gh)+' : '+(f.ga==
  '<span dir="ltr" style="unicode-bidi:isolate;font-weight:900;font-size:18px;min-width:64px;text-align:center;'+(live?'color:#ff4d4d':'')+'">'+esc(f.ga==null?'–':f.ga)+' : '+esc(f.gh==null?'–':f.gh)+'</span>'+
  '<span style="font-weight:800;text-align:left">'+esc(n(f.away))+'</span>'+
  '<span style="font-size:13px;color:'+(live?'#ff4d4d':'#9a9a9a')+';font-weight:700;min-width:70px;text-align:left">'+esc(st)+'</span></div>';}
-fetch('/live/data.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+var prev=null,snd=false;try{snd=localStorage.getItem('k247_snd')==='1';}catch(x){}
+var A={goal:new Audio('/assets/sounds/goal.mp3'),ht:new Audio('/assets/sounds/whistle-half.mp3'),ft:new Audio('/assets/sounds/whistle-full.mp3')};
+function play(k){if(snd){try{A[k].currentTime=0;A[k].play();}catch(x){}}}
+function sbtn(){var b=document.getElementById('snd-btn');if(b)b.textContent=snd?'🔊 الأصوات مفعّلة (اضغط للإيقاف)':'🔈 فعّل صوت الأهداف وصافرة الحكم';}
+window.k247Snd=function(){snd=!snd;try{localStorage.setItem('k247_snd',snd?'1':'0');}catch(x){}sbtn();if(snd)play('ft');};
+function events(d){var now={};(d.fixtures||[]).forEach(function(f){if(!TOP[f.league_id])return;now[f.id]=f;
+ var o=prev&&prev[f.id];if(!o)return;
+ var g0=(o.gh||0)+(o.ga||0),g1=(f.gh||0)+(f.ga||0);
+ if(g1>g0)play('goal');
+ else if(f.status!==o.status){if(f.status==='HT')play('ht');else if(f.status==='FT'||f.status==='AET'||f.status==='PEN')play('ft');}
+});prev=now;}
+function load(){fetch('/live/data.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){events(d);
  var box=document.getElementById('live-box'),tb=document.getElementById('live-table'),up=document.getElementById('live-up');
  up.textContent=d.updated?('آخر تحديث: '+d.updated+' بتوقيت القاهرة'):'جارٍ تجهيز البيانات…';
  var g={};(d.fixtures||[]).forEach(function(f){if(TOP[f.league_id]){(g[f.league_id]=g[f.league_id]||[]).push(f);}});
@@ -145,7 +156,8 @@ fetch('/live/data.json?t='+Date.now()).then(function(r){return r.json();}).then(
  if(t.length){tb.innerHTML='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px;min-width:560px"><thead><tr style="color:#b5b5b5"><th style="padding:8px">#</th><th style="padding:8px;text-align:right">الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>له</th><th>عليه</th><th>الفارق</th><th>نقاط</th></tr></thead><tbody>'+
   t.map(function(r){return '<tr style="border-top:1px solid #26262b;text-align:center"><td style="padding:8px">'+r.rank+'</td><td style="padding:8px;text-align:right;font-weight:800">'+esc(n(r.team))+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td>'+r.gf+'</td><td>'+r.ga+'</td><td dir="ltr">'+r.gd+'</td><td style="font-weight:900;color:#ff7a7a">'+r.pts+'</td></tr>';}).join('')+'</tbody></table></div>';}
  else{var hh=document.getElementById('live-th');if(hh)hh.style.display='none';}
-}).catch(function(){document.getElementById('live-up').textContent='تعذّر تحميل البيانات الآن.';});
+}).catch(function(){});}
+sbtn();load();setInterval(load,60000);
 })();
 </script>
 </main>
