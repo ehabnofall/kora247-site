@@ -49,7 +49,7 @@ def nav_active(h, label):
                      f'class="b3d" style="padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 16px">{label}</a>')
 
 # nav links
-for label, href in [('الرئيسية', 'index.html'), ('الدوري المصري', 'league.html'), ('كأس مصر', 'cup.html'), ('كأس الرابطة', 'league-cup.html'), ('المحترفين', 'pros.html'), ('المنتخبات', 'national.html'), ('أفريقيا والعالم', 'world.html')]:
+for label, href in [('الرئيسية', 'index.html'), ('الدوري المصري', 'league.html'), ('كأس مصر', 'cup.html'), ('كأس الرابطة', 'league-cup.html'), ('المحترفين', 'pros.html'), ('المنتخبات', 'national.html'), ('أفريقيا والعالم', 'world.html'), ('مقالات', 'maqalat.html')]:
     HEAD = HEAD.replace(f'<a href="#" class="b3d" style="padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 16px">{label}</a>',
                         f'<a href="{href}" class="b3d" style="padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 16px">{label}</a>')
     HEAD = HEAD.replace(f'<a href="#" class="n3d" style="padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 16px">{label}</a>',
@@ -220,6 +220,7 @@ open(f'{SITE}/table.html', 'w', encoding='utf-8').write(set_title(nav_active(HEA
 print('built')
 
 exec(open('/home/claude/gen/sections.py', encoding='utf-8').read())
+exec(open('/home/claude/gen/opinion.py', encoding='utf-8').read())
 exec(open('/home/claude/gen/live.py', encoding='utf-8').read())
 exec(open('/home/claude/gen/app.py', encoding='utf-8').read())
 exec(open('/home/claude/gen/legal.py', encoding='utf-8').read())

@@ -49,7 +49,7 @@ for k, (title, desc, blocks) in LEGAL.items():
     open(f'{SITE}/{k}.html', 'w', encoding='utf-8').write(page_shell('__none__', f'{title} | Kora247', desc, title, inner))
 
 # add footer links + copyright to every page
-for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html'):
+for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html') + glob.glob(f'{SITE}/maqalat/*.html'):
     if f.endswith('akhbar.html'): continue
     s = open(f, encoding='utf-8').read()
     if 'privacy.html' in s and 'جميع الحقوق محفوظة' in s: continue
@@ -57,7 +57,7 @@ for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html'):
     open(f, 'w', encoding='utf-8').write(s)
 
 # sitemap + robots
-pages = ['index.html', 'league.html', 'table.html', 'cup.html', 'league-cup.html', 'pros.html', 'national.html', 'world.html'] + [f'news/{a["id"]}.html' for a in ALL] + [f'{k}.html' for k in LEGAL] + ['app.html', 'live.html']
+pages = ['index.html', 'league.html', 'table.html', 'cup.html', 'league-cup.html', 'pros.html', 'national.html', 'world.html'] + [f'news/{a["id"]}.html' for a in ALL] + [f'{k}.html' for k in LEGAL] + ['app.html', 'live.html', 'maqalat.html'] + [f'maqalat/{o["id"]}.html' for o in OPINIONS]
 def loc(p): return 'https://kora247.online/' + ('' if p == 'index.html' else p)
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for p in pages:
@@ -73,7 +73,7 @@ open(f'{SITE}/sitemap.xml', 'w', encoding='utf-8').write(sm)
 open(f'{SITE}/robots.txt', 'w').write('User-agent: *\nAllow: /\nDisallow: /akhbar.html\n\nSitemap: https://kora247.online/sitemap.xml\n')
 
 # canonical links
-for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html'):
+for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html') + glob.glob(f'{SITE}/maqalat/*.html'):
     if f.endswith('akhbar.html'): continue
     s = open(f, encoding='utf-8').read()
     if 'rel="canonical"' in s: continue

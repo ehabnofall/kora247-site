@@ -137,7 +137,7 @@ HEADTAGS = ('<style>@media (max-width:560px){.k247-long{display:none}#q{max-widt
 NOTIFYBTN = ('<button id="k247-notify" onclick="k247Notify()" class="b3d" style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-family: inherit; font-weight: 800; padding: 10px 18px; border-radius: 999px; font-size: 15px; border: 0; cursor: pointer">🔔 اشترك<span class="k247-long"> للإشعارات</span></button>')
 APPLINK = '<a href="app.html" style="color: #ff7a7a; font-weight: 800">📲 حمّل التطبيق</a>'
 def inject_app():
-  for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html'):
+  for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html') + glob.glob(f'{SITE}/maqalat/*.html'):
     if f.endswith('akhbar.html') or 'google' in os.path.basename(f): continue
     s = open(f, encoding='utf-8').read()
     if 'manifest.webmanifest' not in s:
