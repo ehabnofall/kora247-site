@@ -74,5 +74,6 @@ Owner: BOBOS (Egyptian singer/composer). Always reply to him in **Egyptian Arabi
 WebFetch of https://www.masrawy.com/sports returns a STALE stored copy from November. ALWAYS add a cache-busting query, e.g. https://www.masrawy.com/sports?d=YYYYMMDD-HHMM (current Cairo time). Check that article URLs contain today's date (/details/YYYY/MM/DD/). Same trick for youm7/filgoal. This was why hourly runs published nothing.
 
 
-## CLUB LOGOS (from the owner, 11 Dec 2026)
-club_logos/<slug>.png on the source branch: ahly, zamalek, pyramids, ittihad, masry, ismaily, ceramica, enppi, smouha, nbe, modern-sport, zed, gouna, ghazl-mahalla, wadi-degla, talaea-elgaish, petrojet, qanah, abuqir, petrol-asyut (transparent PNG; original sheet _original-sheet.png). These are the ONLY club logos allowed. NOT yet used on the site: ask the owner before putting them on pages (look change). Note: the Zamalek and National Bank logos have misspelled Arabic text in the owner's file.
+## CLUB LOGOS (from the owner, 11 Dec 2026) — the ONLY club logos allowed
+club_logos/<slug>.png on the source branch = official crests of the 20 Premier League 2026-27 clubs, from the owner's FootyLogos zip (transparent PNG, max 600px): ahly, zamalek, pyramids, zed, masry, ceramica, modern-sport, nbe, petrojet, smouha, enppi, haras-elhodoud, ismaily, ittihad, ghazl-mahalla, gouna, talaea-elgaish, wadi-degla, pharco, mokawloon. Source credit: FootyLogos.com (https://www.footylogos.com/).
+club_logos/ai-old/ = older AI-made versions the owner sent first (do not use when an official one exists). NOT yet shown on the site: ask the owner where before adding them (look change).
