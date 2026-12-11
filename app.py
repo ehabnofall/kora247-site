@@ -5,7 +5,7 @@ from PIL import Image
 
 # icons from the transparent logo on the brand's dark background
 logo = Image.open(f'{SITE}/assets/logo-clear.png').convert('RGBA')
-for size in (192, 512):
+for size in (192, 256, 512):
     bg = Image.new('RGBA', (size, size), (13, 13, 15, 255))
     w = int(size * .86); h = int(logo.height * w / logo.width)
     bg.alpha_composite(logo.resize((w, h), Image.LANCZOS), ((size - w) // 2, (size - h) // 2))
