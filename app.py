@@ -100,6 +100,13 @@ window.k247Notify=function(){
  if(ios&&!standalone){location.href='/app.html#notify';return;}
  OneSignalDeferred.push(function(OneSignal){OneSignal.Notifications.requestPermission();});
 };
+/* visitor counter */
+(function(){var el=document.getElementById('k247-visitor');if(!el)return;var B='https://abacus.jasoncameron.dev/',NS='kora247.online/visitors',mine=null;
+try{mine=localStorage.getItem('k247_vn');}catch(x){}
+function show(t){el.textContent=t;el.style.display='block';}
+if(!mine){fetch(B+'hit/'+NS).then(function(r){return r.json();}).then(function(d){if(d.value){try{localStorage.setItem('k247_vn',d.value);}catch(x){}show('👋 أنت الزائر رقم '+Number(d.value).toLocaleString('ar-EG'));}}).catch(function(){});}
+else{fetch(B+'get/'+NS).then(function(r){return r.json();}).then(function(d){if(d.value)show('👥 عدد زوار الموقع: '+Number(d.value).toLocaleString('ar-EG')+' – وأنت الزائر رقم '+Number(mine).toLocaleString('ar-EG'));}).catch(function(){});}
+})();
 var dp; window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var b=document.getElementById('k247-install');if(b)b.style.display='inline-block';});
 window.k247Install=function(){if(dp){dp.prompt();dp=null;}};
 })();
@@ -160,6 +167,8 @@ def inject_app():
     if 'k247-notify' not in s and 'placeholder="ابحث عن لاعب أو فريق…"' in s:
         i = s.index('placeholder="ابحث عن لاعب أو فريق…"'); j = s.index('>', i) + 1
         s = s[:j] + '\n' + NOTIFYBTN + s[j:]
+    if 'k247-visitor' not in s:
+        s = s.replace('<div style="width: 100%; color: #8a8a8a; font-size: 13px">©', '<div id="k247-visitor" style="display: none; width: 100%; color: #ff7a7a; font-weight: 800; font-size: 15px"></div>\n<div style="width: 100%; color: #8a8a8a; font-size: 13px">©', 1)
     if 'href="app.html"' not in s:
         s = s.replace('<a href="about.html" style="color: #cfcfcf">من نحن</a>', APPLINK + '<a href="about.html" style="color: #cfcfcf">من نحن</a>', 1)
     open(f, 'w', encoding='utf-8').write(s)
