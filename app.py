@@ -183,6 +183,18 @@ HEADTAGS = ('<style>@media (max-width:560px){.k247-long{display:none}#q{max-widt
             f'<script src="/app.js?v={__import__("hashlib").md5(APPJS.encode()).hexdigest()[:8]}" defer></script>\n')
 NOTIFYBTN = ('<button id="k247-notify" onclick="k247Notify()" class="b3d" style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-family: inherit; font-weight: 800; padding: 10px 18px; border-radius: 999px; font-size: 15px; border: 0; cursor: pointer">🔔 اشترك<span class="k247-long"> للإشعارات</span></button>')
 APPLINK = '<a href="app.html" style="color: #ff7a7a; font-weight: 800">📲 حمّل التطبيق</a>'
+TABVID = ['index', 'league', 'cup', 'league-cup', 'pros', 'national', 'world']
+import shutil as _sh
+os.makedirs(f'{SITE}/assets/tabs', exist_ok=True)
+for _k in TABVID:
+  for _e in ('mp4', 'jpg'):
+    _src = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tab_videos', f'{_k}.{_e}')
+    if os.path.exists(_src): _sh.copyfile(_src, f'{SITE}/assets/tabs/{_k}.{_e}')
+def _tabvid(k):
+  return (f'<div id="k247-tabvid" style="background:#050506;padding:14px 12px 4px;text-align:center">'
+          f'<video src="/assets/tabs/{k}.mp4" poster="/assets/tabs/{k}.jpg" autoplay muted loop playsinline preload="auto" '
+          f'style="width:100%;max-width:640px;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block;margin:0 auto;box-shadow:0 8px 30px rgba(200,15,25,.25)"></video></div>')
+
 def inject_app():
   for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html') + glob.glob(f'{SITE}/maqalat/*.html'):
     if f.endswith('akhbar.html') or 'google' in os.path.basename(f): continue
@@ -216,6 +228,10 @@ def inject_app():
         s = s[:j] + '\n' + NOTIFYBTN + s[j:]
     if 'k247-visitor' not in s:
         s = s.replace('</nav>', '</nav>\n<div id="k247-visitor" style="display: none; text-align: center; background: #0d0d0f; color: #ff7a7a; font-weight: 800; font-size: 15px; padding: 8px 12px; border-bottom: 1px solid #222"></div>', 1)
+    _base = os.path.basename(f)[:-5]
+    if os.path.dirname(f) == SITE and _base in TABVID and 'k247-tabvid' not in s and 'id="k247-visitor"' in s:
+        i = s.index('id="k247-visitor"'); j = s.index('</div>', i) + 6
+        s = s[:j] + '\n' + _tabvid(_base) + s[j:]
     if 'href="app.html"' not in s:
         s = s.replace('<a href="about.html" style="color: #cfcfcf">من نحن</a>', APPLINK + '<a href="about.html" style="color: #cfcfcf">من نحن</a>', 1)
     open(f, 'w', encoding='utf-8').write(s)
