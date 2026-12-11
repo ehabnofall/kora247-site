@@ -1,0 +1,20 @@
+(function(){
+var K='k247_read', read;
+try{read=JSON.parse(localStorage.getItem(K)||'null');}catch(x){read=null;}
+var m=location.pathname.match(/\/news\/([a-z0-9-]+)\.html$/);
+function save(){try{localStorage.setItem(K,JSON.stringify(read));}catch(x){}
+ if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({read:read});}
+fetch('/news.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+ if(!read){read=d.ids.slice();}            /* first visit: start from zero */
+ if(m&&read.indexOf(m[1])<0)read.push(m[1]);
+ save();
+ var n=d.ids.filter(function(i){return read.indexOf(i)<0;}).length;
+ if(navigator.setAppBadge){n?navigator.setAppBadge(n).catch(function(){}):navigator.clearAppBadge().catch(function(){});}
+ var b=document.getElementById('k247-unread'); if(b){b.textContent=n?n:'';b.style.display=n?'inline-block':'none';}
+}).catch(function(){});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').then(function(reg){
+ if(reg.periodicSync){navigator.permissions.query({name:'periodic-background-sync'}).then(function(p){if(p.state==='granted')reg.periodicSync.register('k247-news',{minInterval:3600000}).catch(function(){});}).catch(function(){});}
+}).catch(function(){});}
+var dp; window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var b=document.getElementById('k247-install');if(b)b.style.display='inline-block';});
+window.k247Install=function(){if(dp){dp.prompt();dp=null;}};
+})();
