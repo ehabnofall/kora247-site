@@ -24,6 +24,9 @@ Owner: BOBOS (Egyptian singer/composer). Always reply to him in **Egyptian Arabi
 ## Phone app (PWA)
 - `app.py` (run by build.py) makes manifest.webmanifest, sw.js, app.js, news.json (all story ids, newest first, used for the unread badge on the app icon), icons and the install page `app.html` (footer link «📲 حمّل التطبيق» on every page). Nothing to do by hand: every build refreshes news.json.
 
+## Facebook link preview
+- Before posting a new story to Facebook, open https://developers.facebook.com/tools/debug/?q=<story URL> in the owner's Chrome and press «Scrape Again» so the preview shows the new image and hook. Share tags (og:*) are added to every page by app.py. fb:app_id is optional; ignore that warning.
+
 ## Push notifications (OneSignal) — part of EVERY hourly run (owner, 11 Dec 2026)
 - OneSignal app "Kora247", App ID `5d0fc148-c4e9-4061-ae34-ab470f7bdf69` (organization BOBOS, owner's Google login "BOBOS"). Site side is done in app.py (SDK v16, custom code, service worker = /sw.js which imports OneSignalSDK.sw.js; button «🔔 اشترك للإشعارات» in the header).
 - After publishing and after Facebook, send ONE push per new story (at most 3 per run, most important first) from the owner's Chrome: open https://dashboard.onesignal.com/apps/5d0fc148-c4e9-4061-ae34-ab470f7bdf69/push → New message / New Push; audience: all subscribed users; title: «Kora247»; message: the hook headline; launch URL: https://kora247.online/news/<id>.html; image (if the form offers it): https://kora247.online/assets/news/<card>-2026-12-10.jpg; send now. If OneSignal asks for a login, choose «Log in with Google» → the account «BOBOS» (never type a password); if it asks for a password or code, skip push and tell the owner.
