@@ -157,7 +157,7 @@ def inject_app():
         if 'og:description' not in s: extra += f'<meta property="og:description" content="{ds}">\n'
         if 'twitter:card' not in s: extra += '<meta name="twitter:card" content="summary_large_image">\n'
         if 'assets/logo.png">' in s:
-            s = s.replace('<meta property="og:image" content="https://kora247.online/assets/logo.png">', '<meta property="og:image" content="https://kora247.online/assets/og-share.jpg?v=2">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">', 1)
+            s = s.replace('<meta property="og:image" content="https://kora247.online/assets/logo.png">', '<meta property="og:image" content="https://kora247.online/assets/og-share.jpg?v=3">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">', 1)
         else:
             im = _re.search(r'<meta property="og:image" content="https://kora247.online/([^"]+)"', s)
             try:
