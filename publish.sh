@@ -4,6 +4,9 @@ set -e
 GEN=/home/claude/gen
 SITE=/home/claude/kora247-site
 cd "$GEN"
+# get any news another run published meanwhile, so we never overwrite it
+git -c user.name=Kora247 -c user.email=noreply@kora247.online pull -q --rebase --autostash origin source || true
+(cd "$SITE" && git pull -q --rebase --autostash origin main || true)
 python3 cards.py
 python3 - <<'EOF'
 from PIL import Image
