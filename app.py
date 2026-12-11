@@ -65,14 +65,14 @@ open(f'{SITE}/search.json', 'w', encoding='utf-8').write(json.dumps(_idx, ensure
 
 SW = r"""// Kora247 service worker: OneSignal push + offline pages + unread badge
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
-const C = 'k247-v1';
+const C = 'k247-v2';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['/', '/assets/logo-clear.png', '/assets/icon-192.png']))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
   if (r.mode === 'navigate' || r.url.endsWith('news.json')) {
-    e.respondWith(fetch(r).then(res => { const cp = res.clone(); caches.open(C).then(c => c.put(r, cp)); return res; }).catch(() => caches.match(r).then(m => m || caches.match('/'))));
+    e.respondWith(fetch(r, {cache: 'no-store'}).then(res => { const cp = res.clone(); caches.open(C).then(c => c.put(r, cp)); return res; }).catch(() => caches.match(r).then(m => m || caches.match('/'))));
   }
 });
 async function readList() { const c = await caches.open('k247-state'); const m = await c.match('/__read'); return m ? m.json() : null; }
@@ -152,7 +152,7 @@ window.addEventListener('resize',function(){if(box.style.display==='block')place
 })();
 /* refresh button inside the phone app (home-screen shortcut), on every page */
 (function(){var app=standalone;try{if(/[?&]app=1/.test(location.search))sessionStorage.setItem('k247_app','1');if(sessionStorage.getItem('k247_app'))app=true;}catch(x){}
-if(!app)return;var b=document.createElement('button');b.id='k247-refresh';b.setAttribute('aria-label','تحديث');b.innerHTML='&#x21bb;';
+if(!app&&!matchMedia('(pointer:coarse)').matches)return;var b=document.createElement('button');b.id='k247-refresh';b.setAttribute('aria-label','تحديث');b.innerHTML='&#x21bb;';
 b.style.cssText='position:fixed;left:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:9998;width:56px;height:56px;border-radius:50%;border:0;background:linear-gradient(#ff4a4a,#c40d0d);color:#fff;font-size:30px;font-weight:900;line-height:56px;box-shadow:0 6px 18px rgba(0,0,0,.6),0 0 0 3px rgba(255,255,255,.12);cursor:pointer;padding:0';
 b.onclick=function(){b.style.transition='transform .6s';b.style.transform='rotate(360deg)';setTimeout(function(){location.reload();},250);};
 document.body.appendChild(b);})();
