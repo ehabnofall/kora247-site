@@ -15,7 +15,7 @@ Owner: BOBOS (Egyptian singer/composer). Always reply to him in **Egyptian Arabi
   Paths must be exactly `/home/claude/kora247-site` and `/home/claude/gen`.
 - Publish: `bash /home/claude/gen/publish.sh "commit message"` (makes the images, builds every page, pushes main and source).
 
-## THE HOURLY TASK (do not duplicate)
+## THE HOURLY TASK (do not duplicate; GitHub app permissions accepted 11 Dec)
 - Exactly ONE scheduled task runs Kora247 news: «Kora247 hourly news (laptop)», id trig_013KCFw6QZ5ZEXqSd6rhuiQp, bound to the owner's laptop (needed for Chrome/Facebook). Never create another Kora247 news task and never replace it with a cloud-only copy (a copy made on 11 Dec 2026 could not post to Facebook and was disabled: trig_01AcsVqHUP4oQSndWq3x7rpJ).
 
 ## RESEARCH METHOD (owner, 11 Dec 2026 — the morning runs found nothing because web search returned old pages)
