@@ -168,7 +168,7 @@ def inject_app():
         i = s.index('placeholder="ابحث عن لاعب أو فريق…"'); j = s.index('>', i) + 1
         s = s[:j] + '\n' + NOTIFYBTN + s[j:]
     if 'k247-visitor' not in s:
-        s = s.replace('<div style="width: 100%; color: #8a8a8a; font-size: 13px">©', '<div id="k247-visitor" style="display: none; width: 100%; color: #ff7a7a; font-weight: 800; font-size: 15px"></div>\n<div style="width: 100%; color: #8a8a8a; font-size: 13px">©', 1)
+        s = s.replace('</nav>', '</nav>\n<div id="k247-visitor" style="display: none; text-align: center; background: #0d0d0f; color: #ff7a7a; font-weight: 800; font-size: 15px; padding: 8px 12px; border-bottom: 1px solid #222"></div>', 1)
     if 'href="app.html"' not in s:
         s = s.replace('<a href="about.html" style="color: #cfcfcf">من نحن</a>', APPLINK + '<a href="about.html" style="color: #cfcfcf">من نحن</a>', 1)
     open(f, 'w', encoding='utf-8').write(s)
