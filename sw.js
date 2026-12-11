@@ -1,4 +1,5 @@
-// Kora247 service worker: offline pages + unread badge
+// Kora247 service worker: OneSignal push + offline pages + unread badge
+importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 const C = 'k247-v1';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['/', '/assets/logo-clear.png', '/assets/icon-192.png']))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
