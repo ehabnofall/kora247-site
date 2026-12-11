@@ -72,3 +72,7 @@ Owner: BOBOS (Egyptian singer/composer). Always reply to him in **Egyptian Arabi
 
 ## !! WEBFETCH CACHE TRAP (found 11 Dec 22:00)
 WebFetch of https://www.masrawy.com/sports returns a STALE stored copy from November. ALWAYS add a cache-busting query, e.g. https://www.masrawy.com/sports?d=YYYYMMDD-HHMM (current Cairo time). Check that article URLs contain today's date (/details/YYYY/MM/DD/). Same trick for youm7/filgoal. This was why hourly runs published nothing.
+
+
+## CLUB LOGOS (from the owner, 11 Dec 2026)
+club_logos/<slug>.png on the source branch: ahly, zamalek, pyramids, ittihad, masry, ismaily, ceramica, enppi, smouha, nbe, modern-sport, zed, gouna, ghazl-mahalla, wadi-degla, talaea-elgaish, petrojet, qanah, abuqir, petrol-asyut (transparent PNG; original sheet _original-sheet.png). These are the ONLY club logos allowed. NOT yet used on the site: ask the owner before putting them on pages (look change). Note: the Zamalek and National Bank logos have misspelled Arabic text in the owner's file.
