@@ -2,7 +2,7 @@
 Runs in GitHub Actions; the key comes from the repository secret API_FOOTBALL_KEY (never stored in the repo)."""
 import json, os, urllib.request, datetime
 
-KEY = os.environ.get("API_FOOTBALL_KEY", "")
+KEY = os.environ.get("API_FOOTBALL_KEY", "").strip()
 BASE = "https://v3.football.api-sports.io/"
 CAIRO = datetime.timezone(datetime.timedelta(hours=2))
 now = datetime.datetime.now(CAIRO)
