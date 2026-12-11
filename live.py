@@ -18,7 +18,7 @@ function row(f){var live=LIVE[f.status],sc=(f.gh==null?'–':f.gh)+' : '+(f.ga==
  '<span style="font-size:13px;color:'+(live?'#ff4d4d':'#9a9a9a')+';font-weight:700;min-width:70px;text-align:left">'+esc(st)+'</span></div>';}
 var prev=null,snd=false;try{snd=localStorage.getItem('k247_snd')==='1';}catch(x){}
 var A={goal:new Audio('/assets/sounds/goal.mp3'),ht:new Audio('/assets/sounds/whistle-half.mp3'),ft:new Audio('/assets/sounds/whistle-full.mp3')};
-function play(k){if(snd){try{A[k].currentTime=0;A[k].play();}catch(x){}}}
+function play(k){if(snd){try{A[k].muted=false;A[k].currentTime=0;A[k].play();}catch(x){}}}
 function sbtn(){var b=document.getElementById('snd-btn');if(b)b.textContent=snd?'🔊 الأصوات مفعّلة (اضغط للإيقاف)':'🔈 فعّل صوت الأهداف وصافرة الحكم';}
 window.k247Snd=function(){unlock();snd=!snd;try{localStorage.setItem('k247_snd',snd?'1':'0');}catch(x){}sbtn();if(snd)play('ft');};
 function events(d){var now={};(d.fixtures||[]).forEach(function(f){if(!TOP[f.league_id])return;now[f.id]=f;
@@ -40,9 +40,9 @@ function load(){fetch('/live/data.json?t='+Date.now()).then(function(r){return r
 }).catch(function(){});}
 sbtn();load();setInterval(load,60000);
 function toast(t){var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#d90f0f;color:#fff;font:900 20px Cairo,sans-serif;padding:14px 26px;border-radius:999px;z-index:9999;box-shadow:0 8px 22px rgba(0,0,0,.6)';document.body.appendChild(d);setTimeout(function(){d.remove();},2600);}
-function unlock(){['goal','ht','ft'].forEach(function(k){try{var a=A[k];a.muted=true;var pr=a.play();if(pr&&pr.then)pr.then(function(){a.pause();a.currentTime=0;a.muted=false;}).catch(function(){a.muted=false;});}catch(x){}});}
+function unlock(){['goal','ht','ft'].forEach(function(k){try{var a=A[k];a.muted=true;var pr=a.play();if(pr&&pr.then)pr.then(function(){if(a.muted){a.pause();a.currentTime=0;a.muted=false;}}).catch(function(){a.muted=false;});}catch(x){}});}
 window.k247Test=function(){unlock();snd=true;try{localStorage.setItem('k247_snd','1');}catch(x){}sbtn();
- setTimeout(function(){toast('⚽ جووول! (تجربة)');play('goal');},300);
+ setTimeout(function(){toast('⚽ جووول! (تجربة)');play('goal');},700);
  setTimeout(function(){toast('⏸ نهاية الشوط الأول (تجربة)');play('ht');},4000);
  setTimeout(function(){toast('🏁 نهاية المباراة (تجربة)');play('ft');},8000);};
 if(/[?&]test/.test(location.search)){var tb=document.createElement('button');tb.textContent='🔔 جرّب أصوات الجون والصافرة';tb.className='b3d';tb.style.cssText='font-family:inherit;font-weight:800;font-size:16px;padding:12px 20px;border-radius:999px;border:0;cursor:pointer';tb.onclick=window.k247Test;var sb=document.getElementById('snd-btn');sb.parentNode.appendChild(tb);}
