@@ -20,10 +20,12 @@ body{{margin:0;width:1200px;height:675px;overflow:hidden;background:#0d0d0f;font
 .tag{{position:absolute;right:56px;top:170px;background:linear-gradient(#ff2a2a,#b00);color:#fff;font-weight:900;font-size:28px;padding:6px 22px;border-radius:12px}}
 h1{{position:absolute;right:56px;top:250px;width:520px;margin:0;color:#fff;font-size:62px;line-height:1.35;font-weight:900;text-shadow:0 4px 14px #000}}
 .sub{{position:absolute;right:56px;bottom:90px;color:#ff8a8a;font-weight:900;font-size:30px}}
+.mark{{position:absolute;left:50%;top:50%;width:900px;transform:translate(-50%,-50%) rotate(-12deg);opacity:.14;pointer-events:none}}
+.cornermark{{position:absolute;left:28px;bottom:36px;width:170px;opacity:.6}}
 .bar{{position:absolute;left:0;right:0;bottom:0;height:14px;background:#d90f0f}}
 .site{{position:absolute;right:56px;bottom:34px;color:#cfcfcf;font-family:CairoL;font-weight:900;font-size:24px}}
 </style></head><body><div class="ph"></div><div class="fade"></div><div class="glow"></div>
-<img class="logo" src="file://{SITE}/assets/logo-clear.png"><div class="tag">مقالات</div>
+<img class="mark" src="file://{SITE}/assets/logo-clear.png"><img class="cornermark" src="file://{SITE}/assets/logo-clear.png"><img class="logo" src="file://{SITE}/assets/logo-clear.png"><div class="tag">مقالات</div>
 <h1>{o["card_h1"]}</h1><div class="sub">{E(o["card_sub"]).replace("BOBOS", "<span style=\"font-family:CairoL\">BOBOS</span>")}</div><div class="site">kora247.online</div><div class="bar"></div></body></html>'''
     open('/home/claude/gen/cards/op.html', 'w', encoding='utf-8').write(html)
     with sync_playwright() as p:
