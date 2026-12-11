@@ -70,7 +70,26 @@ for p in pages:
     sm += f'<url><loc>{loc(p)}</loc><lastmod>{lm}</lastmod><priority>{pr}</priority>{img}</url>\n'
 sm += '</urlset>\n'
 open(f'{SITE}/sitemap.xml', 'w', encoding='utf-8').write(sm)
-open(f'{SITE}/robots.txt', 'w').write('User-agent: *\nAllow: /\nDisallow: /akhbar.html\n\nSitemap: https://kora247.online/sitemap.xml\n')
+# Google News sitemap: stories from the last 2 days with their first-publish time (kept in pubtimes.json)
+import json as _json, datetime as _dt, html as _html
+_tz = _dt.timezone(_dt.timedelta(hours=2)); _now = _dt.datetime.now(_tz)
+_pf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pubtimes.json')
+try: _pt = _json.load(open(_pf))
+except Exception: _pt = {}
+for a in ALL:
+    if a['id'] not in _pt:
+        _pt[a['id']] = _now.isoformat(timespec='seconds')
+_json.dump(_pt, open(_pf, 'w'), indent=0, sort_keys=True)
+ns = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'
+for a in ALL:
+    t = _dt.datetime.fromisoformat(_pt[a['id']])
+    if _now - t > _dt.timedelta(hours=48): continue
+    ns += (f'<url><loc>https://kora247.online/news/{a["id"]}.html</loc><news:news><news:publication><news:name>Kora247</news:name>'
+           f'<news:language>ar</news:language></news:publication><news:publication_date>{t.isoformat(timespec="seconds")}</news:publication_date>'
+           f'<news:title>{_html.escape(a["title"])}</news:title></news:news></url>\n')
+ns += '</urlset>\n'
+open(f'{SITE}/news-sitemap.xml', 'w', encoding='utf-8').write(ns)
+open(f'{SITE}/robots.txt', 'w').write('User-agent: *\nAllow: /\nDisallow: /akhbar.html\n\nSitemap: https://kora247.online/sitemap.xml\nSitemap: https://kora247.online/news-sitemap.xml\n')
 
 # canonical links
 for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html') + glob.glob(f'{SITE}/maqalat/*.html'):
