@@ -153,7 +153,7 @@ window.addEventListener('resize',function(){if(box.style.display==='block')place
 /* refresh button inside the phone app (home-screen shortcut), on every page */
 (function(){var app=standalone;try{if(/[?&]app=1/.test(location.search))sessionStorage.setItem('k247_app','1');if(sessionStorage.getItem('k247_app'))app=true;}catch(x){}
 if(!app&&!matchMedia('(pointer:coarse)').matches)return;var b=document.createElement('button');b.id='k247-refresh';b.setAttribute('aria-label','تحديث');b.innerHTML='&#x21bb;';
-b.style.cssText='position:fixed;left:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:9998;width:56px;height:56px;border-radius:50%;border:0;background:linear-gradient(#ff4a4a,#c40d0d);color:#fff;font-size:30px;font-weight:900;line-height:56px;box-shadow:0 6px 18px rgba(0,0,0,.6),0 0 0 3px rgba(255,255,255,.12);cursor:pointer;padding:0';
+b.style.cssText='position:fixed;left:12px;top:calc(12px + env(safe-area-inset-top));z-index:9998;width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(#ff4a4a,#c40d0d);color:#fff;font-size:26px;font-weight:900;line-height:46px;box-shadow:0 6px 18px rgba(0,0,0,.6),0 0 0 3px rgba(255,255,255,.12);cursor:pointer;padding:0';
 b.onclick=function(){b.style.transition='transform .6s';b.style.transform='rotate(360deg)';setTimeout(function(){location.reload();},250);};
 document.body.appendChild(b);})();
 })();
