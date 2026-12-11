@@ -15,6 +15,15 @@ Owner: BOBOS (Egyptian singer/composer). Always reply to him in **Egyptian Arabi
   Paths must be exactly `/home/claude/kora247-site` and `/home/claude/gen`.
 - Publish: `bash /home/claude/gen/publish.sh "commit message"` (makes the images, builds every page, pushes main and source).
 
+## RESEARCH METHOD (owner, 11 Dec 2026 — the morning runs found nothing because web search returned old pages)
+- Do NOT rely on WebSearch for fresh news; it returns stale results. Start with WebFetch on these latest-news pages and read the newest headlines with their times:
+  1. https://www.masrawy.com/sports  (best: newest first, with dates; open each relevant article with WebFetch for the facts)
+  2. https://www.youm7.com/Section/أخبار-الرياضة/298/1
+  3. https://www.filgoal.com/articles
+  Then WebFetch the article pages you will use. Use WebSearch only to fill a missing detail.
+- Today's fixtures/results of every league are also in https://github.com/ehabnofall/kora247-site/blob/main/live/data.json (local clone: /home/claude/kora247-site/live/data.json, refreshed hourly).
+- Do not stop "quietly" during the day just because the big results are already published: follow-ups count as news (injuries, statements, referee decisions, coach changes, squad lists, previews of today's/tomorrow's matches with time and stadium, transfer news confirmed by clubs). Publish at least one solid story per run when such items exist; stop only if truly nothing new in the last hours.
+
 ## Adding news (hourly task)
 - Add each new item as a dict at the END of `NEW` in `articles_new.py` (format documented at the top of that file). Unique `id` and `card`.
 - Sections: `league` (الدوري المصري), `cup` (كأس مصر), `leaguecup` (كأس الرابطة/كأس عاصمة مصر), `pros` (المحترفون), `national` (المنتخبات), `world` (أفريقيا والعالم: big foreign clubs/national teams popular in Egypt).
