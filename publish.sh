@@ -16,6 +16,7 @@ EOF
 python3 build.py
 MSG="${1:-Kora247 news update}"
 cd "$SITE"
+git pull -q --rebase --autostash origin main || true
 git add -A
 if ! git diff --cached --quiet; then
   git -c user.name="Kora247" -c user.email="noreply@kora247.online" commit -qm "$MSG"

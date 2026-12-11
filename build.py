@@ -220,6 +220,7 @@ open(f'{SITE}/table.html', 'w', encoding='utf-8').write(set_title(nav_active(HEA
 print('built')
 
 exec(open('/home/claude/gen/sections.py', encoding='utf-8').read())
+exec(open('/home/claude/gen/live.py', encoding='utf-8').read())
 exec(open('/home/claude/gen/app.py', encoding='utf-8').read())
 exec(open('/home/claude/gen/legal.py', encoding='utf-8').read())
 inject_app()

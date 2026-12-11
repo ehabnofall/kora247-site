@@ -1,0 +1,38 @@
+# Executed by build.py before legal.py: the live scores page (data in /live/data.json, refreshed by GitHub Actions).
+LIVE_JS = r"""<script>
+(function(){
+var TOP={233:'الدوري المصري',714:'كأس مصر',895:'كأس الرابطة المصرية',12:'دوري أبطال أفريقيا',20:'الكونفدرالية الأفريقية',2:'دوري أبطال أوروبا',3:'الدوري الأوروبي',39:'الدوري الإنجليزي',140:'الدوري الإسباني',135:'الدوري الإيطالي',78:'الدوري الألماني',61:'الدوري الفرنسي',307:'الدوري السعودي',203:'الدوري التركي',6:'كأس أمم أفريقيا',1:'كأس العالم',29:'تصفيات أفريقيا لكأس العالم',10:'مباريات ودية دولية'};
+var ORDER=[233,714,895,12,20,6,29,1,2,3,39,140,135,78,61,307,203,10];
+var AR={'Al Ahly':'الأهلي','Zamalek SC':'الزمالك','Zamalek':'الزمالك','Pyramids FC':'بيراميدز','Al Masry':'المصري','Ismaily SC':'الإسماعيلي','Smouha SC':'سموحة','Future FC':'مودرن سبورت','Modern Sport FC':'مودرن سبورت','ZED FC':'زد','Ceramica Cleopatra':'سيراميكا كليوباترا','ENPPI':'إنبي','Al Ittihad':'الاتحاد السكندري','El Gouna FC':'الجونة','Ghazl El Mehalla':'غزل المحلة','El Mokawloon':'المقاولون العرب','Arab Contractors':'المقاولون العرب','National Bank of Egypt':'البنك الأهلي','Petrojet':'بتروجت','Pharco':'فاركو','Tala\'ea El Gaish':'طلائع الجيش','Haras El Hodood':'حرس الحدود','Wadi Degla':'وادي دجلة','Kahrabaa Ismailia':'كهرباء الإسماعيلية','Petrol Asyut':'بترول أسيوط','Abo Qair Semads':'أبو قير للأسمدة','Egypt':'مصر','Liverpool':'ليفربول','Manchester City':'مانشستر سيتي','Real Madrid':'ريال مدريد','Barcelona':'برشلونة','Arsenal':'أرسنال','Chelsea':'تشيلسي','Manchester United':'مانشستر يونايتد','Bayern München':'بايرن ميونخ','Paris Saint Germain':'باريس سان جيرمان','Inter':'إنتر','AC Milan':'ميلان','Juventus':'يوفنتوس','Al-Hilal Saudi FC':'الهلال','Al-Nassr':'النصر','Al-Ittihad FC':'الاتحاد','Trabzonspor':'طرابزون سبور'};
+var ST={NS:'لم تبدأ',TBD:'لم يحدد',FT:'انتهت',AET:'انتهت بعد الأشواط الإضافية',PEN:'انتهت بركلات الترجيح',HT:'بين الشوطين',PST:'مؤجلة',CANC:'ملغاة',ABD:'متوقفة',SUSP:'متوقفة',INT:'متوقفة',BT:'استراحة',P:'ركلات الترجيح',LIVE:'مباشر'};
+var LIVE={'1H':1,'2H':1,ET:1,P:1,LIVE:1,HT:1,BT:1};
+function n(x){return AR[x]||x;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function row(f){var live=LIVE[f.status],sc=(f.gh==null?'–':f.gh)+' : '+(f.ga==null?'–':f.ga);
+ var st=live?(f.status==='HT'?'بين الشوطين':'⏱ '+(f.elapsed||'')+"'"):(ST[f.status]||f.status);
+ if(f.status==='NS')st=f.time;
+ return '<div style="display:grid;grid-template-columns:1fr auto 1fr auto;gap:10px;align-items:center;padding:12px 14px;border-top:1px solid #26262b">'+
+ '<span style="font-weight:800;text-align:right">'+esc(n(f.home))+'</span>'+
+ '<span dir="ltr" style="unicode-bidi:isolate;font-weight:900;font-size:18px;min-width:64px;text-align:center;'+(live?'color:#ff4d4d':'')+'">'+esc(f.ga==null?'–':f.ga)+' : '+esc(f.gh==null?'–':f.gh)+'</span>'+
+ '<span style="font-weight:800;text-align:left">'+esc(n(f.away))+'</span>'+
+ '<span style="font-size:13px;color:'+(live?'#ff4d4d':'#9a9a9a')+';font-weight:700;min-width:70px;text-align:left">'+esc(st)+'</span></div>';}
+fetch('/live/data.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+ var box=document.getElementById('live-box'),tb=document.getElementById('live-table'),up=document.getElementById('live-up');
+ up.textContent=d.updated?('آخر تحديث: '+d.updated+' بتوقيت القاهرة'):'جارٍ تجهيز البيانات…';
+ var g={};(d.fixtures||[]).forEach(function(f){if(TOP[f.league_id]){(g[f.league_id]=g[f.league_id]||[]).push(f);}});
+ var h='';ORDER.forEach(function(id){if(!g[id])return;h+='<div style="background:#17171a;border:1px solid #2a2a2e;border-radius:14px;overflow:hidden"><div style="background:#d90f0f;color:#fff;font-weight:900;padding:10px 14px">'+TOP[id]+'</div>'+g[id].map(row).join('')+'</div>';});
+ box.innerHTML=h||'<p style="color:#bdbdbd;font-size:17px">لا توجد مباريات للبطولات الكبرى اليوم.</p>';
+ var t=d.egypt_table||[];
+ if(t.length){tb.innerHTML='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px;min-width:560px"><thead><tr style="color:#b5b5b5"><th style="padding:8px">#</th><th style="padding:8px;text-align:right">الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>له</th><th>عليه</th><th>الفارق</th><th>نقاط</th></tr></thead><tbody>'+
+  t.map(function(r){return '<tr style="border-top:1px solid #26262b;text-align:center"><td style="padding:8px">'+r.rank+'</td><td style="padding:8px;text-align:right;font-weight:800">'+esc(n(r.team))+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td>'+r.gf+'</td><td>'+r.ga+'</td><td dir="ltr">'+r.gd+'</td><td style="font-weight:900;color:#ff7a7a">'+r.pts+'</td></tr>';}).join('')+'</tbody></table></div>';}
+ else{tb.innerHTML='<p style="color:#bdbdbd">الجدول غير متاح من مزود البيانات حاليًا.</p>';}
+}).catch(function(){document.getElementById('live-up').textContent='تعذّر تحميل البيانات الآن.';});
+})();
+</script>"""
+_inner = ('<div style="display: flex; flex-direction: column; gap: 22px">'
+          '<div id="live-up" style="color: #9a9a9a; font-size: 14px"></div>'
+          '<div id="live-box" style="display: flex; flex-direction: column; gap: 16px"></div>'
+          '<h2 style="margin: 10px 0 0; font-size: 24px; font-weight: 900; border-right: 6px solid #d90f0f; padding-right: 10px">جدول الدوري المصري الممتاز</h2>'
+          '<div id="live-table"></div></div>' + LIVE_JS)
+open(f'{SITE}/live.html', 'w', encoding='utf-8').write(page_shell('__none__', 'مباريات اليوم والنتائج المباشرة | Kora247', 'نتائج مباريات اليوم لحظة بلحظة في الدوري المصري والبطولات العالمية، وجدول ترتيب الدوري المصري.', 'مباريات اليوم والنتائج المباشرة', _inner))
+print('live page built')
