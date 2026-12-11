@@ -29,7 +29,8 @@ open(f'{SITE}/manifest.webmanifest', 'w', encoding='utf-8').write(json.dumps(man
 ids = [a['id'] for a in reversed(NEW)] + [a['id'] for a in ARTICLES + ART2]
 open(f'{SITE}/news.json', 'w').write(json.dumps({"ids": ids}))
 
-SW = r"""// Kora247 service worker: offline pages + unread badge
+SW = r"""// Kora247 service worker: OneSignal push + offline pages + unread badge
+importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 const C = 'k247-v1';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['/', '/assets/logo-clear.png', '/assets/icon-192.png']))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
@@ -72,6 +73,21 @@ fetch('/news.json',{cache:'no-store'}).then(function(r){return r.json();}).then(
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').then(function(reg){
  if(reg.periodicSync){navigator.permissions.query({name:'periodic-background-sync'}).then(function(p){if(p.state==='granted')reg.periodicSync.register('k247-news',{minInterval:3600000}).catch(function(){});}).catch(function(){});}
 }).catch(function(){});}
+/* push notifications (OneSignal) */
+var ios=/iPhone|iPad|iPod/.test(navigator.userAgent), standalone=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+var os=document.createElement('script');os.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';os.defer=true;document.head.appendChild(os);
+function showBtn(on){var b=document.getElementById('k247-notify');if(b)b.style.display=on?'inline-flex':'none';}
+OneSignalDeferred.push(async function(OneSignal){
+ await OneSignal.init({appId:'5d0fc148-c4e9-4061-ae34-ab470f7bdf69',safari_web_id:'web.onesignal.auto.4dbe0dd2-36c1-4474-980b-740086f7dd0e',
+  serviceWorkerPath:'sw.js',serviceWorkerParam:{scope:'/'},notifyButton:{enable:false}});
+ showBtn(!OneSignal.Notifications.permission);
+ OneSignal.Notifications.addEventListener('permissionChange',function(p){showBtn(!p);});
+});
+window.k247Notify=function(){
+ if(ios&&!standalone){location.href='/app.html#notify';return;}
+ OneSignalDeferred.push(function(OneSignal){OneSignal.Notifications.requestPermission();});
+};
 var dp; window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var b=document.getElementById('k247-install');if(b)b.style.display='inline-block';});
 window.k247Install=function(){if(dp){dp.prompt();dp=null;}};
 })();
@@ -88,6 +104,7 @@ inner = '<div style="display: flex; flex-direction: column; gap: 18px">' + ''.jo
   B(H3('على آيفون (Safari)') + OL(['افتح الموقع <b>kora247.online</b> من متصفح <b>Safari</b>.', 'اضغط زر <b>المشاركة</b> (المربع الذي يخرج منه سهم لأعلى) أسفل الشاشة.', 'مرّر القائمة واختر <b>إضافة إلى الشاشة الرئيسية</b> (Add to Home Screen).', 'اضغط <b>إضافة</b>، وستظهر أيقونة Kora247 على شاشتك.', 'افتح التطبيق من الأيقونة الجديدة دائمًا، لا من المتصفح.'])),
   B(H3('على أندرويد (Chrome)') + OL(['افتح الموقع <b>kora247.online</b> من متصفح <b>Chrome</b>.', 'إذا ظهر زر <b>ثبّت التطبيق الآن</b> في هذه الصفحة فاضغطه، أو اضغط النقاط الثلاث أعلى الشاشة.', 'اختر <b>تثبيت التطبيق</b> (Install app) أو <b>إضافة إلى الشاشة الرئيسية</b>.', 'أكّد التثبيت، وستجد أيقونة Kora247 بين تطبيقاتك.'])),
   B(H3('على الكمبيوتر (Chrome أو Edge)') + OL(['افتح الموقع، ثم اضغط أيقونة التثبيت في نهاية شريط العنوان.', 'اختر <b>تثبيت</b>، وسيفتح الموقع في نافذة مستقلة كبرنامج.'])),
+  B('<a id="notify"></a>' + H3('🔔 الإشعارات') + P('اضغط زر <b>اشترك للإشعارات</b> أعلى الصفحة ثم اختر <b>السماح</b>، ليصلك إشعار فور نشر أي خبر جديد. على آيفون تعمل الإشعارات من داخل التطبيق فقط: ثبّت التطبيق أولًا بالخطوات السابقة، ثم افتحه من أيقونته واضغط زر الاشتراك.')),
   B(H3('عدّاد الأخبار على الأيقونة') + P('يظهر على أيقونة التطبيق رقم بعدد الأخبار الجديدة التي لم تفتحها، ويقل الرقم كلما قرأت خبرًا. يعمل العداد على أندرويد والكمبيوتر، وعلى آيفون بنظام iOS 16.4 أو أحدث بعد تثبيت التطبيق على الشاشة الرئيسية.')),
 ]) + '</div>'
 open(f'{SITE}/app.html', 'w', encoding='utf-8').write(page_shell('__none__', 'حمّل تطبيق Kora247 على هاتفك | Kora247', 'طريقة تثبيت موقع Kora247.online كتطبيق على آيفون وأندرويد والكمبيوتر.', 'حمّل تطبيق Kora247 على هاتفك', inner))
@@ -98,6 +115,7 @@ HEADTAGS = ('<link rel="manifest" href="/manifest.webmanifest">\n<meta name="the
             '<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n'
             '<meta name="apple-mobile-web-app-title" content="Kora247">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
             '<script src="/app.js" defer></script>\n')
+NOTIFYBTN = ('<button id="k247-notify" onclick="k247Notify()" class="b3d" style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-family: inherit; font-weight: 800; padding: 10px 18px; border-radius: 999px; font-size: 15px; border: 0; cursor: pointer">🔔 اشترك للإشعارات</button>')
 APPLINK = '<a href="app.html" style="color: #ff7a7a; font-weight: 800">📲 حمّل التطبيق</a>'
 def inject_app():
   for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html'):
@@ -105,6 +123,9 @@ def inject_app():
     s = open(f, encoding='utf-8').read()
     if 'manifest.webmanifest' not in s:
         s = s.replace('</head>', HEADTAGS + '</head>', 1)
+    if 'k247-notify' not in s and 'placeholder="ابحث عن لاعب أو فريق…"' in s:
+        i = s.index('placeholder="ابحث عن لاعب أو فريق…"'); j = s.index('>', i) + 1
+        s = s[:j] + '\n' + NOTIFYBTN + s[j:]
     if 'href="app.html"' not in s:
         s = s.replace('<a href="about.html" style="color: #cfcfcf">من نحن</a>', APPLINK + '<a href="about.html" style="color: #cfcfcf">من نحن</a>', 1)
     open(f, 'w', encoding='utf-8').write(s)
