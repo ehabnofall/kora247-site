@@ -14,9 +14,11 @@ bg = Image.new('RGBA', (180, 180), (13, 13, 15, 255))
 w = 156; h = int(logo.height * w / logo.width)
 bg.alpha_composite(logo.resize((w, h), Image.LANCZOS), (12, (180 - h) // 2))
 bg.convert('RGB').save(f'{SITE}/assets/apple-touch-icon.png')
+for sz, fn in ((96, 'favicon.png'), (48, 'favicon-48.png')):
+    Image.open(f'{SITE}/assets/icon-192.png').resize((sz, sz), Image.LANCZOS).save(f'{SITE}/assets/{fn}')
 
 manifest = {
-  "name": "Kora247 – أخبار الكرة المصرية", "short_name": "Kora247", "id": "/", "start_url": "/?app=1", "scope": "/",
+  "name": "Kora247", "short_name": "Kora247", "id": "/", "start_url": "/?app=1", "scope": "/",
   "display": "standalone", "dir": "rtl", "lang": "ar", "background_color": "#0d0d0f", "theme_color": "#0d0d0f",
   "description": "أخبار الكرة المصرية لحظة بلحظة: الدوري، الكأس، المنتخبات، والمحترفون.",
   "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
