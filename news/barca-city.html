@@ -34,7 +34,7 @@ a{color:#f2f2f2;text-decoration:none}a:hover{color:#ff3b3b}
 @keyframes shake{0.0%,28.0%,36.8%,40%,100%{transform:translate(0,0)}29.6%{transform:translate(-6px,3px) rotate(-1.2deg)}31.6%{transform:translate(5px,-3px) rotate(1deg)}33.6%{transform:translate(-3px,2px)}35.2%{transform:translate(2px,-1px)}}
 @keyframes kick{0.0%{transform:scale(.2);opacity:0}2.0%{transform:scale(1);opacity:1}8.0%,40%,100%{transform:scale(1.8);opacity:0}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes bglow{0%{filter:drop-shadow(0 0 3px rgba(255,40,40,.7))}100%{filter:drop-shadow(0 0 12px #ff2a2a) drop-shadow(0 0 26px rgba(255,40,40,.75))}}
+@keyframes bglow{0%{filter:drop-shadow(0 0 2px rgba(255,40,40,.6))}100%{filter:drop-shadow(0 0 5px #ff2a2a) drop-shadow(0 0 9px rgba(255,40,40,.6))}}
 @keyframes sheen{0%{background-position:160% 0}25%,100%{background-position:-60% 0}}
 .kb,.kg,.kf,.kr,.ks i,.ksh,.kk{animation-duration:2.2s;animation-fill-mode:both}
 .kb{animation-timing-function:linear}
@@ -45,7 +45,7 @@ a{color:#f2f2f2;text-decoration:none}a:hover{color:#ff3b3b}
 .kr{animation-name:ring;border:3px solid #ff2a2a;border-radius:50%;box-shadow:0 0 12px #ff2a2a}
 .ks i{animation-name:spark;animation-timing-function:cubic-bezier(.1,.7,.3,1);position:absolute;left:0;top:-2px;width:14px;height:4px;border-radius:4px;background:linear-gradient(90deg,#fff,#ff3030)}
 .ksh{animation-name:shake}
-.ksheen{animation:sheen 5s ease-in-out 2.4s infinite both;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%) 160% 0/250% 100% no-repeat;mix-blend-mode:overlay;pointer-events:none}
+.ksheen{animation:sheen 5s ease-in-out 2.4s infinite both;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,1) 50%,transparent 60%) 160% 0/250% 100% no-repeat;mix-blend-mode:overlay;pointer-events:none}
 .kk{animation-name:kick;background:radial-gradient(circle,#fff 0,rgba(255,80,80,.8) 35%,transparent 70%);border-radius:50%}
 header{overflow:hidden}
 .card-a{transition:transform .15s}.card-a:hover{transform:translateY(-3px)}
@@ -86,11 +86,13 @@ article.news img{width:100%;height:auto;display:block}
 <div class="ksh" style="position: absolute; inset: 0">
 <div class="kk" style="position: absolute; left: -620px; top: 160px; width: 90px; height: 90px"></div>
 <img src="assets/logo-slot.png" alt="Kora247.online" style="position: absolute; inset: 0; width: 300px; height: 150px; display: block">
-<div class="ksheen" style="position: absolute; inset: 0"></div>
 <div class="kb" style="position: absolute; left: 62px; top: 58px; width: 46px; height: 46px"><img class="kspin" src="assets/ball.png" alt="" style="width: 46px; height: 46px"></div>
+<div class="kmask" style="position: absolute; inset: 0; pointer-events: none; -webkit-mask: url(assets/logo-slot.png) 0 0/300px 150px no-repeat; mask: url(assets/logo-slot.png) 0 0/300px 150px no-repeat">
+<div class="ksheen" style="position: absolute; inset: 0"></div>
 <div class="kf" style="position: absolute; left: 50px; top: 46px; width: 70px; height: 70px"></div>
 <div class="kr" style="position: absolute; left: 60px; top: 56px; width: 50px; height: 50px; box-sizing: border-box"></div>
 <div class="kr" style="position: absolute; left: 60px; top: 56px; width: 50px; height: 50px; box-sizing: border-box; animation-delay: .15s"></div>
+</div>
 <div class="ks" aria-hidden="true"><span style="position: absolute; left: 85px; top: 81px; transform: rotate(0deg)"><i></i></span><span style="position: absolute; left: 85px; top: 81px; transform: rotate(30deg)"><i></i></span><span style="position: absolute; left: 85px; top: 81px; transform: rotate(60deg)"><i></i></span><span style="position: absolute; left: 85px; top: 81px; transform: rotate(90deg)"><i></i></span><span style="position: absolute; left: 85px; top: 81px; transform: rotate(120deg)"><i></i></span><span style="position: absolute; left: 85px; top: 81px; transform: rotate(150deg)"><i></i></span><span style="position: absolute; left: 85px; top: 81px; transform: rotate(180deg)"><i></i></span><span style="position: absolute; left: 85px; top: 81px; transform: rotate(210deg)"><i></i></span><span style="position: absolute; left: 85px; top: 81px; transform: rotate(240deg)"><i></i></span><span style="position: absolute; left: 85px; top: 81px; transform: rotate(270deg)"><i></i></span><span style="position: absolute; left: 85px; top: 81px; transform: rotate(300deg)"><i></i></span><span style="position: absolute; left: 85px; top: 81px; transform: rotate(330deg)"><i></i></span></div>
 </div>
 </div>
