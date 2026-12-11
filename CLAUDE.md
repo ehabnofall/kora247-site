@@ -77,3 +77,9 @@ WebFetch of https://www.masrawy.com/sports returns a STALE stored copy from Nove
 ## CLUB LOGOS (from the owner, 11 Dec 2026) — the ONLY club logos allowed
 club_logos/<slug>.png on the source branch = official crests of the 20 Premier League 2026-27 clubs, from the owner's FootyLogos zip (transparent PNG, max 600px): ahly, zamalek, pyramids, zed, masry, ceramica, modern-sport, nbe, petrojet, smouha, enppi, haras-elhodoud, ismaily, ittihad, ghazl-mahalla, gouna, talaea-elgaish, wadi-degla, pharco, mokawloon. Owner said NO credit line on the site.
 club_logos/ai-old/ = older AI-made versions the owner sent first (do not use when an official one exists). NOT yet shown on the site: ask the owner where before adding them (look change).
+
+## FAST INDEXING SETUP (12 Dec 2026)
+- news-sitemap.xml (Google News sitemap, stories from the last 48 h, publish times kept in pubtimes.json) is built by legal.py on every publish and is SUBMITTED in Search Console (property https://kora247.online/). Listed in robots.txt. Google re-reads it by itself -> new stories get found fast without manual requests.
+- IndexNow (Bing, Yandex, etc.): .github/workflows/indexnow.yml on main pings api.indexnow.org with changed pages after every publish. Key file /809aeb6c86ce25c0714ff01933da94f0.txt — never delete it.
+- Google Indexing API is NOT allowed for news pages (only JobPosting/livestream) — do not use it.
+- Manual "Request indexing" in Search Console is still useful for the few most important stories (daily limit ~10-12).
