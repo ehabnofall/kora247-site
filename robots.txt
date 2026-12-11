@@ -3,3 +3,4 @@ Allow: /
 Disallow: /akhbar.html
 
 Sitemap: https://kora247.online/sitemap.xml
+Sitemap: https://kora247.online/news-sitemap.xml
