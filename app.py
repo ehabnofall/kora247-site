@@ -17,6 +17,18 @@ bg.convert('RGB').save(f'{SITE}/assets/apple-touch-icon.png')
 for sz, fn in ((96, 'favicon.png'), (48, 'favicon-48.png')):
     Image.open(f'{SITE}/assets/icon-192.png').resize((sz, sz), Image.LANCZOS).save(f'{SITE}/assets/{fn}')
 
+# 1200x630 share image for Facebook/WhatsApp previews of section pages
+og = Image.new('RGBA', (1200, 630), (13, 13, 15, 255))
+from PIL import ImageDraw
+d = ImageDraw.Draw(og)
+for r in range(520, 0, -8):
+    a = int(70 * (1 - r / 520)); d.ellipse((260 - r, -200 - r, 260 + r, -200 + r), fill=(217, 15, 15, a))
+og = Image.alpha_composite(Image.new('RGBA', og.size, (13, 13, 15, 255)), og)
+w = 860; h = int(logo.height * w / logo.width)
+og.alpha_composite(logo.resize((w, h), Image.LANCZOS), ((1200 - w) // 2, (630 - h) // 2 - 10))
+ImageDraw.Draw(og).rectangle((0, 618, 1200, 630), fill=(217, 15, 15, 255))
+og.convert('RGB').save(f'{SITE}/assets/og-share.jpg', quality=88)
+
 manifest = {
   "name": "Kora247", "short_name": "Kora247", "id": "/", "start_url": "/?app=1", "scope": "/",
   "display": "standalone", "dir": "rtl", "lang": "ar", "background_color": "#0d0d0f", "theme_color": "#0d0d0f",
@@ -123,6 +135,28 @@ def inject_app():
     s = open(f, encoding='utf-8').read()
     if 'manifest.webmanifest' not in s:
         s = s.replace('</head>', HEADTAGS + '</head>', 1)
+    import re as _re
+    if 'og:site_name' not in s:
+        t = _re.search(r'<title>([^<]*)</title>', s); t = t.group(1) if t else 'Kora247'
+        ds = _re.search(r'<meta name="description" content="([^"]*)"', s); ds = ds.group(1) if ds else ''
+        cu = _re.search(r'<link rel="canonical" href="([^"]*)"', s); cu = cu.group(1) if cu else 'https://kora247.online/'
+        s = _re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{t}">', s, 1)
+        extra = '<meta property="og:site_name" content="Kora247">\n<meta property="og:locale" content="ar_AR">\n'
+        if 'og:url' not in s: extra += f'<meta property="og:url" content="{cu}">\n'
+        if 'og:type' not in s: extra += '<meta property="og:type" content="website">\n'
+        if 'og:description' not in s: extra += f'<meta property="og:description" content="{ds}">\n'
+        if 'twitter:card' not in s: extra += '<meta name="twitter:card" content="summary_large_image">\n'
+        if 'assets/logo.png">' in s:
+            s = s.replace('<meta property="og:image" content="https://kora247.online/assets/logo.png">', '<meta property="og:image" content="https://kora247.online/assets/og-share.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">', 1)
+        else:
+            im = _re.search(r'<meta property="og:image" content="https://kora247.online/([^"]+)"', s)
+            try:
+                iw, ih = Image.open(f'{SITE}/{im.group(1)}').size
+                extra += f'<meta property="og:image:width" content="{iw}">\n<meta property="og:image:height" content="{ih}">\n'
+            except Exception:
+                pass
+        extra += f'<meta property="og:image:alt" content="{t}">\n'
+        s = s.replace('</head>', extra + '</head>', 1)
     if 'k247-notify' not in s and 'placeholder="ابحث عن لاعب أو فريق…"' in s:
         i = s.index('placeholder="ابحث عن لاعب أو فريق…"'); j = s.index('>', i) + 1
         s = s[:j] + '\n' + NOTIFYBTN + s[j:]
