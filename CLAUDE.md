@@ -75,5 +75,5 @@ WebFetch of https://www.masrawy.com/sports returns a STALE stored copy from Nove
 
 
 ## CLUB LOGOS (from the owner, 11 Dec 2026) — the ONLY club logos allowed
-club_logos/<slug>.png on the source branch = official crests of the 20 Premier League 2026-27 clubs, from the owner's FootyLogos zip (transparent PNG, max 600px): ahly, zamalek, pyramids, zed, masry, ceramica, modern-sport, nbe, petrojet, smouha, enppi, haras-elhodoud, ismaily, ittihad, ghazl-mahalla, gouna, talaea-elgaish, wadi-degla, pharco, mokawloon. Source credit: FootyLogos.com (https://www.footylogos.com/).
+club_logos/<slug>.png on the source branch = official crests of the 20 Premier League 2026-27 clubs, from the owner's FootyLogos zip (transparent PNG, max 600px): ahly, zamalek, pyramids, zed, masry, ceramica, modern-sport, nbe, petrojet, smouha, enppi, haras-elhodoud, ismaily, ittihad, ghazl-mahalla, gouna, talaea-elgaish, wadi-degla, pharco, mokawloon. Owner said NO credit line on the site.
 club_logos/ai-old/ = older AI-made versions the owner sent first (do not use when an official one exists). NOT yet shown on the site: ask the owner where before adding them (look change).
