@@ -17,7 +17,7 @@ function row(f){var live=LIVE[f.status],sc=(f.gh==null?'–':f.gh)+' : '+(f.ga==
  '<span style="font-weight:800;text-align:left">'+esc(n(f.away))+'</span>'+
  '<span style="font-size:13px;color:'+(live?'#ff4d4d':'#9a9a9a')+';font-weight:700;min-width:70px;text-align:left">'+esc(st)+'</span></div>';}
 var prev=null,snd=false;try{snd=localStorage.getItem('k247_snd')==='1';}catch(x){}
-var A={goal:new Audio('/assets/sounds/goal.mp3'),ht:new Audio('/assets/sounds/whistle-half.mp3'),ft:new Audio('/assets/sounds/whistle-full.mp3')};
+var A={goal:new Audio('/assets/sounds/goal.mp3'),ht:new Audio('/assets/sounds/whistle-half.mp3?v=2'),ft:new Audio('/assets/sounds/whistle-full.mp3?v=2')};
 function play(k){if(snd){try{A[k].muted=false;A[k].currentTime=0;A[k].play();}catch(x){}}}
 function sbtn(){var b=document.getElementById('snd-btn');if(b)b.textContent=snd?'🔊 الأصوات مفعّلة (اضغط للإيقاف)':'🔈 فعّل صوت الأهداف وصافرة الحكم';}
 window.k247Snd=function(){unlock();snd=!snd;try{localStorage.setItem('k247_snd',snd?'1':'0');}catch(x){}sbtn();if(snd)play('ft');};
