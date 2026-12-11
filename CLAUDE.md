@@ -24,6 +24,10 @@ Owner: BOBOS (Egyptian singer/composer). Always reply to him in **Egyptian Arabi
 - Today's fixtures/results of every league are also in https://github.com/ehabnofall/kora247-site/blob/main/live/data.json (local clone: /home/claude/kora247-site/live/data.json, refreshed hourly).
 - Do not stop "quietly" during the day just because the big results are already published: follow-ups count as news (injuries, statements, referee decisions, coach changes, squad lists, previews of today's/tomorrow's matches with time and stadium, transfer news confirmed by clubs). Publish at least one solid story per run when such items exist; stop only if truly nothing new in the last hours.
 
+## Live scores (API-Football) — status
+- Free plan now (key in GitHub secret API_FOOTBALL_KEY; workflow .github/workflows/live.yml on main, hourly; data in live/data.json; page live.html built by live.py; nav link «⚽ مباريات اليوم»). Free plan has no current-season standings, so live.html shows our own TABLE_FULL — never show an "unavailable" message.
+- Owner said (11 Dec 2026) he will subscribe to Pro (~$16/month) in about 3 days. Then: poll every minute during matches (e.g. a Cloudflare Worker or a faster schedule), use the official table, and add instant push alerts for goals and full-time ONLY for Al Ahly, Zamalek, Egypt national team, Salah and Marmoush.
+
 ## Adding news (hourly task)
 - Add each new item as a dict at the END of `NEW` in `articles_new.py` (format documented at the top of that file). Unique `id` and `card`.
 - Sections: `league` (الدوري المصري), `cup` (كأس مصر), `leaguecup` (كأس الرابطة/كأس عاصمة مصر), `pros` (المحترفون), `national` (المنتخبات), `world` (أفريقيا والعالم: big foreign clubs/national teams popular in Egypt).
