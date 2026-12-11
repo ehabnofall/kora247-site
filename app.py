@@ -24,7 +24,10 @@ d = ImageDraw.Draw(og)
 for r in range(520, 0, -8):
     a = int(70 * (1 - r / 520)); d.ellipse((260 - r, -200 - r, 260 + r, -200 + r), fill=(217, 15, 15, a))
 og = Image.alpha_composite(Image.new('RGBA', og.size, (13, 13, 15, 255)), og)
-w = 860; h = int(logo.height * w / logo.width)
+wm = logo.resize((1000, int(logo.height * 1000 / logo.width)), Image.LANCZOS).rotate(12, expand=True, resample=Image.BICUBIC)
+wa = wm.split()[3].point(lambda v: int(v * .10)); wm.putalpha(wa)
+og.alpha_composite(wm, ((1200 - wm.width) // 2, (630 - wm.height) // 2))
+w = 760; h = int(logo.height * w / logo.width)
 og.alpha_composite(logo.resize((w, h), Image.LANCZOS), ((1200 - w) // 2, (630 - h) // 2 - 10))
 ImageDraw.Draw(og).rectangle((0, 618, 1200, 630), fill=(217, 15, 15, 255))
 og.convert('RGB').save(f'{SITE}/assets/og-share.jpg', quality=88)
@@ -154,7 +157,7 @@ def inject_app():
         if 'og:description' not in s: extra += f'<meta property="og:description" content="{ds}">\n'
         if 'twitter:card' not in s: extra += '<meta name="twitter:card" content="summary_large_image">\n'
         if 'assets/logo.png">' in s:
-            s = s.replace('<meta property="og:image" content="https://kora247.online/assets/logo.png">', '<meta property="og:image" content="https://kora247.online/assets/og-share.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">', 1)
+            s = s.replace('<meta property="og:image" content="https://kora247.online/assets/logo.png">', '<meta property="og:image" content="https://kora247.online/assets/og-share.jpg?v=2">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">', 1)
         else:
             im = _re.search(r'<meta property="og:image" content="https://kora247.online/([^"]+)"', s)
             try:
