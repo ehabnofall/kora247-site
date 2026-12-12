@@ -100,3 +100,9 @@ Check ALL of these every run, each with a cache-busting ?d=YYYYMMDD-HHMM query, 
 4. https://www.masrawy.com/sports
 If one site fails or asks for approval, go on with the others (and WebSearch as a last resort). When two sources disagree on a fact (e.g. match day), write it neutrally or use the official club source.
 Note: Ahly vs Petrol Asyut day conflicts (Youm7: Monday 8 pm Al Salam Stadium; Masrawy: Tuesday) — stories say "الجولة 11" without a day until confirmed.
+
+## DAILY LOGO STORIES (owner, 12 Dec 2026)
+Every day post ONE logo-motion video as a Facebook STORY (rotate logo01..logo10 from https://kora247.online/assets/stories/, next index in the log below) to: Really ? (owner explicitly asked — stories only exception to the "never Really ?" rule), فرحة, Kora247.Online, and the owner's personal profile. Each story: swipe-up link https://kora247.online and a tag/mention of the page Kora247.Online where the tool allows it.
+Method (Business Suite, works for pages): business.facebook.com/latest/story_composer → Share to = the page only (untick Instagram) → inject relay hook (iframe https://kora247.online/relay.html#assets/stories/logoNN.mp4 posts a Blob; override HTMLInputElement.prototype.click to put it on the file input) → click "Add photo/video" → wait for "720 × 1280 0:10 secs" → "Add link" → https://kora247.online → Apply → Share → "Your story has been published". Video stories in Business Suite have only Trim/Crop (no text/mention sticker), so the page tag is not possible there.
+Personal profile: facebook.com/stories/create (test; may only allow photo/text on desktop).
+Log: 12 Dec — logo01 → Really ? ✅ (13:30). فرحة / Kora247 / personal: pending (first daily run).
