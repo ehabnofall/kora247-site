@@ -83,3 +83,7 @@ club_logos/ai-old/ = older AI-made versions the owner sent first (do not use whe
 - IndexNow (Bing, Yandex, etc.): .github/workflows/indexnow.yml on main pings api.indexnow.org with changed pages after every publish. Key file /809aeb6c86ce25c0714ff01933da94f0.txt — never delete it.
 - Google Indexing API is NOT allowed for news pages (only JobPosting/livestream) — do not use it.
 - Manual "Request indexing" in Search Console is still useful for the few most important stories (daily limit ~10-12).
+
+## VISITORS (12 Dec 2026)
+- Google Analytics 4: property "Kora247" (account BoBtoons), measurement ID G-GM6FDXBQYL, tag in every page head (app.py HEADTAGS). City report: analytics.google.com → Reports → Demographics → Demographic details → City. The owner wants to know visitors per city ("2 من طنطا، 3 من القاهرة") — read it from there when asked.
+- Visitor line under the nav: "أنت الزائر رقم N 🕘 time · city weather" (no hand emoji, one line on phones). City: ipwho.is + Arabic name from api.bigdatacloud.net; weather: Open-Meteo; cached in the visitor's browser.
