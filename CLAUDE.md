@@ -114,7 +114,7 @@ Log: 12 Dec — logo01 → Really ? ✅ (13:30), فرحة ✅ + Kora247.Online �
 ## FACEBOOK PENDING
 Resolved 12 Dec 22:17 — owner confirmed identity; all 4 pending stories posted. Posting works normally again.
 
-## HISTORY ARTICLES (owner request 12 Dec 22:48) — IN PROGRESS
+## HISTORY ARTICLES (owner request 12 Dec 22:48) — PUBLISHED 13 Dec 00:45 (ids hist-*, opinions.py). Facebook posts + pushes for them: WAIT for owner approval (not daily news).
 18 «كيف بدأت» articles for قسم المقالات (opinions.py, author "Kora247", photo in assets/maqalat/, card watermark via opinion.py):
 01 football-origins, 02 leagues, 03 federations (FIFA/CAF/EFA), 04 worldcup, 05 women, 06 beach, 07 ahly, 08 zamalek, 09 real-madrid, 10 barcelona, 11 man-united, 12 liverpool, 13 bayern, 14 juventus, 15 milan, 16 inter, 17 psg, 18 ajax.
 - Texts written by ChatGPT (owner's free account, chats «كتابة مقال عن كرة القدم», «كتابة مقال الزمالك التاريخي», «كتابة مقال عن إنتر ميلان»). Format: TITLE:/KICKER:/intro/##sections. 01 saved in gen/history_drafts/.
