@@ -120,3 +120,6 @@ Resolved 12 Dec 22:17 — owner confirmed identity; all 4 pending stories posted
 - Texts written by ChatGPT (owner's free account, chats «كتابة مقال عن كرة القدم», «كتابة مقال الزمالك التاريخي», «كتابة مقال عن إنتر ميلان»). Format: TITLE:/KICKER:/intro/##sections. 01 saved in gen/history_drafts/.
 - Images: 01-08 by ChatGPT (in those chats); ChatGPT free image limit hit after 8 → owner said use Meta AI (he has a subscription): 09-18 made in Meta AI chat «Early Madrid football match».
 - Transfer problem: files were downloaded to the owner's PC Downloads, but (a) Claude desktop device link needs re-login (session_stale_relogin) and (b) Chrome stopped saving after the first few (multiple-downloads prompt). On Downloads now: 02,03,04(wrong text: federations),01 png, 09,10(low-res),11 jpg. Next: after owner re-logs in, re-download the rest (ChatGPT chat images + Meta images), stage, build cards with watermark, add to opinions.py, publish, FB + push.
+
+## ADSENSE
+- 13 Dec 01:30: kora247.online added to AdSense pub-4447262074377071, code in every page head (app.py ADSENSE) + ads.txt, ownership verified. Request review NOT pressed: owner said wait ~2 weeks (reminder 27 Dec 20:00).
