@@ -122,10 +122,26 @@ window.k247Notify=function(){
  if(ios&&!standalone){location.href='/app.html#notify';return;}
  OneSignalDeferred.push(function(OneSignal){OneSignal.Notifications.requestPermission();});
 };
+/* visitor's local time + city + weather (like the radio site): city from ipwho.is, weather from Open-Meteo, cached in the visitor's browser */
+(function(){var geo=null,wx=null,busy=false;
+function get(k,m){try{var o=JSON.parse(localStorage.getItem(k)||'null');if(o&&Date.now()-o.t<m)return o.v;}catch(e){}return null;}
+function put(k,v){try{localStorage.setItem(k,JSON.stringify({t:Date.now(),v:v}));}catch(e){}}
+var WX=[[[0],'☀️','🌙','صافي'],[[1,2],'🌤️','🌙','غيوم خفيفة'],[[3],'☁️','☁️','غيوم'],[[45,48],'🌫️','🌫️','شبورة'],[[51,53,55,56,57],'🌦️','🌦️','رذاذ'],[[61,63,65,66,67],'🌧️','🌧️','مطر'],[[71,73,75,77,85,86],'🌨️','🌨️','ثلج'],[[80,81,82],'🌦️','🌦️','زخات مطر'],[[95,96,99],'⛈️','⛈️','عاصفة رعدية']];
+function info(c,d){for(var i=0;i<WX.length;i++)if(WX[i][0].indexOf(c)>=0)return{ic:d?WX[i][1]:WX[i][2],ar:WX[i][3]};return{ic:'🌡️',ar:''};}
+function paint(){var tm=new Date().toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit',hour12:true});var t='🕘 '+tm,tip='';
+ if(geo&&geo.city)t+=' · '+geo.city;
+ if(wx&&typeof wx.temperature_2m==='number'){var w=info(wx.weather_code,wx.is_day);t+=' '+w.ic+' '+Math.round(wx.temperature_2m).toLocaleString('ar-EG')+'°';tip=w.ar;}
+ document.querySelectorAll('[data-local]').forEach(function(el){el.textContent=t;el.title=tip;el.hidden=false;});}
+function load(){if(busy||!window.fetch)return;busy=true;geo=get('k247-geo',6*3600e3);wx=get('k247-wx',30*60e3);
+ var g=geo?Promise.resolve(geo):fetch('https://ipwho.is/?fields=city,latitude,longitude,success').then(function(r){return r.json();}).then(function(d){if(d&&d.success){geo={city:d.city,lat:d.latitude,lon:d.longitude};put('k247-geo',geo);}return geo;});
+ g.then(function(p){paint();if(wx||!p)return;return fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.lat.toFixed(2)+'&longitude='+p.lon.toFixed(2)+'&current=temperature_2m,weather_code,is_day').then(function(r){return r.json();}).then(function(j){if(j&&j.current){wx=j.current;put('k247-wx',wx);paint();}});}).catch(function(){paint();}).then(function(){busy=false;});}
+window.K247_LOCAL=function(){paint();load();};
+setInterval(paint,30000);setInterval(function(){wx=null;try{localStorage.removeItem('k247-wx');}catch(e){}load();},30*60e3);
+})();
 /* visitor counter: every visit counts (once per browser session, so moving between pages is one visit) */
 (function(){var el=document.getElementById('k247-visitor');if(!el)return;var B='https://abacus.jasoncameron.dev/',NS='kora247.online/visitors',n=null;
 try{n=sessionStorage.getItem('k247_visit');}catch(x){}
-function show(v){el.textContent='👋 أنت الزائر رقم '+Number(v).toLocaleString('ar-EG');el.style.display='block';}
+function show(v){el.innerHTML='👋 أنت الزائر رقم <b></b><span data-local hidden style="color:#d8d8d8;font-weight:700;margin-inline-start:10px"></span>';el.querySelector('b').textContent=Number(v).toLocaleString('ar-EG');el.style.display='block';if(window.K247_LOCAL)window.K247_LOCAL();}
 if(n){show(n);return;}
 fetch(B+'hit/'+NS).then(function(r){return r.json();}).then(function(d){if(d.value){try{sessionStorage.setItem('k247_visit',d.value);}catch(x){}show(d.value);}}).catch(function(){});
 })();
@@ -177,7 +193,8 @@ open(f'{SITE}/app.html', 'w', encoding='utf-8').write(page_shell('__none__', 'ح
 
 P = lambda t: f'<p style="margin: 0; line-height: 2; font-size: 17px; color: #e0e0e0">{t}</p>'
 # inject into every page: manifest, theme colour, iOS app tags, app.js, footer link
-HEADTAGS = ('<style>@media (max-width:560px){.k247-long{display:none}#q{max-width:calc(100vw - 190px)!important}}</style>\n<link rel="manifest" href="/manifest.webmanifest">\n<meta name="theme-color" content="#0d0d0f">\n'
+HEADTAGS = ('<script async src="https://www.googletagmanager.com/gtag/js?id=G-GM6FDXBQYL"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'G-GM6FDXBQYL\');</script>\n'
+            '<style>@media (max-width:560px){.k247-long{display:none}#q{max-width:calc(100vw - 190px)!important}}</style>\n<link rel="manifest" href="/manifest.webmanifest">\n<meta name="theme-color" content="#0d0d0f">\n'
             '<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n'
             '<meta name="apple-mobile-web-app-title" content="Kora247">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
             f'<script src="/app.js?v={__import__("hashlib").md5(APPJS.encode()).hexdigest()[:8]}" defer></script>\n')
