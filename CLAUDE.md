@@ -90,3 +90,13 @@ club_logos/ai-old/ = older AI-made versions the owner sent first (do not use whe
 
 ## Google indexing log
 - 12 Dec 2026 10:30 Cairo — requested (10): ahly-ahmed-osama-setpieces, zamalek-dabbagh-smouha, ahly-assistant-radwan-denial, gomes-ahly-zizo, ahly-qamsan-official, hamza-ajax-talks, maqalat/ahmed-radwan, zamalek-ashia-dues, saturday-big-matches, ahly-qamsan-staff-complaint. The rest are covered by news-sitemap.xml (auto). Method: GSC top search box → URL → Enter → wait 15 s → "REQUEST INDEXING" → ~40 s → Dismiss.
+
+
+## RESEARCH SOURCES — NEVER DEPEND ON ONE SITE (owner, 12 Dec 2026)
+Check ALL of these every run, each with a cache-busting ?d=YYYYMMDD-HHMM query, and confirm today's date on items:
+1. https://www.youm7.com/Section/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9/298/1  (times shown, very fresh)
+2. https://www.yallakora.com/news
+3. https://www.filgoal.com/articles
+4. https://www.masrawy.com/sports
+If one site fails or asks for approval, go on with the others (and WebSearch as a last resort). When two sources disagree on a fact (e.g. match day), write it neutrally or use the official club source.
+Note: Ahly vs Petrol Asyut day conflicts (Youm7: Monday 8 pm Al Salam Stadium; Masrawy: Tuesday) — stories say "الجولة 11" without a day until confirmed.
