@@ -141,7 +141,7 @@ setInterval(paint,30000);setInterval(function(){wx=null;try{localStorage.removeI
 /* visitor counter: every visit counts (once per browser session, so moving between pages is one visit) */
 (function(){var el=document.getElementById('k247-visitor');if(!el)return;var B='https://abacus.jasoncameron.dev/',NS='kora247.online/visitors',n=null;
 try{n=sessionStorage.getItem('k247_visit');}catch(x){}
-function show(v){el.innerHTML='👋 أنت الزائر رقم <b></b><span data-local hidden style="color:#d8d8d8;font-weight:700;margin-inline-start:10px"></span>';el.querySelector('b').textContent=Number(v).toLocaleString('ar-EG');el.style.display='block';if(window.K247_LOCAL)window.K247_LOCAL();}
+function show(v){el.innerHTML='أنت الزائر رقم <b></b><span data-local hidden style="color:#d8d8d8;font-weight:700;margin-inline-start:8px"></span>';el.querySelector('b').textContent=Number(v).toLocaleString('ar-EG');el.style.display='block';if(window.K247_LOCAL)window.K247_LOCAL();}
 if(n){show(n);return;}
 fetch(B+'hit/'+NS).then(function(r){return r.json();}).then(function(d){if(d.value){try{sessionStorage.setItem('k247_visit',d.value);}catch(x){}show(d.value);}}).catch(function(){});
 })();
@@ -248,7 +248,7 @@ def inject_app():
         i = s.index('placeholder="ابحث عن لاعب أو فريق…"'); j = s.index('>', i) + 1
         s = s[:j] + '\n' + NOTIFYBTN + s[j:]
     if 'k247-visitor' not in s:
-        s = s.replace('</nav>', '</nav>\n<div id="k247-visitor" style="display: none; text-align: center; background: #0d0d0f; color: #ff7a7a; font-weight: 800; font-size: 15px; padding: 8px 12px; border-bottom: 1px solid #222"></div>', 1)
+        s = s.replace('</nav>', '</nav>\n<div id="k247-visitor" style="display: none; text-align: center; background: #0d0d0f; color: #ff7a7a; font-weight: 800; font-size: clamp(11px, 3.3vw, 15px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 8px 10px; border-bottom: 1px solid #222"></div>', 1)
     _base = os.path.basename(f)[:-5]
     if os.path.dirname(f) == SITE and _base in TABVID and 'k247-tabvid' not in s and 'id="k247-visitor"' in s:
         i = s.index('id="k247-visitor"'); j = s.index('</div>', i) + 6
