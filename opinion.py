@@ -61,10 +61,8 @@ for o in OPINIONS:
     open(f'{SITE}/maqalat/{o["id"]}.html', 'w', encoding='utf-8').write(hd + page_html + FOOT.replace('</body>', SHARE_JS + '</body>'))
 
 def _op_item(o):
-    return f'''<a href="maqalat/{o["id"]}.html" class="card-a" style="display: flex; flex-direction: column; background: #18181b; border-radius: 14px; overflow: hidden; border: 1px solid #26262b">
-<img src="assets/maqalat/{o["id"]}.jpg" alt="" loading="lazy" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block">
-<div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 6px"><span style="color: #ff5c5c; font-size: 13px; font-weight: 800">بقلم {E(o["author"])} • {E(o["date_ar"])}</span>
-<span style="font-size: 20px; font-weight: 900; line-height: 1.6">{E(o["title"])}</span><span style="color: #bdbdbd">{E(o["kicker"])}</span></div></a>'''
-_ops = '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px">' + ''.join(_op_item(o) for o in reversed(OPINIONS)) + '</div>'
+    return f'''<a href="maqalat/{o["id"]}.html" class="card-a" title="{E(o["title"])}" style="border-radius: 12px; overflow: hidden; display: block; box-shadow: 0 6px 16px rgba(0,0,0,.5)">
+<img src="assets/maqalat/{o["id"]}.jpg" alt="{E(o["title"])}" loading="lazy" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block"></a>'''
+_ops = '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">' + ''.join(_op_item(o) for o in reversed(OPINIONS)) + '</div>'
 open(f'{SITE}/maqalat.html', 'w', encoding='utf-8').write(page_shell('مقالات', 'مقالات | Kora247', 'مقالات رأي وبورتريهات عن نجوم الكرة المصرية ومدربيها.', 'مقالات', _ops))
 print('opinion pages built')
