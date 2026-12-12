@@ -66,8 +66,8 @@ def match_card(comp, when, a, ga, gb, b):
 
 LIVE = ('<section id="live" style="background: #1a1a1d; border-bottom: 1px solid #2a2a2e">\n'
         '<div style="max-width: 1280px; margin: 0 auto; padding: 16px 24px; display: flex; gap: 12px; overflow-x: auto">\n'
-        + '\n'.join(match_card('الدوري المصري', 'اليوم', *m) for m in TODAY)
-        + '\n'.join(match_card('الدوري المصري', 'أمس', *m) for m in YESTERDAY)
+        + '\n'.join(match_card('الدوري المصري • الجولة 10', 'الخميس 10 ديسمبر', *m) for m in TODAY)
+        + '\n'.join(match_card('الدوري المصري • الجولة 10', 'الأربعاء 9 ديسمبر', *m) for m in YESTERDAY)
         + '\n</div>\n</section>\n')
 
 def h2(t): return f'<h2 style="margin: 0; font-size: 24px; font-weight: 900; border-right: 6px solid #d90f0f; padding-right: 12px">{E(t)}</h2>'
