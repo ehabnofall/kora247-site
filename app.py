@@ -183,7 +183,7 @@ HEADTAGS = ('<style>@media (max-width:560px){.k247-long{display:none}#q{max-widt
             f'<script src="/app.js?v={__import__("hashlib").md5(APPJS.encode()).hexdigest()[:8]}" defer></script>\n')
 NOTIFYBTN = ('<button id="k247-notify" onclick="k247Notify()" class="b3d" style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-family: inherit; font-weight: 800; padding: 10px 18px; border-radius: 999px; font-size: 15px; border: 0; cursor: pointer">🔔 اشترك<span class="k247-long"> للإشعارات</span></button>')
 APPLINK = '<a href="app.html" style="color: #ff7a7a; font-weight: 800">📲 حمّل التطبيق</a>'
-TABVID = ['index', 'league', 'cup', 'league-cup', 'pros', 'national', 'world', 'maqalat']
+TABVID = ['index', 'league', 'cup', 'league-cup', 'pros', 'national', 'world', 'maqalat', 'live', 'table']
 import shutil as _sh
 os.makedirs(f'{SITE}/assets/tabs', exist_ok=True)
 for _k in TABVID:
