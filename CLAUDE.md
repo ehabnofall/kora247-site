@@ -109,5 +109,5 @@ Hook detail (12 Dec): the composer's file input is DETACHED, so after setting .f
 Personal profile: facebook.com/stories/create while Facebook is on the personal profile → file_upload the mp4 (gen/story_videos/logoNN.mp4) into the hidden file input → «Share to Story». Desktop offers only Trim/Captions: no link and no tag possible there.
 Log: 12 Dec — logo01 → Really ? ✅ (13:30), فرحة ✅ + Kora247.Online ✅ (19:20, with swipe-up link), personal profile ✅ (19:25, no link/tag possible). Next: logo02.
 
-## FACEBOOK PENDING (12 Dec 2026, 19:50)
-Facebook blocked page posting: "Confirm your identity before you can publish as this Page. Open the Facebook app on your phone". Owner was told. Until he says it's done, don't post. Unposted stories (post all once he confirms): zamalek-statement-amin-omar, zamalek-kayed-returns-smouha, league-source-sanctions-explained, zamalek-pays-staff-dues (+ any later ones).
+## FACEBOOK PENDING
+Resolved 12 Dec 22:17 — owner confirmed identity; all 4 pending stories posted. Posting works normally again.
