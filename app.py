@@ -216,12 +216,17 @@ def _tabvid(k):
           f'<video src="/assets/tabs/{k}.mp4?v={_vv(k)}" poster="/assets/tabs/{k}.jpg?v={_vv(k)}" autoplay muted loop playsinline preload="auto" '
           f'style="width:100%;max-width:640px;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block;margin:0 auto;box-shadow:0 8px 30px rgba(200,15,25,.25)"></video></div>')
 
+ADSENSE = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4447262074377071" crossorigin="anonymous"></script>\n'
+open(f'{SITE}/ads.txt', 'w').write('google.com, pub-4447262074377071, DIRECT, f08c47fec0942fa0\n')
+
 def inject_app():
   for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html') + glob.glob(f'{SITE}/maqalat/*.html'):
     if f.endswith('akhbar.html') or 'google' in os.path.basename(f): continue
     s = open(f, encoding='utf-8').read()
     if 'manifest.webmanifest' not in s:
         s = s.replace('</head>', HEADTAGS + '</head>', 1)
+    if 'adsbygoogle.js' not in s:
+        s = s.replace('</head>', ADSENSE + '</head>', 1)
     import re as _re
     if 'og:site_name' not in s:
         t = _re.search(r'<title>([^<]*)</title>', s); t = t.group(1) if t else 'Kora247'
