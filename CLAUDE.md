@@ -123,3 +123,8 @@ Resolved 12 Dec 22:17 — owner confirmed identity; all 4 pending stories posted
 
 ## ADSENSE
 - 13 Dec 01:30: kora247.online added to AdSense pub-4447262074377071, code in every page head (app.py ADSENSE) + ads.txt, ownership verified. Request review NOT pressed: owner said wait ~2 weeks (reminder 27 Dec 20:00).
+
+## INTERNATIONAL COMPETITIONS TAB (13 Dec 2026, owner request)
+- Nav «البطولات الدولية» → intl.html (= CAF CL) + intl-<key>.html for: caf-cl, caf-cc, afcon, wcq, world-cup, ucl, uel, uecl, libertadores, sudamericana, intercontinental. Built by intl.py (exec'd from build.py) from intl/data.json; Arabic team names in intl/ar.py (add any new team there or the build fails).
+- Data is manual while API-Football is suspended. Refresh method: in Chrome open en.wikipedia.org, fetch pages with the parse API (action=parse&prop=text) in JS, save one text file via <a download> to the owner's Downloads, stage it with device_stage_files, split it and run intl/extract.py (ties/tables/matches parsers). CAF group results lists are in data.json keys cl/cc (tables computed from them). Update INTL_UPDATED date line in intl.py.
+- Refresh after each round: CAF CL/CC MD3 18-20 Dec, Intercontinental final 16 Dec (PSG v Sundowns), UECL MD6 17 Dec, UCL/UEL MD7 19-21 Jan.
