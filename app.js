@@ -49,7 +49,7 @@ setInterval(paint,30000);setInterval(function(){wx=null;try{localStorage.removeI
 /* visitor counter: every visit counts (once per browser session, so moving between pages is one visit) */
 (function(){var el=document.getElementById('k247-visitor');if(!el)return;var B='https://abacus.jasoncameron.dev/',NS='kora247.online/visitors',n=null;
 try{n=sessionStorage.getItem('k247_visit');}catch(x){}
-function show(v){el.innerHTML='👋 أنت الزائر رقم <b></b><span data-local hidden style="color:#d8d8d8;font-weight:700;margin-inline-start:10px"></span>';el.querySelector('b').textContent=Number(v).toLocaleString('ar-EG');el.style.display='block';if(window.K247_LOCAL)window.K247_LOCAL();}
+function show(v){el.innerHTML='أنت الزائر رقم <b></b><span data-local hidden style="color:#d8d8d8;font-weight:700;margin-inline-start:8px"></span>';el.querySelector('b').textContent=Number(v).toLocaleString('ar-EG');el.style.display='block';if(window.K247_LOCAL)window.K247_LOCAL();}
 if(n){show(n);return;}
 fetch(B+'hit/'+NS).then(function(r){return r.json();}).then(function(d){if(d.value){try{sessionStorage.setItem('k247_visit',d.value);}catch(x){}show(d.value);}}).catch(function(){});
 })();
