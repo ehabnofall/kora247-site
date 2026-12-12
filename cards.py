@@ -60,7 +60,29 @@ from articles_new import NEW
 for _a in NEW:
     cs = _a.get('cardspec') or {}
     inner = (f'<div class="big">{cs["big"]}</div>' if cs.get('big') else '') + f'<h1>{cs.get("h1", E(_a["title"]))}</h1>' + (f'<div class="sub">{E(cs["sub"])}</div>' if cs.get('sub') else '')
-    cards[_a['card']] = page(inner, cs.get('tag', _a['tag']), cs.get('date', _a.get('date_ar', DATE_AR)))
+    if cs.get('photo'):
+        _ph = f'{SITE}/assets/news/photos/{cs["photo"]}'
+        cards[_a['card']] = f'''<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{{font-family:Cairo;font-weight:900;src:url(file://{SITE}/assets/fonts/cairo-arabic-900-normal.woff2)}}@font-face{{font-family:CairoL;font-weight:900;src:url(file://{SITE}/assets/fonts/cairo-latin-900-normal.woff2)}}
+body{{margin:0;width:1200px;height:675px;overflow:hidden;background:#0d0d0f;font-family:Cairo}}
+.ph{{position:absolute;left:0;top:0;width:620px;height:675px;background:url(file://{_ph}) center {cs.get("pos","20%")}/cover}}
+.fade{{position:absolute;left:0;top:0;width:640px;height:675px;background:linear-gradient(90deg,rgba(13,13,15,0) 55%,#0d0d0f 98%)}}
+.glow{{position:absolute;right:-200px;top:-200px;width:800px;height:800px;background:radial-gradient(circle,rgba(217,15,15,.45),transparent 60%)}}
+.logo{{position:absolute;right:56px;top:40px;width:230px}}
+.tag{{position:absolute;right:56px;top:170px;background:linear-gradient(#ff2a2a,#b00);color:#fff;font-weight:900;font-size:26px;padding:6px 22px;border-radius:12px}}
+.date{{position:absolute;right:56px;top:226px;color:#bbb;font-weight:900;font-size:20px}}
+h1{{position:absolute;right:56px;top:270px;width:520px;margin:0;color:#fff;font-size:54px;line-height:1.35;font-weight:900;text-shadow:0 4px 14px #000}}
+.sub{{position:absolute;right:56px;bottom:90px;width:520px;color:#ff8a8a;font-weight:900;font-size:26px}}
+.mark{{position:absolute;left:50%;top:50%;width:900px;transform:translate(-50%,-50%) rotate(-12deg);opacity:.14}}
+.cornermark{{position:absolute;left:28px;bottom:36px;width:170px;opacity:.6}}
+.bar{{position:absolute;left:0;right:0;bottom:0;height:14px;background:#d90f0f}}
+.site{{position:absolute;right:56px;bottom:34px;color:#cfcfcf;font-family:CairoL;font-weight:900;font-size:24px}}
+</style></head><body><div class="ph"></div><div class="fade"></div><div class="glow"></div>
+<img class="mark" src="file://{SITE}/assets/logo-clear.png"><img class="cornermark" src="file://{SITE}/assets/logo-clear.png"><img class="logo" src="file://{SITE}/assets/logo-clear.png">
+<div class="tag">{cs.get("tag", _a["tag"])}</div><div class="date">{cs.get("date", _a.get("date_ar", DATE_AR))}</div>
+<h1>{cs.get("h1", E(_a["title"]))}</h1><div class="sub">{E(cs.get("sub",""))}</div><div class="site">kora247.online</div><div class="bar"></div></body></html>'''
+    else:
+        cards[_a['card']] = page(inner, cs.get('tag', _a['tag']), cs.get('date', _a.get('date_ar', DATE_AR)))
 # table card (portrait), full columns
 def gd(x): return f'<span dir="ltr">{"+" if x>0 else ""}{x}</span>'
 rows = ''.join(f'<div class="tr{" top" if i < 4 else ""}"><span class="p">{i+1}</span><span class="n">{E(t)}</span><span class="c">10</span><span class="c">{w}</span><span class="c">{d}</span><span class="c">{l}</span><span class="c">{gf}</span><span class="c">{ga}</span><span class="c">{gd(gf-ga)}</span><span class="pt">{w*3+d}</span></div>' for i, (t, w, d, l, gf, ga) in enumerate(TABLE_FULL))
