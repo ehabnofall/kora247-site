@@ -113,3 +113,10 @@ Log: 12 Dec — logo01 → Really ? ✅ (13:30), فرحة ✅ + Kora247.Online �
 
 ## FACEBOOK PENDING
 Resolved 12 Dec 22:17 — owner confirmed identity; all 4 pending stories posted. Posting works normally again.
+
+## HISTORY ARTICLES (owner request 12 Dec 22:48) — IN PROGRESS
+18 «كيف بدأت» articles for قسم المقالات (opinions.py, author "Kora247", photo in assets/maqalat/, card watermark via opinion.py):
+01 football-origins, 02 leagues, 03 federations (FIFA/CAF/EFA), 04 worldcup, 05 women, 06 beach, 07 ahly, 08 zamalek, 09 real-madrid, 10 barcelona, 11 man-united, 12 liverpool, 13 bayern, 14 juventus, 15 milan, 16 inter, 17 psg, 18 ajax.
+- Texts written by ChatGPT (owner's free account, chats «كتابة مقال عن كرة القدم», «كتابة مقال الزمالك التاريخي», «كتابة مقال عن إنتر ميلان»). Format: TITLE:/KICKER:/intro/##sections. 01 saved in gen/history_drafts/.
+- Images: 01-08 by ChatGPT (in those chats); ChatGPT free image limit hit after 8 → owner said use Meta AI (he has a subscription): 09-18 made in Meta AI chat «Early Madrid football match».
+- Transfer problem: files were downloaded to the owner's PC Downloads, but (a) Claude desktop device link needs re-login (session_stale_relogin) and (b) Chrome stopped saving after the first few (multiple-downloads prompt). On Downloads now: 02,03,04(wrong text: federations),01 png, 09,10(low-res),11 jpg. Next: after owner re-logs in, re-download the rest (ChatGPT chat images + Meta images), stage, build cards with watermark, add to opinions.py, publish, FB + push.
