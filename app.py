@@ -132,8 +132,8 @@ function paint(){var tm=new Date().toLocaleTimeString('ar-EG',{hour:'numeric',mi
  if(geo&&geo.city)t+=' · '+geo.city;
  if(wx&&typeof wx.temperature_2m==='number'){var w=info(wx.weather_code,wx.is_day);t+=' '+w.ic+' '+Math.round(wx.temperature_2m).toLocaleString('ar-EG')+'°';tip=w.ar;}
  document.querySelectorAll('[data-local]').forEach(function(el){el.textContent=t;el.title=tip;el.hidden=false;});}
-function load(){if(busy||!window.fetch)return;busy=true;geo=get('k247-geo',6*3600e3);wx=get('k247-wx',30*60e3);
- var g=geo?Promise.resolve(geo):fetch('https://ipwho.is/?fields=city,latitude,longitude,success').then(function(r){return r.json();}).then(function(d){if(d&&d.success){geo={city:d.city,lat:d.latitude,lon:d.longitude};put('k247-geo',geo);}return geo;});
+function load(){if(busy||!window.fetch)return;busy=true;geo=get('k247-geo2',6*3600e3);wx=get('k247-wx',30*60e3);
+ var g=geo?Promise.resolve(geo):fetch('https://ipwho.is/?fields=city,latitude,longitude,success').then(function(r){return r.json();}).then(function(d){if(d&&d.success){geo={city:d.city,lat:d.latitude,lon:d.longitude};return fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+d.latitude+'&longitude='+d.longitude+'&localityLanguage=ar').then(function(r){return r.json();}).then(function(a){var c=a&&(a.city||a.locality);if(c)geo.city=c.replace(/^(مدينة|مركز|قسم)\s+/,'');}).catch(function(){}).then(function(){put('k247-geo2',geo);return geo;});}return geo;});
  g.then(function(p){paint();if(wx||!p)return;return fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.lat.toFixed(2)+'&longitude='+p.lon.toFixed(2)+'&current=temperature_2m,weather_code,is_day').then(function(r){return r.json();}).then(function(j){if(j&&j.current){wx=j.current;put('k247-wx',wx);paint();}});}).catch(function(){paint();}).then(function(){busy=false;});}
 window.K247_LOCAL=function(){paint();load();};
 setInterval(paint,30000);setInterval(function(){wx=null;try{localStorage.removeItem('k247-wx');}catch(e){}load();},30*60e3);
