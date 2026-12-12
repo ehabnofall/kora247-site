@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>relay</title>
+<script>
+// Passes a file from this site to the parent window (Meta Business Suite composer) as a Blob.
+// Usage: <iframe src="https://kora247.online/relay.html#assets/stories/logo01.mp4">
+(function(){var p=decodeURIComponent(location.hash.slice(1));if(!p||p.indexOf('..')>=0)return;
+fetch('/'+p+'?x='+Date.now()).then(function(r){return r.blob();}).then(function(b){parent.postMessage({k247relay:1,name:p.split('/').pop(),type:b.type,blob:b},'*');})
+.catch(function(e){parent.postMessage({k247relay:1,error:String(e)},'*');});})();
+</script>
