@@ -87,3 +87,6 @@ club_logos/ai-old/ = older AI-made versions the owner sent first (do not use whe
 ## VISITORS (12 Dec 2026)
 - Google Analytics 4: property "Kora247" (account BoBtoons), measurement ID G-GM6FDXBQYL, tag in every page head (app.py HEADTAGS). City report: analytics.google.com → Reports → Demographics → Demographic details → City. The owner wants to know visitors per city ("2 من طنطا، 3 من القاهرة") — read it from there when asked.
 - Visitor line under the nav: "أنت الزائر رقم N 🕘 time · city weather" (no hand emoji, one line on phones). City: ipwho.is + Arabic name from api.bigdatacloud.net; weather: Open-Meteo; cached in the visitor's browser.
+
+## Google indexing log
+- 12 Dec 2026 10:30 Cairo — requested (10): ahly-ahmed-osama-setpieces, zamalek-dabbagh-smouha, ahly-assistant-radwan-denial, gomes-ahly-zizo, ahly-qamsan-official, hamza-ajax-talks, maqalat/ahmed-radwan, zamalek-ashia-dues, saturday-big-matches, ahly-qamsan-staff-complaint. The rest are covered by news-sitemap.xml (auto). Method: GSC top search box → URL → Enter → wait 15 s → "REQUEST INDEXING" → ~40 s → Dismiss.
