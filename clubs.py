@@ -33,8 +33,8 @@ def clubs_in(text):
         if b != 'المصري البورسعيدي': t = t.replace(b, ' ')
     found = []
     for n in _ORDER:
-        if re.search(r'(?<![\w])' + re.escape(n) + r'(?![\w])', t):
+        if re.search(r'(?<![\w])[وبلف]?' + re.escape(n) + r'(?![\w])', t):
             s = CLUB_AR[n]
             if has(s) and s not in found: found.append(s)
-            t = re.sub(r'(?<![\w])' + re.escape(n) + r'(?![\w])', ' ', t)
+            t = re.sub(r'(?<![\w])[وبلف]?' + re.escape(n) + r'(?![\w])', ' ', t)
     return found
