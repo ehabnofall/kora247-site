@@ -7,6 +7,12 @@ CLUB_AR = {
  'غزل المحلة': 'ghazl-mahalla', 'وادي دجلة': 'wadi-degla', 'الجونة': 'gouna', 'الإسماعيلي': 'ismaily', 'حرس الحدود': 'haras-elhodoud',
  'فاركو': 'pharco', 'بتروجت': 'petrojet',
  'القناة': 'canal', 'منتخب السويس': 'montakhab-suez', 'منتخب السويس بتروجت': 'montakhab-suez', 'بترول أسيوط': 'petrol-asyut', 'أبو قير للأسمدة': 'abuqir',
+ # Premier League (owner's file, 13 Dec)
+ 'آرسنال': 'arsenal', 'أرسنال': 'arsenal', 'أستون فيلا': 'aston-villa', 'بورنموث': 'bournemouth', 'برينتفورد': 'brentford', 'برايتون': 'brighton',
+ 'بيرنلي': 'burnley', 'تشيلسي': 'chelsea', 'كريستال بالاس': 'crystal-palace', 'إيفرتون': 'everton', 'فولهام': 'fulham', 'ليدز': 'leeds', 'ليدز يونايتد': 'leeds',
+ 'ليفربول': 'liverpool', 'مانشستر سيتي': 'man-city', 'مانشستر يونايتد': 'man-united', 'نيوكاسل': 'newcastle', 'نيوكاسل يونايتد': 'newcastle',
+ 'نوتنجهام فورست': 'forest', 'نوتينجهام فورست': 'forest', 'سندرلاند': 'sunderland', 'توتنهام': 'tottenham', 'وست هام': 'west-ham', 'وست هام يونايتد': 'west-ham',
+ 'وولفرهامبتون': 'wolves', 'وولفز': 'wolves',
 }
 SRC = '/home/claude/gen/club_logos'
 def has(slug): return os.path.exists(f'{SRC}/{slug}.png')
