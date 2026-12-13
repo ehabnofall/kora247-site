@@ -51,7 +51,8 @@ a{color:#f2f2f2;text-decoration:none}a:hover{color:#ff3b3b}
 .kb{animation:none!important;transform:none!important;opacity:1!important;filter:none!important}
 .kf,.kr,.ks,.kk,.kg{display:none!important}
 .ksh{animation:none!important}
-.kspin{animation:spin 2.4s linear infinite,bglow 1.2s ease-in-out infinite alternate!important}
+.kspin{background:url(/assets/ball-roll.webp?v=1) 0 0/2500% 100% no-repeat;animation:kroll 1.6s steps(24) infinite,bglow 1.2s ease-in-out infinite alternate!important}
+@keyframes kroll{from{background-position:0 0}to{background-position:100% 0}}
 header{overflow:hidden}
 .card-a{transition:transform .15s}.card-a:hover{transform:translateY(-3px)}
 .src a{color:#ff7a7a;text-decoration:underline}.src{font-size:13px;color:#9a9a9a}
@@ -94,7 +95,7 @@ article.news img{width:100%;height:auto;display:block}
 <div class="ksh" style="position: absolute; inset: 0">
 <div class="kk" style="position: absolute; left: -620px; top: 160px; width: 90px; height: 90px"></div>
 <img src="assets/logo-slot.png" alt="Kora247.online" style="position: absolute; inset: 0; width: 300px; height: 150px; display: block">
-<div class="kb" style="position: absolute; left: 62px; top: 58px; width: 46px; height: 46px"><img class="kspin" src="assets/ball.png?v=2" alt="" style="width: 46px; height: 46px"></div>
+<div class="kb" style="position: absolute; left: 62px; top: 58px; width: 46px; height: 46px"><span class="kspin" role="img" aria-label="" style="width: 46px; height: 46px"></span></div>
 <div class="kmask" style="position: absolute; inset: 0; pointer-events: none; -webkit-mask: url(assets/logo-slot.png) 0 0/300px 150px no-repeat; mask: url(assets/logo-slot.png) 0 0/300px 150px no-repeat">
 <div class="ksheen" style="position: absolute; inset: 0"></div>
 <div class="kf" style="position: absolute; left: 50px; top: 46px; width: 70px; height: 70px"></div>
