@@ -47,6 +47,11 @@ a{color:#f2f2f2;text-decoration:none}a:hover{color:#ff3b3b}
 .ksh{animation-name:shake}
 .ksheen{animation:sheen 5s ease-in-out 2.4s infinite both;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,1) 50%,transparent 60%) 160% 0/250% 100% no-repeat;mix-blend-mode:overlay;pointer-events:none}
 .kk{animation-name:kick;background:radial-gradient(circle,#fff 0,rgba(255,80,80,.8) 35%,transparent 70%);border-radius:50%}
+/* owner 13 Dec: ball only spins in place inside the o, no flying in */
+.kb{animation:none!important;transform:none!important;opacity:1!important;filter:none!important}
+.kf,.kr,.ks,.kk,.kg{display:none!important}
+.ksh{animation:none!important}
+.kspin{animation:spin 2.4s linear infinite,bglow 1.2s ease-in-out infinite alternate!important}
 header{overflow:hidden}
 .card-a{transition:transform .15s}.card-a:hover{transform:translateY(-3px)}
 .src a{color:#ff7a7a;text-decoration:underline}.src{font-size:13px;color:#9a9a9a}
