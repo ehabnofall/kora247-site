@@ -25,6 +25,7 @@ def slice_circles(path, grid):
         return (s,p) if p-s>best[1]-best[0] else best
     for r in range(rows):
         for k in range(cols):
+            if not grid[r][k] or grid[r][k].startswith('_'): continue
             x0,x1,y0,y1=int(k*cw),int((k+1)*cw),int(r*ch),int((r+1)*ch)
             sub=a[y0:y1,x0:x1]; cs,rs=sub.sum(0),sub.sum(1)
             bx=run(np.where(cs>cs.max()*0.08)[0]); by=run(np.where(rs>rs.max()*0.08)[0])
