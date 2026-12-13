@@ -15,6 +15,9 @@ Owner: BOBOS (Egyptian singer/composer). Always reply to him in **Egyptian Arabi
   Paths must be exactly `/home/claude/kora247-site` and `/home/claude/gen`.
 - Publish: `bash /home/claude/gen/publish.sh "commit message"` (makes the images, builds every page, pushes main and source).
 
+## !! SCHEDULE OVERRIDE (owner, 13 Dec 2026 02:12) — overrides "next hour at :40" in the news-run prompt
+Weekly usage hit 85%. Until Friday 18 Dec 2026: news runs EVERY 4 HOURS only — 08:40, 12:40, 16:40, 20:40 Cairo (after 20:40 the next is 08:40 next morning). Each run covers everything important since the previous run and stays lean. When scheduling the next run with send_later, write the NEW text (state the 4-hour rule in it). From Friday 18 Dec 08:40: back to hourly 08:40-23:40.
+
 ## THE HOURLY TASK (do not duplicate; GitHub app permissions accepted 11 Dec)
 - Exactly ONE scheduled task runs Kora247 news: «Kora247 hourly news (laptop)», id trig_013KCFw6QZ5ZEXqSd6rhuiQp, bound to the owner's laptop (needed for Chrome/Facebook). Never create another Kora247 news task and never replace it with a cloud-only copy (a copy made on 11 Dec 2026 could not post to Facebook and was disabled: trig_01AcsVqHUP4oQSndWq3x7rpJ).
 
