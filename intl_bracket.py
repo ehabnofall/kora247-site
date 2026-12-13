@@ -1,3 +1,4 @@
+from clubs import tl as _tl
 # Bracket ("map") renderer for knockout rounds. Exec'd by intl.py (shares E).
 BRK_CSS = '''<style>
 .brk-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;background:#141417;border:1px solid #26262b;border-radius:16px;padding:16px 8px}
@@ -40,7 +41,7 @@ def brk_box(node):
     rows = ''
     for name, sc, win, pen in node['rows']:
         p = f'<span class="p">ر.ت {pen}</span>' if pen != '' else ''
-        rows += f'<div class="brk-row{" w" if win else ""}"><span class="n">{E(name)}</span><span class="s">{E(sc)}{p}</span></div>'
+        rows += f'<div class="brk-row{" w" if win else ""}"><span class="n">{_tl(name, 18, E)}</span><span class="s">{E(sc)}{p}</span></div>'
     return f'<div class="brk-box" title="{E(node.get("tip", ""))}">{rows}</div>'
 
 def _levels(root, depth):

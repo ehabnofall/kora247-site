@@ -2,6 +2,7 @@
 import json as _json, re as _re, sys as _sys
 _sys.path.insert(0, '/home/claude/gen/intl')
 from ar import ar as _ar
+from clubs import tl as _tl
 exec(open('/home/claude/gen/intl_bracket.py', encoding='utf-8').read())
 _ID = _json.load(open('/home/claude/gen/intl/data.json', encoding='utf-8'))
 INTL_UPDATED = 'آخر تحديث: الأحد 13 ديسمبر 2026'
@@ -42,8 +43,8 @@ def match_row(date_ar, home, score, away, note=''):
     return (f'<div style="background: #18181b; border: 1px solid #26262b; border-radius: 12px; padding: 10px 14px">'
             f'<div style="color: #8a8a8a; font-size: 12px; font-weight: 700; margin-bottom: 6px">{date_ar}</div>'
             f'<div style="display: flex; align-items: center; gap: 10px">'
-            f'<span style="{TEAMSTYLE}; text-align: right; color: {col(hw)}">{E(home)}</span>{mid}'
-            f'<span style="{TEAMSTYLE}; text-align: left; color: {col(aw)}">{E(away)}</span></div>{sub}</div>')
+            f'<span style="{TEAMSTYLE}; text-align: right; color: {col(hw)}">{_tl(home, 22, E)}</span>{mid}'
+            f'<span style="{TEAMSTYLE}; text-align: left; color: {col(aw)}">{_tl(away, 22, E)}</span></div>{sub}</div>')
 
 def _note(score, pens=None, home=None, away=None):
     n = []
@@ -62,7 +63,7 @@ def std_table(rows, mark=None):
     out = []
     for r in rows:
         hl = mark(r) if mark else ''
-        out.append([f'<b style="color: {hl or "#fff"}">{r[0]}</b>', f'<b>{E(r[1])}</b>'] + [str(x).replace('−', '-') for x in r[2:8]] + [f'<span dir="ltr">{str(r[8]).replace("−", "-")}</span>'] + [f'<b style="color: #ff7a7a">{r[9]}</b>'])
+        out.append([f'<b style="color: {hl or "#fff"}">{r[0]}</b>', f'<b>{_tl(r[1], 20, E)}</b>'] + [str(x).replace('−', '-') for x in r[2:8]] + [f'<span dir="ltr">{str(r[8]).replace("−", "-")}</span>'] + [f'<b style="color: #ff7a7a">{r[9]}</b>'])
     return table(['#', 'الفريق', 'لعب', 'ف', 'ت', 'خ', 'له', 'عليه', 'الفارق', 'نقاط'], out, wide=True)
 
 def note_box(t):
