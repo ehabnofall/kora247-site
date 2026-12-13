@@ -23,6 +23,11 @@ CLUB_AR = {
  'باريس سان جيرمان': 'psg', 'باريس سان جرمان': 'psg', 'مارسيليا': 'marseille', 'موناكو': 'monaco', 'ليل': 'lille', 'ليون': 'lyon', 'رين': 'rennes',
  'نيس': 'nice', 'لانس': 'lens', 'ستراسبورج': 'strasbourg', 'تولوز': 'toulouse', 'نانت': 'nantes', 'بريست': 'brest',
  'لوريان': 'lorient', 'لوهافر': 'le-havre', 'لو هافر': 'le-havre', 'ميتز': 'metz', 'أوكسير': 'auxerre', 'أنجيه': 'angers', 'باريس إف سي': 'paris-fc',
+ # LaLiga (owner's file, 13 Dec)
+ 'ريال مدريد': 'real-madrid', 'برشلونة': 'barcelona', 'أتلتيكو مدريد': 'atletico', 'أتلتيكو': 'atletico', 'إشبيلية': 'sevilla', 'ريال سوسيداد': 'real-sociedad',
+ 'أتلتيك بلباو': 'athletic', 'أتلتيك بيلباو': 'athletic', 'فياريال': 'villarreal', 'ريال بيتيس': 'betis', 'بيتيس': 'betis', 'فالنسيا': 'valencia', 'خيتافي': 'getafe',
+ 'سيلتا فيجو': 'celta', 'جيرونا': 'girona', 'أوساسونا': 'osasuna', 'رايو فاييكانو': 'rayo', 'ريال مايوركا': 'mallorca', 'مايوركا': 'mallorca',
+ 'ألافيس': 'alaves', 'ليفانتي': 'levante', 'إلتشي': 'elche', 'ريال أوفييدو': 'oviedo', 'أوفييدو': 'oviedo', 'إسبانيول': 'espanyol',
 }
 SRC = '/home/claude/gen/club_logos'
 def has(slug): return os.path.exists(f'{SRC}/{slug}.png')
