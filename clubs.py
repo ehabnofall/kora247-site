@@ -338,6 +338,26 @@ CLUB_AR = {
  'منتخب أنتيجوا وباربودا': 'flag-antigua',
  'منتخب سانت كيتس ونيفيس': 'flag-st-kitts',
  'منتخب دومينيكا': 'flag-dominica',
+ 'الاتحاد الدولي لكرة القدم': 'fed-fifa',
+ 'الفيفا': 'fed-fifa',
+ 'فيفا': 'fed-fifa',
+ 'الاتحاد الأوروبي لكرة القدم': 'fed-uefa',
+ 'اليويفا': 'fed-uefa',
+ 'يويفا': 'fed-uefa',
+ 'الاتحاد الأفريقي لكرة القدم': 'fed-caf',
+ 'الاتحاد الأفريقي': 'fed-caf',
+ 'الكاف': 'fed-caf',
+ 'كاف': 'fed-caf',
+ 'الاتحاد الآسيوي لكرة القدم': 'fed-afc',
+ 'الاتحاد الآسيوي': 'fed-afc',
+ 'اتحاد أمريكا الجنوبية': 'fed-conmebol',
+ 'كونميبول': 'fed-conmebol',
+ 'الكونميبول': 'fed-conmebol',
+ 'كونكاكاف': 'fed-concacaf',
+ 'الكونكاكاف': 'fed-concacaf',
+ 'اتحاد أوقيانوسيا': 'fed-ofc',
+ 'الاتحاد العربي لكرة القدم': 'fed-uafa',
+ 'الاتحاد العربي': 'fed-uafa',
 }
 NAT = {'الجزائر': 'flag-algeria', 'أنجولا': 'flag-angola', 'بنين': 'flag-benin', 'بوتسوانا': 'flag-botswana', 'بوركينا فاسو': 'flag-burkina-faso', 'بوروندي': 'flag-burundi', 'الرأس الأخضر': 'flag-cape-verde', 'الكاميرون': 'flag-cameroon', 'أفريقيا الوسطى': 'flag-car', 'تشاد': 'flag-chad', 'جزر القمر': 'flag-comoros', 'الكونغو الديمقراطية': 'flag-dr-congo', 'الكونغو': 'flag-congo', 'جيبوتي': 'flag-djibouti', 'مصر': 'flag-egypt', 'غينيا الاستوائية': 'flag-eq-guinea', 'إريتريا': 'flag-eritrea', 'إسواتيني': 'flag-eswatini', 'إثيوبيا': 'flag-ethiopia', 'الجابون': 'flag-gabon', 'جامبيا': 'flag-gambia', 'غانا': 'flag-ghana', 'غينيا': 'flag-guinea', 'غينيا بيساو': 'flag-guinea-bissau', 'كوت ديفوار': 'flag-ivory-coast', 'كينيا': 'flag-kenya', 'ليسوتو': 'flag-lesotho', 'ليبيريا': 'flag-liberia', 'ليبيا': 'flag-libya', 'مدغشقر': 'flag-madagascar', 'مالاوي': 'flag-malawi', 'مالي': 'flag-mali', 'موريتانيا': 'flag-mauritania', 'موريشيوس': 'flag-mauritius', 'المغرب': 'flag-morocco', 'موزمبيق': 'flag-mozambique', 'ناميبيا': 'flag-namibia', 'النيجر': 'flag-niger', 'نيجيريا': 'flag-nigeria', 'رواندا': 'flag-rwanda', 'ساو تومي وبرينسيب': 'flag-sao-tome', 'السنغال': 'flag-senegal', 'سيشل': 'flag-seychelles', 'سيراليون': 'flag-sierra-leone', 'الصومال': 'flag-somalia', 'جنوب أفريقيا': 'flag-south-africa', 'جنوب السودان': 'flag-south-sudan', 'السودان': 'flag-sudan', 'تنزانيا': 'flag-tanzania', 'توجو': 'flag-togo', 'تونس': 'flag-tunisia', 'أوغندا': 'flag-uganda', 'زامبيا': 'flag-zambia', 'زيمبابوي': 'flag-zimbabwe', 'ألبانيا': 'flag-albania', 'أندورا': 'flag-andorra', 'النمسا': 'flag-austria', 'أذربيجان': 'flag-azerbaijan', 'بولندا': 'flag-poland', 'الفاتيكان': 'flag-vatican', 'البوسنة والهرسك': 'flag-bosnia', 'بلغاريا': 'flag-bulgaria', 'كرواتيا': 'flag-croatia', 'رومانيا': 'flag-romania', 'التشيك': 'flag-czechia', 'الدنمارك': 'flag-denmark', 'إستونيا': 'flag-estonia', 'فنلندا': 'flag-finland', 'فرنسا': 'flag-france', 'ألمانيا': 'flag-germany', 'اليونان': 'flag-greece', 'المجر': 'flag-hungary', 'أيسلندا': 'flag-iceland', 'أيرلندا': 'flag-ireland', 'لوكسمبورج': 'flag-luxembourg', 'كازاخستان': 'flag-kazakhstan', 'لاتفيا': 'flag-latvia', 'إيطاليا': 'flag-italy', 'ليتوانيا': 'flag-lithuania', 'ليختنشتاين': 'flag-liechtenstein', 'مقدونيا الشمالية': 'flag-north-macedonia', 'سان مارينو': 'flag-san-marino', 'مولدوفا': 'flag-moldova', 'موناكو': 'flag-monaco', 'الجبل الأسود': 'flag-montenegro', 'هولندا': 'flag-netherlands', 'النرويج': 'flag-norway', 'بيلاروسيا': 'flag-belarus', 'البرتغال': 'flag-portugal', 'قبرص': 'flag-cyprus', 'روسيا': 'flag-russia', 'إسبانيا': 'flag-spain', 'صربيا': 'flag-serbia', 'سلوفاكيا': 'flag-slovakia', 'سلوفينيا': 'flag-slovenia', 'مالطا': 'flag-malta', 'السويد': 'flag-sweden', 'سويسرا': 'flag-switzerland', 'تركيا': 'flag-turkey', 'أوكرانيا': 'flag-ukraine', 'بريطانيا': 'flag-uk', 'بلجيكا': 'flag-belgium', 'جمهورية التشيك': 'flag-czechia', 'إنجلترا': 'flag-england', 'اسكتلندا': 'flag-scotland', 'ويلز': 'flag-wales', 'اليابان': 'flag-japan', 'الصين': 'flag-china', 'الهند': 'flag-india', 'باكستان': 'flag-pakistan', 'إندونيسيا': 'flag-indonesia', 'تايلاند': 'flag-thailand', 'فيتنام': 'flag-vietnam', 'الفلبين': 'flag-philippines', 'كوريا الجنوبية': 'flag-south-korea', 'كوريا الشمالية': 'flag-north-korea', 'منغوليا': 'flag-mongolia', 'بنجلاديش': 'flag-bangladesh', 'السعودية': 'flag-saudi-arabia', 'الإمارات': 'flag-uae', 'قطر': 'flag-qatar', 'الكويت': 'flag-kuwait', 'العراق': 'flag-iraq', 'إيران': 'flag-iran', 'الأردن': 'flag-jordan', 'لبنان': 'flag-lebanon', 'سوريا': 'flag-syria', 'اليمن': 'flag-yemen', 'أوزبكستان': 'flag-uzbekistan', 'قيرغيزستان': 'flag-kyrgyzstan', 'طاجيكستان': 'flag-tajikistan', 'تركمانستان': 'flag-turkmenistan', 'أفغانستان': 'flag-afghanistan', 'بوتان': 'flag-bhutan', 'سريلانكا': 'flag-sri-lanka', 'ميانمار': 'flag-myanmar', 'كمبوديا': 'flag-cambodia', 'لاوس': 'flag-laos', 'ماليزيا': 'flag-malaysia', 'سنغافورة': 'flag-singapore', 'بروناي': 'flag-brunei', 'تيمور الشرقية': 'flag-timor-leste', 'عمان': 'flag-oman', 'البحرين': 'flag-bahrain', 'جورجيا': 'flag-georgia', 'أرمينيا': 'flag-armenia', 'الولايات المتحدة': 'flag-usa', 'كندا': 'flag-canada', 'المكسيك': 'flag-mexico', 'البرازيل': 'flag-brazil', 'كولومبيا': 'flag-colombia', 'الأرجنتين': 'flag-argentina', 'تشيلي': 'flag-chile', 'بيرو': 'flag-peru', 'فنزويلا': 'flag-venezuela', 'الإكوادور': 'flag-ecuador', 'بوليفيا': 'flag-bolivia', 'باراجواي': 'flag-paraguay', 'جواتيمالا': 'flag-guatemala', 'هندوراس': 'flag-honduras', 'السلفادور': 'flag-el-salvador', 'نيكاراجوا': 'flag-nicaragua', 'كوستاريكا': 'flag-costa-rica', 'بنما': 'flag-panama', 'الدومينيكان': 'flag-dominican-rep', 'كوبا': 'flag-cuba', 'هايتي': 'flag-haiti', 'جامايكا': 'flag-jamaica', 'ترينيداد وتوباجو': 'flag-trinidad', 'باربادوس': 'flag-barbados', 'جزر البهاما': 'flag-bahamas', 'بليز': 'flag-belize', 'جويانا': 'flag-guyana', 'سورينام': 'flag-suriname', 'أوروجواي': 'flag-uruguay', 'جرينادا': 'flag-grenada', 'سانت لوسيا': 'flag-st-lucia', 'سانت فينسنت': 'flag-st-vincent', 'أنتيجوا وباربودا': 'flag-antigua', 'سانت كيتس ونيفيس': 'flag-st-kitts', 'دومينيكا': 'flag-dominica', 'أمريكا': 'flag-usa', 'أوروغواي': 'flag-uruguay'}
 SRC = '/home/claude/gen/club_logos'
@@ -363,4 +383,4 @@ def clubs_in(text):
             s = CLUB_AR[n]
             if has(s) and s not in found: found.append(s)
             t = re.sub(r'(?<![\w])[وبلف]?' + re.escape(n) + r'(?![\w])', ' ', t)
-    return found
+    return [x for x in found if not x.startswith('fed-')] + [x for x in found if x.startswith('fed-')]
