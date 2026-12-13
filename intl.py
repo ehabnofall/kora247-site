@@ -2,6 +2,7 @@
 import json as _json, re as _re, sys as _sys
 _sys.path.insert(0, '/home/claude/gen/intl')
 from ar import ar as _ar
+exec(open('/home/claude/gen/intl_bracket.py', encoding='utf-8').read())
 _ID = _json.load(open('/home/claude/gen/intl/data.json', encoding='utf-8'))
 INTL_UPDATED = 'آخر تحديث: الأحد 13 ديسمبر 2026'
 
@@ -149,16 +150,13 @@ def tie_card(t):
     note += f' • تأهل <b style="color: #4ade80">{E(n1 if w1 else n2)}</b>'
     return match_row('مجموع المباراتين', n1, f'{a}–{b}', n2, note)
 
-def ko_ties_page(k, champion_line):
+def ko_ties_page(k, champion_line, champ, heads, playoff=None):
     d = _ID[k]
-    order = []
-    for t in d['ties']:
-        if t['rnd'] not in order: order.append(t['rnd'])
-    out = ''
-    fin = d['final'][0]
-    out += box('النهائي', note_box(champion_line) + mgrid([match_row(_d(fin['date']), _ar(fin['home']), fin['score'], _ar(fin['away']))]))
-    for r in reversed(order):
-        out += box(RND.get(r, r), mgrid([tie_card(t) for t in d['ties'] if t['rnd'] == r]))
+    ms = [_tie(t) for t in d['ties'] if t['rnd'] != playoff] + [_single(d['final'][0])]
+    out = note_box(champion_line) + box('الأدوار الإقصائية', bracket(tree_from(ms, len(ms) - 1), heads, champ))
+    po = [t for t in d['ties'] if t['rnd'] == playoff]
+    if po:
+        out += box('الملحق المؤهل لدور الـ16', mgrid([tie_card(t) for t in po]))
     return out
 
 def single_ko_page(lst, champion_line):
@@ -186,6 +184,32 @@ def nat_groups(rows, letters, mark, mx_fix=False, year='2027'):
                         fx.append((int(c.split()[0]), name, _ar(r['team']), _ar(rs[j]['team'])))
     return out, fx
 
+
+def _single(m, pens=None):
+    g = _goals(m['score']); a, b = (int(g[0]), int(g[1])) if g else (None, None)
+    if pens: w1 = int(pens[0]) > int(pens[1])
+    elif g: w1 = a > b
+    else: w1 = None
+    p1, p2 = (pens if pens else ('', ''))
+    h, aw = m['home'].replace(' (LP)', ''), m['away'].replace(' (LP)', '')
+    tip = _d(m['date']) + (' • بعد التمديد' if 'a.e.t' in m['score'] else '')
+    return dict(t1=h, t2=aw, winner=(h if w1 else aw) if w1 is not None else None, tip=tip,
+                rows=[(_ar(h), '' if a is None else str(a), w1 is True, p1), (_ar(aw), '' if b is None else str(b), w1 is False, p2)])
+
+def _tie(t):
+    g = _goals(t['agg']); a, b = int(g[0]), int(g[1]); p = _re.search(r'\((\d+)–(\d+) p\)', t['agg'])
+    w1 = a > b or (a == b and p and int(p.group(1)) > int(p.group(2)))
+    tip = f'الذهاب {t["l1"]} • الإياب {t["l2"]}'
+    return dict(t1=t['t1'], t2=t['t2'], winner=t['t1'] if w1 else t['t2'], tip=tip,
+                rows=[(_ar(t['t1']), str(a), w1, p.group(1) if p else ''), (_ar(t['t2']), str(b), not w1, p.group(2) if p else '')])
+
+def bracket_single(lst, heads, champ, skip=()):
+    ms = [_single(m, m.get('pens')) for m in lst if m['rnd'] not in skip]
+    return bracket(tree_from(ms, len(ms) - 1), heads, champ)
+
+def group_results(rows):
+    return mgrid([match_row(_d('2026-' + r[1]), _ar(r[2]), r[3], _ar(r[4])) for r in rows])
+
 LET = dict(zip('ABCDEFGHIJKL', ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز', 'ح', 'ط', 'ي', 'ك', 'ل']))
 
 def afcon_page():
@@ -194,7 +218,7 @@ def afcon_page():
     fx.sort()
     egy = [f for f in fx if 'مصر' in (f[2], f[3])]
     up = mgrid([match_row(f'{d} مارس 2027 • {g}', h, 'v', a) for d, g, h, a in egy + [f for f in fx if f not in egy]])
-    a25 = single_ko_page(_ID['afcon25'], 'السنغال بطلة كأس الأمم الأفريقية 2025 في المغرب، بعد الفوز على المغرب بهدف دون رد بعد التمديد في النهائي. ومصر حلّت رابعة بعد الخسارة أمام نيجيريا بركلات الترجيح في مباراة المركز الثالث.')
+    a25 = note_box('السنغال بطلة كأس الأمم الأفريقية 2025 في المغرب، بعد الفوز على المغرب بهدف دون رد بعد التمديد في النهائي. ومصر حلّت رابعة بعد الخسارة أمام نيجيريا بركلات الترجيح في مباراة المركز الثالث.') + bracket_single(_ID['afcon25'], ['نصف النهائي', 'ربع النهائي', 'دور الـ16'], 'السنغال', skip=('المركز الثالث',))
     return (box('تصفيات أمم أفريقيا 2027', note_box('البطولة المقبلة تقام في كينيا وتنزانيا وأوغندا. يتأهل أول فريقين من كل مجموعة، ومنتخب مصر في المجموعة الثانية، وتُلعب الجولتان الأخيرتان في مارس 2027.') + tabs)
             + box('المباريات القادمة • الجولتان 5 و6', up)
             + box('أمم أفريقيا 2025 • الأدوار الإقصائية', a25))
@@ -206,17 +230,28 @@ def wcq_page():
                note_box('انتهت تصفيات أفريقيا لمونديال 2026، وتأهل متصدرو المجموعات التسع مباشرة، ومنهم مصر متصدرة المجموعة الأولى بـ26 نقطة دون أي هزيمة. تصفيات مونديال 2030 لم تبدأ بعد.') + tabs)
 
 def wc_page():
-    return single_ko_page(_ID['wc'], 'إسبانيا بطلة كأس العالم 2026 بعد الفوز على الأرجنتين بهدف دون رد بعد التمديد في النهائي. ومصر وصلت إلى دور الـ16، وخرجت أمام الأرجنتين بثلاثة أهداف مقابل هدفين.')
+    LETW = dict(zip('ABCDEFGHIJKL', ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز', 'ح', 'ط', 'ي', 'ك', 'ل']))
+    q = lambda r: '#4ade80' if r[0] <= 2 else ('#facc15' if r[0] == 3 else '')
+    groups = ''
+    for L in 'ABCDEFGHIJKL':
+        rs = [r for r in _ID['wcg'] if r[0] == L]
+        groups += sub('المجموعة ' + LETW[L]) + std_table([(int(r[1]), _ar(r[2]), *r[3:11]) for r in rs], q)
+        groups += ('<details><summary style="cursor: pointer; color: #ff7a7a; font-weight: 800; padding: 4px 0 8px">نتائج المجموعة ▾</summary>'
+                   + group_results([m for m in _ID['wcgm'] if m[0] == L]) + '</details>')
+    third = [m for m in _ID['wc'] if m['rnd'] == 'المركز الثالث'][0]
+    return (note_box('إسبانيا بطلة كأس العالم 2026 بعد الفوز على الأرجنتين بهدف دون رد بعد التمديد في النهائي. ومصر تأهلت من المجموعة السابعة ووصلت إلى دور الـ16، وخرجت أمام الأرجنتين بثلاثة أهداف مقابل هدفين.')
+            + box('الأدوار الإقصائية', bracket_single(_ID['wc'], ['نصف النهائي', 'ربع النهائي', 'دور الـ16', 'دور الـ32'], 'إسبانيا', skip=('المركز الثالث',))
+                  + mgrid([match_row(_d(third['date']) + ' • مباراة المركز الثالث', _ar(third['home']), third['score'], _ar(third['away']))]))
+            + box('دور المجموعات', note_box('يتأهل أول وثاني كل مجموعة، ومعهم أفضل 8 منتخبات من أصحاب المركز الثالث، إلى دور الـ32.') + groups))
 
 def ic_page():
-    rn = {'First round': 'ملحق كأس أفريقيا وآسيا والمحيط الهادئ', 'Second round': 'الدور الثاني', 'Play-off': 'كأس التحدي (نصف النهائي)', 'Final': 'النهائي'}
-    rows = []
-    for m in reversed(_ID['ic']):
+    ms = []
+    for m in _ID['ic']:
         p = _re.search(r'Penalties .*? (\d+)–(\d+) ', m['raw'])
-        sc = 'v' if 'Match' in m['score'] else m['score']
-        rows.append(match_row(_d(m['date']) + ' • ' + rn.get(m['sec'], m['sec']), _ar(m['home']), sc, _ar(m['away']),
-                              _note(m['score'], (p.group(1), p.group(2)) if p else None, _ar(m['home']), _ar(m['away']))))
-    return box('كأس الإنتركونتيننتال 2026', note_box('النهائي يوم الأربعاء 16 ديسمبر في استاد أحمد بن علي بالريان، بين باريس سان جيرمان بطل أوروبا وصن داونز بطل أفريقيا.') + mgrid(rows))
+        mm = dict(m); mm['score'] = '' if 'Match' in m['score'] else m['score']
+        ms.append(_single(mm, (p.group(1), p.group(2)) if p else None))
+    return (note_box('النهائي يوم الأربعاء 16 ديسمبر في استاد أحمد بن علي بالريان، بين باريس سان جيرمان بطل أوروبا وصن داونز بطل أفريقيا.')
+            + box('الأدوار الإقصائية', bracket(tree_from(ms, len(ms) - 1), ['كأس التحدي', 'الدور الثاني', 'الملحق'], 'يُحسم الأربعاء 16 ديسمبر')))
 
 INTL = [
     ('caf-cl', 'دوري أبطال أفريقيا', lambda: caf_page(_ID['cl'], _ID['clmx'], ' الزمالك يتصدر المجموعة الثانية، وبيراميدز يتصدر المجموعة الرابعة.')),
@@ -227,8 +262,8 @@ INTL = [
     ('ucl', 'دوري أبطال أوروبا', lambda: uefa_page('ucl', (8, 24))),
     ('uel', 'الدوري الأوروبي', lambda: uefa_page('uel', (8, 24))),
     ('uecl', 'دوري المؤتمر الأوروبي', lambda: uefa_page('uecl', (8, 24))),
-    ('libertadores', 'كوبا ليبرتادوريس', lambda: ko_ties_page('lib', 'بالميراس بطل كوبا ليبرتادوريس 2026 بعد الفوز على إستوديانتس بهدف دون رد في النهائي بمونتفيديو.')),
-    ('sudamericana', 'كوبا سود أمريكانا', lambda: ko_ties_page('sud', 'بوكا جونيورز بطل كوبا سود أمريكانا 2026 بعد الفوز على أتلتيكو مينيرو بهدفين دون رد في النهائي ببارانكيا.')),
+    ('libertadores', 'كوبا ليبرتادوريس', lambda: ko_ties_page('lib', 'بالميراس بطل كوبا ليبرتادوريس 2026 بعد الفوز على إستوديانتس بهدف دون رد في النهائي بمونتفيديو.', 'بالميراس', ['نصف النهائي', 'ربع النهائي', 'دور الـ16'])),
+    ('sudamericana', 'كوبا سود أمريكانا', lambda: ko_ties_page('sud', 'بوكا جونيورز بطل كوبا سود أمريكانا 2026 بعد الفوز على أتلتيكو مينيرو بهدفين دون رد في النهائي ببارانكيا.', 'بوكا جونيورز', ['نصف النهائي', 'ربع النهائي', 'دور الـ16'], playoff='Knockout round play-offs')),
     ('intercontinental', 'كأس الإنتركونتيننتال', ic_page),
 ]
 
