@@ -92,7 +92,7 @@ EGY = {'الأهلي', 'الزمالك', 'بيراميدز', 'المصري', 'م
 def caf_page(ms, mx=None, egy_note=''):
     tabs = caf_groups(ms)
     top2 = lambda r: '#4ade80' if r[0] <= 2 else ''
-    groups = ''.join(sub(f'المجموعة {"أ ب ج د".split()[" ABCD".index(g)-1]}') + std_table(tabs[g], top2) for g in sorted(tabs))
+    groups = ''.join(sub(f'المجموعة {g}') + std_table(tabs[g], top2) for g in sorted(tabs))
     played = [m for m in ms if m['score'] != 'v']
     up = [m for m in ms if m['score'] == 'v']
     res = mgrid([match_row(_d('2026-' + m['date'], False), _ar(m['home']), m['score'], _ar(m['away'])) for m in sorted(played, key=lambda m: m['date'], reverse=True)])
@@ -210,7 +210,7 @@ def bracket_single(lst, heads, champ, skip=()):
 def group_results(rows):
     return mgrid([match_row(_d('2026-' + r[1]), _ar(r[2]), r[3], _ar(r[4])) for r in rows])
 
-LET = dict(zip('ABCDEFGHIJKL', ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز', 'ح', 'ط', 'ي', 'ك', 'ل']))
+LET = {c: c for c in 'ABCDEFGHIJKL'}  # owner: group names stay as English letters
 
 def afcon_page():
     eg = lambda r: '#4ade80' if r[0] <= 2 else ''
@@ -219,7 +219,7 @@ def afcon_page():
     egy = [f for f in fx if 'مصر' in (f[2], f[3])]
     up = mgrid([match_row(f'{d} مارس 2027 • {g}', h, 'v', a) for d, g, h, a in egy + [f for f in fx if f not in egy]])
     a25 = note_box('السنغال بطلة كأس الأمم الأفريقية 2025 في المغرب، بعد الفوز على المغرب بهدف دون رد بعد التمديد في النهائي. ومصر حلّت رابعة بعد الخسارة أمام نيجيريا بركلات الترجيح في مباراة المركز الثالث.') + bracket_single(_ID['afcon25'], ['نصف النهائي', 'ربع النهائي', 'دور الـ16'], 'السنغال', skip=('المركز الثالث',))
-    return (box('تصفيات أمم أفريقيا 2027', note_box('البطولة المقبلة تقام في كينيا وتنزانيا وأوغندا. يتأهل أول فريقين من كل مجموعة، ومنتخب مصر في المجموعة الثانية، وتُلعب الجولتان الأخيرتان في مارس 2027.') + tabs)
+    return (box('تصفيات أمم أفريقيا 2027', note_box('البطولة المقبلة تقام في كينيا وتنزانيا وأوغندا. يتأهل أول فريقين من كل مجموعة، ومنتخب مصر في المجموعة B، وتُلعب الجولتان الأخيرتان في مارس 2027.') + tabs)
             + box('المباريات القادمة • الجولتان 5 و6', up)
             + box('أمم أفريقيا 2025 • الأدوار الإقصائية', a25))
 
@@ -227,10 +227,10 @@ def wcq_page():
     first = lambda r: '#4ade80' if r[0] == 1 else ''
     tabs, _ = nat_groups(_ID['wcq'], LET, first)
     return box('تصفيات أفريقيا لكأس العالم 2026 • الترتيب النهائي',
-               note_box('انتهت تصفيات أفريقيا لمونديال 2026، وتأهل متصدرو المجموعات التسع مباشرة، ومنهم مصر متصدرة المجموعة الأولى بـ26 نقطة دون أي هزيمة. تصفيات مونديال 2030 لم تبدأ بعد.') + tabs)
+               note_box('انتهت تصفيات أفريقيا لمونديال 2026، وتأهل متصدرو المجموعات التسع مباشرة، ومنهم مصر متصدرة المجموعة A بـ26 نقطة دون أي هزيمة. تصفيات مونديال 2030 لم تبدأ بعد.') + tabs)
 
 def wc_page():
-    LETW = dict(zip('ABCDEFGHIJKL', ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز', 'ح', 'ط', 'ي', 'ك', 'ل']))
+    LETW = LET
     q = lambda r: '#4ade80' if r[0] <= 2 else ('#facc15' if r[0] == 3 else '')
     groups = ''
     for L in 'ABCDEFGHIJKL':
@@ -239,7 +239,7 @@ def wc_page():
         groups += ('<details><summary style="cursor: pointer; color: #ff7a7a; font-weight: 800; padding: 4px 0 8px">نتائج المجموعة ▾</summary>'
                    + group_results([m for m in _ID['wcgm'] if m[0] == L]) + '</details>')
     third = [m for m in _ID['wc'] if m['rnd'] == 'المركز الثالث'][0]
-    return (note_box('إسبانيا بطلة كأس العالم 2026 بعد الفوز على الأرجنتين بهدف دون رد بعد التمديد في النهائي. ومصر تأهلت من المجموعة السابعة ووصلت إلى دور الـ16، وخرجت أمام الأرجنتين بثلاثة أهداف مقابل هدفين.')
+    return (note_box('إسبانيا بطلة كأس العالم 2026 بعد الفوز على الأرجنتين بهدف دون رد بعد التمديد في النهائي. ومصر تأهلت من المجموعة G ووصلت إلى دور الـ16، وخرجت أمام الأرجنتين بثلاثة أهداف مقابل هدفين.')
             + box('الأدوار الإقصائية', bracket_single(_ID['wc'], ['نصف النهائي', 'ربع النهائي', 'دور الـ16', 'دور الـ32'], 'إسبانيا', skip=('المركز الثالث',))
                   + mgrid([match_row(_d(third['date']) + ' • مباراة المركز الثالث', _ar(third['home']), third['score'], _ar(third['away']))]))
             + box('دور المجموعات', note_box('يتأهل أول وثاني كل مجموعة، ومعهم أفضل 8 منتخبات من أصحاب المركز الثالث، إلى دور الـ32.') + groups))
@@ -254,8 +254,8 @@ def ic_page():
             + box('الأدوار الإقصائية', bracket(tree_from(ms, len(ms) - 1), ['كأس التحدي', 'الدور الثاني', 'الملحق'], 'يُحسم الأربعاء 16 ديسمبر')))
 
 INTL = [
-    ('caf-cl', 'دوري أبطال أفريقيا', lambda: caf_page(_ID['cl'], _ID['clmx'], ' الزمالك يتصدر المجموعة الثانية، وبيراميدز يتصدر المجموعة الرابعة.')),
-    ('caf-cc', 'الكونفدرالية الأفريقية', lambda: caf_page(_ID['cc'], None, ' الأهلي يتصدر المجموعة الأولى بالعلامة الكاملة.')),
+    ('caf-cl', 'دوري أبطال أفريقيا', lambda: caf_page(_ID['cl'], _ID['clmx'], ' الزمالك يتصدر المجموعة B، وبيراميدز يتصدر المجموعة D.')),
+    ('caf-cc', 'الكونفدرالية الأفريقية', lambda: caf_page(_ID['cc'], None, ' الأهلي يتصدر المجموعة A بالعلامة الكاملة.')),
     ('afcon', 'كأس الأمم الأفريقية', afcon_page),
     ('wcq', 'تصفيات كأس العالم', wcq_page),
     ('world-cup', 'كأس العالم', wc_page),
