@@ -18,6 +18,7 @@ Owner: BOBOS (Egyptian singer/composer). Always reply to him in **Egyptian Arabi
 ## !! OWNER TRAVEL (told 13 Dec 2026) — laptop OFF
 Owner flies back to Manchester: laptop closed from Thu 17 Dec 19:00 Cairo until he is home ~Fri 18 Dec 16:00 UK time (= 18:00 Cairo). In that window Chrome (Facebook, OneSignal, Search Console, Analytics) is NOT available. Do what works without the laptop: research, write stories, publish to the site (publish.sh from the cloud). Do NOT fail or retry Chrome steps: list every story that still needs a Facebook post + push under "PENDING AFTER TRAVEL" below, and when the laptop is back (first run after he's home) post them to Kora247.Online and push them (newest/most important first; old minor items can be skipped for push), then clear the list and tell him in one line.
 PENDING AFTER TRAVEL: (none yet)
+PENDING FB+PUSH (13 Dec 08:40 run: approval prompts unanswered, owner asleep — post when he is back): zamalek-mandouh-deliberate-errors, raja-loses-before-ahly
 
 ## !! SCHEDULE OVERRIDE (owner, 13 Dec 2026 02:12) — overrides "next hour at :40" in the news-run prompt
 Weekly usage hit 85%. Until Friday 18 Dec 2026: news runs EVERY 4 HOURS only — 08:40, 12:40, 16:40, 20:40 Cairo (after 20:40 the next is 08:40 next morning). Each run covers everything important since the previous run and stays lean. When scheduling the next run with send_later, write the NEW text (state the 4-hour rule in it). From Friday 18 Dec 08:40: back to hourly 08:40-23:40.
