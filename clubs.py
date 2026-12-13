@@ -13,6 +13,16 @@ CLUB_AR = {
  'ليفربول': 'liverpool', 'مانشستر سيتي': 'man-city', 'مانشستر يونايتد': 'man-united', 'نيوكاسل': 'newcastle', 'نيوكاسل يونايتد': 'newcastle',
  'نوتنجهام فورست': 'forest', 'نوتينجهام فورست': 'forest', 'سندرلاند': 'sunderland', 'توتنهام': 'tottenham', 'وست هام': 'west-ham', 'وست هام يونايتد': 'west-ham',
  'وولفرهامبتون': 'wolves', 'وولفز': 'wolves',
+ # Turkish Super Lig (owner's file, 13 Dec)
+ 'جالطة سراي': 'galatasaray', 'جلطة سراي': 'galatasaray', 'غلطة سراي': 'galatasaray', 'فنربخشة': 'fenerbahce', 'فنرباخشة': 'fenerbahce', 'بشكتاش': 'besiktas',
+ 'طرابزون سبور': 'trabzonspor', 'طرابزون': 'trabzonspor', 'إسطنبول باشاك شهير': 'basaksehir', 'باشاك شهير': 'basaksehir', 'سامسون سبور': 'samsunspor', 'سامسونسبور': 'samsunspor',
+ 'جوزتيبي': 'goztepe', 'ريزه سبور': 'rizespor', 'ريزا سبور': 'rizespor', 'أنطاليا سبور': 'antalyaspor', 'قونيا سبور': 'konyaspor', 'كونيا سبور': 'konyaspor',
+ 'قيصري سبور': 'kayserispor', 'غازي عنتاب': 'gaziantep', 'جازي عنتاب': 'gaziantep', 'ألانيا سبور': 'alanyaspor', 'قاسم باشا': 'kasimpasa', 'كاسم باشا': 'kasimpasa',
+ 'أيوب سبور': 'eyupspor', 'إيوب سبور': 'eyupspor', 'كوجالي سبور': 'kocaelispor', 'جنتشلر بيرليجي': 'genclerbirligi', 'فاتح كاراجومروك': 'karagumruk', 'كاراجومروك': 'karagumruk',
+ # Ligue 1 (owner's file, 13 Dec)
+ 'باريس سان جيرمان': 'psg', 'باريس سان جرمان': 'psg', 'مارسيليا': 'marseille', 'موناكو': 'monaco', 'ليل': 'lille', 'ليون': 'lyon', 'رين': 'rennes',
+ 'نيس': 'nice', 'لانس': 'lens', 'ستراسبورج': 'strasbourg', 'تولوز': 'toulouse', 'نانت': 'nantes', 'بريست': 'brest',
+ 'لوريان': 'lorient', 'لوهافر': 'le-havre', 'لو هافر': 'le-havre', 'ميتز': 'metz', 'أوكسير': 'auxerre', 'أنجيه': 'angers', 'باريس إف سي': 'paris-fc',
 }
 SRC = '/home/claude/gen/club_logos'
 def has(slug): return os.path.exists(f'{SRC}/{slug}.png')
