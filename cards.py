@@ -2,6 +2,7 @@ import sys, html
 sys.path.insert(0, '/home/claude/gen')
 from data import *
 from playwright.sync_api import sync_playwright
+from clubs import clubs_in, slug_of, SRC as CLUB_SRC
 
 SITE = '/home/claude/kora247-site'
 FONT = f'''@font-face{{font-family:Cairo;font-weight:400;src:url(file://{SITE}/assets/fonts/cairo-arabic-400-normal.woff2)}}
@@ -36,7 +37,8 @@ def page(inner, tag, date=DATE_AR, extra_css=''):
 <div class="main">{inner}</div><div class="wm">kora247.online</div></div></body></html>'''
 
 def score_rows(rows):
-    return ''.join(f'<div class="row"><span class="t">{html.escape(a)}</span><span class="s">{ga} - {gb}</span><span class="t l">{html.escape(b)}</span></div>'.replace(f'{ga} - {gb}', f'{gb} - {ga}') for a, ga, gb, b in rows)
+    _c = lambda n: (f'<img src="file://{CLUB_SRC}/{slug_of(n)}.png" style="width:40px;height:40px;object-fit:contain;vertical-align:middle;margin-left:10px">' if slug_of(n) else '')
+    return ''.join(f'<div class="row"><span class="t">{_c(a)}{html.escape(a)}</span><span class="s">{ga} - {gb}</span><span class="t l">{html.escape(b)}{_c(b).replace("margin-left","margin-right")}</span></div>'.replace(f'{ga} - {gb}', f'{gb} - {ga}') for a, ga, gb, b in rows)
 
 E = lambda s: html.escape(s)
 cards = {
@@ -82,10 +84,20 @@ h1{{position:absolute;right:56px;top:270px;width:520px;margin:0;color:#fff;font-
 <div class="tag">{cs.get("tag", _a["tag"])}</div><div class="date">{cs.get("date", _a.get("date_ar", DATE_AR))}</div>
 <h1>{cs.get("h1", E(_a["title"]))}</h1><div class="sub">{E(cs.get("sub",""))}</div><div class="site">kora247.online</div><div class="bar"></div></body></html>'''
     else:
-        cards[_a['card']] = page(inner, cs.get('tag', _a['tag']), cs.get('date', _a.get('date_ar', DATE_AR)))
+        _cl = ([_a['club']] if _a.get('club') else []) + [c for c in clubs_in(_a['title']) if c != _a.get('club')]
+        import os as _os
+        _cl = [c for c in _cl if _os.path.exists(f'{CLUB_SRC}/{c}.png')][:2]
+        _extra = ''
+        if _cl:
+            _sz = 330 if len(_cl) == 1 else 250
+            _imgs = ''.join(f'<img src="file://{CLUB_SRC}/{c}.png" style="width:{_sz}px;height:{_sz}px;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(0,0,0,.8)) drop-shadow(0 0 22px rgba(255,255,255,.18))">' for c in _cl)
+            _extra = (f'<div style="position:absolute;left:60px;top:140px;bottom:110px;width:{_sz*len(_cl)+30*(len(_cl)-1)}px;display:flex;gap:30px;align-items:center;justify-content:center">{_imgs}</div>')
+        _pg = page(inner, cs.get('tag', _a['tag']), cs.get('date', _a.get('date_ar', DATE_AR)),
+                   extra_css=('.main{left:%dpx}' % (60 + (330 if len(_cl) == 1 else 530) + 30)) if _cl else '')
+        cards[_a['card']] = _pg.replace('<div class="wm">', _extra + '<div class="wm">', 1)
 # table card (portrait), full columns
 def gd(x): return f'<span dir="ltr">{"+" if x>0 else ""}{x}</span>'
-rows = ''.join(f'<div class="tr{" top" if i < 4 else ""}"><span class="p">{i+1}</span><span class="n">{E(t)}</span><span class="c">10</span><span class="c">{w}</span><span class="c">{d}</span><span class="c">{l}</span><span class="c">{gf}</span><span class="c">{ga}</span><span class="c">{gd(gf-ga)}</span><span class="pt">{w*3+d}</span></div>' for i, (t, w, d, l, gf, ga) in enumerate(TABLE_FULL))
+rows = ''.join(f'<div class="tr{" top" if i < 4 else ""}"><span class="p">{i+1}</span><span class="n">{(f'<img src="file://{CLUB_SRC}/{slug_of(t)}.png" style="width:34px;height:34px;object-fit:contain;vertical-align:middle;margin-left:10px">' if slug_of(t) else '')}{E(t)}</span><span class="c">10</span><span class="c">{w}</span><span class="c">{d}</span><span class="c">{l}</span><span class="c">{gf}</span><span class="c">{ga}</span><span class="c">{gd(gf-ga)}</span><span class="pt">{w*3+d}</span></div>' for i, (t, w, d, l, gf, ga) in enumerate(TABLE_FULL))
 table_css = '''.card{width:1080px;height:1350px}.main{top:150px;bottom:80px;gap:5px;justify-content:flex-start;right:36px;left:36px}
 .tr{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);border-radius:10px;padding:0 16px;height:48px;line-height:48px;font-size:24px;font-weight:700}
 .tr.top{background:rgba(217,15,15,.35)}.tr .p{width:40px;font-family:CairoL;font-weight:900;color:#ff5c5c}.tr.top .p{color:#fff}

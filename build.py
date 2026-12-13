@@ -56,11 +56,12 @@ for label, href in [('الرئيسية', 'index.html'), ('الدوري المص�
                         f'<a href="{href}" class="n3d" style="padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 16px">{label}</a>')
 HEAD = HEAD.replace('<a href="#live" class="b3d"', '<a href="index.html#live" class="b3d"')
 
+from clubs import tl, CLUB_AR, has as _club_has
 def match_card(comp, when, a, ga, gb, b):
     return f'''<div style="flex: 0 0 250px; background: #222226; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px">
 <div style="font-size: 12px; color: #b5b5b5; font-weight: 700">{E(comp)} • {E(when)}</div>
-<div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 16px"><span>{E(a)}</span><span>{ga}</span></div>
-<div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 16px"><span>{E(b)}</span><span>{gb}</span></div>
+<div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 16px"><span>{tl(a, 22, E)}</span><span>{ga}</span></div>
+<div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 16px"><span>{tl(b, 22, E)}</span><span>{gb}</span></div>
 <div style="font-size: 12px; color: #ff5c5c; font-weight: 700">انتهت</div>
 </div>'''
 
@@ -90,7 +91,7 @@ def table_rows(rows, start=1):
     out = ''
     for i, (t, p) in enumerate(rows, start):
         top = ' background: rgba(217,15,15,.18);' if i <= 3 else ''
-        out += f'<tr style="border-top: 1px solid #2a2a2e;{top}"><td style="padding: 10px 6px; color: #ff5c5c; font-weight: 900">{i}</td><td style="padding: 10px 6px; font-weight: 700">{E(t)}</td><td style="padding: 10px 6px">10</td><td style="padding: 10px 6px; font-weight: 900">{p}</td></tr>'
+        out += f'<tr style="border-top: 1px solid #2a2a2e;{top}"><td style="padding: 10px 6px; color: #ff5c5c; font-weight: 900">{i}</td><td style="padding: 10px 6px; font-weight: 700">{tl(t, 22, E)}</td><td style="padding: 10px 6px">10</td><td style="padding: 10px 6px; font-weight: 900">{p}</td></tr>'
     return out
 
 THEAD = '<thead><tr style="color: #b5b5b5; text-align: right"><th style="padding: 8px 6px">#</th><th style="padding: 8px 6px">الفريق</th><th style="padding: 8px 6px">لعب</th><th style="padding: 8px 6px">نقاط</th></tr></thead>'

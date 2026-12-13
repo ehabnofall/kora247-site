@@ -89,7 +89,7 @@ HOME_MAIN = f'''<main style="max-width: 1280px; margin: 0 auto; padding: 32px 24
 </section>
 <section style="background: #18181b; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 20px; font-weight: 900">مباريات الجولة المقبلة</h2>
-{''.join(f'<div style="display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #2a2a2e; font-size: 14px"><span style="font-weight: 700">{E(h)} × {E(a)}</span><span style="color: #b5b5b5; white-space: nowrap">{E(d.split()[0])} {E(t)}</span></div>' for d, t, h, a, s in [] )}
+{''.join(f'<div style="display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #2a2a2e; font-size: 14px"><span style="font-weight: 700">{tl(h, 20, E)} × {tl(a, 20, E)}</span><span style="color: #b5b5b5; white-space: nowrap">{E(d.split()[0])} {E(t)}</span></div>' for d, t, h, a, s in [] )}
 </section>
 </aside>
 </main>
@@ -107,13 +107,13 @@ HOME_MAIN = HOME_MAIN.replace('<h2 style="margin: 0; font-size: 20px; font-weigh
 home_html = set_title(HEAD, 'Kora247 | أخبار الكرة المصرية', 'أخبار الكرة المصرية لحظة بلحظة: نتائج الدوري المصري، وجدول الترتيب، وأخبار اللاعبين المحترفين.') + LIVE + HOME_MAIN.replace('{', '{').replace(
     "{''.join(f'", "") + FOOT
 # (the R11 block above was built with an empty list at f-string time; rebuild it here)
-r11_side = ''.join(f'<div style="display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #2a2a2e; font-size: 14px"><span style="font-weight: 700">{E(h)} × {E(a)}</span><span style="color: #b5b5b5; white-space: nowrap">{E(d.split()[0])} {E(t)}</span></div>' for d, t, h, a, s in R11)
+r11_side = ''.join(f'<div style="display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #2a2a2e; font-size: 14px"><span style="font-weight: 700">{tl(h, 20, E)} × {tl(a, 20, E)}</span><span style="color: #b5b5b5; white-space: nowrap">{E(d.split()[0])} {E(t)}</span></div>' for d, t, h, a, s in R11)
 home_html = home_html.replace('<h2 style="margin: 0; font-size: 20px; font-weight: 900">مباريات الجولة المقبلة</h2>\n',
     '<h2 style="margin: 0; font-size: 20px; font-weight: 900">مباريات الجولة المقبلة</h2>\n' + r11_side + '\n<a href="league.html#fixtures" class="b3d" style="align-self: flex-start; padding: 8px 16px; border-radius: 10px; font-weight: 800; font-size: 14px">كل المواعيد والملاعب ←</a>\n', 1)
 open(f'{SITE}/index.html', 'w', encoding='utf-8').write(home_html)
 
 # ---------------- league ----------------
-fx = table(["اليوم", "الساعة", "المباراة", "الملعب"], [[E(d), E(t), f'<strong>{E(h)} × {E(a)}</strong>', E(s)] for d, t, h, a, s in R11], wide=True)
+fx = table(["اليوم", "الساعة", "المباراة", "الملعب"], [[E(d), E(t), f'<strong>{tl(h, 20, E)} × {tl(a, 20, E)}</strong>', E(s)] for d, t, h, a, s in R11], wide=True)
 league_inner = (box('أخبار الدوري', strip(sec_ids("league", ["pyramids-petrojet", "ghazl-ahly", "zamalek-masry", "zed-asyut", "abuqir-smouha", "results"])))
     + f'<div id="fixtures" style="scroll-margin-top: 16px">{box("مباريات الجولة الحادية عشرة", fx)}</div>'
     + box('جدول الترتيب بعد الجولة العاشرة', f'<a href="table.html" title="جدول الترتيب كاملًا"><img src="assets/news/table-{D}.jpg" alt="ترتيب الدوري المصري بعد الجولة العاشرة" loading="lazy" style="width: 100%; max-width: 640px; height: auto; border-radius: 16px; display: block; margin: 0 auto"></a>'))
@@ -139,7 +139,7 @@ qf = ''.join(tie(a, '—', b, '') for a, b in CUP_QF)
 sf = tie('الفائز من المواجهة الأولى', '—', 'الفائز من المواجهة الثانية', 'مواجهة محتملة بين الأهلي والزمالك') + tie('الفائز من المواجهة الثالثة', '—', 'الفائز من المواجهة الرابعة', 'يتحدد لاحقًا')
 final = tie('يتحدد لاحقًا', '—', 'يتحدد لاحقًا', '')
 bracket = f'<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch">{col("دور الـ16", r16)}{col("ربع النهائي", qf)}{col("نصف النهائي", sf)}{col("النهائي", final)}</div>'
-r32 = table(["المباراة", "النتيجة", "ملاحظة"], [[f'<strong>{E(h)} × {E(a)}</strong>', sc(s), E(n)] for h, s, a, n in CUP_R32])
+r32 = table(["المباراة", "النتيجة", "ملاحظة"], [[f'<strong>{tl(h, 20, E)} × {tl(a, 20, E)}</strong>', sc(s), E(n)] for h, s, a, n in CUP_R32])
 cup_inner = (box('أخبار الكأس', strip(sec_ids("cup", ["egypt-cup-status"]))) + box('خريطة الأدوار الإقصائية', bracket)
              + box('من نتائج دور الـ32', r32))
 open(f'{SITE}/cup.html', 'w', encoding='utf-8').write(page_shell('كأس مصر', 'كأس مصر 2026-2027 | Kora247', 'أخبار كأس مصر ونتائج دور الـ16 وخريطة الأدوار الإقصائية.', 'كأس مصر', cup_inner))
@@ -156,8 +156,8 @@ open(f'{SITE}/pros.html', 'w', encoding='utf-8').write(page_shell('المحتر�
 
 # ---------------- National teams ----------------
 ntt = table(["#", "المنتخب", "لعب", "النقاط"], [[str(i), f'<strong>{E(t)}</strong>', str(p), f'<strong>{pt}</strong>'] for i, (t, p, pt) in enumerate(NT_TABLE, 1)])
-ntr = table(["الجولة", "المباراة", "النتيجة", "المكان"], [[E(r), f'<strong>{E(h)} × {E(a)}</strong>', sc(s), E(pl)] for r, h, s, a, pl in NT_RESULTS], wide=True)
-ntn = table(["الجولة", "المباراة", "الموعد"], [[E(r), f'<strong>{E(h)} × {E(a)}</strong>', E(d)] for r, h, a, d in NT_NEXT])
+ntr = table(["الجولة", "المباراة", "النتيجة", "المكان"], [[E(r), f'<strong>{tl(h, 20, E)} × {tl(a, 20, E)}</strong>', sc(s), E(pl)] for r, h, s, a, pl in NT_RESULTS], wide=True)
+ntn = table(["الجولة", "المباراة", "الموعد"], [[E(r), f'<strong>{tl(h, 20, E)} × {tl(a, 20, E)}</strong>', E(d)] for r, h, a, d in NT_NEXT])
 nt_inner = (box('المنتخب الأول – تصفيات كأس الأمم الأفريقية 2027', '<div style="color: #b5b5b5">المجموعة الثانية • المدير الفني: علي ماهر • يتأهل أول منتخبين</div>' + ntt)
             + box('المباريات المقبلة', ntn) + box('نتائج المنتخب في التصفيات', ntr) + box('أخبار المنتخب', strip(sec_ids("national", ["egypt-afcon-qual"]))))
 open(f'{SITE}/national.html', 'w', encoding='utf-8').write(page_shell('المنتخبات', 'منتخبات مصر | Kora247', 'منتخب مصر في تصفيات كأس الأمم الأفريقية 2027: الترتيب والنتائج والمباريات المقبلة.', 'منتخبات مصر', nt_inner))

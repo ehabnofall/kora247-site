@@ -7,14 +7,15 @@ var AR={'Al Ahly':'الأهلي','Zamalek SC':'الزمالك','Zamalek':'الز
 var ST={NS:'لم تبدأ',TBD:'لم يحدد',FT:'انتهت',AET:'انتهت بعد الأشواط الإضافية',PEN:'انتهت بركلات الترجيح',HT:'بين الشوطين',PST:'مؤجلة',CANC:'ملغاة',ABD:'متوقفة',SUSP:'متوقفة',INT:'متوقفة',BT:'استراحة',P:'ركلات الترجيح',LIVE:'مباشر'};
 var LIVE={'1H':1,'2H':1,ET:1,P:1,LIVE:1,HT:1,BT:1};
 function n(x){return AR[x]||x;}
+var CL=__CLUBS__;function tl(x){var s=CL[x];return (s?'<img src="/assets/clubs/'+s+'.png" alt="" style="width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-left:6px">':'')+esc(x);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function row(f){var live=LIVE[f.status],sc=(f.gh==null?'–':f.gh)+' : '+(f.ga==null?'–':f.ga);
  var st=live?(f.status==='HT'?'بين الشوطين':'⏱ '+(f.elapsed||'')+"'"):(ST[f.status]||f.status);
  if(f.status==='NS')st=f.time;
  return '<div style="display:grid;grid-template-columns:1fr auto 1fr auto;gap:10px;align-items:center;padding:12px 14px;border-top:1px solid #26262b">'+
- '<span style="font-weight:800;text-align:right">'+esc(n(f.home))+'</span>'+
+ '<span style="font-weight:800;text-align:right">'+tl(n(f.home))+'</span>'+
  '<span dir="ltr" style="unicode-bidi:isolate;font-weight:900;font-size:18px;min-width:64px;text-align:center;'+(live?'color:#ff4d4d':'')+'">'+esc(f.ga==null?'–':f.ga)+' : '+esc(f.gh==null?'–':f.gh)+'</span>'+
- '<span style="font-weight:800;text-align:left">'+esc(n(f.away))+'</span>'+
+ '<span style="font-weight:800;text-align:left">'+tl(n(f.away))+'</span>'+
  '<span style="font-size:13px;color:'+(live?'#ff4d4d':'#9a9a9a')+';font-weight:700;min-width:70px;text-align:left">'+esc(st)+'</span></div>';}
 var prev=null,snd=false;try{snd=localStorage.getItem('k247_snd')==='1';}catch(x){}
 var A={goal:new Audio('/assets/sounds/goal.mp3'),ht:new Audio('/assets/sounds/whistle-half.mp3?v=2'),ft:new Audio('/assets/sounds/whistle-full.mp3?v=2')};
@@ -35,7 +36,7 @@ function load(){fetch('/live/data.json?t='+Date.now()).then(function(r){return r
  box.innerHTML=h||'<p style="color:#bdbdbd;font-size:17px">لا توجد مباريات للبطولات الكبرى اليوم.</p>';
  var t=(d.egypt_table&&d.egypt_table.length)?d.egypt_table:OWN;
  if(t.length){tb.innerHTML='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px;min-width:560px"><thead><tr style="color:#b5b5b5"><th style="padding:8px">#</th><th style="padding:8px;text-align:right">الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>له</th><th>عليه</th><th>الفارق</th><th>نقاط</th></tr></thead><tbody>'+
-  t.map(function(r){return '<tr style="border-top:1px solid #26262b;text-align:center"><td style="padding:8px">'+r.rank+'</td><td style="padding:8px;text-align:right;font-weight:800">'+esc(n(r.team))+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td>'+r.gf+'</td><td>'+r.ga+'</td><td dir="ltr">'+r.gd+'</td><td style="font-weight:900;color:#ff7a7a">'+r.pts+'</td></tr>';}).join('')+'</tbody></table></div>';}
+  t.map(function(r){return '<tr style="border-top:1px solid #26262b;text-align:center"><td style="padding:8px">'+r.rank+'</td><td style="padding:8px;text-align:right;font-weight:800">'+tl(n(r.team))+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td>'+r.gf+'</td><td>'+r.ga+'</td><td dir="ltr">'+r.gd+'</td><td style="font-weight:900;color:#ff7a7a">'+r.pts+'</td></tr>';}).join('')+'</tbody></table></div>';}
  else{var hh=document.getElementById('live-th');if(hh)hh.style.display='none';}
 }).catch(function(){});}
 sbtn();load();setInterval(load,60000);
@@ -50,6 +51,8 @@ if(/[?&]test/.test(location.search)){var tb=document.createElement('button');tb.
 </script>"""
 import json as _json
 _own = [dict(rank=i+1, team=r[0], p=r[1]+r[2]+r[3], w=r[1], d=r[2], l=r[3], gf=r[4], ga=r[5], gd=r[4]-r[5], pts=r[1]*3+r[2]) for i, r in enumerate(TABLE_FULL)]
+from clubs import CLUB_AR as _CA, has as _ch
+LIVE_JS = LIVE_JS.replace("__CLUBS__", _json.dumps({k: v for k, v in _CA.items() if _ch(v)}, ensure_ascii=False), 1)
 LIVE_JS = LIVE_JS.replace("var TOP=", "var OWN=" + _json.dumps(_own, ensure_ascii=False) + ";\nvar TOP=", 1)
 _inner = ('<div style="display: flex; flex-direction: column; gap: 22px">'
           '<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between"><div id="live-up" style="color: #9a9a9a; font-size: 14px"></div><button id="snd-btn" onclick="k247Snd()" class="n3d" style="font-family: inherit; font-weight: 800; font-size: 15px; padding: 10px 16px; border-radius: 999px; border: 0; cursor: pointer"></button></div>'
