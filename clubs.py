@@ -6,6 +6,7 @@ CLUB_AR = {
  'زد': 'zed', 'المصري': 'masry', 'سموحة': 'smouha', 'الشرقية إنبي': 'enppi', 'إنبي': 'enppi', 'انبي': 'enppi', 'طلائع الجيش': 'talaea-elgaish',
  'غزل المحلة': 'ghazl-mahalla', 'وادي دجلة': 'wadi-degla', 'الجونة': 'gouna', 'الإسماعيلي': 'ismaily', 'حرس الحدود': 'haras-elhodoud',
  'فاركو': 'pharco', 'بتروجت': 'petrojet',
+ 'القناة': 'canal', 'منتخب السويس': 'montakhab-suez', 'بترول أسيوط': 'petrol-asyut', 'أبو قير للأسمدة': 'abuqir',
 }
 SRC = '/home/claude/gen/club_logos'
 def has(slug): return os.path.exists(f'{SRC}/{slug}.png')
