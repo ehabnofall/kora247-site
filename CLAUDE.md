@@ -23,7 +23,10 @@ PENDING FB+PUSH: (none — Mandouh + Raja posted and pushed 13 Dec 15:45)
 ## !! NO CAP ON STORIES (owner 13 Dec 16:52)
 Every run publishes ALL important new stories found (Egyptian football first), never a self-imposed small number, and reads all 4 sources. Saving usage = fewer runs, not fewer stories.
 
-## !! SCHEDULE OVERRIDE (owner, 13 Dec 2026 02:12) — overrides "next hour at :40" in the news-run prompt
+## !!! SCHEDULE OVERRIDE v2 (owner, 14 Dec 2026 00:50, usage at 95%) — overrides the run prompt AND v1 below
+ONE news run per day only, at 20:40 Cairo, on 14, 15, 16, 17 Dec (17 Dec = travel day: laptop off from 19:00 → site only, queue FB+push). Each run covers ALL important news of the whole day (no cap) and stays lean otherwise (few fetches, no extras). When scheduling the next run with send_later: next day 20:40 Cairo, and write the once-a-day rule in its text (do NOT use the 4-hour times in the old prompt). After the 17 Dec run, schedule Fri 18 Dec 08:40 and from then hourly as before (weekly usage resets) — but if usage still looks high, ask the owner first.
+
+## !! SCHEDULE OVERRIDE v1 — SUPERSEDED (owner, 13 Dec 2026 02:12) — overrides "next hour at :40" in the news-run prompt
 Weekly usage hit 85%. Until Friday 18 Dec 2026: news runs EVERY 4 HOURS only — 08:40, 12:40, 16:40, 20:40 Cairo (after 20:40 the next is 08:40 next morning). Each run covers everything important since the previous run and stays lean. When scheduling the next run with send_later, write the NEW text (state the 4-hour rule in it). From Friday 18 Dec 08:40: back to hourly 08:40-23:40.
 PAUSED by owner 13 Dec 02:16-02:18 (ask him Friday 18 Dec whether to re-enable; reminder trig_01SuH4ahidbKz4QuUS3j1F9k at 08:30): BOBOS FM news noon trig_01Sk9LjiDvCuZZjZr9nCycXj + evening trig_01SSbmk1qTRa9TFxL3nmSXGx, support tickets trig_01PusUG3oJWTLed4bv7VTHou, Kora247 daily logo stories trig_016JkXCXo6xvmethKwWaND6K (next logo02; on re-enable set its time to the next 19:15), visitors-by-city trig_01UbmJ7kUZxJAVuD1dGMXoyn.
 
