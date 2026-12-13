@@ -15,6 +15,10 @@ Owner: BOBOS (Egyptian singer/composer). Always reply to him in **Egyptian Arabi
   Paths must be exactly `/home/claude/kora247-site` and `/home/claude/gen`.
 - Publish: `bash /home/claude/gen/publish.sh "commit message"` (makes the images, builds every page, pushes main and source).
 
+## !! OWNER TRAVEL (told 13 Dec 2026) — laptop OFF
+Owner flies back to Manchester: laptop closed from Thu 17 Dec 19:00 Cairo until he is home ~Fri 18 Dec 16:00 UK time (= 18:00 Cairo). In that window Chrome (Facebook, OneSignal, Search Console, Analytics) is NOT available. Do what works without the laptop: research, write stories, publish to the site (publish.sh from the cloud). Do NOT fail or retry Chrome steps: list every story that still needs a Facebook post + push under "PENDING AFTER TRAVEL" below, and when the laptop is back (first run after he's home) post them to Kora247.Online and push them (newest/most important first; old minor items can be skipped for push), then clear the list and tell him in one line.
+PENDING AFTER TRAVEL: (none yet)
+
 ## !! SCHEDULE OVERRIDE (owner, 13 Dec 2026 02:12) — overrides "next hour at :40" in the news-run prompt
 Weekly usage hit 85%. Until Friday 18 Dec 2026: news runs EVERY 4 HOURS only — 08:40, 12:40, 16:40, 20:40 Cairo (after 20:40 the next is 08:40 next morning). Each run covers everything important since the previous run and stays lean. When scheduling the next run with send_later, write the NEW text (state the 4-hour rule in it). From Friday 18 Dec 08:40: back to hourly 08:40-23:40.
 PAUSED by owner 13 Dec 02:16-02:18 (ask him Friday 18 Dec whether to re-enable; reminder trig_01SuH4ahidbKz4QuUS3j1F9k at 08:30): BOBOS FM news noon trig_01Sk9LjiDvCuZZjZr9nCycXj + evening trig_01SSbmk1qTRa9TFxL3nmSXGx, support tickets trig_01PusUG3oJWTLed4bv7VTHou, Kora247 daily logo stories trig_016JkXCXo6xvmethKwWaND6K (next logo02; on re-enable set its time to the next 19:15), visitors-by-city trig_01UbmJ7kUZxJAVuD1dGMXoyn.
