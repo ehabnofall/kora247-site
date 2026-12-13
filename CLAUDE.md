@@ -87,7 +87,7 @@ WebFetch of https://www.masrawy.com/sports returns a STALE stored copy from Nove
 
 ## CLUB LOGOS (from the owner, 11 Dec 2026) — the ONLY club logos allowed
 club_logos/<slug>.png on the source branch = official crests of the 20 Premier League 2026-27 clubs, from the owner's FootyLogos zip (transparent PNG, max 600px): ahly, zamalek, pyramids, zed, masry, ceramica, modern-sport, nbe, petrojet, smouha, enppi, haras-elhodoud, ismaily, ittihad, ghazl-mahalla, gouna, talaea-elgaish, wadi-degla, pharco, mokawloon. Owner said NO credit line on the site.
-club_logos/ai-old/ = older AI-made versions the owner sent first (do not use when an official one exists). NOT yet shown on the site: ask the owner where before adding them (look change).
+club_logos/ai-old/ = older AI-made versions the owner sent first (do not use when an official one exists). NOW SHOWN EVERYWHERE (owner 13 Dec 16:50: «في كل مكان وفي بانر الخبر يكون كبير واضح» — the big crest is what grabs attention): clubs.py (Arabic name→slug, tl() helper, clubs_in(title)); news cards get a BIG crest (330px, two crests 250px for two clubs) from story club field + club names in the title; also league table, results/fixtures rows, match strip, live.html, table image. Site copies in main assets/clubs/. No crest yet for: القناة، منتخب السويس، أبو قير للأسمدة، بترول أسيوط (ask owner for files).
 
 ## FAST INDEXING SETUP (12 Dec 2026)
 - news-sitemap.xml (Google News sitemap, stories from the last 48 h, publish times kept in pubtimes.json) is built by legal.py on every publish and is SUBMITTED in Search Console (property https://kora247.online/). Listed in robots.txt. Google re-reads it by itself -> new stories get found fast without manual requests.
