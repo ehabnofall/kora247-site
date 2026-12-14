@@ -26,6 +26,8 @@ https://kora247.online/k247-post.html (noindex, not linked): owner types title +
 ## !! NO CAP ON STORIES (owner 13 Dec 16:52)
 Every run publishes ALL important new stories found (Egyptian football first), never a self-imposed small number, and reads all 4 sources. Saving usage = fewer runs, not fewer stories.
 
+## TODO FRIDAY 18 DEC — API-Football: owner will subscribe to the $16 plan on Friday (decided 14 Dec 18:48). After he does: check if the key changed (GitHub secret API_FOOTBALL_KEY, he updates it himself), then build the Pro features (minute polling during matches, official standings, goal/full-time pushes for Ahly, Zamalek, Egypt, Salah, Marmoush).
+
 ## TODO FRIDAY 18 DEC (owner approved 14 Dec 01:23, do it Friday not before): in the «البطولات الدولية» tab put each confederation logo (club_logos/fed-*.png: fifa, uefa, caf, afc, conmebol, concacaf, ofc, uafa) next to its competitions (pill bar + page title), e.g. CAF next to CAF CL/Confed/AFCON/WCQ, UEFA next to UCL/UEL/UECL, CONMEBOL next to Libertadores/Sudamericana, FIFA next to World Cup/Intercontinental.
 
 ## !!! SCHEDULE OVERRIDE v2 (owner, 14 Dec 2026 00:50, usage at 95%) — overrides the run prompt AND v1 below
