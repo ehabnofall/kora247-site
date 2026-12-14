@@ -20,6 +20,9 @@ Owner flies back to Manchester: laptop closed from Thu 17 Dec 19:00 Cairo until 
 PENDING AFTER TRAVEL: (none yet)
 PENDING FB+PUSH: (none — Mandouh + Raja posted and pushed 13 Dec 15:45)
 
+## MANUAL NEWS PORTAL (owner 14 Dec, for when Claude's weekly usage runs out)
+https://kora247.online/k247-post.html (noindex, not linked): owner types title + uploads photo + article → the page commits via GitHub API (owner's own fine-grained token, stored encrypted with his password in his browser) news/m-YYYYMMDD-HHMM.html (from assets/manual-tpl.html made by build.py), assets/news/<id>.jpg (1200x675 + logo watermark) and prepends to manual.json; the home page shows manual.json items at the top by JS. Never delete those files or manual.json; don't re-publish the same story; publish.sh pulls main first so they survive.
+
 ## !! NO CAP ON STORIES (owner 13 Dec 16:52)
 Every run publishes ALL important new stories found (Egyptian football first), never a self-imposed small number, and reads all 4 sources. Saving usage = fewer runs, not fewer stories.
 

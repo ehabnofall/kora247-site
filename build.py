@@ -105,6 +105,8 @@ THEAD = '<thead><tr style="color: #b5b5b5; text-align: right"><th style="padding
 hero = ARTICLES[0]
 MAIN = f'''<main style="max-width: 1280px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 32px">
 <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+<div id="k247m" style="display: none; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px"></div>
+<script>fetch('/manual.json?t='+Date.now()).then(function(r){{return r.json()}}).then(function(L){{var b=document.getElementById('k247m');if(!L||!L.length)return;var h='';L.slice(0,6).forEach(function(n){{var t=String(n.title).replace(/[&<>"]/g,function(c){{return{{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}});h+='<a href="news/'+n.id+'.html" class="card-a" style="border-radius: 12px; overflow: hidden; display: block; background: #18181b; box-shadow: 0 6px 16px rgba(0,0,0,.5)"><img src="assets/news/'+n.id+'.jpg" alt="" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block"><div style="padding: 10px 12px; font-weight: 800; line-height: 1.6">'+t+'</div></a>'}});b.innerHTML=h;b.style.display='grid'}}).catch(function(){{}});</script>
 <a href="news/{hero["id"]}.html" class="card-a" title="{E(hero["title"])}" style="border-radius: 16px; overflow: hidden; display: block; box-shadow: 0 8px 22px rgba(0,0,0,.6)">
 <img src="assets/news/{hero["card"]}-{D}.jpg" alt="{E(hero["title"])}" style="width: 100%; height: auto; display: block"></a>
 <h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">أخبار الكرة المصرية – {E(DATE_AR)}</h1>
@@ -233,3 +235,20 @@ exec(open('/home/claude/gen/live.py', encoding='utf-8').read())
 exec(open('/home/claude/gen/app.py', encoding='utf-8').read())
 exec(open('/home/claude/gen/legal.py', encoding='utf-8').read())
 inject_app()
+
+# ---------- manual-news portal template (owner posts from /k247-post.html when Claude is out of usage) ----------
+_U = 'https://kora247.online/news/__ID__.html'
+_tpl_main = f'''<main style="max-width: 860px; margin: 0 auto; padding: 28px 18px; display: flex; flex-direction: column; gap: 20px">
+<span style="color: #ff5c5c; font-weight: 800; font-size: 14px">أخبار • __DATE__</span>
+<h1 style="margin: 0; font-size: 32px; line-height: 1.5; font-weight: 900">__TITLE__</h1>
+<img src="assets/news/__ID__.jpg" alt="__TITLE__" style="width: 100%; height: auto; border-radius: 16px; display: block; box-shadow: 0 8px 22px rgba(0,0,0,.6)">
+{share_bar(_U, '__TITLE__')}
+__BODY__
+{share_bar(_U, '__TITLE__')}
+<a href="index.html" class="b3d" style="align-self: flex-start; padding: 10px 18px; border-radius: 10px; font-weight: 800">العودة إلى الرئيسية</a>
+</main>
+'''.replace('text=__TITLE__', 'text=__TITLEQ__')
+_tpl_hd = set_title(AHEAD, '__TITLE__ | Kora247', '__DESC__').replace('<meta property="og:image" content="https://kora247.online/assets/logo.png">', f'<meta property="og:image" content="https://kora247.online/assets/news/__ID__.jpg">\n<meta property="og:url" content="{_U}">\n<meta property="og:type" content="article">\n<meta property="og:description" content="__DESC__">\n<meta name="twitter:card" content="summary_large_image">')
+open(f'{SITE}/assets/manual-tpl.html', 'w', encoding='utf-8').write(_tpl_hd + _tpl_main + FOOT.replace('</body>', SHARE_JS + '</body>'))
+import shutil as _sh2; _sh2.copy('/home/claude/gen/k247-post.html', f'{SITE}/k247-post.html')
+if not os.path.exists(f'{SITE}/manual.json'): open(f'{SITE}/manual.json', 'w').write('[]')

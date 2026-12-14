@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kora247 — نشر خبر</title>
+<style>
+body{margin:0;background:#0f0f11;color:#f2f2f2;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font-size:24px}
+.box{background:#18181b;border:1px solid #2a2a2e;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+label{font-weight:800}
+input,textarea{width:100%;box-sizing:border-box;background:#0f0f11;color:#fff;border:1px solid #333;border-radius:10px;padding:12px;font-size:17px;font-family:inherit}
+textarea{min-height:260px;line-height:1.9}
+button{background:#d90f0f;color:#fff;border:0;border-radius:10px;padding:14px;font-size:18px;font-weight:900;cursor:pointer}
+button:disabled{opacity:.5}
+.small{color:#9a9a9a;font-size:13px;line-height:1.8}
+.msg{font-weight:800;line-height:1.8}
+img#pv{width:100%;border-radius:12px;display:none}
+a{color:#ff7a7a}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>⚽ Kora247 — نشر خبر</h1>
+
+<div id="setup" class="box hide">
+<label>أول مرة على الجهاز ده</label>
+<div class="small">الصق مفتاح GitHub (Fine-grained token لمستودع kora247-site بصلاحية Contents: Read and write)، واختار باسورد. المفتاح بيتحفظ متشفّر بالباسورد على الجهاز ده بس.</div>
+<input id="tok" type="password" placeholder="github_pat_..." autocomplete="off">
+<input id="np1" type="password" placeholder="الباسورد" autocomplete="new-password">
+<input id="np2" type="password" placeholder="الباسورد تاني" autocomplete="new-password">
+<button id="bsetup">حفظ</button>
+</div>
+
+<div id="login" class="box hide">
+<label>الباسورد</label>
+<input id="pw" type="password" autocomplete="current-password">
+<button id="blogin">دخول</button>
+<div class="small"><a href="#" id="reset">نسيت الباسورد / تغيير المفتاح</a></div>
+</div>
+
+<div id="form" class="box hide">
+<label for="t">عنوان الخبر</label>
+<input id="t" maxlength="160">
+<label for="f">الصورة</label>
+<input id="f" type="file" accept="image/*">
+<img id="pv" alt="">
+<label for="b">المقال</label>
+<textarea id="b" placeholder="كل فقرة في سطر لوحدها"></textarea>
+<button id="bsend">نشر الخبر</button>
+<div id="out" class="msg"></div>
+</div>
+<div id="err" class="msg" style="color:#ff7a7a"></div>
+</main>
+<script>
+var REPO='ehabnofall/kora247-site', BR='main', KEY='k247post', TOKEN=null;
+var $=function(i){return document.getElementById(i)};
+function show(id){['setup','login','form'].forEach(function(x){$(x).classList.toggle('hide',x!==id)})}
+function err(m){$('err').textContent=m||''}
+var enc=new TextEncoder(), dec=new TextDecoder();
+function b64(buf){var s='',a=new Uint8Array(buf);for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
+function ub64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+async function kdf(pw,salt){var k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:250000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+show(load()?'login':'setup');
+$('reset').onclick=function(e){e.preventDefault();if(confirm('هتمسح المفتاح المحفوظ وتدخله من جديد؟')){localStorage.removeItem(KEY);show('setup')}};
+$('bsetup').onclick=async function(){err();var t=$('tok').value.trim(),p=$('np1').value;
+ if(!t||p.length<6)return err('حط المفتاح وباسورد 6 حروف على الأقل');if(p!==$('np2').value)return err('الباسوردين مش زي بعض');
+ var r=await fetch('https://api.github.com/repos/'+REPO,{headers:{Authorization:'Bearer '+t}});
+ if(!r.ok)return err('المفتاح مش شغال مع المستودع ('+r.status+')');
+ var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ var c=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},await kdf(p,salt),enc.encode(t));
+ localStorage.setItem(KEY,JSON.stringify({s:b64(salt),i:b64(iv),c:b64(c)}));TOKEN=t;$('tok').value='';show('form')};
+$('blogin').onclick=async function(){err();var d=load();try{
+ var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(d.i)},await kdf($('pw').value,ub64(d.s)),ub64(d.c));
+ TOKEN=dec.decode(pt);$('pw').value='';show('form')}catch(e){err('الباسورد غلط')}};
+$('pw').addEventListener('keydown',function(e){if(e.key==='Enter')$('blogin').click()});
+$('f').onchange=function(){var f=this.files[0];if(!f)return;var u=URL.createObjectURL(f);$('pv').src=u;$('pv').style.display='block'};
+
+function imgLoad(src){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=no;i.src=src})}
+async function makeJpeg(file){
+ var im=await imgLoad(URL.createObjectURL(file)),W=1200,H=675,cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d');
+ var s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;g.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+ try{var wm=await imgLoad('/assets/logo-clear.png?v=2');var ww=230,wh=ww*wm.height/wm.width;g.globalAlpha=.92;g.drawImage(wm,18,H-wh-14,ww,wh);g.globalAlpha=1}catch(e){}
+ return cv.toDataURL('image/jpeg',.86).split(',')[1]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function u64(s){return btoa(unescape(encodeURIComponent(s)))}
+async function gh(path,opt){opt=opt||{};opt.headers={Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json'};
+ var r=await fetch('https://api.github.com/repos/'+REPO+'/contents/'+path+(opt.method?'':'?ref='+BR),opt);
+ if(!r.ok&&r.status!==404)throw new Error(path+' '+r.status);return r.status===404?null:r.json()}
+async function put(path,b64content,msg){var old=await gh(path);
+ return gh(path,{method:'PUT',body:JSON.stringify({message:msg,content:b64content,branch:BR,sha:old?old.sha:undefined,committer:{name:'Kora247',email:'noreply@kora247.online'}})})}
+
+$('bsend').onclick=async function(){err();$('out').textContent='';
+ var title=$('t').value.trim(),body=$('b').value.trim(),file=$('f').files[0];
+ if(!title||!body||!file)return err('لازم العنوان والصورة والمقال');
+ var btn=this;btn.disabled=true;btn.textContent='جاري النشر...';
+ try{
+  var now=new Date(),cairo=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(now).replace(/\D/g,'');
+  var id='m-'+cairo.slice(0,8)+'-'+cairo.slice(8,12);
+  var dateAr=new Intl.DateTimeFormat('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
+  var paras=body.split(/\n+/).map(function(p){return p.trim()}).filter(Boolean);
+  var html=paras.map(function(p){return '<p style="margin: 0; line-height: 2; font-size: 18px; color: #e6e6e6">'+esc(p)+'</p>'}).join('\n');
+  var tpl=await (await fetch('/assets/manual-tpl.html?t='+Date.now())).text();
+  var page=tpl.split('__TITLEQ__').join(encodeURIComponent(title)).split('__TITLE__').join(esc(title)).split('__DESC__').join(esc(paras[0].slice(0,155)))
+   .split('__DATE__').join(esc(dateAr)).split('__ID__').join(id).split('__BODY__').join(html);
+  await put('assets/news/'+id+'.jpg',await makeJpeg(file),'Manual news image '+id);
+  await put('news/'+id+'.html',u64(page),'Manual news '+id);
+  var cur=await gh('manual.json'),list=[];
+  if(cur)try{list=JSON.parse(decodeURIComponent(escape(atob(cur.content.replace(/\n/g,'')))))}catch(e){}
+  list.unshift({id:id,title:title,date:cairo});
+  await put('manual.json',u64(JSON.stringify(list.slice(0,50))),'Manual news list '+id);
+  var url='https://kora247.online/news/'+id+'.html';
+  $('out').innerHTML='✅ اتنشر. هيظهر على الموقع خلال دقيقة أو اتنين:<br><a href="'+url+'" target="_blank">'+url+'</a><br><br>للفيسبوك:<textarea readonly style="min-height:110px">'+esc(title+'\nالتفاصيل كاملة 👇\n'+url)+'</textarea>';
+  $('t').value='';$('b').value='';$('f').value='';$('pv').style.display='none';
+ }catch(e){err('حصلت مشكلة: '+e.message)}
+ btn.disabled=false;btn.textContent='نشر الخبر'};
+</script>
+</body>
+</html>
