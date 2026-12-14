@@ -169,6 +169,8 @@ article.news img{width:100%;height:auto;display:block}
 </section>
 <main style="max-width: 1280px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 32px">
 <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div id="k247m" style="display: none; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px"></div>
+<script>fetch('/manual.json?t='+Date.now()).then(function(r){return r.json()}).then(function(L){var b=document.getElementById('k247m');if(!L||!L.length)return;var h='';L.slice(0,6).forEach(function(n){var t=String(n.title).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});h+='<a href="news/'+n.id+'.html" class="card-a" style="border-radius: 12px; overflow: hidden; display: block; background: #18181b; box-shadow: 0 6px 16px rgba(0,0,0,.5)"><img src="assets/news/'+n.id+'.jpg" alt="" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block"><div style="padding: 10px 12px; font-weight: 800; line-height: 1.6">'+t+'</div></a>'});b.innerHTML=h;b.style.display='grid'}).catch(function(){});</script>
 <h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">أخبار الكرة المصرية</h1>
 <a href="news/zamalek-gamal-dont-leave-us.html" class="card-a" title="«لا تتركونا وحدنا».. معتمد جمال يكسر صمته ويناشد جماهير الزمالك قبل سموحة" style="border-radius: 16px; overflow: hidden; display: block; box-shadow: 0 8px 22px rgba(0,0,0,.6)">
 <img src="assets/news/zamalek-gamal-dont-leave-us-2026-12-10.jpg" alt="«لا تتركونا وحدنا».. معتمد جمال يكسر صمته ويناشد جماهير الزمالك قبل سموحة" style="width: 100%; height: auto; display: block"></a>
