@@ -18,6 +18,7 @@ Owner: BOBOS (Egyptian singer/composer). Always reply to him in **Egyptian Arabi
 ## !! OWNER TRAVEL (told 13 Dec 2026) — laptop OFF
 Owner flies back to Manchester: laptop closed from Thu 17 Dec 19:00 Cairo until he is home ~Fri 18 Dec 16:00 UK time (= 18:00 Cairo). In that window Chrome (Facebook, OneSignal, Search Console, Analytics) is NOT available. Do what works without the laptop: research, write stories, publish to the site (publish.sh from the cloud). Do NOT fail or retry Chrome steps: list every story that still needs a Facebook post + push under "PENDING AFTER TRAVEL" below, and when the laptop is back (first run after he's home) post them to Kora247.Online and push them (newest/most important first; old minor items can be skipped for push), then clear the list and tell him in one line.
 PENDING AFTER TRAVEL: (none yet)
+CARRY-OVER from 14 Dec follow-up (web fetch approvals went unanswered at 22:10): the 15 Dec run must ALSO report Ahly v Petrol Asyut and Pyramids v NBE (round 11, 14 Dec) results, and Facebook was left on the Kora247.Online page profile (switch back to personal at the end).
 PENDING FB+PUSH: (none — Mandouh + Raja posted and pushed 13 Dec 15:45)
 
 ## MANUAL NEWS PORTAL (owner 14 Dec, for when Claude's weekly usage runs out)
