@@ -1,0 +1,28 @@
+name: League tables
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: tables
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch standings
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          git config user.name "Kora247"
+          git config user.email "noreply@kora247.online"
+          python3 tools/fetch_tables.py
+          git add live/tables.json || true
+          if ! git diff --cached --quiet; then
+            git commit -q -m "League tables update"
+            git pull -q --rebase origin main && git push -q || { git pull -q --rebase origin main && git push -q; } || true
+          fi
