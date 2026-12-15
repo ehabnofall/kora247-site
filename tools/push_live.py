@@ -1,4 +1,4 @@
-"""Goal and full-time push notifications (OneSignal) for the live scores job.
+"""Match push notifications: kick-off, half-time, second-half start, goals and full time (OneSignal) for the live scores job.
 
 Runs inside tools/fetch_live.py (GitHub Actions). Only for: Al Ahly, Zamalek, Egypt national team,
 and goals by Salah / Marmoush. State lives in live/push.json (event keys only, nothing secret).
@@ -29,8 +29,14 @@ AR = {
 }
 
 
+try:
+    from ar_names import ALL as _ALL
+except Exception:
+    _ALL = {}
+
+
 def ar(name):
-    return AR.get(name, name)
+    return AR.get(name) or _ALL.get(name, name)
 
 
 def load_state():
@@ -66,31 +72,9 @@ def run(fixtures, get, post=send, key=None, state=None):
             except Exception as e:  # a failed push must never stop the data update
                 print("push failed:", e)
 
-    for f in fixtures:
-        fid = str(f["id"])
+    def goals(f, cur, events, seeded, watched):
         home, away = f["home"], f["away"]
-        watched = home in WATCH_TEAMS or away in WATCH_TEAMS
-        # 1) full time (first run only marks old finished matches as done, without notifying)
-        if f["status"] in DONE:
-            if fid not in done:
-                done.add(fid)
-                if watched and not first_run:
-                    push("🏁 نهاية المباراة: %s %s-%s %s" % (ar(home), f["gh"] or 0, f["ga"] or 0, ar(away)))
-            continue
-        # 2) goals of live matches that matter
-        if f["status"] not in LIVE:
-            continue
-        if not (watched or home in PLAYER_TEAMS or away in PLAYER_TEAMS):
-            continue
-        try:
-            events = get("fixtures/events?fixture=%s" % fid).get("response", [])
-        except Exception as e:
-            print("events failed for", fid, e)
-            continue
-        seen = set(fx.get(fid, {}).get("ev", []))
-        # A match seen for the first time early (kick-off just happened) has genuinely new goals;
-        # one first seen late (job started mid-match) has old goals, which we only record.
-        seeded = fx[fid]["seeded"] if fid in fx else (not first_run and (f.get("elapsed") or 0) <= 15)
+        seen = set(cur.get("ev", []))
         for e in events:
             if e.get("type") != "Goal" or e.get("detail") == "Missed Penalty":
                 continue
@@ -107,7 +91,63 @@ def run(fixtures, get, post=send, key=None, state=None):
                 extra = " (ركلة جزاء)" if e.get("detail") == "Penalty" else " (هدف عكسي)" if e.get("detail") == "Own Goal" else ""
                 who = (" • " + p["name"]) if p.get("name") else ""
                 push("⚽ جووول! %s %s-%s %s%s%s د%s" % (ar(home), f["gh"] or 0, f["ga"] or 0, ar(away), who, extra, t.get("elapsed")))
-        fx[fid] = {"ev": sorted(seen), "seeded": True}
+        cur["ev"] = sorted(seen)
+        cur["seeded"] = True
+
+    for f in fixtures:
+        fid = str(f["id"])
+        home, away = f["home"], f["away"]
+        watched = home in WATCH_TEAMS or away in WATCH_TEAMS
+        # 1) full time (first run only marks old finished matches as done, without notifying)
+        if f["status"] in DONE:
+            if fid not in done:
+                done.add(fid)
+                if watched and not first_run and fid in fx:  # a goal scored just before the final whistle
+                    try:
+                        goals(f, fx[fid], get("fixtures/events?fixture=%s" % fid).get("response", []), fx[fid].get("seeded", False), True)
+                    except Exception as e:
+                        print("final events failed for", fid, e)
+                if watched and not first_run:
+                    push("🏁 نهاية المباراة: %s %s-%s %s" % (ar(home), f["gh"] or 0, f["ga"] or 0, ar(away)))
+            continue
+        # 2) live matches that matter
+        if f["status"] not in LIVE:
+            continue
+        if not (watched or home in PLAYER_TEAMS or away in PLAYER_TEAMS):
+            continue
+        st, el = f["status"], f.get("elapsed") or 0
+        known = fid in fx
+        cur = fx.setdefault(fid, {})
+        fl = set(cur.get("fl", []))
+        # 2a) kick-off / half-time / second-half start (only the 4 key moments + goals + full time)
+        if watched:
+            score = "%s %s-%s %s" % (ar(home), f["gh"] or 0, f["ga"] or 0, ar(away))
+            if "ko" not in fl:
+                fl.add("ko")
+                if not first_run and st == "1H" and el <= 15:
+                    push("🟢 انطلقت المباراة: %s × %s" % (ar(home), ar(away)))
+            if st == "HT" and "ht" not in fl:
+                fl.add("ht")
+                if not first_run:
+                    push("⏸️ نهاية الشوط الأول: " + score)
+            if st in ("2H", "ET", "BT", "P") and "h2" not in fl:
+                fl.add("h2")
+                fl.add("ht")
+                if not first_run and st == "2H" and el <= 55:
+                    push("▶️ بدأ الشوط الثاني: " + score)
+        else:
+            fl.add("ko")
+        cur["fl"] = sorted(fl)
+        # 2b) goals
+        try:
+            events = get("fixtures/events?fixture=%s" % fid).get("response", [])
+        except Exception as e:
+            print("events failed for", fid, e)
+            continue
+        # A match seen for the first time early (kick-off just happened) has genuinely new goals;
+        # one first seen late (job started mid-match) has old goals, which we only record.
+        seeded = cur["seeded"] if "seeded" in cur else (not first_run and el <= 15)
+        goals(f, cur, events, seeded, watched)
 
     # keep the state small
     for fid in list(fx)[:-60]:
