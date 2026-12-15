@@ -1,23 +1,43 @@
 name: Live scores
+# GitHub throttles scheduled workflows heavily (often only a few runs a day), so one job polls every
+# 2 minutes for ~5.5 hours and then starts the next job itself. The cron is only a safety net
+# that restarts the chain if it ever breaks.
 on:
   schedule:
-    - cron: "*/5 * * * *"      # GitHub minimum is 5 minutes per schedule, so use two schedules offset by 2 minutes (a run about every 2-3 minutes)
-    - cron: "2-59/5 * * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch: {}
 permissions:
   contents: write
-concurrency: live
+  actions: write
+concurrency:
+  group: live
+  cancel-in-progress: false
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/fetch_live.py
+      - name: Poll every 2 minutes
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
-      - run: |
+        run: |
           git config user.name "Kora247"
           git config user.email "noreply@kora247.online"
-          git add live
-          git diff --cached --quiet || (git commit -m "Live scores update" && git pull --rebase -q origin main && git push)
+          end=$((SECONDS+19800))
+          while [ $SECONDS -lt $end ]; do
+            git pull -q --rebase origin main || true
+            python3 tools/fetch_live.py || true
+            git add live
+            if ! git diff --cached --quiet; then
+              git commit -q -m "Live scores update"
+              git pull -q --rebase origin main && git push -q || { git pull -q --rebase origin main && git push -q; } || true
+            fi
+            sleep 120
+          done
+      - name: Start the next job
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run live.yml --repo "$GITHUB_REPOSITORY"
