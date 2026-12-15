@@ -55,6 +55,9 @@ for label, href in [('الرئيسية', 'index.html'), ('الدوري المص�
     HEAD = HEAD.replace(f'<a href="#" class="n3d" style="padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 16px">{label}</a>',
                         f'<a href="{href}" class="n3d" style="padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 16px">{label}</a>')
 HEAD = HEAD.replace('<a href="#live" class="b3d"', '<a href="index.html#live" class="b3d"')
+_intl_a = '<a href="intl.html" class="n3d" style="padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 16px">البطولات الدولية</a>'
+if _intl_a in HEAD and 'tables.html' not in HEAD:
+    HEAD = HEAD.replace(_intl_a, _intl_a + _intl_a.replace('intl.html', 'tables.html').replace('البطولات الدولية', 'جداول الدوريات الكبرى'), 1)
 
 from clubs import tl, CLUB_AR, has as _club_has
 import os as _os2
@@ -232,6 +235,7 @@ exec(open('/home/claude/gen/sections.py', encoding='utf-8').read())
 exec(open('/home/claude/gen/opinion.py', encoding='utf-8').read())
 exec(open('/home/claude/gen/intl.py', encoding='utf-8').read())
 exec(open('/home/claude/gen/live.py', encoding='utf-8').read())
+exec(open('/home/claude/gen/tables_big.py', encoding='utf-8').read())
 exec(open('/home/claude/gen/app.py', encoding='utf-8').read())
 exec(open('/home/claude/gen/legal.py', encoding='utf-8').read())
 inject_app()
