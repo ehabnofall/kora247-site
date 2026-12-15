@@ -51,7 +51,8 @@ try:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import push_live
     pstate, sent = push_live.run(out["fixtures"], get, key=os.environ.get("ONESIGNAL_API_KEY", "").strip() or None,
-                                 state=push_live.load_state())
+                                 state=push_live.load_state(),
+                                 fb_token=os.environ.get("FACEBOOK_PAGE_TOKEN", "").strip() or None)
     if pstate != push_live.load_state():
         json.dump(pstate, open(push_live.STATE, "w"), ensure_ascii=False)
     print("pushes:", sent)

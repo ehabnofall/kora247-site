@@ -57,15 +57,32 @@ def send(key, text, url):
         return r.status
 
 
-def run(fixtures, get, post=send, key=None, state=None):
+FB_PAGE_ID = "1467601473107029"  # Kora247.Online page (public id)
+
+
+def fb_send(token, text, url):
+    """Post a goal on the Kora247.Online Facebook page (Graph API, page token from the repo secret)."""
+    import urllib.parse
+    data = urllib.parse.urlencode({"message": text + "\n\nلحظة بلحظة 👇", "link": url, "access_token": token}).encode()
+    req = urllib.request.Request("https://graph.facebook.com/v21.0/%s/feed" % FB_PAGE_ID, data=data, method="POST")
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.status
+
+
+def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=fb_send):
     """fixtures: list from data.json. get(path)->json. Returns (new_state, list_of_messages_sent)."""
     first_run = state is None
     state = state or {"fx": {}, "done": []}
     fx, done = state.setdefault("fx", {}), set(state.setdefault("done", []))
     sent = []
 
-    def push(text):
+    def push(text, to_fb=False):
         sent.append(text)
+        if to_fb and fb_token:  # goals only go to Facebook
+            try:
+                fb_post(fb_token, text, SITE + "/live.html")
+            except Exception as e:  # Facebook problems (expired token...) must never stop pushes or data
+                print("facebook post failed:", e)
         if key:
             try:
                 post(key, text, SITE + "/live.html")
@@ -90,7 +107,7 @@ def run(fixtures, get, post=send, key=None, state=None):
             if watched or star:
                 extra = " (ركلة جزاء)" if e.get("detail") == "Penalty" else " (هدف عكسي)" if e.get("detail") == "Own Goal" else ""
                 who = (" • " + p["name"]) if p.get("name") else ""
-                push("⚽ جووول! %s %s-%s %s%s%s د%s" % (ar(home), f["gh"] or 0, f["ga"] or 0, ar(away), who, extra, t.get("elapsed")))
+                push("⚽ جووول! %s %s-%s %s%s%s د%s" % (ar(home), f["gh"] or 0, f["ga"] or 0, ar(away), who, extra, t.get("elapsed")), True)
         cur["ev"] = sorted(seen)
         cur["seeded"] = True
 
