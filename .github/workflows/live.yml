@@ -14,8 +14,9 @@ jobs:
       - run: python3 tools/fetch_live.py
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
       - run: |
           git config user.name "Kora247"
           git config user.email "noreply@kora247.online"
-          git add live/data.json
+          git add live
           git diff --cached --quiet || (git commit -m "Live scores update" && git pull --rebase -q origin main && git push)
