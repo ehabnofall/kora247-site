@@ -35,5 +35,26 @@ for lg in t.get("response", []):
                          "l": a["lose"], "gf": a["goals"]["for"], "ga": a["goals"]["against"], "gd": r["goalsDiff"], "pts": r["points"]})
 out["egypt_table"] = rows
 out["egypt_season"] = season
-json.dump(out, open("live/data.json", "w"), ensure_ascii=False)
+# Keep the last good data when the API answered with an error (rate limit etc.)
+try:
+    prev = json.load(open("live/data.json"))
+except Exception:
+    prev = {}
+if not out["fixtures"] and out["errors"].get("fixtures"):
+    out["fixtures"] = prev.get("fixtures", [])
+if not rows and out["errors"].get("standings"):
+    out["egypt_table"] = prev.get("egypt_table", [])
+    out["egypt_season"] = prev.get("egypt_season", season)
+# Write only when scores/status/table changed, or every 15 minutes, so a 5-minute schedule does not flood GitHub Pages with builds
+def sig(o):
+    return json.dumps([[(f["id"], f["status"], f["gh"], f["ga"]) for f in o.get("fixtures", [])],
+                       [(r["team"], r["p"], r["pts"]) for r in o.get("egypt_table", [])], o.get("errors")], sort_keys=True)
+try:
+    age = (now - datetime.datetime.strptime(prev["updated"], "%Y-%m-%d %H:%M").replace(tzinfo=CAIRO)).total_seconds()
+except Exception:
+    age = 1e9
+if prev and sig(out) == sig(prev) and age < 900:
+    print("no change, file kept")
+else:
+    json.dump(out, open("live/data.json", "w"), ensure_ascii=False)
 print("fixtures", len(out["fixtures"]), "table rows", len(rows), "errors", out["errors"])
