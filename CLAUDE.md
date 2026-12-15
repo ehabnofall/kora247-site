@@ -156,3 +156,10 @@ Resolved 12 Dec 22:17 — owner confirmed identity; all 4 pending stories posted
 
 ## FACEBOOK MONETISATION (13 Dec 2026)
 - Kora247.Online: Content monetisation = invitation only → pressed «Notify me». Stars: 1/3 criteria (needs 500 followers for 30 days; page has 29). Subscriptions: 2/3 (needs 5,000 followers). Pressed «Notify me» on both. Branded content tag: eligible (not enabled).
+
+## LIVE SCORES + MATCH PUSHES (15 Dec 2026) — AUTOMATIC, DO NOT TOUCH IN NEWS RUNS
+- .github/workflows/live.yml: ONE long GitHub Actions job polls API-Football every 2 min for ~5.5 h, commits live/data.json + live/push.json when something changed, then starts itself again (cron "7,37 * * * *" is only a safety net, GitHub throttles cron). tools/fetch_live.py + tools/push_live.py (+ tools/ar_names.py copy of gen/ar_names.py). Secrets API_FOOTBALL_KEY and ONESIGNAL_API_KEY live in GitHub only.
+- Match pushes (owner, 15 Dec): ONLY kick-off, half-time, second-half start, goals, full time; ONLY for Al Ahly, Zamalek, Egypt, and goals by Salah/Marmoush. Nothing else.
+- Cloudflare Worker "kora247-live" is NOT used (shared IP got rate-limited by API-Football).
+- FACEBOOK POSTS (owner asked 15 Dec 16:57): every news story goes on the page Kora247.Online as: hook headline + blank line + «التفاصيل كاملة 👇» + story URL (the link card shows the story image). Method: Facebook acting as the page, navigate to https://www.facebook.com/post/create, click the text box, type, wait ~8 s, click the Post button via JS. Post the hero last. 15 Dec: all 8 stories posted.
+- Goals on Facebook automatically are NOT possible without a Page access token (owner would have to create it); not set up.
