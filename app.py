@@ -1,3 +1,4 @@
+import re
 # Executed after legal.py: phone app (PWA) files, install page, unread-news badge.
 import json, glob, os
 P = lambda t: f'<p style="margin: 0; line-height: 2; font-size: 17px; color: #e0e0e0">{t}</p>'
@@ -211,10 +212,25 @@ def _vv(k):
   import hashlib
   try: return hashlib.md5(open(f'{SITE}/assets/tabs/{k}.mp4','rb').read()).hexdigest()[:8]
   except Exception: return '1'
+VID_JS = ("<script>(function(){var v=document.querySelector('#k247-tabvid video');if(!v||!v.getAttribute('data-src'))return;"
+          "var c=navigator.connection||{};if(c.saveData||/2g|3g/.test(c.effectiveType||''))return;"
+          "function go(){v.src=v.getAttribute('data-src');var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});}"
+          "if(document.readyState==='complete')setTimeout(go,800);else addEventListener('load',function(){setTimeout(go,800)});})();</script>")
 def _tabvid(k):
+  # the poster shows at once; the 0.7-1.2 MB video only loads after the page finished and only on a good connection
   return (f'<div id="k247-tabvid" style="background:#050506;padding:14px 12px 4px;text-align:center">'
-          f'<video src="/assets/tabs/{k}.mp4?v={_vv(k)}" poster="/assets/tabs/{k}.jpg?v={_vv(k)}" autoplay muted loop playsinline preload="auto" '
-          f'style="width:100%;max-width:640px;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block;margin:0 auto;box-shadow:0 8px 30px rgba(200,15,25,.25)"></video></div>')
+          f'<video data-src="/assets/tabs/{k}.mp4?v={_vv(k)}" poster="/assets/tabs/{k}.jpg?v={_vv(k)}" autoplay muted loop playsinline preload="none" '
+          f'style="width:100%;max-width:640px;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block;margin:0 auto;box-shadow:0 8px 30px rgba(200,15,25,.25)"></video></div>' + VID_JS)
+
+def _defer_old_video(s):
+  """pages that still carry the old eager <video src=...> block get the deferred one"""
+  m = re.search(r'<video src="(/assets/tabs/[^"]+)" poster="([^"]+)" autoplay muted loop playsinline preload="auto"', s)
+  if m:
+    s = s.replace(m.group(0), f'<video data-src="{m.group(1)}" poster="{m.group(2)}" autoplay muted loop playsinline preload="none"')
+    if 'k247-tabvid' in s and 'data-src' in s and VID_JS not in s:
+      k = s.index('id="k247-tabvid"'); e = s.index('</video></div>', k) + len('</video></div>')
+      s = s[:e] + VID_JS + s[e:]
+  return s
 
 ADSENSE = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4447262074377071" crossorigin="anonymous"></script>\n'
 open(f'{SITE}/ads.txt', 'w').write('google.com, pub-4447262074377071, DIRECT, f08c47fec0942fa0\n')
@@ -260,6 +276,7 @@ def inject_app():
         s = s[:j] + '\n' + _tabvid(_base) + s[j:]
     if 'href="app.html"' not in s:
         s = s.replace('<a href="about.html" style="color: #cfcfcf">من نحن</a>', APPLINK + '<a href="about.html" style="color: #cfcfcf">من نحن</a>', 1)
+    s = _defer_old_video(s)
     open(f, 'w', encoding='utf-8').write(s)
   print('app tags added')
 print('app files built')

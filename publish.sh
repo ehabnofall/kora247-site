@@ -14,7 +14,7 @@ import glob, os
 for p in glob.glob('/home/claude/gen/cards/*.png'):
     n = os.path.basename(p)[:-4]
     out = f'/home/claude/kora247-site/assets/news/{n}-2026-12-10.jpg'
-    Image.open(p).convert('RGB').save(out, quality=86, optimize=True, progressive=True)
+    Image.open(p).convert('RGB').save(out, quality=80, optimize=True, progressive=True)
 EOF
 python3 build.py
 MSG="${1:-Kora247 news update}"

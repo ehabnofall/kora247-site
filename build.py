@@ -65,7 +65,8 @@ from PIL import Image as _CImg
 _os2.makedirs(f'{SITE}/assets/clubs', exist_ok=True)
 for _f in _os2.listdir('/home/claude/gen/club_logos'):
     if _f.endswith('.png'):
-        _im = _CImg.open(f'/home/claude/gen/club_logos/{_f}').convert('RGBA'); _im.thumbnail((128, 128)); _im.save(f'{SITE}/assets/clubs/{_f}')
+        _im = _CImg.open(f'/home/claude/gen/club_logos/{_f}').convert('RGBA'); _im.thumbnail((64, 64), _CImg.LANCZOS)  # shown at 18-22 px: 64 px is sharp on retina and ~2 KB instead of ~20 KB
+        _im.quantize(colors=128, method=_CImg.FASTOCTREE, dither=_CImg.NONE).save(f'{SITE}/assets/clubs/{_f}', optimize=True)
 def match_card(comp, when, a, ga, gb, b):
     return f'''<div style="flex: 0 0 250px; background: #222226; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px">
 <div style="font-size: 12px; color: #b5b5b5; font-weight: 700">{E(comp)} • {E(when)}</div>
