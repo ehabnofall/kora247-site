@@ -1,0 +1,710 @@
+[
+{
+"ar": "بالميراس",
+"q": "Palmeiras",
+"country": "Brazil",
+"national": false
+},
+{
+"ar": "أستراليا",
+"q": "Australia",
+"country": "Australia",
+"national": true
+},
+{
+"ar": "بوكا جونيورز",
+"q": "Boca Juniors",
+"country": "Argentina",
+"national": false
+},
+{
+"ar": "كوراساو",
+"q": "Curacao",
+"country": "Curacao",
+"national": true
+},
+{
+"ar": "نيوزيلندا",
+"q": "New Zealand",
+"country": "New-Zealand",
+"national": true
+},
+{
+"ar": "إستوديانتس",
+"q": "Estudiantes L.P.",
+"country": "Argentina",
+"national": false
+},
+{
+"ar": "أتلتيكو مينيرو",
+"q": "Atletico Mineiro",
+"country": "Brazil",
+"national": false
+},
+{
+"ar": "فاسكو دا جاما",
+"q": "Vasco DA Gama",
+"country": "Brazil",
+"national": false
+},
+{
+"ar": "فايكنج",
+"q": "Viking",
+"country": "Norway",
+"national": false
+},
+{
+"ar": "فينورد",
+"q": "Feyenoord",
+"country": "Netherlands",
+"national": false
+},
+{
+"ar": "صباح",
+"q": "Sabah",
+"country": "Azerbaijan",
+"national": false
+},
+{
+"ar": "أيك أثينا",
+"q": "AEK Athens",
+"country": "Greece",
+"national": false
+},
+{
+"ar": "سبورتنج لشبونة",
+"q": "Sporting CP",
+"country": "Portugal",
+"national": false
+},
+{
+"ar": "سلافيا براج",
+"q": "Slavia Praha",
+"country": "Czech-Republic",
+"national": false
+},
+{
+"ar": "كلوب بروج",
+"q": "Club Brugge",
+"country": "Belgium",
+"national": false
+},
+{
+"ar": "سلوفان براتيسلافا",
+"q": "Slovan Bratislava",
+"country": "Slovakia",
+"national": false
+},
+{
+"ar": "شاختار دونيتسك",
+"q": "Shakhtar Donetsk",
+"country": "Ukraine",
+"national": false
+},
+{
+"ar": "لاسك لينتس",
+"q": "LASK Linz",
+"country": "Austria",
+"national": false
+},
+{
+"ar": "بورتو",
+"q": "FC Porto",
+"country": "Portugal",
+"national": false
+},
+{
+"ar": "آيندهوفن",
+"q": "PSV Eindhoven",
+"country": "Netherlands",
+"national": false
+},
+{
+"ar": "بودو جليمت",
+"q": "Bodo/Glimt",
+"country": "Norway",
+"national": false
+},
+{
+"ar": "ألكمار",
+"q": "AZ Alkmaar",
+"country": "Netherlands",
+"national": false
+},
+{
+"ar": "شتورم جراتس",
+"q": "Sturm Graz",
+"country": "Austria",
+"national": false
+},
+{
+"ar": "أرارات أرمينيا",
+"q": "Ararat-Armenia",
+"country": "Armenia",
+"national": false
+},
+{
+"ar": "نيميخن",
+"q": "NEC Nijmegen",
+"country": "Netherlands",
+"national": false
+},
+{
+"ar": "هبوعيل بئر السبع",
+"q": "Hapoel Beer Sheva",
+"country": "Israel",
+"national": false
+},
+{
+"ar": "ياجيلونيا",
+"q": "Jagiellonia Bialystok",
+"country": "Poland",
+"national": false
+},
+{
+"ar": "أومونيا",
+"q": "Omonia Nicosia",
+"country": "Cyprus",
+"national": false
+},
+{
+"ar": "سيلتيك",
+"q": "Celtic",
+"country": "Scotland",
+"national": false
+},
+{
+"ar": "أندرلخت",
+"q": "Anderlecht",
+"country": "Belgium",
+"national": false
+},
+{
+"ar": "دينامو زغرب",
+"q": "Dinamo Zagreb",
+"country": "Croatia",
+"national": false
+},
+{
+"ar": "فيكتوريا بلزن",
+"q": "Viktoria Plzen",
+"country": "Czech-Republic",
+"national": false
+},
+{
+"ar": "سالزبورج",
+"q": "Salzburg",
+"country": "Austria",
+"national": false
+},
+{
+"ar": "سبارتا براج",
+"q": "Sparta Praha",
+"country": "Czech-Republic",
+"national": false
+},
+{
+"ar": "ليخ بوزنان",
+"q": "Lech Poznan",
+"country": "Poland",
+"national": false
+},
+{
+"ar": "فيرينتسفاروش",
+"q": "Ferencvarosi TC",
+"country": "Hungary",
+"national": false
+},
+{
+"ar": "تسيليه",
+"q": "Celje",
+"country": "Slovenia",
+"national": false
+},
+{
+"ar": "أولمبياكوس",
+"q": "Olympiakos Piraeus",
+"country": "Greece",
+"national": false
+},
+{
+"ar": "يونيون سانت جيلواز",
+"q": "Union St. Gilloise",
+"country": "Belgium",
+"national": false
+},
+{
+"ar": "ليفسكي صوفيا",
+"q": "Levski Sofia",
+"country": "Bulgaria",
+"national": false
+},
+{
+"ar": "ليلستروم",
+"q": "Lillestrom",
+"country": "Norway",
+"national": false
+},
+{
+"ar": "توريينسي",
+"q": "Torreense",
+"country": "Portugal",
+"national": false
+},
+{
+"ar": "بنفيكا",
+"q": "Benfica",
+"country": "Portugal",
+"national": false
+},
+{
+"ar": "أوفي كريت",
+"q": "OFI Crete",
+"country": "Greece",
+"national": false
+},
+{
+"ar": "كايرات",
+"q": "Kairat Almaty",
+"country": "Kazakhstan",
+"national": false
+},
+{
+"ar": "كرايوفا",
+"q": "Universitatea Craiova",
+"country": "Romania",
+"national": false
+},
+{
+"ar": "كوبنهاجن",
+"q": "FC Copenhagen",
+"country": "Denmark",
+"national": false
+},
+{
+"ar": "لوجانو",
+"q": "Lugano",
+"country": "Switzerland",
+"national": false
+},
+{
+"ar": "إيبيريا 1999",
+"q": "Iberia 1999",
+"country": "Georgia",
+"national": false
+},
+{
+"ar": "النجم الأحمر",
+"q": "Crvena Zvezda",
+"country": "Serbia",
+"national": false
+},
+{
+"ar": "إنتر إسكالدس",
+"q": "Inter Club d'Escaldes",
+"country": "Andorra",
+"national": false
+},
+{
+"ar": "كوبس",
+"q": "KuPS",
+"country": "Finland",
+"national": false
+},
+{
+"ar": "سسكا صوفيا",
+"q": "CSKA Sofia",
+"country": "Bulgaria",
+"national": false
+},
+{
+"ar": "لينكولن ريد إمبس",
+"q": "Lincoln Red Imps",
+"country": "Gibraltar",
+"national": false
+},
+{
+"ar": "ميتيلاند",
+"q": "Midtjylland",
+"country": "Denmark",
+"national": false
+},
+{
+"ar": "ريجا",
+"q": "Riga",
+"country": "Latvia",
+"national": false
+},
+{
+"ar": "باناثينايكوس",
+"q": "Panathinaikos",
+"country": "Greece",
+"national": false
+},
+{
+"ar": "بران",
+"q": "Brann",
+"country": "Norway",
+"national": false
+},
+{
+"ar": "براجا",
+"q": "SC Braga",
+"country": "Portugal",
+"national": false
+},
+{
+"ar": "يابلونيتس",
+"q": "Jablonec",
+"country": "Czech-Republic",
+"national": false
+},
+{
+"ar": "أورهوس",
+"q": "AGF Aarhus",
+"country": "Denmark",
+"national": false
+},
+{
+"ar": "تفينتي",
+"q": "FC Twente",
+"country": "Netherlands",
+"national": false
+},
+{
+"ar": "تون",
+"q": "FC Thun",
+"country": "Switzerland",
+"national": false
+},
+{
+"ar": "جنت",
+"q": "KAA Gent",
+"country": "Belgium",
+"national": false
+},
+{
+"ar": "هارتس",
+"q": "Heart Of Midlothian",
+"country": "Scotland",
+"national": false
+},
+{
+"ar": "بوراتس بانيا لوكا",
+"q": "Borac Banja Luka",
+"country": "Bosnia-and-Herzegovina",
+"national": false
+},
+{
+"ar": "هايدوك سبليت",
+"q": "Hajduk Split",
+"country": "Croatia",
+"national": false
+},
+{
+"ar": "نوردشيلاند",
+"q": "Nordsjaelland",
+"country": "Denmark",
+"national": false
+},
+{
+"ar": "سانت ترويدن",
+"q": "Sint-Truiden",
+"country": "Belgium",
+"national": false
+},
+{
+"ar": "أياكس",
+"q": "Ajax",
+"country": "Netherlands",
+"national": false
+},
+{
+"ar": "إجناتيا",
+"q": "Egnatia",
+"country": "Albania",
+"national": false
+},
+{
+"ar": "كاونو زالجيريس",
+"q": "Zalgiris Kaunas",
+"country": "Lithuania",
+"national": false
+},
+{
+"ar": "ميالبي",
+"q": "Mjallby",
+"country": "Sweden",
+"national": false
+},
+{
+"ar": "بافوس",
+"q": "Pafos",
+"country": "Cyprus",
+"national": false
+},
+{
+"ar": "فلومينينسي",
+"q": "Fluminense",
+"country": "Brazil",
+"national": false
+},
+{
+"ar": "فلامنجو",
+"q": "Flamengo",
+"country": "Brazil",
+"national": false
+},
+{
+"ar": "مونتفيديو سيتي توركي",
+"q": "Montevideo City Torque",
+"country": "Uruguay",
+"national": false
+},
+{
+"ar": "سانتوس",
+"q": "Santos",
+"country": "Brazil",
+"national": false
+},
+{
+"ar": "سيينسيانو",
+"q": "Cienciano",
+"country": "Peru",
+"national": false
+},
+{
+"ar": "سانتا في",
+"q": "Independiente Santa Fe",
+"country": "Colombia",
+"national": false
+},
+{
+"ar": "صن داونز",
+"q": "Mamelodi Sundowns",
+"country": "South-Africa",
+"national": false
+},
+{
+"ar": "أنغولا",
+"q": "Angola",
+"country": "Angola",
+"national": true
+},
+{
+"ar": "بلاتينسي",
+"q": "Platense",
+"country": "Argentina",
+"national": false
+},
+{
+"ar": "ليجا دي كيتو",
+"q": "LDU de Quito",
+"country": "Ecuador",
+"national": false
+},
+{
+"ar": "كورينثيانز",
+"q": "Corinthians",
+"country": "Brazil",
+"national": false
+},
+{
+"ar": "إندبندينتي ديل فالي",
+"q": "Independiente del Valle",
+"country": "Ecuador",
+"national": false
+},
+{
+"ar": "براجانتينو",
+"q": "Bragantino",
+"country": "Brazil",
+"national": false
+},
+{
+"ar": "تيجري",
+"q": "Tigre",
+"country": "Argentina",
+"national": false
+},
+{
+"ar": "ساو باولو",
+"q": "Sao Paulo",
+"country": "Brazil",
+"national": false
+},
+{
+"ar": "بوليفار",
+"q": "Bolivar",
+"country": "Bolivia",
+"national": false
+},
+{
+"ar": "المنيا",
+"q": "Minya",
+"country": "Egypt",
+"national": false
+},
+{
+"ar": "بروكسي",
+"q": "Proxy",
+"country": "Egypt",
+"national": false
+},
+{
+"ar": "المصرية للاتصالات",
+"q": "Telecom Egypt",
+"country": "Egypt",
+"national": false
+},
+{
+"ar": "سمنود",
+"q": "Semnoud",
+"country": "Egypt",
+"national": false
+},
+{
+"ar": "كهرباء الإسماعيلية",
+"q": "Ismailia Electricity",
+"country": "Egypt",
+"national": false
+},
+{
+"ar": "إندبندينتي ريفادافيا",
+"q": "Independiente Rivadavia",
+"country": "Argentina",
+"national": false
+},
+{
+"ar": "كوكيمبو أونيدو",
+"q": "Coquimbo Unido",
+"country": "Chile",
+"national": false
+},
+{
+"ar": "سيرو بورتينيو",
+"q": "Cerro Porteno",
+"country": "Paraguay",
+"national": false
+},
+{
+"ar": "ميراسول",
+"q": "Mirassol",
+"country": "Brazil",
+"national": false
+},
+{
+"ar": "يونيفرسيداد كاتوليكا",
+"q": "Universidad Catolica",
+"country": "Chile",
+"national": false
+},
+{
+"ar": "روساريو سنترال",
+"q": "Rosario Central",
+"country": "Argentina",
+"national": false
+},
+{
+"ar": "ديبورتس توليما",
+"q": "Deportes Tolima",
+"country": "Colombia",
+"national": false
+},
+{
+"ar": "كروزيرو",
+"q": "Cruzeiro",
+"country": "Brazil",
+"national": false
+},
+{
+"ar": "ماكارا",
+"q": "Macara",
+"country": "Ecuador",
+"national": false
+},
+{
+"ar": "بوتافوجو",
+"q": "Botafogo",
+"country": "Brazil",
+"national": false
+},
+{
+"ar": "ريكوليتا",
+"q": "Recoleta",
+"country": "Paraguay",
+"national": false
+},
+{
+"ar": "ريفر بليت",
+"q": "River Plate",
+"country": "Argentina",
+"national": false
+},
+{
+"ar": "أوليمبيا",
+"q": "Olimpia",
+"country": "Paraguay",
+"national": false
+},
+{
+"ar": "جريميو",
+"q": "Gremio",
+"country": "Brazil",
+"national": false
+},
+{
+"ar": "سبورتنج كريستال",
+"q": "Sporting Cristal",
+"country": "Peru",
+"national": false
+},
+{
+"ar": "إندبندينتي ميديين",
+"q": "Independiente Medellin",
+"country": "Colombia",
+"national": false
+},
+{
+"ar": "أوهيجينز",
+"q": "O'Higgins",
+"country": "Chile",
+"national": false
+},
+{
+"ar": "ناسيونال",
+"q": "Nacional",
+"country": "Uruguay",
+"national": false
+},
+{
+"ar": "كاراكاس",
+"q": "Caracas",
+"country": "Venezuela",
+"national": false
+},
+{
+"ar": "لانوس",
+"q": "Lanus",
+"country": "Argentina",
+"national": false
+},
+{
+"ar": "يونيفرسيداد سنترال",
+"q": "Universidad Central",
+"country": "Venezuela",
+"national": false
+},
+{
+"ar": "تولوكا",
+"q": "Toluca",
+"country": "Mexico",
+"national": false
+},
+{
+"ar": "أوكلاند",
+"q": "Auckland City",
+"country": "New-Zealand",
+"national": false
+}
+]

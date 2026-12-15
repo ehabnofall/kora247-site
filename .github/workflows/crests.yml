@@ -1,0 +1,18 @@
+name: Fetch crests (one-off)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  crests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/fetch_crests.py
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      - run: |
+          git config user.name "Kora247"
+          git config user.email "noreply@kora247.online"
+          git add tools/new_crests tools/new_crests.json
+          git diff --cached --quiet || (git commit -m "Fetched crests from API-Football" && git pull --rebase -q origin main && git push -q)
