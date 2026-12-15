@@ -1,182 +1,38 @@
 [
 {
-"ar": "إستوديانتس",
+"ar": "أتلتيكو مينيرو",
 "alts": [
-"Estudiantes",
-"Estudiantes La Plata"
+"Atletico-MG",
+"Atletico MG",
+"Atletico Mineiro",
+"Mineiro"
 ],
-"country": "Argentina"
+"country": "Brazil"
 },
 {
-"ar": "بودو جليمت",
+"ar": "سالزبورج",
 "alts": [
-"Glimt",
-"Bodo"
+"Red Bull Salzburg",
+"RB Salzburg",
+"FC Red Bull Salzburg",
+"Salzburg"
 ],
-"country": "Norway"
-},
-{
-"ar": "أرارات أرمينيا",
-"alts": [
-"Ararat"
-],
-"country": "Armenia"
-},
-{
-"ar": "ياجيلونيا",
-"alts": [
-"Jagiellonia"
-],
-"country": "Poland"
-},
-{
-"ar": "فيكتوريا بلزن",
-"alts": [
-"Viktoria Plzeň",
-"Plzen",
-"Plzeň"
-],
-"country": "Czech-Republic"
-},
-{
-"ar": "يونيون سانت جيلواز",
-"alts": [
-"Gilloise",
-"Union SG",
-"Union Saint"
-],
-"country": "Belgium"
-},
-{
-"ar": "أوفي كريت",
-"alts": [
-"OFI"
-],
-"country": "Greece"
-},
-{
-"ar": "إنتر إسكالدس",
-"alts": [
-"Escaldes",
-"Inter Club"
-],
-"country": "Andorra"
-},
-{
-"ar": "أورهوس",
-"alts": [
-"AGF",
-"Aarhus"
-],
-"country": "Denmark"
-},
-{
-"ar": "تفينتي",
-"alts": [
-"Twente"
-],
-"country": "Netherlands"
-},
-{
-"ar": "جنت",
-"alts": [
-"Gent"
-],
-"country": "Belgium"
-},
-{
-"ar": "سانت ترويدن",
-"alts": [
-"Truiden",
-"Sint Truiden",
-"Sint-Truidense"
-],
-"country": "Belgium"
-},
-{
-"ar": "كاونو زالجيريس",
-"alts": [
-"Zalgiris",
-"Kauno"
-],
-"country": "Lithuania"
-},
-{
-"ar": "مونتفيديو سيتي توركي",
-"alts": [
-"Torque",
-"Montevideo City"
-],
-"country": "Uruguay"
-},
-{
-"ar": "سانتا في",
-"alts": [
-"Santa Fe",
-"Independiente Santa"
-],
-"country": "Colombia"
+"country": "Austria",
+"exclude": [
+"ASV"
+]
 },
 {
 "ar": "المصرية للاتصالات",
 "alts": [
-"Telecom",
-"Tele"
+"Telecom Egypt",
+"El Telecom",
+"Telecom"
 ],
-"country": "Egypt"
-},
-{
-"ar": "سمنود",
-"alts": [
-"Semnoud",
-"Samannoud",
-"Samnoud",
-"Semnod"
-],
-"country": "Egypt"
-},
-{
-"ar": "كهرباء الإسماعيلية",
-"alts": [
-"Kahraba",
-"Electricity",
-"Kahrabaa"
-],
-"country": "Egypt"
-},
-{
-"ar": "إندبندينتي ريفادافيا",
-"alts": [
-"Rivadavia",
-"Independiente Riv"
-],
-"country": "Argentina"
-},
-{
-"ar": "أوهيجينز",
-"alts": [
-"OHiggins",
-"O Higgins",
-"Higgins"
-],
-"country": "Chile"
-},
-{
-"ar": "يونيفرسيداد سنترال",
-"alts": [
-"Universidad Central",
-"U. Central",
-"Central Venezuela"
-],
-"country": "Venezuela"
-},
-{
-"ar": "يونيفرسيداد كاتوليكا",
-"alts": [
-"U. Catolica",
-"Catolica",
-"Universidad Catolica"
-],
-"country": "Chile"
+"country": "Egypt",
+"exclude": [
+"Beni Suef",
+"Telephonaat"
+]
 }
 ]

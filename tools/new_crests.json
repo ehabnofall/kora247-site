@@ -47,14 +47,6 @@
   "score": 9,
   "bytes": 10243
  },
- "أتلتيكو مينيرو": {
-  "slug": "atletico-mineiro",
-  "api_id": 117,
-  "api_name": "Atletico Mineiro",
-  "country": "Brazil",
-  "score": 1.5,
-  "bytes": 29416
- },
  "فاسكو دا جاما": {
   "slug": "vasco-da-gama",
   "api_id": 133,
@@ -254,14 +246,6 @@
   "country": "Czech-Republic",
   "score": 9,
   "bytes": 15235
- },
- "سالزبورج": {
-  "slug": "salzburg",
-  "api_id": 19189,
-  "api_name": "ASV Salzburg",
-  "country": "Austria",
-  "score": 1.34,
-  "bytes": 63328
  },
  "سبارتا براج": {
   "slug": "sparta-praha",
@@ -734,14 +718,6 @@
   "country": "Egypt",
   "score": 1.5,
   "bytes": 30004
- },
- "المصرية للاتصالات": {
-  "slug": "telephonaat-beni-suef",
-  "api_id": 13823,
-  "api_name": "Telephonaat Beni Suef",
-  "country": "Egypt",
-  "score": 9,
-  "bytes": 30615
  },
  "سمنود": {
   "error": "no match",

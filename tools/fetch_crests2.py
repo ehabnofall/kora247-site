@@ -16,7 +16,7 @@ for r in json.load(open("tools/crest_requests2.json", encoding="utf-8")):
             print("ERR", r["ar"], q, e); continue
         for it in d.get("response", []):
             t = it["team"]
-            if t.get("national") or BAD.search(t["name"]):
+            if t.get("national") or BAD.search(t["name"]) or any(x.lower() in t["name"].lower() for x in r.get("exclude", [])):
                 continue
             cands.append((t["name"], t.get("country")))
             if (t.get("country") or "").replace(" ", "-").lower() == r["country"].lower():
