@@ -80,7 +80,7 @@ HOME_MAIN = f'''<main style="max-width: 1280px; margin: 0 auto; padding: 32px 24
 <aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
 <section style="background: #18181b; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-size: 20px; font-weight: 900">ترتيب الدوري المصري</h2>
-<div style="color: #9a9a9a; font-size: 13px">بعد الجولة العاشرة • أول 4 فرق</div>
+<div style="color: #9a9a9a; font-size: 13px">بعد نتائج الجولة 11 حتى الآن • أول 4 فرق</div>
 <div style="overflow-x: auto"><table style="width: 100%; border-collapse: collapse; font-size: 15px">{THEAD}<tbody>{table_rows(TABLE[:4])}</tbody></table></div>
 <a href="table.html" class="b3d" style="align-self: flex-start; padding: 8px 16px; border-radius: 10px; font-weight: 800; font-size: 14px">الجدول كاملًا ←</a>
 </section>
@@ -116,7 +116,7 @@ open(f'{SITE}/index.html', 'w', encoding='utf-8').write(home_html)
 fx = table(["اليوم", "الساعة", "المباراة", "الملعب"], [[E(d), E(t), f'<strong>{tl(h, 20, E)} × {tl(a, 20, E)}</strong>', E(s)] for d, t, h, a, s in R11], wide=True)
 league_inner = (box('أخبار الدوري', strip(sec_ids("league", ["pyramids-petrojet", "ghazl-ahly", "zamalek-masry", "zed-asyut", "abuqir-smouha", "results"])))
     + f'<div id="fixtures" style="scroll-margin-top: 16px">{box("مباريات الجولة الحادية عشرة", fx)}</div>'
-    + box('جدول الترتيب بعد الجولة العاشرة', f'<a href="table.html" title="جدول الترتيب كاملًا"><img src="assets/news/table-{D}.jpg" alt="ترتيب الدوري المصري بعد الجولة العاشرة" loading="lazy" style="width: 100%; max-width: 640px; height: auto; border-radius: 16px; display: block; margin: 0 auto"></a>'))
+    + box('جدول الترتيب بعد نتائج الجولة 11', f'<a href="table.html" title="جدول الترتيب كاملًا"><img src="assets/news/table-{D}.jpg" alt="ترتيب الدوري المصري بعد الجولة العاشرة" loading="lazy" style="width: 100%; max-width: 640px; height: auto; border-radius: 16px; display: block; margin: 0 auto"></a>'))
 open(f'{SITE}/league.html', 'w', encoding='utf-8').write(page_shell('الدوري المصري', 'الدوري المصري الممتاز | Kora247', 'أخبار الدوري المصري الممتاز ومواعيد مباريات الجولة المقبلة وجدول الترتيب.', 'الدوري المصري الممتاز', league_inner))
 
 # ---------------- Egypt Cup ----------------

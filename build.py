@@ -221,7 +221,7 @@ open(f'{SITE}/akhbar.html', 'w', encoding='utf-8').write('''<!doctype html><html
 # ---------- full table page ----------
 TABLEPAGE = f'''<main style="max-width: 800px; margin: 0 auto; padding: 32px 20px; display: flex; flex-direction: column; gap: 20px">
 <h1 style="margin: 0; font-size: 30px; font-weight: 900; border-right: 6px solid #d90f0f; padding-right: 12px">ترتيب الدوري المصري الممتاز</h1>
-<div style="color: #9a9a9a; font-size: 14px">موسم 2026 / 2027 • بعد الجولة العاشرة • آخر تحديث {E(DATE_AR)}</div>
+<div style="color: #9a9a9a; font-size: 14px">موسم 2026 / 2027 • بعد نتائج الاثنين 14 ديسمبر (الجولة 11) • آخر تحديث {E(DATE_AR)}</div>
 <img src="assets/news/table-{D}.jpg" alt="ترتيب الدوري المصري بعد الجولة 10: {E("، ".join(f"{i}- {t} {p} نقطة" for i,(t,p) in enumerate(TABLE,1)))}" style="width: 100%; max-width: 720px; height: auto; border-radius: 16px; align-self: center; box-shadow: 0 8px 22px rgba(0,0,0,.6)">
 </main>
 '''
