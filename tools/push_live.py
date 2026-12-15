@@ -60,27 +60,50 @@ def send(key, text, url):
 FB_PAGE_ID = "1467601473107029"  # Kora247.Online page (public id)
 
 
-def fb_send(token, text, url):
-    """Post a goal on the Kora247.Online Facebook page (Graph API, page token from the repo secret)."""
-    import urllib.parse
-    data = urllib.parse.urlencode({"message": text + "\n\nلحظة بلحظة 👇", "link": url, "access_token": token}).encode()
-    req = urllib.request.Request("https://graph.facebook.com/v21.0/%s/feed" % FB_PAGE_ID, data=data, method="POST")
-    with urllib.request.urlopen(req, timeout=30) as r:
+def fb_send(token, text, url, image=None):
+    """Post to the Kora247.Online Facebook page (Graph API, page token from the repo secret).
+    With a banner image it is a photo post (caption = text + link); otherwise a text post with the link card."""
+    import urllib.parse, uuid
+    if image:
+        bd = uuid.uuid4().hex
+        parts = []
+        for k, v in (("caption", text + "\n\nلحظة بلحظة 👇 " + url), ("access_token", token)):
+            parts.append(("--%s\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n%s\r\n" % (bd, k, v)).encode())
+        parts.append(("--%s\r\nContent-Disposition: form-data; name=\"source\"; filename=\"banner.png\"\r\nContent-Type: image/png\r\n\r\n" % bd).encode())
+        parts.append(open(image, "rb").read())
+        parts.append(("\r\n--%s--\r\n" % bd).encode())
+        req = urllib.request.Request("https://graph.facebook.com/v21.0/%s/photos" % FB_PAGE_ID, data=b"".join(parts), method="POST",
+                                     headers={"Content-Type": "multipart/form-data; boundary=" + bd})
+    else:
+        data = urllib.parse.urlencode({"message": text + "\n\nلحظة بلحظة 👇", "link": url, "access_token": token}).encode()
+        req = urllib.request.Request("https://graph.facebook.com/v21.0/%s/feed" % FB_PAGE_ID, data=data, method="POST")
+    with urllib.request.urlopen(req, timeout=60) as r:
         return r.status
 
 
-def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=fb_send):
+def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=fb_send, banner_fn=None):
     """fixtures: list from data.json. get(path)->json. Returns (new_state, list_of_messages_sent)."""
     first_run = state is None
     state = state or {"fx": {}, "done": []}
     fx, done = state.setdefault("fx", {}), set(state.setdefault("done", []))
     sent = []
 
-    def push(text, to_fb=False):
+    def push(text, ev=None):
+        """ev = (kind, home_en, away_en, gh, ga, minute, scorer): every watched moment goes to Facebook with a banner."""
         sent.append(text)
-        if to_fb and fb_token:  # goals only go to Facebook
+        if ev and fb_token:
             try:
-                fb_post(fb_token, text, SITE + "/live.html")
+                img = None
+                try:
+                    bf = banner_fn
+                    if bf is None:
+                        import banner as _b
+                        bf = _b.make
+                    k, h, a, gh_, ga_, mn, sc = ev
+                    img = bf(k, ar(h), ar(a), gh_, ga_, mn, sc)
+                except Exception as e:  # no banner is fine: post the text alone
+                    print("banner failed:", e)
+                fb_post(fb_token, text, SITE + "/live.html", img)
             except Exception as e:  # Facebook problems (expired token...) must never stop pushes or data
                 print("facebook post failed:", e)
         if key:
@@ -107,7 +130,8 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
             if watched or star:
                 extra = " (ركلة جزاء)" if e.get("detail") == "Penalty" else " (هدف عكسي)" if e.get("detail") == "Own Goal" else ""
                 who = (" • " + p["name"]) if p.get("name") else ""
-                push("⚽ جووول! %s %s-%s %s%s%s د%s" % (ar(home), f["gh"] or 0, f["ga"] or 0, ar(away), who, extra, t.get("elapsed")), True)
+                push("⚽ جووول! %s %s-%s %s%s%s د%s" % (ar(home), f["gh"] or 0, f["ga"] or 0, ar(away), who, extra, t.get("elapsed")),
+                     ("goal", home, away, f["gh"] or 0, f["ga"] or 0, t.get("elapsed"), p.get("name")))
         cur["ev"] = sorted(seen)
         cur["seeded"] = True
 
@@ -125,7 +149,8 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
                     except Exception as e:
                         print("final events failed for", fid, e)
                 if watched and not first_run:
-                    push("🏁 نهاية المباراة: %s %s-%s %s" % (ar(home), f["gh"] or 0, f["ga"] or 0, ar(away)))
+                    push("🏁 نهاية المباراة: %s %s-%s %s" % (ar(home), f["gh"] or 0, f["ga"] or 0, ar(away)),
+                         ("ft", home, away, f["gh"] or 0, f["ga"] or 0, None, None))
             continue
         # 2) live matches that matter
         if f["status"] not in LIVE:
@@ -142,16 +167,16 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
             if "ko" not in fl:
                 fl.add("ko")
                 if not first_run and st == "1H" and el <= 15:
-                    push("🟢 انطلقت المباراة: %s × %s" % (ar(home), ar(away)))
+                    push("🟢 انطلقت المباراة: %s × %s" % (ar(home), ar(away)), ("ko", home, away, 0, 0, None, None))
             if st == "HT" and "ht" not in fl:
                 fl.add("ht")
                 if not first_run:
-                    push("⏸️ نهاية الشوط الأول: " + score)
+                    push("⏸️ نهاية الشوط الأول: " + score, ("ht", home, away, f["gh"] or 0, f["ga"] or 0, None, None))
             if st in ("2H", "ET", "BT", "P") and "h2" not in fl:
                 fl.add("h2")
                 fl.add("ht")
                 if not first_run and st == "2H" and el <= 55:
-                    push("▶️ بدأ الشوط الثاني: " + score)
+                    push("▶️ بدأ الشوط الثاني: " + score, ("h2", home, away, f["gh"] or 0, f["ga"] or 0, None, None))
         else:
             fl.add("ko")
         cur["fl"] = sorted(fl)
