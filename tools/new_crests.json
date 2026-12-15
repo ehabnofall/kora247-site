@@ -910,5 +910,25 @@
   "country": "Chile",
   "score": 9,
   "bytes": 8881
+ },
+ "أتلتيكو مينيرو": {
+  "slug": "atletico-mineiro",
+  "api_id": 117,
+  "api_name": "Atletico Mineiro",
+  "country": "Brazil",
+  "score": 9,
+  "bytes": 29416
+ },
+ "سالزبورج": {
+  "slug": "red-bull-salzburg",
+  "api_id": 571,
+  "api_name": "Red Bull Salzburg",
+  "country": "Austria",
+  "score": 9,
+  "bytes": 19862
+ },
+ "المصرية للاتصالات": {
+  "error": "no match",
+  "candidates": []
  }
 }
