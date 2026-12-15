@@ -53,7 +53,11 @@ NEWEST = list(reversed(NEW))
 def big_club(a):
     t = a.get('title', '')
     return a.get('club') in ('ahly', 'zamalek') or 'الأهلي' in t or 'الزمالك' in t
-hero = (next((a for a in NEWEST if a.get('hero') and big_club(a)), None)
+# Exception (owner 15 Dec 2026): a story flagged major=True (hero=True too) may lead even if it is not Ahly/Zamalek, but ONLY when it is
+# extremely important to Egyptian fans (national team, Salah, a national tragedy/decision...). Normal stories never qualify.
+def hero_ok(a):
+    return big_club(a) or bool(a.get('major'))
+hero = (next((a for a in NEWEST if a.get('hero') and hero_ok(a)), None)
         or next((a for a in NEWEST if big_club(a)), None)
         or BYID["ghazl-ahly"])
 HOME_IDS = [a['id'] for a in NEWEST if a['id'] != hero['id']] + [i for i in HOME_IDS if i != hero['id']] + (['ghazl-ahly'] if hero['id'] != 'ghazl-ahly' else [])
