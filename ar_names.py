@@ -83,7 +83,7 @@ CLUBS = {
  "Trabzonspor": "طرابزون سبور", "Istanbul Basaksehir": "باشاك شهير", "Samsunspor": "سامسون سبور", "Konyaspor": "قونيا سبور",
  # Saudi / Gulf
  "Al-Hilal Saudi FC": "الهلال", "Al-Hilal": "الهلال", "Al-Nassr": "النصر", "Al-Ittihad FC": "الاتحاد", "Al-Ittihad": "الاتحاد",
- "Al-Ahli Jeddah": "الأهلي", "Al-Ahli": "الأهلي", "Al-Shabab": "الشباب", "Al-Ettifaq": "الاتفاق", "Al-Taawoun": "التعاون",
+ "Al-Ahli Jeddah": "الأهلي السعودي", "Al-Ahli Saudi FC": "الأهلي السعودي", "Al-Ahli": "الأهلي السعودي", "Al-Shabab": "الشباب", "Al-Ettifaq": "الاتفاق", "Al-Taawoun": "التعاون",
  "Al Fayha": "الفيحاء", "Al-Fayha": "الفيحاء", "Al-Raed": "الرائد", "Al-Khaleej": "الخليج", "Al-Riyadh": "الرياض", "Damac": "ضمك",
  "Al-Okhdood": "الأخدود", "Al-Hazm": "الحزم", "Al Hazm": "الحزم", "Al-Najma": "النجمة", "Al-Qadisiyah FC": "القادسية", "Al-Qadsiah": "القادسية",
  "Al-Fateh": "الفتح", "Al Kholood": "الخلود", "Al-Kholood": "الخلود", "NEOM": "نيوم", "Al-Wehda": "الوحدة", "Al-Orobah": "العروبة",
