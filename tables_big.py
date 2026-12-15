@@ -6,6 +6,10 @@ import ar_names as _tan
 from clubs import CLUB_AR as _TCA, has as _tch
 
 _EXTRA = {
+ "Liverpool": "ليفربول", "Racing Santander": "راسينج سانتاندير", "Deportivo La Coruna": "ديبورتيفو لاكورونيا", "Malaga": "مالقة", "Frosinone": "فروزينوني", "Bayern München": "بايرن ميونخ",
+ "SV Elversberg": "إلفرسبرج", "SC Paderborn 07": "بادربورن", "Borussia Mönchengladbach": "بوروسيا مونشنجلادباخ", "Stade Brestois 29": "بريست", "Le Mans": "لو مان", "Estac Troyes": "تروا",
+ "Al Shabab": "الشباب", "Al Diriyah": "الدرعية", "Al Khaleej Saihat": "الخليج", "Al-Faisaly FC": "الفيصلي", "Al Riyadh": "الرياض", "Al Taawon": "التعاون", "Abha": "أبها", "Amed": "آمد",
+ "Kasımpaşa": "قاسم باشا", "Başakşehir": "باشاك شهير", "Çorum FK": "تشوروم", "Gençlerbirliği S.K.": "جنجلربيرليجي", "Erzurumspor FK": "أرضروم سبور", "Eyüpspor": "أيوب سبور", "Al-Hilal Saudi FC": "الهلال",
  "Brighton": "برايتون", "Brighton & Hove Albion": "برايتون", "Tottenham": "توتنهام", "Tottenham Hotspur": "توتنهام", "Newcastle": "نيوكاسل", "Newcastle United": "نيوكاسل",
  "Wolves": "وولفرهامبتون", "Wolverhampton Wanderers": "وولفرهامبتون", "Nottingham Forest": "نوتنجهام فورست", "Burnley": "بيرنلي", "Sunderland": "سندرلاند", "Leeds": "ليدز", "Leeds United": "ليدز",
  "Ipswich": "إبسويتش", "Ipswich Town": "إبسويتش", "Hull City": "هال سيتي", "Coventry": "كوفنتري", "Coventry City": "كوفنتري", "West Ham": "وست هام", "Southampton": "ساوثهامبتون", "Leicester": "ليستر",
