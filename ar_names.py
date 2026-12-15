@@ -114,3 +114,10 @@ SUFFIX = {" U23": " تحت 23 سنة", " U22": " تحت 22 سنة", " U21": " ت
           " U18": " تحت 18 سنة", " U17": " تحت 17 سنة", " U16": " تحت 16 سنة", " W": " (سيدات)", " Women": " (سيدات)",
           " II": " (الرديف)", " B": " (الرديف)"}
 ALL = {**COUNTRIES, **CLUBS}
+
+# Egyptian league names exactly as API-Football spells them in the standings (16 Dec 2026) -> the site's Arabic names
+ALL.update({"Pyramids FC": "بيراميدز", "Al Ahly": "الأهلي", "Zamalek SC": "الزمالك", "Ceramica Cleopatra": "سيراميكا كليوباترا",
+            "Al Ittihad": "الاتحاد السكندري", "Future FC": "مودرن سبورت", "National Bank of Egypt": "البنك الأهلي", "Smouha SC": "سموحة",
+            "Petrojet": "منتخب السويس", "Masr": "زد", "El Mokawloon": "المقاولون العرب", "AL Masry": "المصري", "Enppi": "الشرقية إنبي",
+            "Wadi Degla": "وادي دجلة", "Ghazl El Mehalla": "غزل المحلة", "El Geish": "طلائع الجيش", "Olympic El Qanah": "القناة",
+            "Abu Qair Semad": "أبو قير للأسمدة", "Asyut Petrol": "بترول أسيوط", "El Gouna FC": "الجونة"})
