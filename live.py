@@ -28,7 +28,9 @@ function events(d){var now={};(d.fixtures||[]).forEach(function(f){if(!TOP[f.lea
  if(g1>g0)play('goal');
  else if(f.status!==o.status){if(f.status==='HT')play('ht');else if(f.status==='FT'||f.status==='AET'||f.status==='PEN')play('ft');}
 });prev=now;}
-function load(){fetch('/live/data.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){events(d);
+var WK='https://kora247-live.ehabelmetwaly.workers.dev/';
+function getData(){return fetch(WK+'?t='+Date.now()).then(function(r){return r.json();}).then(function(d){if(!d||!d.updated||!(d.fixtures||[]).length){throw 0;}return d;}).catch(function(){return fetch('/live/data.json?t='+Date.now()).then(function(r){return r.json();});});}
+function load(){getData().then(function(d){events(d);
  var box=document.getElementById('live-box'),tb=document.getElementById('live-table'),up=document.getElementById('live-up');
  up.textContent=d.updated?('آخر تحديث: '+d.updated+' بتوقيت القاهرة'):'جارٍ تجهيز البيانات…';
  var g={};(d.fixtures||[]).forEach(function(f){if(TOP[f.league_id]){(g[f.league_id]=g[f.league_id]||[]).push(f);}});
