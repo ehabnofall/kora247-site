@@ -1,299 +1,52 @@
 [
 {
-"ar": "هال سيتي",
-"alts": [
-"Hull City",
-"Hull City"
-],
-"country": "England",
-"api": "Hull City"
-},
-{
-"ar": "كوفنتري",
-"alts": [
-"Coventry",
-"Coventry"
-],
-"country": "England",
-"api": "Coventry"
-},
-{
-"ar": "إبسويتش",
-"alts": [
-"Ipswich",
-"Ipswich"
-],
-"country": "England",
-"api": "Ipswich"
-},
-{
-"ar": "راسينج سانتاندير",
-"alts": [
-"Racing Santander",
-"Racing Santander"
-],
-"country": "Spain",
-"api": "Racing Santander"
-},
-{
-"ar": "ديبورتيفو لاكورونيا",
-"alts": [
-"Deportivo La Coruna",
-"Deportivo La Coruna"
-],
-"country": "Spain",
-"api": "Deportivo La Coruna"
-},
-{
-"ar": "رايو فاليكانو",
-"alts": [
-"Rayo Vallecano",
-"Rayo Vallecano"
-],
-"country": "Spain",
-"api": "Rayo Vallecano"
-},
-{
-"ar": "مالقة",
-"alts": [
-"Malaga",
-"Malaga"
-],
-"country": "Spain",
-"api": "Malaga"
-},
-{
-"ar": "فروزينوني",
-"alts": [
-"Frosinone",
-"Frosinone"
-],
-"country": "Italy",
-"api": "Frosinone"
-},
-{
-"ar": "مونزا",
-"alts": [
-"Monza",
-"Monza"
-],
-"country": "Italy",
-"api": "Monza"
-},
-{
-"ar": "فينيزيا",
-"alts": [
-"Venezia",
-"Venezia"
-],
-"country": "Italy",
-"api": "Venezia"
-},
-{
-"ar": "إلفرسبرج",
-"alts": [
-"SV Elversberg",
-"Elversberg"
-],
-"country": "Germany",
-"api": "SV Elversberg"
-},
-{
-"ar": "بادربورن",
-"alts": [
-"SC Paderborn 07",
-"Paderborn 07"
-],
-"country": "Germany",
-"api": "SC Paderborn 07"
-},
-{
-"ar": "شالكه",
-"alts": [
-"FC Schalke 04",
-"Schalke 04"
-],
-"country": "Germany",
-"api": "FC Schalke 04"
-},
-{
-"ar": "لو مان",
-"alts": [
-"Le Mans",
-"Le Mans"
-],
-"country": "France",
-"api": "Le Mans"
-},
-{
-"ar": "تروا",
-"alts": [
-"Estac Troyes",
-"Estac Troyes"
-],
-"country": "France",
-"api": "Estac Troyes"
-},
-{
 "ar": "الاتحاد",
 "alts": [
-"Al-Ittihad FC",
-"Al-Ittihad FC"
+"Al Ittihad Jeddah",
+"Ittihad Jeddah",
+"Al-Ittihad"
 ],
 "country": "Saudi-Arabia",
-"api": "Al-Ittihad FC"
-},
-{
-"ar": "نيوم",
-"alts": [
-"NEOM",
-"NEOM"
-],
-"country": "Saudi-Arabia",
-"api": "NEOM"
+"exclude": [
+"Alexandria",
+"Kalba",
+"Tripoli"
+]
 },
 {
 "ar": "الاتفاق",
 "alts": [
-"Al-Ettifaq",
-"Al-Ettifaq"
+"Al Ettifaq",
+"Ettifaq",
+"Al-Ettifaq FC"
 ],
-"country": "Saudi-Arabia",
-"api": "Al-Ettifaq"
-},
-{
-"ar": "الشباب",
-"alts": [
-"Al Shabab",
-"Al Shabab"
-],
-"country": "Saudi-Arabia",
-"api": "Al Shabab"
-},
-{
-"ar": "الدرعية",
-"alts": [
-"Al Diriyah",
-"Al Diriyah"
-],
-"country": "Saudi-Arabia",
-"api": "Al Diriyah"
-},
-{
-"ar": "الخليج",
-"alts": [
-"Al Khaleej Saihat",
-"Al Khaleej Saihat"
-],
-"country": "Saudi-Arabia",
-"api": "Al Khaleej Saihat"
+"country": "Saudi-Arabia"
 },
 {
 "ar": "الفيصلي",
 "alts": [
-"Al-Faisaly FC",
-"Al-Faisaly FC"
+"Al Faisaly",
+"Faisaly",
+"Al-Faisaly Harmah"
 ],
-"country": "Saudi-Arabia",
-"api": "Al-Faisaly FC"
-},
-{
-"ar": "الرياض",
-"alts": [
-"Al Riyadh",
-"Al Riyadh"
-],
-"country": "Saudi-Arabia",
-"api": "Al Riyadh"
-},
-{
-"ar": "التعاون",
-"alts": [
-"Al Taawon",
-"Al Taawon"
-],
-"country": "Saudi-Arabia",
-"api": "Al Taawon"
+"country": "Saudi-Arabia"
 },
 {
 "ar": "الفتح",
 "alts": [
-"Al-Fateh",
-"Al-Fateh"
+"Al Fateh",
+"Fateh",
+"Al-Fateh SC"
 ],
-"country": "Saudi-Arabia",
-"api": "Al-Fateh"
-},
-{
-"ar": "أبها",
-"alts": [
-"Abha",
-"Abha"
-],
-"country": "Saudi-Arabia",
-"api": "Abha"
-},
-{
-"ar": "جالاتا سراي",
-"alts": [
-"Galatasaray",
-"Galatasaray"
-],
-"country": "Turkey",
-"api": "Galatasaray"
-},
-{
-"ar": "بشيكتاش",
-"alts": [
-"Beşiktaş",
-"Beşiktaş"
-],
-"country": "Turkey",
-"api": "Beşiktaş"
-},
-{
-"ar": "آمد",
-"alts": [
-"Amed",
-"Amed"
-],
-"country": "Turkey",
-"api": "Amed"
-},
-{
-"ar": "جوزتيبه",
-"alts": [
-"Göztepe",
-"Göztepe"
-],
-"country": "Turkey",
-"api": "Göztepe"
+"country": "Saudi-Arabia"
 },
 {
 "ar": "تشوروم",
 "alts": [
-"Çorum FK",
-"Çorum FK"
+"Corum",
+"Corum FK",
+"Çorum"
 ],
-"country": "Turkey",
-"api": "Çorum FK"
-},
-{
-"ar": "جنجلربيرليجي",
-"alts": [
-"Gençlerbirliği S.K.",
-"Gençlerbirliği S.K."
-],
-"country": "Turkey",
-"api": "Gençlerbirliği S.K."
-},
-{
-"ar": "أرضروم سبور",
-"alts": [
-"Erzurumspor FK",
-"Erzurumspor FK"
-],
-"country": "Turkey",
-"api": "Erzurumspor FK"
+"country": "Turkey"
 }
 ]
