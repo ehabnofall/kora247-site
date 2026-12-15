@@ -1,0 +1,906 @@
+{
+ "بالميراس": {
+  "slug": "palmeiras",
+  "api_id": 121,
+  "api_name": "Palmeiras",
+  "country": "Brazil",
+  "score": 1.5,
+  "bytes": 46825
+ },
+ "أستراليا": {
+  "slug": "australia-nt",
+  "api_id": 20,
+  "api_name": "Australia",
+  "country": "Australia",
+  "score": 1.5,
+  "bytes": 90381
+ },
+ "بوكا جونيورز": {
+  "slug": "boca-juniors",
+  "api_id": 451,
+  "api_name": "Boca Juniors",
+  "country": "Argentina",
+  "score": 1.5,
+  "bytes": 34482
+ },
+ "كوراساو": {
+  "slug": "curacao-nt",
+  "api_id": 5530,
+  "api_name": "Curaçao",
+  "country": "Curacao",
+  "score": 1.42,
+  "bytes": 135451
+ },
+ "نيوزيلندا": {
+  "slug": "new-zealand-nt",
+  "api_id": 4673,
+  "api_name": "New Zealand",
+  "country": "New-Zealand",
+  "score": 1.5,
+  "bytes": 8088
+ },
+ "إستوديانتس": {
+  "error": "no good match",
+  "q": "Estudiantes L.P.",
+  "candidates": []
+ },
+ "أتلتيكو مينيرو": {
+  "slug": "atletico-mineiro",
+  "api_id": 117,
+  "api_name": "Atletico Mineiro",
+  "country": "Brazil",
+  "score": 1.5,
+  "bytes": 29416
+ },
+ "فاسكو دا جاما": {
+  "slug": "vasco-da-gama",
+  "api_id": 133,
+  "api_name": "Vasco DA Gama",
+  "country": "Brazil",
+  "score": 1.5,
+  "bytes": 72945
+ },
+ "فايكنج": {
+  "slug": "viking",
+  "api_id": 759,
+  "api_name": "Viking",
+  "country": "Norway",
+  "score": 1.5,
+  "bytes": 9447
+ },
+ "فينورد": {
+  "slug": "feyenoord",
+  "api_id": 209,
+  "api_name": "Feyenoord",
+  "country": "Netherlands",
+  "score": 1.5,
+  "bytes": 19415
+ },
+ "صباح": {
+  "slug": "sabah",
+  "api_id": 13976,
+  "api_name": "Sabah FA",
+  "country": "Azerbaijan",
+  "score": 1.33,
+  "bytes": 72345
+ },
+ "أيك أثينا": {
+  "slug": "aek-athens",
+  "api_id": 575,
+  "api_name": "AEK Athens FC",
+  "country": "Greece",
+  "score": 1.4,
+  "bytes": 9355
+ },
+ "سبورتنج لشبونة": {
+  "slug": "sporting-cp",
+  "api_id": 228,
+  "api_name": "Sporting CP",
+  "country": "Portugal",
+  "score": 1.5,
+  "bytes": 65128
+ },
+ "سلافيا براج": {
+  "slug": "slavia-praha",
+  "api_id": 560,
+  "api_name": "Slavia Praha",
+  "country": "Czech-Republic",
+  "score": 1.5,
+  "bytes": 16584
+ },
+ "كلوب بروج": {
+  "slug": "club-brugge",
+  "api_id": 569,
+  "api_name": "Club Brugge KV",
+  "country": "Belgium",
+  "score": 1.41,
+  "bytes": 69345
+ },
+ "سلوفان براتيسلافا": {
+  "slug": "slovan-bratislava",
+  "api_id": 656,
+  "api_name": "Slovan Bratislava",
+  "country": "Slovakia",
+  "score": 1.5,
+  "bytes": 16799
+ },
+ "شاختار دونيتسك": {
+  "slug": "shakhtar-donetsk",
+  "api_id": 550,
+  "api_name": "Shakhtar Donetsk",
+  "country": "Ukraine",
+  "score": 1.5,
+  "bytes": 7677
+ },
+ "لاسك لينتس": {
+  "slug": "lask-linz",
+  "api_id": 1026,
+  "api_name": "Lask Linz",
+  "country": "Austria",
+  "score": 1.5,
+  "bytes": 71745
+ },
+ "بورتو": {
+  "slug": "fc-porto",
+  "api_id": 212,
+  "api_name": "FC Porto",
+  "country": "Portugal",
+  "score": 1.5,
+  "bytes": 21814
+ },
+ "آيندهوفن": {
+  "slug": "psv-eindhoven",
+  "api_id": 197,
+  "api_name": "PSV Eindhoven",
+  "country": "Netherlands",
+  "score": 1.5,
+  "bytes": 21409
+ },
+ "بودو جليمت": {
+  "error": "no good match",
+  "q": "Bodo/Glimt",
+  "candidates": []
+ },
+ "ألكمار": {
+  "slug": "az-alkmaar",
+  "api_id": 201,
+  "api_name": "AZ Alkmaar",
+  "country": "Netherlands",
+  "score": 1.5,
+  "bytes": 6818
+ },
+ "شتورم جراتس": {
+  "slug": "sturm-graz",
+  "api_id": 637,
+  "api_name": "Sturm Graz",
+  "country": "Austria",
+  "score": 1.5,
+  "bytes": 11543
+ },
+ "أرارات أرمينيا": {
+  "error": "no good match",
+  "q": "Ararat-Armenia",
+  "candidates": []
+ },
+ "نيميخن": {
+  "slug": "nec-nijmegen",
+  "api_id": 413,
+  "api_name": "NEC Nijmegen",
+  "country": "Netherlands",
+  "score": 1.5,
+  "bytes": 20149
+ },
+ "هبوعيل بئر السبع": {
+  "slug": "hapoel-beer-sheva",
+  "api_id": 563,
+  "api_name": "Hapoel Beer Sheva",
+  "country": "Israel",
+  "score": 1.5,
+  "bytes": 6579
+ },
+ "ياجيلونيا": {
+  "error": "no good match",
+  "q": "Jagiellonia Bialystok",
+  "candidates": []
+ },
+ "أومونيا": {
+  "slug": "omonia-nicosia",
+  "api_id": 3402,
+  "api_name": "Omonia Nicosia",
+  "country": "Cyprus",
+  "score": 1.5,
+  "bytes": 10819
+ },
+ "سيلتيك": {
+  "slug": "celtic",
+  "api_id": 247,
+  "api_name": "Celtic",
+  "country": "Scotland",
+  "score": 1.5,
+  "bytes": 29546
+ },
+ "أندرلخت": {
+  "slug": "anderlecht",
+  "api_id": 554,
+  "api_name": "Anderlecht",
+  "country": "Belgium",
+  "score": 1.5,
+  "bytes": 38182
+ },
+ "دينامو زغرب": {
+  "slug": "dinamo-zagreb",
+  "api_id": 620,
+  "api_name": "Dinamo Zagreb",
+  "country": "Croatia",
+  "score": 1.5,
+  "bytes": 90381
+ },
+ "فيكتوريا بلزن": {
+  "error": "no good match",
+  "q": "Viktoria Plzen",
+  "candidates": [
+   [
+    "Viktoria Plzeň U19",
+    "Czech-Republic"
+   ],
+   [
+    "Viktoria Plzeň II",
+    "Czech-Republic"
+   ],
+   [
+    "Viktoria Plzeň W",
+    "Czech-Republic"
+   ]
+  ]
+ },
+ "سالزبورج": {
+  "slug": "salzburg",
+  "api_id": 19189,
+  "api_name": "ASV Salzburg",
+  "country": "Austria",
+  "score": 1.34,
+  "bytes": 63328
+ },
+ "سبارتا براج": {
+  "slug": "sparta-praha",
+  "api_id": 628,
+  "api_name": "Sparta Praha",
+  "country": "Czech-Republic",
+  "score": 1.5,
+  "bytes": 7583
+ },
+ "ليخ بوزنان": {
+  "slug": "lech-poznan",
+  "api_id": 347,
+  "api_name": "Lech Poznan",
+  "country": "Poland",
+  "score": 1.5,
+  "bytes": 12691
+ },
+ "فيرينتسفاروش": {
+  "slug": "ferencvarosi-tc",
+  "api_id": 651,
+  "api_name": "Ferencvarosi TC",
+  "country": "Hungary",
+  "score": 1.5,
+  "bytes": 16469
+ },
+ "تسيليه": {
+  "slug": "celje",
+  "api_id": 4360,
+  "api_name": "Celje",
+  "country": "Slovenia",
+  "score": 1.5,
+  "bytes": 34406
+ },
+ "أولمبياكوس": {
+  "slug": "olympiakos-piraeus",
+  "api_id": 553,
+  "api_name": "Olympiakos Piraeus",
+  "country": "Greece",
+  "score": 1.5,
+  "bytes": 16899
+ },
+ "يونيون سانت جيلواز": {
+  "error": "no good match",
+  "q": "Union St. Gilloise",
+  "candidates": []
+ },
+ "ليفسكي صوفيا": {
+  "slug": "levski-sofia",
+  "api_id": 646,
+  "api_name": "Levski Sofia",
+  "country": "Bulgaria",
+  "score": 1.5,
+  "bytes": 6847
+ },
+ "ليلستروم": {
+  "slug": "lillestrom",
+  "api_id": 321,
+  "api_name": "Lillestrom",
+  "country": "Norway",
+  "score": 1.5,
+  "bytes": 6150
+ },
+ "توريينسي": {
+  "slug": "torreense",
+  "api_id": 4799,
+  "api_name": "Torreense",
+  "country": "Portugal",
+  "score": 1.5,
+  "bytes": 75357
+ },
+ "بنفيكا": {
+  "slug": "benfica",
+  "api_id": 211,
+  "api_name": "Benfica",
+  "country": "Portugal",
+  "score": 1.5,
+  "bytes": 91581
+ },
+ "أوفي كريت": {
+  "error": "no good match",
+  "q": "OFI Crete",
+  "candidates": []
+ },
+ "كايرات": {
+  "slug": "kairat-almaty",
+  "api_id": 664,
+  "api_name": "Kairat Almaty",
+  "country": "Kazakhstan",
+  "score": 1.5,
+  "bytes": 58528
+ },
+ "كرايوفا": {
+  "slug": "universitatea-craiova",
+  "api_id": 632,
+  "api_name": "Universitatea Craiova",
+  "country": "Romania",
+  "score": 1.5,
+  "bytes": 15544
+ },
+ "كوبنهاجن": {
+  "slug": "fc-copenhagen",
+  "api_id": 400,
+  "api_name": "FC Copenhagen",
+  "country": "Denmark",
+  "score": 1.5,
+  "bytes": 13861
+ },
+ "لوجانو": {
+  "slug": "lugano",
+  "api_id": 606,
+  "api_name": "FC Lugano",
+  "country": "Switzerland",
+  "score": 1.36,
+  "bytes": 12585
+ },
+ "إيبيريا 1999": {
+  "slug": "iberia-1999",
+  "api_id": 3502,
+  "api_name": "FC Iberia 1999",
+  "country": "Georgia",
+  "score": 1.41,
+  "bytes": 9657
+ },
+ "النجم الأحمر": {
+  "slug": "crvena-zvezda",
+  "api_id": 598,
+  "api_name": "FK Crvena Zvezda",
+  "country": "Serbia",
+  "score": 1.42,
+  "bytes": 4564
+ },
+ "إنتر إسكالدس": {
+  "error": "no good match",
+  "q": "Inter Club d'Escaldes",
+  "candidates": []
+ },
+ "كوبس": {
+  "slug": "kups",
+  "api_id": 1165,
+  "api_name": "KuPS",
+  "country": "Finland",
+  "score": 1.5,
+  "bytes": 10410
+ },
+ "سسكا صوفيا": {
+  "slug": "cska-sofia",
+  "api_id": 853,
+  "api_name": "CSKA Sofia",
+  "country": "Bulgaria",
+  "score": 1.5,
+  "bytes": 74757
+ },
+ "لينكولن ريد إمبس": {
+  "slug": "lincoln-red-imps",
+  "api_id": 667,
+  "api_name": "Lincoln Red Imps FC",
+  "country": "Gibraltar",
+  "score": 1.43,
+  "bytes": 10501
+ },
+ "ميتيلاند": {
+  "slug": "midtjylland",
+  "api_id": 397,
+  "api_name": "FC Midtjylland",
+  "country": "Denmark",
+  "score": 1.42,
+  "bytes": 13883
+ },
+ "ريجا": {
+  "slug": "riga",
+  "api_id": 10124,
+  "api_name": "Riga",
+  "country": "Latvia",
+  "score": 1.5,
+  "bytes": 26973
+ },
+ "باناثينايكوس": {
+  "slug": "panathinaikos",
+  "api_id": 617,
+  "api_name": "Panathinaikos",
+  "country": "Greece",
+  "score": 1.5,
+  "bytes": 19303
+ },
+ "بران": {
+  "slug": "brann",
+  "api_id": 319,
+  "api_name": "Brann",
+  "country": "Norway",
+  "score": 1.5,
+  "bytes": 5203
+ },
+ "براجا": {
+  "slug": "sc-braga",
+  "api_id": 217,
+  "api_name": "SC Braga",
+  "country": "Portugal",
+  "score": 1.5,
+  "bytes": 19443
+ },
+ "يابلونيتس": {
+  "slug": "jablonec",
+  "api_id": 1122,
+  "api_name": "FK Jablonec",
+  "country": "Czech-Republic",
+  "score": 1.39,
+  "bytes": 6539
+ },
+ "أورهوس": {
+  "error": "no good match",
+  "q": "AGF Aarhus",
+  "candidates": []
+ },
+ "تفينتي": {
+  "error": "no good match",
+  "q": "FC Twente",
+  "candidates": [
+   [
+    "FC Twente/Heracles U19",
+    "Netherlands"
+   ]
+  ]
+ },
+ "تون": {
+  "slug": "fc-thun",
+  "api_id": 1012,
+  "api_name": "FC Thun",
+  "country": "Switzerland",
+  "score": 1.5,
+  "bytes": 30082
+ },
+ "جنت": {
+  "error": "no good match",
+  "q": "KAA Gent",
+  "candidates": [
+   [
+    "KAA Gent II",
+    "Belgium"
+   ]
+  ]
+ },
+ "هارتس": {
+  "slug": "heart-of-midlothian",
+  "api_id": 254,
+  "api_name": "Heart Of Midlothian",
+  "country": "Scotland",
+  "score": 1.5,
+  "bytes": 24763
+ },
+ "بوراتس بانيا لوكا": {
+  "slug": "borac-banja-luka",
+  "api_id": 3364,
+  "api_name": "Borac Banja Luka",
+  "country": "Bosnia",
+  "score": 1.0,
+  "bytes": 35209
+ },
+ "هايدوك سبليت": {
+  "slug": "hajduk-split",
+  "api_id": 608,
+  "api_name": "HNK Hajduk Split",
+  "country": "Croatia",
+  "score": 1.38,
+  "bytes": 15309
+ },
+ "نوردشيلاند": {
+  "slug": "nordsjaelland",
+  "api_id": 398,
+  "api_name": "FC Nordsjaelland",
+  "country": "Denmark",
+  "score": 1.43,
+  "bytes": 7181
+ },
+ "سانت ترويدن": {
+  "error": "no good match",
+  "q": "Sint-Truiden",
+  "candidates": []
+ },
+ "أياكس": {
+  "slug": "ajax",
+  "api_id": 194,
+  "api_name": "Ajax",
+  "country": "Netherlands",
+  "score": 1.5,
+  "bytes": 90381
+ },
+ "إجناتيا": {
+  "slug": "egnatia",
+  "api_id": 3327,
+  "api_name": "Egnatia Rrogozhinë",
+  "country": "Albania",
+  "score": 1.11,
+  "bytes": 69945
+ },
+ "كاونو زالجيريس": {
+  "error": "no good match",
+  "q": "Zalgiris Kaunas",
+  "candidates": []
+ },
+ "ميالبي": {
+  "slug": "mjallby",
+  "api_id": 2240,
+  "api_name": "Mjallby AIF",
+  "country": "Sweden",
+  "score": 1.32,
+  "bytes": 17678
+ },
+ "بافوس": {
+  "slug": "pafos",
+  "api_id": 3403,
+  "api_name": "Pafos",
+  "country": "Cyprus",
+  "score": 1.5,
+  "bytes": 69345
+ },
+ "فلومينينسي": {
+  "slug": "fluminense",
+  "api_id": 124,
+  "api_name": "Fluminense",
+  "country": "Brazil",
+  "score": 1.5,
+  "bytes": 29573
+ },
+ "فلامنجو": {
+  "slug": "flamengo",
+  "api_id": 127,
+  "api_name": "Flamengo",
+  "country": "Brazil",
+  "score": 1.5,
+  "bytes": 11278
+ },
+ "مونتفيديو سيتي توركي": {
+  "error": "no good match",
+  "q": "Montevideo City Torque",
+  "candidates": []
+ },
+ "سانتوس": {
+  "slug": "santos",
+  "api_id": 128,
+  "api_name": "Santos",
+  "country": "Brazil",
+  "score": 1.5,
+  "bytes": 20564
+ },
+ "سيينسيانو": {
+  "slug": "cienciano",
+  "api_id": 2562,
+  "api_name": "Cienciano",
+  "country": "Peru",
+  "score": 1.5,
+  "bytes": 8451
+ },
+ "سانتا في": {
+  "error": "no good match",
+  "q": "Independiente Santa Fe",
+  "candidates": []
+ },
+ "صن داونز": {
+  "slug": "mamelodi-sundowns",
+  "api_id": 2699,
+  "api_name": "Mamelodi Sundowns",
+  "country": "South-Africa",
+  "score": 1.5,
+  "bytes": 107210
+ },
+ "أنغولا": {
+  "slug": "angola-nt",
+  "api_id": 1529,
+  "api_name": "Angola",
+  "country": "Angola",
+  "score": 1.5,
+  "bytes": 90381
+ },
+ "بلاتينسي": {
+  "slug": "platense",
+  "api_id": 1064,
+  "api_name": "Platense",
+  "country": "Argentina",
+  "score": 1.5,
+  "bytes": 90381
+ },
+ "ليجا دي كيتو": {
+  "slug": "ldu-de-quito",
+  "api_id": 1158,
+  "api_name": "LDU de Quito",
+  "country": "Ecuador",
+  "score": 1.5,
+  "bytes": 19655
+ },
+ "كورينثيانز": {
+  "slug": "corinthians",
+  "api_id": 131,
+  "api_name": "Corinthians",
+  "country": "Brazil",
+  "score": 1.5,
+  "bytes": 36827
+ },
+ "إندبندينتي ديل فالي": {
+  "slug": "independiente-del-valle",
+  "api_id": 1153,
+  "api_name": "Independiente del Valle",
+  "country": "Ecuador",
+  "score": 1.5,
+  "bytes": 30742
+ },
+ "براجانتينو": {
+  "slug": "bragantino",
+  "api_id": 794,
+  "api_name": "RB Bragantino",
+  "country": "Brazil",
+  "score": 1.41,
+  "bytes": 28751
+ },
+ "تيجري": {
+  "slug": "tigre",
+  "api_id": 452,
+  "api_name": "Tigre",
+  "country": "Argentina",
+  "score": 1.5,
+  "bytes": 90381
+ },
+ "ساو باولو": {
+  "slug": "sao-paulo",
+  "api_id": 126,
+  "api_name": "Sao Paulo",
+  "country": "Brazil",
+  "score": 1.5,
+  "bytes": 11554
+ },
+ "بوليفار": {
+  "slug": "bolivar",
+  "api_id": 3702,
+  "api_name": "Bolívar",
+  "country": "Bolivia",
+  "score": 1.42,
+  "bytes": 26766
+ },
+ "المنيا": {
+  "slug": "minya",
+  "api_id": 13821,
+  "api_name": "El Minya",
+  "country": "Egypt",
+  "score": 1.33,
+  "bytes": 90381
+ },
+ "بروكسي": {
+  "slug": "proxy",
+  "api_id": 20461,
+  "api_name": "Proxy",
+  "country": "Egypt",
+  "score": 1.5,
+  "bytes": 30004
+ },
+ "المصرية للاتصالات": {
+  "error": "no good match",
+  "q": "Telecom Egypt",
+  "candidates": []
+ },
+ "سمنود": {
+  "error": "no good match",
+  "q": "Semnoud",
+  "candidates": []
+ },
+ "كهرباء الإسماعيلية": {
+  "error": "no good match",
+  "q": "Ismailia Electricity",
+  "candidates": []
+ },
+ "إندبندينتي ريفادافيا": {
+  "error": "no good match",
+  "q": "Independiente Rivadavia",
+  "candidates": []
+ },
+ "كوكيمبو أونيدو": {
+  "slug": "coquimbo-unido",
+  "api_id": 2330,
+  "api_name": "Coquimbo Unido",
+  "country": "Chile",
+  "score": 1.5,
+  "bytes": 17344
+ },
+ "سيرو بورتينيو": {
+  "slug": "cerro-porteno",
+  "api_id": 1176,
+  "api_name": "Cerro Porteno",
+  "country": "Paraguay",
+  "score": 1.5,
+  "bytes": 21205
+ },
+ "ميراسول": {
+  "slug": "mirassol",
+  "api_id": 7848,
+  "api_name": "Mirassol",
+  "country": "Brazil",
+  "score": 1.5,
+  "bytes": 27860
+ },
+ "يونيفرسيداد كاتوليكا": {
+  "slug": "universidad-catolica",
+  "api_id": 1157,
+  "api_name": "Universidad Catolica",
+  "country": "Ecuador",
+  "score": 1.0,
+  "bytes": 25669
+ },
+ "روساريو سنترال": {
+  "slug": "rosario-central",
+  "api_id": 437,
+  "api_name": "Rosario Central",
+  "country": "Argentina",
+  "score": 1.5,
+  "bytes": 41163
+ },
+ "ديبورتس توليما": {
+  "slug": "deportes-tolima",
+  "api_id": 1142,
+  "api_name": "Deportes Tolima",
+  "country": "Colombia",
+  "score": 1.5,
+  "bytes": 17009
+ },
+ "كروزيرو": {
+  "slug": "cruzeiro",
+  "api_id": 135,
+  "api_name": "Cruzeiro",
+  "country": "Brazil",
+  "score": 1.5,
+  "bytes": 36294
+ },
+ "ماكارا": {
+  "slug": "macara",
+  "api_id": 1155,
+  "api_name": "Macara",
+  "country": "Ecuador",
+  "score": 1.5,
+  "bytes": 11651
+ },
+ "بوتافوجو": {
+  "slug": "botafogo",
+  "api_id": 120,
+  "api_name": "Botafogo",
+  "country": "Brazil",
+  "score": 1.5,
+  "bytes": 15834
+ },
+ "ريكوليتا": {
+  "slug": "recoleta",
+  "api_id": 10476,
+  "api_name": "Deportivo Recoleta",
+  "country": "Paraguay",
+  "score": 1.14,
+  "bytes": 36229
+ },
+ "ريفر بليت": {
+  "slug": "river-plate",
+  "api_id": 435,
+  "api_name": "River Plate",
+  "country": "Argentina",
+  "score": 1.5,
+  "bytes": 90381
+ },
+ "أوليمبيا": {
+  "slug": "olimpia",
+  "api_id": 1182,
+  "api_name": "Olimpia",
+  "country": "Paraguay",
+  "score": 1.5,
+  "bytes": 24394
+ },
+ "جريميو": {
+  "slug": "gremio",
+  "api_id": 130,
+  "api_name": "Gremio",
+  "country": "Brazil",
+  "score": 1.5,
+  "bytes": 13991
+ },
+ "سبورتنج كريستال": {
+  "slug": "sporting-cristal",
+  "api_id": 2546,
+  "api_name": "Sporting Cristal",
+  "country": "Peru",
+  "score": 1.5,
+  "bytes": 13435
+ },
+ "إندبندينتي ميديين": {
+  "slug": "independiente-medellin",
+  "api_id": 1128,
+  "api_name": "Independiente Medellin",
+  "country": "Colombia",
+  "score": 1.5,
+  "bytes": 23511
+ },
+ "أوهيجينز": {
+  "error": "no good match",
+  "q": "O'Higgins",
+  "candidates": []
+ },
+ "ناسيونال": {
+  "slug": "nacional",
+  "api_id": 22226,
+  "api_name": "Nacional CNF",
+  "country": "Uruguay",
+  "score": 1.34,
+  "bytes": 89169
+ },
+ "كاراكاس": {
+  "slug": "caracas",
+  "api_id": 2808,
+  "api_name": "Caracas FC",
+  "country": "Venezuela",
+  "score": 1.38,
+  "bytes": 15738
+ },
+ "لانوس": {
+  "slug": "lanus",
+  "api_id": 446,
+  "api_name": "Lanus",
+  "country": "Argentina",
+  "score": 1.5,
+  "bytes": 12595
+ },
+ "يونيفرسيداد سنترال": {
+  "error": "no good match",
+  "q": "Universidad Central",
+  "candidates": []
+ },
+ "تولوكا": {
+  "slug": "toluca",
+  "api_id": 2281,
+  "api_name": "Toluca",
+  "country": "Mexico",
+  "score": 1.5,
+  "bytes": 27679
+ },
+ "أوكلاند": {
+  "slug": "auckland-city",
+  "api_id": 2537,
+  "api_name": "Auckland City",
+  "country": "New-Zealand",
+  "score": 1.5,
+  "bytes": 64528
+ }
+}
