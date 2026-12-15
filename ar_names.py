@@ -41,7 +41,7 @@ COUNTRIES = {
 }
 CLUBS = {
  # England
- "Arsenal": "أرسنال", "Chelsea": "تشيلسي", "Manchester United": "مانشستر يونايتد", "Tottenham": "توتنهام", "Newcastle": "نيوكاسل",
+ "Manchester City": "مانشستر سيتي", "Bradford": "برادفورد", "Arsenal": "أرسنال", "Chelsea": "تشيلسي", "Manchester United": "مانشستر يونايتد", "Tottenham": "توتنهام", "Newcastle": "نيوكاسل",
  "Aston Villa": "أستون فيلا", "West Ham": "وست هام", "Everton": "إيفرتون", "Brighton": "برايتون", "Wolves": "وولفرهامبتون",
  "Crystal Palace": "كريستال بالاس", "Fulham": "فولهام", "Brentford": "برينتفورد", "Bournemouth": "بورنموث", "Leeds": "ليدز",
  "Sunderland": "سندرلاند", "Burnley": "بيرنلي", "Nottingham Forest": "نوتنجهام فورست", "Leicester": "ليستر سيتي",
