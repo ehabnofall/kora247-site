@@ -58,7 +58,7 @@ try:
     print("pushes:", sent)
 except Exception as e:
     print("push step failed:", e)
-# Write only when scores/status/table changed, or every 15 minutes, so a 5-minute schedule does not flood GitHub Pages with builds
+# Write only when scores/status/table changed (at most every 5 minutes), or every 15 minutes, so a 5-minute schedule does not flood GitHub Pages with builds
 def sig(o):
     return json.dumps([[(f["id"], f["status"], f["gh"], f["ga"]) for f in o.get("fixtures", [])],
                        [(r["team"], r["p"], r["pts"]) for r in o.get("egypt_table", [])], o.get("errors")], sort_keys=True)
@@ -66,7 +66,7 @@ try:
     age = (now - datetime.datetime.strptime(prev["updated"], "%Y-%m-%d %H:%M").replace(tzinfo=CAIRO)).total_seconds()
 except Exception:
     age = 1e9
-if prev and sig(out) == sig(prev) and age < 900:
+if prev and age < 900 and (sig(out) == sig(prev) or age < 300):
     print("no change, file kept")
 else:
     json.dump(out, open("live/data.json", "w"), ensure_ascii=False)
