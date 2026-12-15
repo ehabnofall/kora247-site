@@ -366,6 +366,9 @@ CLUB_AR.update({"بالميراس": "palmeiras", "أستراليا": "australia-
 # Crests for the big-league tables (16 Dec 2026)
 CLUB_AR.update({"هال سيتي": "hull-city", "كوفنتري": "coventry", "إبسويتش": "ipswich", "راسينج سانتاندير": "racing-santander", "ديبورتيفو لاكورونيا": "deportivo-la-coruna", "رايو فاليكانو": "rayo-vallecano", "مالقة": "malaga", "فروزينوني": "frosinone", "مونزا": "monza", "فينيزيا": "venezia", "إلفرسبرج": "sv-elversberg", "بادربورن": "sc-paderborn-07", "شالكه": "fc-schalke-04", "لو مان": "le-mans", "تروا": "estac-troyes", "نيوم": "neom", "الاتفاق": "al-ettifaq", "الشباب": "al-shabab", "الدرعية": "al-diriyah", "الخليج": "al-khaleej-saihat", "الفيصلي": "al-faisaly-fc", "الرياض": "al-riyadh", "التعاون": "al-taawon", "الفتح": "al-fateh", "أبها": "abha", "جالاتا سراي": "galatasaray", "آمد": "amed", "تشوروم": "orum-fk", "أرضروم سبور": "erzurumspor-fk", "بشيكتاش": "besiktas", "جوزتيبه": "goztepe", "جنجلربيرليجي": "genclerbirligi"})
 
+# Saudi Al-Ittihad from the owner's Saudi sheet (16 Dec 2026)
+CLUB_AR.update({'الاتحاد': 'ittihad-saudi'})
+
 SRC = '/home/claude/gen/club_logos'
 def has(slug): return os.path.exists(f'{SRC}/{slug}.png')
 def slug_of(name):
