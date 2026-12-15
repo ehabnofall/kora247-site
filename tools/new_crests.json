@@ -910,5 +910,237 @@
   "country": "Austria",
   "score": 9,
   "bytes": 19862
+ },
+ "هال سيتي": {
+  "slug": "hull-city",
+  "api_id": 64,
+  "api_name": "Hull City",
+  "country": "England",
+  "score": 9,
+  "bytes": 37418
+ },
+ "كوفنتري": {
+  "slug": "coventry",
+  "api_id": 1346,
+  "api_name": "Coventry",
+  "country": "England",
+  "score": 9,
+  "bytes": 90381
+ },
+ "إبسويتش": {
+  "slug": "ipswich",
+  "api_id": 57,
+  "api_name": "Ipswich",
+  "country": "England",
+  "score": 9,
+  "bytes": 90381
+ },
+ "راسينج سانتاندير": {
+  "slug": "racing-santander",
+  "api_id": 4665,
+  "api_name": "Racing Santander",
+  "country": "Spain",
+  "score": 9,
+  "bytes": 32015
+ },
+ "ديبورتيفو لاكورونيا": {
+  "slug": "deportivo-la-coruna",
+  "api_id": 544,
+  "api_name": "Deportivo La Coruna",
+  "country": "Spain",
+  "score": 9,
+  "bytes": 8741
+ },
+ "رايو فاليكانو": {
+  "slug": "rayo-vallecano",
+  "api_id": 728,
+  "api_name": "Rayo Vallecano",
+  "country": "Spain",
+  "score": 9,
+  "bytes": 15352
+ },
+ "مالقة": {
+  "slug": "malaga",
+  "api_id": 535,
+  "api_name": "Malaga",
+  "country": "Spain",
+  "score": 9,
+  "bytes": 25093
+ },
+ "فروزينوني": {
+  "slug": "frosinone",
+  "api_id": 512,
+  "api_name": "Frosinone",
+  "country": "Italy",
+  "score": 9,
+  "bytes": 16566
+ },
+ "مونزا": {
+  "slug": "monza",
+  "api_id": 1579,
+  "api_name": "Monza",
+  "country": "Italy",
+  "score": 9,
+  "bytes": 90381
+ },
+ "فينيزيا": {
+  "slug": "venezia",
+  "api_id": 517,
+  "api_name": "Venezia",
+  "country": "Italy",
+  "score": 9,
+  "bytes": 90381
+ },
+ "إلفرسبرج": {
+  "slug": "sv-elversberg",
+  "api_id": 1660,
+  "api_name": "SV Elversberg",
+  "country": "Germany",
+  "score": 9,
+  "bytes": 36268
+ },
+ "بادربورن": {
+  "slug": "sc-paderborn-07",
+  "api_id": 185,
+  "api_name": "SC Paderborn 07",
+  "country": "Germany",
+  "score": 9,
+  "bytes": 131846
+ },
+ "شالكه": {
+  "slug": "fc-schalke-04",
+  "api_id": 174,
+  "api_name": "FC Schalke 04",
+  "country": "Germany",
+  "score": 9,
+  "bytes": 9691
+ },
+ "لو مان": {
+  "slug": "le-mans",
+  "api_id": 1298,
+  "api_name": "Le Mans",
+  "country": "France",
+  "score": 9,
+  "bytes": 7725
+ },
+ "تروا": {
+  "slug": "estac-troyes",
+  "api_id": 110,
+  "api_name": "Estac Troyes",
+  "country": "France",
+  "score": 9,
+  "bytes": 18270
+ },
+ "الاتحاد": {
+  "error": "no match",
+  "candidates": []
+ },
+ "نيوم": {
+  "slug": "neom",
+  "api_id": 10513,
+  "api_name": "NEOM",
+  "country": "Saudi-Arabia",
+  "score": 9,
+  "bytes": 82569
+ },
+ "الاتفاق": {
+  "error": "no match",
+  "candidates": []
+ },
+ "الشباب": {
+  "slug": "al-shabab",
+  "api_id": 2940,
+  "api_name": "Al Shabab",
+  "country": "Saudi-Arabia",
+  "score": 9,
+  "bytes": 32571
+ },
+ "الدرعية": {
+  "slug": "al-diriyah",
+  "api_id": 26738,
+  "api_name": "Al Diriyah",
+  "country": "Saudi-Arabia",
+  "score": 9,
+  "bytes": 67545
+ },
+ "الخليج": {
+  "slug": "al-khaleej-saihat",
+  "api_id": 2928,
+  "api_name": "Al Khaleej Saihat",
+  "country": "Saudi-Arabia",
+  "score": 9,
+  "bytes": 19099
+ },
+ "الفيصلي": {
+  "error": "no match",
+  "candidates": []
+ },
+ "الرياض": {
+  "slug": "al-riyadh",
+  "api_id": 10511,
+  "api_name": "Al Riyadh",
+  "country": "Saudi-Arabia",
+  "score": 9,
+  "bytes": 11363
+ },
+ "التعاون": {
+  "slug": "al-taawon",
+  "api_id": 2936,
+  "api_name": "Al Taawon",
+  "country": "Saudi-Arabia",
+  "score": 9,
+  "bytes": 33472
+ },
+ "الفتح": {
+  "error": "no match",
+  "candidates": []
+ },
+ "أبها": {
+  "slug": "abha",
+  "api_id": 2951,
+  "api_name": "Abha",
+  "country": "Saudi-Arabia",
+  "score": 9,
+  "bytes": 58528
+ },
+ "جالاتا سراي": {
+  "slug": "galatasaray",
+  "api_id": 645,
+  "api_name": "Galatasaray",
+  "country": "Turkey",
+  "score": 9,
+  "bytes": 71145
+ },
+ "بشيكتاش": {
+  "error": "no match",
+  "candidates": []
+ },
+ "آمد": {
+  "slug": "amed",
+  "api_id": 3579,
+  "api_name": "Amed",
+  "country": "Turkey",
+  "score": 9,
+  "bytes": 25595
+ },
+ "جوزتيبه": {
+  "error": "no match",
+  "candidates": []
+ },
+ "تشوروم": {
+  "error": "no match",
+  "candidates": []
+ },
+ "جنجلربيرليجي": {
+  "error": "no match",
+  "candidates": []
+ },
+ "أرضروم سبور": {
+  "slug": "erzurumspor-fk",
+  "api_id": 1009,
+  "api_name": "Erzurumspor FK",
+  "country": "Turkey",
+  "score": 9,
+  "bytes": 78957
  }
 }
