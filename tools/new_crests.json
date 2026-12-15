@@ -1044,8 +1044,12 @@
   "bytes": 82569
  },
  "الاتفاق": {
-  "error": "no match",
-  "candidates": []
+  "slug": "al-ettifaq",
+  "api_id": 2934,
+  "api_name": "Al-Ettifaq",
+  "country": "Saudi-Arabia",
+  "score": 9,
+  "bytes": 24289
  },
  "الشباب": {
   "slug": "al-shabab",
@@ -1072,8 +1076,12 @@
   "bytes": 19099
  },
  "الفيصلي": {
-  "error": "no match",
-  "candidates": []
+  "slug": "al-faisaly-fc",
+  "api_id": 2930,
+  "api_name": "Al-Faisaly FC",
+  "country": "Saudi-Arabia",
+  "score": 9,
+  "bytes": 90381
  },
  "الرياض": {
   "slug": "al-riyadh",
@@ -1092,8 +1100,12 @@
   "bytes": 33472
  },
  "الفتح": {
-  "error": "no match",
-  "candidates": []
+  "slug": "al-fateh",
+  "api_id": 2931,
+  "api_name": "Al-Fateh",
+  "country": "Saudi-Arabia",
+  "score": 9,
+  "bytes": 44704
  },
  "أبها": {
   "slug": "abha",
@@ -1128,8 +1140,12 @@
   "candidates": []
  },
  "تشوروم": {
-  "error": "no match",
-  "candidates": []
+  "slug": "orum-fk",
+  "api_id": 6343,
+  "api_name": "Çorum FK",
+  "country": "Turkey",
+  "score": 9,
+  "bytes": 28368
  },
  "جنجلربيرليجي": {
   "error": "no match",
