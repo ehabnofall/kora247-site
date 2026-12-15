@@ -77,8 +77,8 @@ def match_card(comp, when, a, ga, gb, b):
 
 LIVE = ('<section id="live" style="background: #1a1a1d; border-bottom: 1px solid #2a2a2e">\n'
         '<div style="max-width: 1280px; margin: 0 auto; padding: 16px 24px; display: flex; gap: 12px; overflow-x: auto">\n'
-        + '\n'.join(match_card('الدوري المصري • الجولة 10', 'الخميس 10 ديسمبر', *m) for m in TODAY)
-        + '\n'.join(match_card('الدوري المصري • الجولة 10', 'الأربعاء 9 ديسمبر', *m) for m in YESTERDAY)
+        + '\n'.join(match_card('الدوري المصري • الجولة 11', 'الثلاثاء 15 ديسمبر', *m) for m in TODAY)
+        + '\n'.join(match_card('الدوري المصري • الجولة 11', 'الاثنين 14 ديسمبر', *m) for m in YESTERDAY)
         + '\n</div>\n</section>\n')
 
 def h2(t): return f'<h2 style="margin: 0; font-size: 24px; font-weight: 900; border-right: 6px solid #d90f0f; padding-right: 12px">{E(t)}</h2>'
@@ -110,7 +110,7 @@ hero = ARTICLES[0]
 MAIN = f'''<main style="max-width: 1280px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 32px">
 <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
 <div id="k247m" style="display: none; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px"></div>
-<script>fetch('/manual.json?t='+Date.now()).then(function(r){{return r.json()}}).then(function(L){{var b=document.getElementById('k247m');if(!L||!L.length)return;var h='';L.slice(0,6).forEach(function(n){{var t=String(n.title).replace(/[&<>"]/g,function(c){{return{{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}});h+='<a href="news/'+n.id+'.html" class="card-a" style="border-radius: 12px; overflow: hidden; display: block; background: #18181b; box-shadow: 0 6px 16px rgba(0,0,0,.5)"><img src="assets/news/'+n.id+'.jpg" alt="" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block"><div style="padding: 10px 12px; font-weight: 800; line-height: 1.6">'+t+'</div></a>'}});b.innerHTML=h;b.style.display='grid'}}).catch(function(){{}});</script>
+<script>fetch('/manual.json?t='+Date.now()).then(function(r){{return r.json()}}).then(function(L){{var b=document.getElementById('k247m');if(!L||!L.length)return;L=L.filter(function(n){{var s=String(n.date||'');if(s.length<12)return true;var t=Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8),+s.slice(8,10)-2,+s.slice(10,12));return Date.now()-t<864e5}});if(!L.length)return;var h='';L.slice(0,6).forEach(function(n){{var t=String(n.title).replace(/[&<>"]/g,function(c){{return{{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}});h+='<a href="news/'+n.id+'.html" class="card-a" style="border-radius: 12px; overflow: hidden; display: block; background: #18181b; box-shadow: 0 6px 16px rgba(0,0,0,.5)"><img src="assets/news/'+n.id+'.jpg" alt="" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block"><div style="padding: 10px 12px; font-weight: 800; line-height: 1.6">'+t+'</div></a>'}});b.innerHTML=h;b.style.display='grid'}}).catch(function(){{}});</script>
 <a href="news/{hero["id"]}.html" class="card-a" title="{E(hero["title"])}" style="border-radius: 16px; overflow: hidden; display: block; box-shadow: 0 8px 22px rgba(0,0,0,.6)">
 <img src="assets/news/{hero["card"]}-{D}.jpg" alt="{E(hero["title"])}" style="width: 100%; height: auto; display: block"></a>
 <h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">أخبار الكرة المصرية – {E(DATE_AR)}</h1>
