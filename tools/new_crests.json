@@ -719,10 +719,6 @@
   "score": 1.5,
   "bytes": 30004
  },
- "سمنود": {
-  "error": "no match",
-  "candidates": []
- },
  "كهرباء الإسماعيلية": {
   "slug": "kahraba-ismailia",
   "api_id": 20458,
@@ -883,10 +879,6 @@
   "score": 1.5,
   "bytes": 12595
  },
- "يونيفرسيداد سنترال": {
-  "error": "no match",
-  "candidates": []
- },
  "تولوكا": {
   "slug": "toluca",
   "api_id": 2281,
@@ -911,14 +903,6 @@
   "score": 9,
   "bytes": 8881
  },
- "أتلتيكو مينيرو": {
-  "slug": "atletico-mineiro",
-  "api_id": 117,
-  "api_name": "Atletico Mineiro",
-  "country": "Brazil",
-  "score": 9,
-  "bytes": 29416
- },
  "سالزبورج": {
   "slug": "red-bull-salzburg",
   "api_id": 571,
@@ -926,9 +910,5 @@
   "country": "Austria",
   "score": 9,
   "bytes": 19862
- },
- "المصرية للاتصالات": {
-  "error": "no match",
-  "candidates": []
  }
 }
