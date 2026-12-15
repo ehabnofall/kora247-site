@@ -40,9 +40,12 @@
   "bytes": 8088
  },
  "إستوديانتس": {
-  "error": "no good match",
-  "q": "Estudiantes L.P.",
-  "candidates": []
+  "slug": "estudiantes-l-p",
+  "api_id": 450,
+  "api_name": "Estudiantes L.P.",
+  "country": "Argentina",
+  "score": 9,
+  "bytes": 10243
  },
  "أتلتيكو مينيرو": {
   "slug": "atletico-mineiro",
@@ -157,9 +160,12 @@
   "bytes": 21409
  },
  "بودو جليمت": {
-  "error": "no good match",
-  "q": "Bodo/Glimt",
-  "candidates": []
+  "slug": "bodo-glimt",
+  "api_id": 327,
+  "api_name": "Bodo/Glimt",
+  "country": "Norway",
+  "score": 9,
+  "bytes": 13250
  },
  "ألكمار": {
   "slug": "az-alkmaar",
@@ -178,9 +184,12 @@
   "bytes": 11543
  },
  "أرارات أرمينيا": {
-  "error": "no good match",
-  "q": "Ararat-Armenia",
-  "candidates": []
+  "slug": "ararat",
+  "api_id": 3682,
+  "api_name": "Ararat",
+  "country": "Armenia",
+  "score": 9,
+  "bytes": 87369
  },
  "نيميخن": {
   "slug": "nec-nijmegen",
@@ -199,9 +208,12 @@
   "bytes": 6579
  },
  "ياجيلونيا": {
-  "error": "no good match",
-  "q": "Jagiellonia Bialystok",
-  "candidates": []
+  "slug": "jagiellonia",
+  "api_id": 336,
+  "api_name": "Jagiellonia",
+  "country": "Poland",
+  "score": 9,
+  "bytes": 9797
  },
  "أومونيا": {
   "slug": "omonia-nicosia",
@@ -236,22 +248,12 @@
   "bytes": 90381
  },
  "فيكتوريا بلزن": {
-  "error": "no good match",
-  "q": "Viktoria Plzen",
-  "candidates": [
-   [
-    "Viktoria Plzeň U19",
-    "Czech-Republic"
-   ],
-   [
-    "Viktoria Plzeň II",
-    "Czech-Republic"
-   ],
-   [
-    "Viktoria Plzeň W",
-    "Czech-Republic"
-   ]
-  ]
+  "slug": "plzen",
+  "api_id": 567,
+  "api_name": "Plzen",
+  "country": "Czech-Republic",
+  "score": 9,
+  "bytes": 15235
  },
  "سالزبورج": {
   "slug": "salzburg",
@@ -302,9 +304,12 @@
   "bytes": 16899
  },
  "يونيون سانت جيلواز": {
-  "error": "no good match",
-  "q": "Union St. Gilloise",
-  "candidates": []
+  "slug": "union-st-gilloise",
+  "api_id": 1393,
+  "api_name": "Union St. Gilloise",
+  "country": "Belgium",
+  "score": 9,
+  "bytes": 35349
  },
  "ليفسكي صوفيا": {
   "slug": "levski-sofia",
@@ -339,9 +344,12 @@
   "bytes": 91581
  },
  "أوفي كريت": {
-  "error": "no good match",
-  "q": "OFI Crete",
-  "candidates": []
+  "slug": "ofi",
+  "api_id": 1124,
+  "api_name": "OFI",
+  "country": "Greece",
+  "score": 9,
+  "bytes": 7279
  },
  "كايرات": {
   "slug": "kairat-almaty",
@@ -392,9 +400,12 @@
   "bytes": 4564
  },
  "إنتر إسكالدس": {
-  "error": "no good match",
-  "q": "Inter Club d'Escaldes",
-  "candidates": []
+  "slug": "inter-club-d-escaldes",
+  "api_id": 3342,
+  "api_name": "Inter Club d'Escaldes",
+  "country": "Andorra",
+  "score": 9,
+  "bytes": 90381
  },
  "كوبس": {
   "slug": "kups",
@@ -469,19 +480,20 @@
   "bytes": 6539
  },
  "أورهوس": {
-  "error": "no good match",
-  "q": "AGF Aarhus",
-  "candidates": []
+  "slug": "aarhus",
+  "api_id": 406,
+  "api_name": "Aarhus",
+  "country": "Denmark",
+  "score": 9,
+  "bytes": 19661
  },
  "تفينتي": {
-  "error": "no good match",
-  "q": "FC Twente",
-  "candidates": [
-   [
-    "FC Twente/Heracles U19",
-    "Netherlands"
-   ]
-  ]
+  "slug": "twente",
+  "api_id": 415,
+  "api_name": "Twente",
+  "country": "Netherlands",
+  "score": 9,
+  "bytes": 18520
  },
  "تون": {
   "slug": "fc-thun",
@@ -492,14 +504,12 @@
   "bytes": 30082
  },
  "جنت": {
-  "error": "no good match",
-  "q": "KAA Gent",
-  "candidates": [
-   [
-    "KAA Gent II",
-    "Belgium"
-   ]
-  ]
+  "slug": "gent",
+  "api_id": 631,
+  "api_name": "Gent",
+  "country": "Belgium",
+  "score": 9,
+  "bytes": 6494
  },
  "هارتس": {
   "slug": "heart-of-midlothian",
@@ -534,9 +544,12 @@
   "bytes": 7181
  },
  "سانت ترويدن": {
-  "error": "no good match",
-  "q": "Sint-Truiden",
-  "candidates": []
+  "slug": "st-truiden",
+  "api_id": 735,
+  "api_name": "St. Truiden",
+  "country": "Belgium",
+  "score": 9,
+  "bytes": 25539
  },
  "أياكس": {
   "slug": "ajax",
@@ -555,9 +568,12 @@
   "bytes": 69945
  },
  "كاونو زالجيريس": {
-  "error": "no good match",
-  "q": "Zalgiris Kaunas",
-  "candidates": []
+  "slug": "fk-zalgiris-vilnius",
+  "api_id": 586,
+  "api_name": "FK Zalgiris Vilnius",
+  "country": "Lithuania",
+  "score": 9,
+  "bytes": 18458
  },
  "ميالبي": {
   "slug": "mjallby",
@@ -592,9 +608,12 @@
   "bytes": 11278
  },
  "مونتفيديو سيتي توركي": {
-  "error": "no good match",
-  "q": "Montevideo City Torque",
-  "candidates": []
+  "slug": "atletico-torque",
+  "api_id": 2365,
+  "api_name": "Atletico Torque",
+  "country": "Uruguay",
+  "score": 9,
+  "bytes": 34945
  },
  "سانتوس": {
   "slug": "santos",
@@ -613,9 +632,12 @@
   "bytes": 8451
  },
  "سانتا في": {
-  "error": "no good match",
-  "q": "Independiente Santa Fe",
-  "candidates": []
+  "slug": "santa-fe",
+  "api_id": 1139,
+  "api_name": "Santa Fe",
+  "country": "Colombia",
+  "score": 9,
+  "bytes": 15006
  },
  "صن داونز": {
   "slug": "mamelodi-sundowns",
@@ -714,24 +736,32 @@
   "bytes": 30004
  },
  "المصرية للاتصالات": {
-  "error": "no good match",
-  "q": "Telecom Egypt",
-  "candidates": []
+  "slug": "telephonaat-beni-suef",
+  "api_id": 13823,
+  "api_name": "Telephonaat Beni Suef",
+  "country": "Egypt",
+  "score": 9,
+  "bytes": 30615
  },
  "سمنود": {
-  "error": "no good match",
-  "q": "Semnoud",
+  "error": "no match",
   "candidates": []
  },
  "كهرباء الإسماعيلية": {
-  "error": "no good match",
-  "q": "Ismailia Electricity",
-  "candidates": []
+  "slug": "kahraba-ismailia",
+  "api_id": 20458,
+  "api_name": "Kahraba Ismailia",
+  "country": "Egypt",
+  "score": 9,
+  "bytes": 90381
  },
  "إندبندينتي ريفادافيا": {
-  "error": "no good match",
-  "q": "Independiente Rivadavia",
-  "candidates": []
+  "slug": "independ-rivadavia",
+  "api_id": 473,
+  "api_name": "Independ. Rivadavia",
+  "country": "Argentina",
+  "score": 9,
+  "bytes": 45825
  },
  "كوكيمبو أونيدو": {
   "slug": "coquimbo-unido",
@@ -846,9 +876,12 @@
   "bytes": 23511
  },
  "أوهيجينز": {
-  "error": "no good match",
-  "q": "O'Higgins",
-  "candidates": []
+  "slug": "o-higgins",
+  "api_id": 2320,
+  "api_name": "O'Higgins",
+  "country": "Chile",
+  "score": 9,
+  "bytes": 15166
  },
  "ناسيونال": {
   "slug": "nacional",
@@ -875,8 +908,7 @@
   "bytes": 12595
  },
  "يونيفرسيداد سنترال": {
-  "error": "no good match",
-  "q": "Universidad Central",
+  "error": "no match",
   "candidates": []
  },
  "تولوكا": {
@@ -894,5 +926,13 @@
   "country": "New-Zealand",
   "score": 1.5,
   "bytes": 64528
+ },
+ "يونيفرسيداد كاتوليكا": {
+  "slug": "u-catolica",
+  "api_id": 2994,
+  "api_name": "U. Catolica",
+  "country": "Chile",
+  "score": 9,
+  "bytes": 8881
  }
 }
