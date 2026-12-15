@@ -6,6 +6,8 @@ var ORDER=[233,714,895,12,20,6,29,1,2,3,39,140,135,78,61,307,203,10];
 var AR={'Al Ahly':'الأهلي','Zamalek SC':'الزمالك','Zamalek':'الزمالك','Pyramids FC':'بيراميدز','Al Masry':'المصري','Ismaily SC':'الإسماعيلي','Smouha SC':'سموحة','Future FC':'مودرن سبورت','Modern Sport FC':'مودرن سبورت','ZED FC':'زد','Ceramica Cleopatra':'سيراميكا كليوباترا','ENPPI':'إنبي','Al Ittihad':'الاتحاد السكندري','El Gouna FC':'الجونة','Ghazl El Mehalla':'غزل المحلة','El Mokawloon':'المقاولون العرب','Arab Contractors':'المقاولون العرب','National Bank of Egypt':'البنك الأهلي','Petrojet':'بتروجت','Pharco':'فاركو','Tala\'ea El Gaish':'طلائع الجيش','Haras El Hodood':'حرس الحدود','Wadi Degla':'وادي دجلة','Kahrabaa Ismailia':'كهرباء الإسماعيلية','Petrol Asyut':'بترول أسيوط','Abo Qair Semads':'أبو قير للأسمدة','Egypt':'مصر','Liverpool':'ليفربول','Manchester City':'مانشستر سيتي','Real Madrid':'ريال مدريد','Barcelona':'برشلونة','Arsenal':'أرسنال','Chelsea':'تشيلسي','Manchester United':'مانشستر يونايتد','Bayern München':'بايرن ميونخ','Paris Saint Germain':'باريس سان جيرمان','Inter':'إنتر','AC Milan':'ميلان','Juventus':'يوفنتوس','Al-Hilal Saudi FC':'الهلال','Al-Nassr':'النصر','Al-Ittihad FC':'الاتحاد','Trabzonspor':'طرابزون سبور','Al-Fateh':'الفتح','Al-Qadisiyah FC':'القادسية','Al Kholood':'الخلود','Al-Ahli Jeddah':'الأهلي السعودي','Al-Ittihad FC':'الاتحاد','Al-Shabab':'الشباب','Al-Ettifaq':'الاتفاق','Al-Taawoun':'التعاون','Al Fayha':'الفيحاء','Al-Raed':'الرائد','Al-Khaleej':'الخليج','Al-Riyadh':'الرياض','Damac':'ضمك','Al-Okhdood':'الأخدود','Al Hazm':'الحزم','Al-Najma':'النجمة','NEOM':'نيوم','Fenerbahçe':'فنربخشة','Galatasaray':'غلطة سراي','Beşiktaş':'بشكتاش','Sevilla':'إشبيلية','Elche':'إلتشي','Atletico Madrid':'أتلتيكو مدريد','Valencia':'فالنسيا','Villarreal':'فياريال','Real Betis':'ريال بيتيس','Athletic Club':'أتلتيك بلباو','Real Sociedad':'ريال سوسيداد','Girona':'جيرونا','Napoli':'نابولي','AS Roma':'روما','Lazio':'لاتسيو','Atalanta':'أتالانتا','Fiorentina':'فيورنتينا','Udinese':'أودينيزي','Frosinone':'فروزينوني','Bologna':'بولونيا','Torino':'تورينو','Borussia Dortmund':'بوروسيا دورتموند','Bayer Leverkusen':'باير ليفركوزن','RB Leipzig':'لايبزيج','FC Schalke 04':'شالكه','Hamburger SV':'هامبورج','Eintracht Frankfurt':'آينتراخت فرانكفورت','VfB Stuttgart':'شتوتجارت','Marseille':'مارسيليا','Lyon':'ليون','Monaco':'موناكو','Lille':'ليل','Toulouse':'تولوز','Auxerre':'أوكسير','Nice':'نيس','Lens':'لانس','Tottenham':'توتنهام','Newcastle':'نيوكاسل','Aston Villa':'أستون فيلا','West Ham':'وست هام','Everton':'إيفرتون','Brighton':'برايتون','Nottingham Forest':'نوتنجهام فورست','Wolves':'وولفرهامبتون','Crystal Palace':'كريستال بالاس','Fulham':'فولهام','Brentford':'برينتفورد','Bournemouth':'بورنموث','Leeds':'ليدز','Sunderland':'سندرلاند','Burnley':'بيرنلي','Wydad AC':'الوداد','Raja Casablanca':'الرجاء','Esperance Tunis':'الترجي','Mamelodi Sundowns':'صن داونز','CR Belouizdad':'شباب بلوزداد','Al Hilal Omdurman':'الهلال السوداني'};
 var ST={NS:'لم تبدأ',TBD:'لم يحدد',FT:'انتهت',AET:'انتهت بعد الأشواط الإضافية',PEN:'انتهت بركلات الترجيح',HT:'بين الشوطين',PST:'مؤجلة',CANC:'ملغاة',ABD:'متوقفة',SUSP:'متوقفة',INT:'متوقفة',BT:'استراحة',P:'ركلات الترجيح',LIVE:'مباشر'};
 var LIVE={'1H':1,'2H':1,ET:1,P:1,LIVE:1,HT:1,BT:1};
+(function(){var st=document.createElement('style');st.textContent='.k247-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22e55c;margin-left:8px;vertical-align:middle;animation:k247p 1.4s infinite}@keyframes k247p{0%{box-shadow:0 0 0 0 rgba(34,229,92,.75)}70%{box-shadow:0 0 0 9px rgba(34,229,92,0)}100%{box-shadow:0 0 0 0 rgba(34,229,92,0)}}';document.head.appendChild(st);})();
+var PL={};
 function n(x){return AR[x]||x;}
 var CL=__CLUBS__;function tl(x){var s=CL[x];return (s?'<img src="/assets/clubs/'+s+'.png" alt="" style="width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-left:6px">':'')+esc(x);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -34,9 +36,10 @@ function load(){fetch('/live/data.json?t='+Date.now()).then(function(r){return r
  var g={};(d.fixtures||[]).forEach(function(f){if(TOP[f.league_id]){(g[f.league_id]=g[f.league_id]||[]).push(f);}});
  var h='';ORDER.forEach(function(id){if(!g[id])return;h+='<div style="background:#17171a;border:1px solid #2a2a2e;border-radius:14px;overflow:hidden"><div style="background:#d90f0f;color:#fff;font-weight:900;padding:10px 14px">'+TOP[id]+'</div>'+g[id].map(row).join('')+'</div>';});
  box.innerHTML=h||'<p style="color:#bdbdbd;font-size:17px">لا توجد مباريات للبطولات الكبرى اليوم.</p>';
+ PL={};(d.fixtures||[]).forEach(function(f){if(f.league_id===233&&LIVE[f.status]){PL[n(f.home)]=1;PL[n(f.away)]=1;}});
  var t=(d.egypt_table&&d.egypt_table.length)?d.egypt_table:OWN;
  if(t.length){tb.innerHTML='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px;min-width:560px"><thead><tr style="color:#b5b5b5"><th style="padding:8px">#</th><th style="padding:8px;text-align:right">الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>له</th><th>عليه</th><th>الفارق</th><th>نقاط</th></tr></thead><tbody>'+
-  t.map(function(r){return '<tr style="border-top:1px solid #26262b;text-align:center"><td style="padding:8px">'+r.rank+'</td><td style="padding:8px;text-align:right;font-weight:800">'+tl(n(r.team))+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td>'+r.gf+'</td><td>'+r.ga+'</td><td dir="ltr">'+r.gd+'</td><td style="font-weight:900;color:#ff7a7a">'+r.pts+'</td></tr>';}).join('')+'</tbody></table></div>';}
+  t.map(function(r){return '<tr style="border-top:1px solid #26262b;text-align:center"><td style="padding:8px">'+r.rank+'</td><td style="padding:8px;text-align:right;font-weight:800">'+(PL[n(r.team)]?'<span class="k247-dot" title="تلعب الآن"></span>':'')+tl(n(r.team))+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td>'+r.gf+'</td><td>'+r.ga+'</td><td dir="ltr">'+r.gd+'</td><td style="font-weight:900;color:#ff7a7a">'+r.pts+'</td></tr>';}).join('')+'</tbody></table></div>';}
  else{var hh=document.getElementById('live-th');if(hh)hh.style.display='none';}
 }).catch(function(){});}
 sbtn();load();setInterval(load,60000);
@@ -61,3 +64,26 @@ _inner = ('<div style="display: flex; flex-direction: column; gap: 22px">'
           '<div id="live-table"></div></div>' + LIVE_JS)
 open(f'{SITE}/live.html', 'w', encoding='utf-8').write(page_shell('__none__', 'مباريات اليوم والنتائج المباشرة | Kora247', 'نتائج مباريات اليوم لحظة بلحظة في الدوري المصري والبطولات العالمية، وجدول ترتيب الدوري المصري.', 'مباريات اليوم والنتائج المباشرة', _inner))
 print('live page built')
+
+# ---- pulsing green dot next to teams that are playing now, in the home-page league table ----
+import re as _re
+_AR_JS = _re.search(r"var AR=\{.*?\};", LIVE_JS, _re.S).group(0)
+PULSE_JS = """(function(){
+""" + _AR_JS + """
+var LIVE={'1H':1,'2H':1,ET:1,P:1,LIVE:1,HT:1,BT:1};
+var st=document.createElement('style');st.textContent='.k247-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22e55c;margin-left:8px;vertical-align:middle;animation:k247p 1.4s infinite}@keyframes k247p{0%{box-shadow:0 0 0 0 rgba(34,229,92,.75)}70%{box-shadow:0 0 0 9px rgba(34,229,92,0)}100%{box-shadow:0 0 0 0 rgba(34,229,92,0)}}';document.head.appendChild(st);
+function run(){fetch('/live/data.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+ var pl={};(d.fixtures||[]).forEach(function(f){if(f.league_id===233&&LIVE[f.status]){pl[AR[f.home]||f.home]=1;pl[AR[f.away]||f.away]=1;}});
+ var tds=document.querySelectorAll('table td');
+ for(var i=0;i<tds.length;i++){var td=tds[i],dot=td.querySelector('.k247-dot'),nm=(td.textContent||'').trim();
+  if(pl[nm]){if(!dot){var sp=document.createElement('span');sp.className='k247-dot';sp.title='\u062a\u0644\u0639\u0628 \u0627\u0644\u0622\u0646';td.insertBefore(sp,td.firstChild);}}
+  else if(dot){dot.parentNode.removeChild(dot);}}
+ }).catch(function(){});}
+run();setInterval(run,60000);
+})();
+"""
+open(f'{SITE}/assets/pulse.js', 'w', encoding='utf-8').write(PULSE_JS)
+_ix = open(f'{SITE}/index.html', encoding='utf-8').read()
+if 'assets/pulse.js' not in _ix:
+    _ix = _ix.replace('</body>', '<script src="/assets/pulse.js?v=1" defer></script></body>', 1)
+    open(f'{SITE}/index.html', 'w', encoding='utf-8').write(_ix)
