@@ -41,7 +41,7 @@ COUNTRIES = {
 }
 CLUBS = {
  # England
- "Arsenal": "أرسنال", "Chelsea": "تشيلسي", "Manchester United": "مانشستر يونايتد", "Tottenham": "توتنهام", "Newcastle": "نيوكاسل",
+ "Manchester City": "مانشستر سيتي", "Bradford": "برادفورد", "Arsenal": "أرسنال", "Chelsea": "تشيلسي", "Manchester United": "مانشستر يونايتد", "Tottenham": "توتنهام", "Newcastle": "نيوكاسل",
  "Aston Villa": "أستون فيلا", "West Ham": "وست هام", "Everton": "إيفرتون", "Brighton": "برايتون", "Wolves": "وولفرهامبتون",
  "Crystal Palace": "كريستال بالاس", "Fulham": "فولهام", "Brentford": "برينتفورد", "Bournemouth": "بورنموث", "Leeds": "ليدز",
  "Sunderland": "سندرلاند", "Burnley": "بيرنلي", "Nottingham Forest": "نوتنجهام فورست", "Leicester": "ليستر سيتي",
@@ -83,7 +83,7 @@ CLUBS = {
  "Trabzonspor": "طرابزون سبور", "Istanbul Basaksehir": "باشاك شهير", "Samsunspor": "سامسون سبور", "Konyaspor": "قونيا سبور",
  # Saudi / Gulf
  "Al-Hilal Saudi FC": "الهلال", "Al-Hilal": "الهلال", "Al-Nassr": "النصر", "Al-Ittihad FC": "الاتحاد", "Al-Ittihad": "الاتحاد",
- "Al-Ahli Jeddah": "الأهلي", "Al-Ahli": "الأهلي", "Al-Shabab": "الشباب", "Al-Ettifaq": "الاتفاق", "Al-Taawoun": "التعاون",
+ "Al-Ahli Jeddah": "الأهلي السعودي", "Al-Ahli Saudi FC": "الأهلي السعودي", "Al-Ahli": "الأهلي السعودي", "Al-Shabab": "الشباب", "Al-Ettifaq": "الاتفاق", "Al-Taawoun": "التعاون",
  "Al Fayha": "الفيحاء", "Al-Fayha": "الفيحاء", "Al-Raed": "الرائد", "Al-Khaleej": "الخليج", "Al-Riyadh": "الرياض", "Damac": "ضمك",
  "Al-Okhdood": "الأخدود", "Al-Hazm": "الحزم", "Al Hazm": "الحزم", "Al-Najma": "النجمة", "Al-Qadisiyah FC": "القادسية", "Al-Qadsiah": "القادسية",
  "Al-Fateh": "الفتح", "Al Kholood": "الخلود", "Al-Kholood": "الخلود", "NEOM": "نيوم", "Al-Wehda": "الوحدة", "Al-Orobah": "العروبة",
@@ -114,3 +114,10 @@ SUFFIX = {" U23": " تحت 23 سنة", " U22": " تحت 22 سنة", " U21": " ت
           " U18": " تحت 18 سنة", " U17": " تحت 17 سنة", " U16": " تحت 16 سنة", " W": " (سيدات)", " Women": " (سيدات)",
           " II": " (الرديف)", " B": " (الرديف)"}
 ALL = {**COUNTRIES, **CLUBS}
+
+# Egyptian league names exactly as API-Football spells them in the standings (16 Dec 2026) -> the site's Arabic names
+ALL.update({"Pyramids FC": "بيراميدز", "Al Ahly": "الأهلي", "Zamalek SC": "الزمالك", "Ceramica Cleopatra": "سيراميكا كليوباترا",
+            "Al Ittihad": "الاتحاد السكندري", "Future FC": "مودرن سبورت", "National Bank of Egypt": "البنك الأهلي", "Smouha SC": "سموحة",
+            "Petrojet": "منتخب السويس", "Masr": "زد", "El Mokawloon": "المقاولون العرب", "AL Masry": "المصري", "Enppi": "الشرقية إنبي",
+            "Wadi Degla": "وادي دجلة", "Ghazl El Mehalla": "غزل المحلة", "El Geish": "طلائع الجيش", "Olympic El Qanah": "القناة",
+            "Abu Qair Semad": "أبو قير للأسمدة", "Asyut Petrol": "بترول أسيوط", "El Gouna FC": "الجونة"})
