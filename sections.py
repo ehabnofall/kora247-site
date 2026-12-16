@@ -78,7 +78,7 @@ HOME_MAIN = f'''<main style="max-width: 1280px; margin: 0 auto; padding: 32px 24
 <h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">أخبار الكرة المصرية</h1>
 <a href="news/{hero["id"]}.html" class="card-a" title="{E(hero["title"])}" style="border-radius: 16px; overflow: hidden; display: block; box-shadow: 0 8px 22px rgba(0,0,0,.6)">
 <img src="assets/news/{hero["card"]}-{D}.jpg" alt="{E(hero["title"])}" style="width: 100%; height: auto; display: block"></a>
-{box('آخر الأخبار', strip(HOME_IDS))}
+{box('آخر الأخبار', strip(HOME_IDS[:9]) + '<a href="akhbar.html" class="b3d" style="align-self: center; padding: 12px 32px; border-radius: 999px; font-weight: 900; font-size: 17px; margin-top: 6px">المزيد من الأخبار ←</a>')}
 {box('المحترفون المصريون', '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px">' + ''.join(pro_card2(*p) for p in pros_cards) + '</div>')}
 </div>
 <aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
