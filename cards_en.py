@@ -19,6 +19,7 @@ def en_tag(ar, c):
 EXTRA = ('html,body{direction:ltr}.main{direction:ltr;text-align:left}h1,.sub,.big{text-align:left;direction:ltr}'
          '.tag{font-family:CairoL,Cairo,sans-serif}.date{font-family:CairoL,Cairo,sans-serif}h1{font-size:46px;line-height:1.2}')
 out = {}
+meta = {}
 for a in list(NEW) + list(articles.ARTICLES):
     en = EN.get(a['id'])
     if not en: continue
@@ -45,6 +46,24 @@ for a in list(NEW) + list(articles.ARTICLES):
         src = base.replace('<div class="wm">', (crest.group(1) if crest else '') + '<div class="wm">', 1)
         src = src.replace('<html dir="rtl">', '<html dir="ltr">')
     out[a['card']] = src
+    meta[a['card']] = (tag, date)
+
+def _cr(n):
+    s = C.slug_of(n)
+    return f'<img src="file://{C.CLUB_SRC}/{s}.png" style="width:40px;height:40px;object-fit:contain;vertical-align:middle">' if s else ''
+def _rows(rows):
+    return ''.join(f'<div class="row"><span class="t">{_cr(a)} {E(ea)}</span><span class="s">{ga} - {gb}</span><span class="t l">{E(eb)} {_cr(b)}</span></div>' for a, ea, ga, gb, b, eb in rows)
+LTR = EXTRA + '.row{direction:ltr}.row .t{text-align:left}.row .t.l{text-align:right}.main{justify-content:flex-start;top:150px;gap:12px}.row{padding:6px 24px}'
+def _tab(h1, rows, tag, date, size=44, css=''):
+    inner = f'<h1 style="font-size:{size}px">{E(h1)}</h1>' + _rows(rows)
+    return C.page(inner, tag, date, extra_css=LTR + css).replace('<html dir="rtl">', '<html dir="ltr">')
+if 'results' in out:
+    out['results'] = _tab("Round 10 Results", [("منتخب السويس بتروجت","Suez Petrojet",0,2,"بيراميدز","Pyramids"),("بترول أسيوط","Petrol Asyut",0,2,"زد","Zed"),("غزل المحلة","Ghazl El Mahalla",1,2,"الأهلي","Al Ahly"),("أبو قير للأسمدة","Abu Qir Fertilizers",1,0,"سموحة","Smouha")], meta['results'][0], 'Thursday, 10 December 2026')
+if 'mohtarfeen' in out:
+    out['mohtarfeen'] = _tab("Professional League – Today's Results", [("ميجا سبورت","Mega Sport",1,3,"بروكسي","Proxy"),("ديروط","Deirout",1,1,"فاركو","Farco"),("حرس الحدود","Border Guard",1,0,"الترسانة","Tersana"),("الإنتاج الحربي","Military Production",1,0,"تيم إف سي","Team FC")], meta['mohtarfeen'][0], meta['mohtarfeen'][1], 40, '.row{padding:4px 24px;font-size:26px}.row .s{font-size:30px}.main{gap:10px}')
+if 'africa' in out:
+    inner = '<h1>Ranking of Africa\'s Best Players</h1><div class="row"><span class="t">Mohamed Salah</span><span class="s">4</span></div><div class="row"><span class="t">Omar Marmoush</span><span class="s">7</span></div><div class="sub">6 Egyptian players on the list</div>'
+    out['africa'] = C.page(inner, meta['africa'][0], 'December 2026', extra_css=EXTRA + '.row{direction:ltr}.row .t{text-align:left}').replace('<html dir="rtl">', '<html dir="ltr">')
 
 def render():
     with sync_playwright() as pw:

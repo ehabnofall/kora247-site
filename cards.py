@@ -42,12 +42,12 @@ def score_rows(rows):
 
 E = lambda s: html.escape(s)
 cards = {
-    'results': page('<h1 style="font-size:44px">نتائج اليوم – الجولة العاشرة</h1>' + score_rows(TODAY), 'الدوري المصري', extra_css='.main{justify-content:flex-start;top:150px;gap:12px}.row{padding:6px 24px}'),
-    'pyramids': page('<div class="big">10/10</div><h1>بيراميدز يهزم بتروجت بثنائية<br>ويواصل العلامة الكاملة</h1><div class="sub">30 نقطة في الصدارة • بفارق 7 نقاط</div>', 'الدوري المصري'),
-    'ahly': page('<div class="big">2-1</div><h1>الأهلي يقلب تأخره<br>أمام غزل المحلة</h1><div class="sub">23 نقطة والمركز الثاني</div>', 'الدوري المصري'),
+    'results': page('<h1 style="font-size:44px">نتائج اليوم – الجولة العاشرة</h1>' + score_rows([("منتخب السويس بتروجت",0,2,"بيراميدز"),("بترول أسيوط",0,2,"زد"),("غزل المحلة",1,2,"الأهلي"),("أبو قير للأسمدة",1,0,"سموحة")]), 'الدوري المصري', 'الخميس 10 ديسمبر 2026', extra_css='.main{justify-content:flex-start;top:150px;gap:12px}.row{padding:6px 24px}'),
+    'pyramids': page('<div class="big">10/10</div><h1>بيراميدز يهزم بتروجت بثنائية<br>ويواصل العلامة الكاملة</h1><div class="sub">30 نقطة في الصدارة • بفارق 7 نقاط</div>', 'الدوري المصري', 'الخميس 10 ديسمبر 2026'),
+    'ahly': page('<div class="big">2-1</div><h1>الأهلي يقلب تأخره<br>أمام غزل المحلة</h1><div class="sub">23 نقطة والمركز الثاني</div>', 'الدوري المصري', 'الخميس 10 ديسمبر 2026'),
     'zamalek': page('<div class="big">1-1</div><h1>المصري يفرض التعادل<br>على الزمالك</h1><div class="sub">بانزا (1) • القرموطي (7)</div>', 'الدوري المصري', 'الأربعاء 9 ديسمبر 2026'),
-    'zed': page('<div class="big">2-0</div><h1>زد يتخطى بترول أسيوط</h1><div class="sub">حجيج (17) • الصغيري (49 ركلة جزاء)</div>', 'الدوري المصري'),
-    'abuqir': page('<div class="big">1-0</div><h1>أبو قير للأسمدة يفاجئ سموحة</h1><div class="sub">توينيبواه (50)</div>', 'الدوري المصري'),
+    'zed': page('<div class="big">2-0</div><h1>زد يتخطى بترول أسيوط</h1><div class="sub">حجيج (17) • الصغيري (49 ركلة جزاء)</div>', 'الدوري المصري', 'الخميس 10 ديسمبر 2026'),
+    'abuqir': page('<div class="big">1-0</div><h1>أبو قير للأسمدة يفاجئ سموحة</h1><div class="sub">توينيبواه (50)</div>', 'الدوري المصري', 'الخميس 10 ديسمبر 2026'),
     'marmoush': page('<div class="big">2</div><h1>مرموش يسجل هدفين<br>في تدريبات توتنهام</h1><div class="sub">قبل مواجهة هال سيتي • الاثنين 14 ديسمبر</div>', 'المحترفون'),
     'africa': page('<h1>تصنيف أفضل لاعبي أفريقيا</h1><div class="row"><span class="t">محمد صلاح</span><span class="s">4</span></div><div class="row"><span class="t">عمر مرموش</span><span class="s">7</span></div><div class="sub">6 لاعبين مصريين في القائمة</div>', 'المحترفون', 'ديسمبر 2026'),
     'mohtarfeen': page('<h1 style="font-size:40px">دوري المحترفين – نتائج اليوم</h1>' + score_rows([("ميجا سبورت",1,3,"بروكسي"),("ديروط",1,1,"فاركو"),("حرس الحدود",1,0,"الترسانة"),("الإنتاج الحربي",1,0,"تيم إف سي")]), 'دوري المحترفين', extra_css='.row{padding:4px 24px;font-size:26px}.row .s{font-size:30px}.main{gap:10px;top:150px;justify-content:flex-start}'),
