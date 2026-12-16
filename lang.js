@@ -1,0 +1,53 @@
+/* Kora247 — EN / عربي switch. Arabic is the default; English only translates the interface (menus, tables, live scores, team names, dates). Story text stays Arabic. */
+(function(){
+var KEY='k247lang',en=false,D=null,obs=null,busy=false;
+try{var q=location.search;if(/[?&]lang=en/.test(q))localStorage.setItem(KEY,'en');if(/[?&]lang=ar/.test(q))localStorage.removeItem(KEY);en=localStorage.getItem(KEY)==='en';}catch(e){}
+function addBtn(){
+ if(document.getElementById('k247-lang'))return;var nav=document.querySelector('nav > div')||document.querySelector('nav');if(!nav)return;
+ var b=document.createElement('button');b.id='k247-lang';b.type='button';b.className='n3d';b.setAttribute('aria-label','Language');b.textContent=en?'عربي':'EN';
+ b.style.cssText='padding:10px 16px;border-radius:999px;font-weight:800;font-size:15px;border:0;cursor:pointer;font-family:inherit;white-space:nowrap';
+ b.onclick=function(){try{if(en)localStorage.removeItem(KEY);else localStorage.setItem(KEY,'en');}catch(e){}location.reload();};nav.appendChild(b);}
+var AR=/[؀-ۿ]/;
+function pad(n){return n}
+function date(s){var m=s.match(/^(?:(\S+) )?(\d{1,2}) (\S+)(?: (\d{4}))?$/);if(!m)return null;var mo=D.m[m[3]];if(!mo)return null;var wd=m[1]?D.d[m[1]]:'';if(m[1]&&!wd)return null;
+ return (wd?wd+', ':'')+m[2]+' '+mo+(m[4]?' '+m[4]:'');}
+function time(s){var m=s.match(/^(\d{1,2}:\d{2}) ([مص])$/);return m?m[1]+(m[2]==='م'?' PM':' AM'):null;}
+function team(s){return D.n[s]||null;}
+function T(s){
+ if(D.s[s]!==undefined)return D.s[s];var t=team(s);if(t)return t;var m,r;
+ if((r=date(s)))return r;if((r=time(s)))return r;
+ if(s.indexOf(' • ')>0||s.indexOf(' – ')>0){var sep=s.indexOf(' • ')>0?' • ':' – ';var any=false,o=s.split(sep).map(function(p){var x=T(p.trim());if(x!==null){any=true;return x;}return p;});return any?o.join(sep):null;}
+ if(s.indexOf(' × ')>0||/ ×$/.test(s)||/^× /.test(s)){var any2=false,o2=s.split(/ ?× ?/).map(function(p){if(!p)return p;var x=T(p.trim());if(x!==null){any2=true;return x;}return p;});return any2?o2.join(' × ').replace(/ × $/,' ×').replace(/^ × /,'× '):null;}
+ if((m=s.match(/^(?:(\S+) )?(\d{1,2}:\d{2}) ([مص])$/))){var wd=D.d[m[1]];if(wd||!m[1])return (wd?wd+' ':'')+m[2]+(m[3]==='م'?' PM':' AM');}
+ if((m=s.match(/^(\S+ \d{1,2} \S+(?: \d{4})?) • (.+)$/))){}
+ if((m=s.match(/^(\d{1,2}:\d{2}) بتوقيت القاهرة$/)))return m[1]+' Cairo time';
+ if((m=s.match(/^(.+?) • (\d{1,2}:\d{2}) بتوقيت القاهرة$/))){var d1=date(m[1]);if(d1)return d1+' • '+m[2]+' Cairo time';}
+ if((m=s.match(/^الجولة (\d+)$/)))return 'Round '+m[1];
+ if((m=s.match(/^المجموعة ([A-Z])$/)))return 'Group '+m[1];
+ if((m=s.match(/^ر\.ت (\d+)$/)))return 'Pens '+m[1];
+ if((m=s.match(/^جدول الترتيب بعد نتائج الجولة (\d+)$/)))return 'Standings after Round '+m[1]+' results';
+ if((m=s.match(/^بعد نتائج الجولة (\d+) حتى الآن$/)))return 'After Round '+m[1]+' results so far';
+ if((m=s.match(/^أول (\d+) فرق$/)))return 'Top '+m[1]+' teams';
+ if((m=s.match(/^نتائج الجولة (\d+)$/)))return 'Round '+m[1]+' results';
+ if((m=s.match(/^جدول الترتيب بعد الجولة (\d+)$/)))return 'Standings after Round '+m[1];
+ if((m=s.match(/^المباريات القادمة • الجولة (\d+)$/)))return 'Upcoming matches • Round '+m[1];
+ if((m=s.match(/^أخبار (.+)$/))){var d2=date(m[1]);if(d2)return 'News — '+d2;}
+ if((m=s.match(/^آخر تحديث: (.+)$/))){var d3=date(m[1]);return 'Last updated: '+(d3||m[1].replace('بتوقيت القاهرة','Cairo time'));}
+ if((m=s.match(/^أنت الزائر رقم (\S+)(.*)$/)))return 'You are visitor No. '+m[1]+m[2];
+ if((m=s.match(/^ت(\d+)$/))){}
+ return null;}
+function tx(n){var v=n.nodeValue;if(!v||!AR.test(v))return;var t=v.replace(/\s+/g,' ').trim();if(!t)return;var r=T(t);if(r!==null)n.nodeValue=v.replace(v.trim(),r);}
+var ATTR=['placeholder','title','alt','aria-label'];
+function el(e){ATTR.forEach(function(a){var v=e.getAttribute&&e.getAttribute(a);if(v&&AR.test(v)){var r=T(v.trim());if(r!==null)e.setAttribute(a,r);}});}
+function walk(root){if(!root)return;if(root.nodeType===3){tx(root);return;}if(root.nodeType!==1)return;var tag=root.tagName;if(tag==='SCRIPT'||tag==='STYLE'||tag==='NOSCRIPT')return;
+ el(root);var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,null),n;while((n=w.nextNode())){if(n.nodeType===3){var p=n.parentNode;if(p&&(p.tagName==='SCRIPT'||p.tagName==='STYLE'))continue;tx(n);}else el(n);}}
+function title(){if(!AR.test(document.title))return;var p=document.title.split(' | ').map(function(x){var r=T(x.trim());return r!==null?r:x;});document.title=p.join(' | ');}
+function start(){
+ var h=document.documentElement;h.setAttribute('lang','en');h.setAttribute('dir','ltr');
+ var st=document.createElement('style');st.textContent='.k247-en p,.k247-en h1,.k247-en h2,.k247-en h3,.k247-en li{unicode-bidi:plaintext;text-align:start}.k247-en #q{direction:ltr}.k247-en #k247-notify{direction:ltr}';document.head.appendChild(st);document.body.classList.add('k247-en');
+ walk(document.body);title();
+ obs=new MutationObserver(function(ms){if(busy)return;busy=true;requestAnimationFrame(function(){busy=false;ms.forEach(function(m){m.addedNodes.forEach(function(n){walk(n);});if(m.type==='characterData')tx(m.target);if(m.type==='attributes')el(m.target);});});});
+ obs.observe(document.body,{childList:true,subtree:true,characterData:true});}
+function init(){addBtn();if(!en)return;fetch('/lang-en.json?v='+(window.__k247v||''),{cache:'force-cache'}).then(function(r){return r.json();}).then(function(d){D=d;start();}).catch(function(){});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
