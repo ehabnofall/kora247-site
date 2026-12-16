@@ -81,7 +81,34 @@ def build(site):
             best[ar] = (sc, en)
     names = {ar: en for ar, (sc, en) in best.items()}
     names.update(OVERRIDE)
-    data = {"s": {k.lstrip("@"): v for k, v in STR.items()}, "n": names, "d": DAYS, "m": MONTHS}
+    data = {"s": {k.lstrip("@"): v for k, v in STR.items()}, "n": names, "d": DAYS, "m": MONTHS, "i": []}
+    # ---- news stories: titles go in the main file, full text in en-news/<id>.json ----
+    import articles, articles_new
+    from news_en import EN
+    norm = lambda t: " ".join(str(t).split())
+    os.makedirs(os.path.join(site, "en-news"), exist_ok=True)
+    arts = {a["id"]: a for a in list(articles_new.NEW) + list(articles.ARTICLES)}
+    for aid, en in EN.items():
+        a = arts.get(aid)
+        if not a:
+            continue
+        data["s"][norm(a["title"])] = en["t"]
+        s2 = {}
+        def zipit(ar_list, en_list, what):
+            if len(ar_list) != len(en_list):
+                raise SystemExit("news_en mismatch in %s %s: %d vs %d" % (aid, what, len(ar_list), len(en_list)))
+            return list(zip(ar_list, en_list))
+        for (k, v), (ek, ev) in zipit(a.get("facts", []), en.get("f", []), "facts"):
+            s2[norm(k)] = ek; s2[norm(v)] = ev
+        for p_, e_ in zipit(a["body"], en["b"], "body"):
+            s2[norm(p_)] = e_
+        for (i_, t_), e_ in zipit(a.get("links", []), en.get("l", []), "links"):
+            s2[norm(t_)] = e_
+        for (t_, v_), (et, ev) in zipit(a.get("lineups", []), en.get("lu", []), "lineups"):
+            s2[norm(t_)] = et; s2[norm(v_)] = ev
+        json.dump({"s": s2}, open(os.path.join(site, "en-news", aid + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        if os.path.exists(os.path.join(site, "assets", "news", a["card"] + "-en-2026-12-10.jpg")):
+            data["i"].append(a["card"])
     js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lang_src.js"), encoding="utf-8").read()
     json.dump(data, open(os.path.join(site, "lang-en.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     open(os.path.join(site, "lang.js"), "w", encoding="utf-8").write(js)
@@ -89,3 +116,12 @@ def build(site):
 
 # __EXTRA2__
 STR.update({"المزيد من الأخبار ←":"More news →","آرسنال":"Arsenal","أرارات أرمينيا":"Ararat-Armenia","أسكو كارا":"ASKO Kara","أنغولا":"Angola","أورلاندو بايرتس":"Orlando Pirates","أورهوس":"Aarhus","أوروجواي":"Uruguay","أوفي كريت":"OFI Crete","أوكلاند":"Auckland City","أوليمبيا":"Olimpia","أومونيا":"Omonia","أوهيجينز":"O'Higgins","أيك أثينا":"AEK Athens","إجناتيا":"Egnatia","إستوديانتس":"Estudiantes","إنتر إسكالدس":"Inter d'Escaldes","إنتر ميلان":"Inter Milan","إندبندينتي ديل فالي":"Independiente del Valle","إندبندينتي ريفادافيا":"Independiente Rivadavia","إندبندينتي ميديين":"Independiente Medellín","إيبيريا 1999":"Iberia 1999","اتحاد العاصمة":"USM Alger","الأهلي الليبي":"Al Ahli Tripoli","المغرب الفاسي":"Maghreb de Fès","المنيا":"Minya","باراجواي":"Paraguay","باريس سان جيرمان":"Paris Saint-Germain","باناثينايكوس":"Panathinaikos","بايرن ميونخ":"Bayern Munich","بترو أتلتيكو":"Petro de Luanda","براجانتينو":"Bragantino","بران":"Brann","برشلونة":"Barcelona","بروكسي":"Pro Sports","بريميرو دي أجوستو":"Primeiro de Agosto","بشكتاش":"Besiktas","بلاتينسي":"Platense","بلاك بولز":"Black Bulls","بوراتس بانيا لوكا":"Borac Banja Luka","بوليفار":"Bolívar","تسيليه":"Celje","توريينسي":"Torreense","تولوكا":"Toluca","تون":"Thun","تيجري":"Tigre","جالطة سراي":"Galatasaray","جنت":"Gent","جوبا":"Juba","حوريا":"Horoya","ديبورتس توليما":"Deportes Tolima","ديربان سيتي":"Durban City","روساريو سنترال":"Rosario Central","ريال باماكو":"Real Bamako","ريال مدريد":"Real Madrid","ريجا":"Riga","ريد أروز":"Red Arrows","ريكوليتا":"Recoleta","سالزبورج":"Salzburg","سانت ترويدن":"Sint-Truiden","سانتا في":"Independiente Santa Fe","ساو تومي وبرينسيب":"São Tomé and Príncipe","سبورتنج كريستال":"Sporting Cristal","سبورتنج لشبونة":"Sporting CP","سسكا صوفيا":"CSKA Sofia","سلوفان براتيسلافا":"Slovan Bratislava","سيرو بورتينيو":"Cerro Porteño","سيلتيك":"Celtic","سينجيدا بلاك ستارز":"Singida Black Stars","سيينسيانو":"Cienciano","شتورم جراتس":"Sturm Graz","صباح":"Sabah","عزام":"Azam","فاسكو دا جاما":"Vasco da Gama","فايكنج":"Viking","فيرينتسفاروش":"Ferencváros","فيكتوريا بلزن":"Viktoria Plzeň","كاراكاس":"Caracas","كاونو زالجيريس":"Žalgiris Kaunas","كايرات":"Kairat","كرايوفا":"Universitatea Craiova","كوبس":"KuPS","كوكيمبو أونيدو":"Coquimbo Unido","كولومب سبورتيف":"Colombe Sportive","لاسك لينتس":"LASK Linz","لانوس":"Lanús","لوجانو":"Lugano","ليجا دي كيتو":"LDU Quito","ليخ بوزنان":"Lech Poznań","ليفسكي صوفيا":"Levski Sofia","ليلستروم":"Lillestrøm","لينكولن ريد إمبس":"Lincoln Red Imps","ماكارا":"Macará","مانييما يونيون":"Maniema Union","ميالبي":"Mjällby","ميتيلاند":"Midtjylland","ميراسول":"Mirassol","ميلان":"Milan","نواذيبو":"FC Nouadhibou","نوردشيلاند":"Nordsjælland","نيميخن":"NEC Nijmegen","هارتس":"Hearts","هايدوك سبليت":"Hajduk Split","هبوعيل بئر السبع":"Hapoel Beer Sheva","ويلييتي":"Wileitty","يابلونيتس":"Jablonec","ياجيلونيا":"Jagiellonia","يوفنتوس":"Juventus","يونيفرسيداد سنترال":"Universidad Central","يونيفرسيداد كاتوليكا":"Universidad Católica","يونيون سانت جيلواز":"Union Saint-Gilloise","مونتفيديو سيتي توركي":"Montevideo City Torque","القاهرة":"Cairo","• الإياب":"• 2nd leg","🏆 إسبانيا":"🏆 Spain","🏆 السنغال":"🏆 Senegal","🏆 بالميراس":"🏆 Palmeiras","🏆 بوكا جونيورز":"🏆 Boca Juniors","محمد صلاح":"Mohamed Salah","عمر مرموش":"Omar Marmoush","الأهلي أو بتروجت":"Al Ahly or Petrojet","الزمالك أو إنبي":"Zamalek or ENPPI","بيراميدز أو البنك الأهلي":"Pyramids or National Bank","الفائز من المواجهة الأولى":"Winner of match 1","الفائز من المواجهة الثانية":"Winner of match 2","الفائز من المواجهة الثالثة":"Winner of match 3","الفائز من المواجهة الرابعة":"Winner of match 4","مواجهة محتملة بين الأهلي والزمالك":"Possible Ahly vs Zamalek tie","من نتائج دور الـ32":"From the Round of 32","المصرية للاتصالات":"Telecom Egypt","سمنود":"Semouha Samannoud","ليلونجوي":"Lilongwe","نتائج المنتخب في التصفيات":"Team results in the qualifiers","ترتيب المجموعات بعد الجولة الثالثة":"Group standings after Round 3","يتأهل صاحبا المركزين الأول والثاني من كل مجموعة إلى ربع النهائي.":"The top two in each group advance to the quarter-finals.","الملحق المؤهل لدور الـ16":"Round of 16 play-off","كأس عاصمة مصر":"Egyptian Capital Cup","تصفيات أمم أفريقيا 2027":"2027 Africa Cup of Nations qualifiers","المنتخب الأول – تصفيات كأس الأمم الأفريقية 2027":"Senior team – 2027 Africa Cup of Nations qualifiers","موسم 2026 / 2027":"2026 / 2027 season","باقي مباريات المجموعات في يناير 2027 ▾":"Remaining group matches in January 2027 ▾","نتائج المجموعة ▾":"Group results ▾","النقطة الخضراء النابضة = الفريق يلعب الآن":"Pulsing green dot = team is playing now","🏆 يُحسم الأربعاء 16 ديسمبر":"🏆 Decided Wednesday 16 December","15–17 يناير 2027":"15–17 January 2027","22–24 يناير 2027":"22–24 January 2027","8–10 يناير 2027":"8–10 January 2027","2–3 بركلات الترجيح":"2–3 on penalties","5–3 بركلات الترجيح":"5–3 on penalties","الجولتان 5 و6":"Rounds 5 & 6"})
+
+STR.setdefault('الزمالك','Zamalek')
+STR.setdefault('الأهلي','Al Ahly')
+STR.setdefault('المحترفون','Egyptians Abroad')
+STR.setdefault('المنتخبات','National Teams')
+STR.setdefault('أفريقيا والعالم','Africa & World')
+STR.setdefault('كأس مصر','Egypt Cup')
+STR.setdefault('كأس الرابطة','League Cup')
+STR.setdefault('دوري المحترفين','Professional League')

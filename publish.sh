@@ -8,12 +8,17 @@ cd "$GEN"
 git -c user.name=Kora247 -c user.email=noreply@kora247.online pull -q --rebase --autostash origin source || true
 (cd "$SITE" && git pull -q --rebase --autostash origin main || true)
 python3 cards.py
+python3 cards_en.py
 python3 - <<'EOF'
 from PIL import Image
 import glob, os
 for p in glob.glob('/home/claude/gen/cards/*.png'):
     n = os.path.basename(p)[:-4]
     out = f'/home/claude/kora247-site/assets/news/{n}-2026-12-10.jpg'
+    Image.open(p).convert('RGB').save(out, quality=80, optimize=True, progressive=True)
+for p in glob.glob('/home/claude/gen/cards_en/*.png'):
+    n = os.path.basename(p)[:-4]
+    out = f'/home/claude/kora247-site/assets/news/{n}-en-2026-12-10.jpg'
     Image.open(p).convert('RGB').save(out, quality=80, optimize=True, progressive=True)
 EOF
 python3 build.py
