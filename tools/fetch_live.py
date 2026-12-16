@@ -64,6 +64,12 @@ try:
     print("facebook news:", post_news_fb.run(os.environ.get("FACEBOOK_PAGE_TOKEN", "").strip() or None))
 except Exception as e:
     print("facebook news step failed:", e)
+# New news stories -> OneSignal push (headline + link + banner), automatic, no browser needed.
+try:
+    import push_news
+    print("news pushes:", push_news.run(os.environ.get("ONESIGNAL_API_KEY", "").strip() or None))
+except Exception as e:
+    print("news push step failed:", e)
 # Write only when scores/status/table changed (at most every 5 minutes), or every 15 minutes, so a 5-minute schedule does not flood GitHub Pages with builds
 def sig(o):
     return json.dumps([[(f["id"], f["status"], f["gh"], f["ga"]) for f in o.get("fixtures", [])],
