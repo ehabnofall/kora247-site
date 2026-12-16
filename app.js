@@ -18,7 +18,8 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').then
 /* push notifications (OneSignal) */
 var ios=/iPhone|iPad|iPod/.test(navigator.userAgent), standalone=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;
 window.OneSignalDeferred=window.OneSignalDeferred||[];
-var os=document.createElement('script');os.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';os.defer=true;document.head.appendChild(os);
+function loadOS(){var os=document.createElement('script');os.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';os.defer=true;document.head.appendChild(os);}
+if(document.readyState==='complete')setTimeout(loadOS,2000);else addEventListener('load',function(){setTimeout(loadOS,2000);});
 function showBtn(on){var b=document.getElementById('k247-notify');if(b)b.style.display=on?'inline-flex':'none';}
 OneSignalDeferred.push(async function(OneSignal){
  await OneSignal.init({appId:'5d0fc148-c4e9-4061-ae34-ab470f7bdf69',safari_web_id:'web.onesignal.auto.4dbe0dd2-36c1-4474-980b-740086f7dd0e',
