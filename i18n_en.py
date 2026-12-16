@@ -60,6 +60,10 @@ OVERRIDE = {"بيراميدز": "Pyramids FC", "الأهلي": "Al Ahly", "ال�
 
 
 STR.update({
+ "أخبار اليوم":"Today's News",
+ "يملك منتخب مصر 8 نقاط من أربع مباريات في تصفيات كأس الأمم الأفريقية 2027، بعد التعادل مع أنغولا، والفوز بخماسية على كل من جنوب السودان ومالاوي، ثم التعادل السلبي.":"Egypt have 8 points from four matches in the 2027 Africa Cup of Nations qualifiers, after the draw with Angola, 5-0 wins over both South Sudan and Malawi, then the goalless draw.",
+})
+STR.update({
  "صناعة هدف في الفوز على يابلونيتس":"Set up a goal in the win over Jablonec",
  "هدفان في التدريبات قبل مواجهة هال سيتي":"Two goals in training before the Hull City clash",
  "أنت الزائر رقم":"You are visitor no.",
