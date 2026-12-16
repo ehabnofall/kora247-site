@@ -59,6 +59,12 @@ OVERRIDE = {"بيراميدز": "Pyramids FC", "الأهلي": "Al Ahly", "ال�
             "الاتحاد": "Al Ittihad (Jeddah)", "الهلال": "Al Hilal", "النصر": "Al Nassr", "مصر": "Egypt"}
 
 
+STR.update({
+ "صناعة هدف في الفوز على يابلونيتس":"Set up a goal in the win over Jablonec",
+ "هدفان في التدريبات قبل مواجهة هال سيتي":"Two goals in training before the Hull City clash",
+ "أنت الزائر رقم":"You are visitor no.",
+})
+
 def build(site):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import ar_names
