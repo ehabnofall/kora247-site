@@ -111,7 +111,8 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').then
 /* push notifications (OneSignal) */
 var ios=/iPhone|iPad|iPod/.test(navigator.userAgent), standalone=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;
 window.OneSignalDeferred=window.OneSignalDeferred||[];
-var os=document.createElement('script');os.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';os.defer=true;document.head.appendChild(os);
+function loadOS(){var os=document.createElement('script');os.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';os.defer=true;document.head.appendChild(os);}
+if(document.readyState==='complete')setTimeout(loadOS,2000);else addEventListener('load',function(){setTimeout(loadOS,2000);});
 function showBtn(on){var b=document.getElementById('k247-notify');if(b)b.style.display=on?'inline-flex':'none';}
 OneSignalDeferred.push(async function(OneSignal){
  await OneSignal.init({appId:'5d0fc148-c4e9-4061-ae34-ab470f7bdf69',safari_web_id:'web.onesignal.auto.4dbe0dd2-36c1-4474-980b-740086f7dd0e',
@@ -196,7 +197,7 @@ P = lambda t: f'<p style="margin: 0; line-height: 2; font-size: 17px; color: #e0
 # inject into every page: manifest, theme colour, iOS app tags, app.js, footer link
 import i18n_en
 LANGV = i18n_en.build(SITE)
-HEADTAGS = ('<script async src="https://www.googletagmanager.com/gtag/js?id=G-GM6FDXBQYL"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'G-GM6FDXBQYL\');</script>\n'
+HEADTAGS = ('<script>addEventListener(\'load\',function(){setTimeout(function(){var s=document.createElement(\'script\');s.async=true;s.src=\'https://www.googletagmanager.com/gtag/js?id=G-GM6FDXBQYL\';document.head.appendChild(s);},1200);});</script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'G-GM6FDXBQYL\');</script>\n'
             '<style>@media (max-width:560px){.k247-long{display:none}#q{max-width:calc(100vw - 190px)!important}}</style>\n<link rel="manifest" href="/manifest.webmanifest">\n<meta name="theme-color" content="#0d0d0f">\n'
             '<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n'
             '<meta name="apple-mobile-web-app-title" content="Kora247">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
@@ -235,16 +236,20 @@ def _defer_old_video(s):
       s = s[:e] + VID_JS + s[e:]
   return s
 
-ADSENSE = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4447262074377071" crossorigin="anonymous"></script>\n'
+ADSENSE_OLD = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4447262074377071" crossorigin="anonymous"></script>\n'
+GTAG_OLD = '<script async src="https://www.googletagmanager.com/gtag/js?id=G-GM6FDXBQYL"></script>\n'
+GTAG_NEW = '<script>addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-GM6FDXBQYL";document.head.appendChild(s);},1200);});</script>\n'
+ADSENSE = '<script>addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4447262074377071";document.head.appendChild(s);},1500);});</script>\n'
 open(f'{SITE}/ads.txt', 'w').write('google.com, pub-4447262074377071, DIRECT, f08c47fec0942fa0\n')
 
 def inject_app():
   for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html') + glob.glob(f'{SITE}/maqalat/*.html'):
     if f.endswith('akhbar.html') or 'google' in os.path.basename(f): continue
     s = open(f, encoding='utf-8').read()
+    s = s.replace(ADSENSE_OLD, ADSENSE).replace(GTAG_OLD, GTAG_NEW)
     if 'manifest.webmanifest' not in s:
         s = s.replace('</head>', HEADTAGS + '</head>', 1)
-    if 'adsbygoogle.js' not in s:
+    if 'adsbygoogle.js' not in s:  # (loader string contains it)
         s = s.replace('</head>', ADSENSE + '</head>', 1)
     import re as _re
     if 'og:site_name' not in s:
