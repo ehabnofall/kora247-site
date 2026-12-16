@@ -1,0 +1,91 @@
+"""English UI layer: writes {SITE}/lang.js (toggle + translator) and {SITE}/lang-en.json (dictionary).
+News/article bodies stay Arabic; chrome, headings, tables, live scores, team names, dates are translated in the browser."""
+import json, hashlib, os, re, sys
+
+STR = {
+ # navigation / footer
+ "الرئيسية": "Home", "الدوري المصري": "Egyptian League", "كأس مصر": "Egypt Cup", "كأس الرابطة": "League Cup", "المحترفين": "Egyptians Abroad",
+ "المنتخبات": "National Teams", "أفريقيا والعالم": "Africa & World", "البطولات الدولية": "International Competitions",
+ "جداول الدوريات الكبرى": "Major League Tables", "مقالات": "Articles", "⚽ مباريات اليوم": "⚽ Today's Matches", "🔔 اشترك": "🔔 Subscribe",
+ "للإشعارات": " for alerts", "دوري المحترفين": "Professional League", "استاد المقاولون العرب": "Arab Contractors Stadium", "استاد السلام": "El Salam Stadium", "استاد السويس الجديد": "New Suez Stadium", "منتخب السويس بتروجت": "Suez FC (Petrojet)", "ليفربول": "Liverpool", "📲 حمّل التطبيق": "📲 Get the app", "من نحن": "About Us", "اتصل بنا": "Contact Us", "سياسة الخصوصية": "Privacy Policy",
+ "شروط الاستخدام": "Terms of Use", "حقوق الملكية الفكرية": "Copyright", "بحث": "Search", "ابحث عن لاعب أو فريق…": "Search player or team…",
+ "أخبار الكرة المصرية على مدار الساعة": "Egyptian football news around the clock", "أخبار الكرة المصرية": "Egyptian Football News",
+ "© 2026 Kora247.online – جميع الحقوق محفوظة": "© 2026 Kora247.online – All rights reserved", "تحديث": "Refresh",
+ # sections
+ "آخر الأخبار": "Latest News", "أخبار أمس": "Yesterday's News", "المحترفون المصريون": "Egyptian Pros Abroad", "المحترفون": "Pros", "ترتيب الدوري المصري": "Egyptian League Standings",
+ "منتخب مصر": "Egypt National Team", "منتخبات مصر": "Egypt National Teams", "مباريات الجولة المقبلة": "Next Round Fixtures",
+ "مباريات الجولة الحادية عشرة": "Round 11 Fixtures", "الجدول كاملًا ←": "Full table →", "صفحة المنتخبات ←": "National teams page →", "كل المواعيد والملاعب ←": "All fixtures and venues →",
+ "أخبار الدوري": "League News", "أخبار الكأس": "Cup News", "أخبار البطولة": "Tournament News", "أخبار المنتخب": "National Team News", "كل المقالات": "All Articles",
+ "العودة إلى الرئيسية": "Back to Home", "شارك:": "Share:", "تم نسخ الرابط": "Link copied", "الدوري المصري الممتاز": "Egyptian Premier League",
+ "ترتيب الدوري المصري الممتاز": "Egyptian Premier League Standings", "جدول الدوري المصري الممتاز": "Egyptian Premier League Table", "جدول الدوري المصري": "Egyptian League Table",
+ "جدول الترتيب كاملًا": "Full standings", "اليوم": "Today", "الساعة": "Time", "الملعب": "Venue", "المكان": "Venue", "الموعد": "Date", "المنتخب": "Team", "الجولة": "Round",
+ "الكرة النسائية": "Women's Football", "الكرة المصرية": "Egyptian Football", "المباراة": "Match", "ضد": "vs", "النتيجة": "Result", "النتائج": "Results",
+ "المباريات القادمة": "Upcoming Matches", "المباريات المقبلة": "Upcoming Matches", "مباريات اليوم والنتائج المباشرة": "Today's Matches & Live Scores",
+ "🔈 فعّل صوت الأهداف وصافرة الحكم": "🔈 Enable goal and whistle sounds",
+ # table headers / results
+ "لعب": "P", "الفريق": "Team", "نقاط": "Pts", "النقاط": "Pts", "له": "GF", "عليه": "GA", "الفارق": "GD", "ف": "W", "ت": "D", "خ": "L", "فاز": "Won", "تعادل": "Draw", "خسر": "Lost",
+ "انتهت": "Full time", "مؤجلة": "Postponed", "يتحدد لاحقًا": "To be decided", "ملاحظة": "Note", "اليوم": "Today",
+ # competitions
+ "دوري أبطال أفريقيا": "CAF Champions League", "الكونفدرالية الأفريقية": "CAF Confederation Cup", "الكونفدرالية": "Confederation Cup", "كوبا ليبرتادوريس": "Copa Libertadores",
+ "كوبا سود أمريكانا": "Copa Sudamericana", "كأس العالم": "World Cup", "كأس الإنتركونتيننتال": "Intercontinental Cup", "كأس الأمم الأفريقية": "Africa Cup of Nations",
+ "دوري المؤتمر الأوروبي": "UEFA Conference League", "دوري أبطال أوروبا": "UEFA Champions League", "تصفيات كأس العالم": "World Cup Qualifiers", "الدوري الأوروبي": "UEFA Europa League",
+ "كأس الرابطة الإنجليزية": "EFL Cup", "كأس ملك إسبانيا": "Copa del Rey", "كأس إيطاليا": "Coppa Italia", "الدوري السعودي": "Saudi Pro League",
+ "الدوري الإيطالي": "Serie A", "الدوري الفرنسي": "Ligue 1", "الدوري التركي": "Turkish Süper Lig", "الدوري الألماني": "Bundesliga", "الدوري الإنجليزي": "Premier League", "الدوري الإسباني": "La Liga",
+ # stages
+ "النهائي": "Final", "نصف النهائي": "Semi-finals", "ربع النهائي": "Quarter-finals", "دور الـ16": "Round of 16", "دور الـ32": "Round of 32", "الأدوار الإقصائية": "Knockout Stage",
+ "دور المجموعات": "Group Stage", "ترتيب المجموعات": "Group Standings", "الملحق": "Play-off", "كأس التحدي": "Challenger Cup", "الدور الثاني": "Second Round",
+ "بعد وقت إضافي": "After extra time", "بعد التمديد": "After extra time", "• تأهل": "• Qualified", "• ركلات الترجيح": "• Penalties", "خريطة الأدوار الإقصائية": "Knockout Bracket",
+ "الذهاب": "1st leg", "الإياب": "2nd leg", "مجموع المباراتين": "Aggregate", "مباراة المركز الثالث": "Third-place match",
+ "↔ اسحب يمينًا ويسارًا لمشاهدة كل الأدوار": "↔ Swipe left and right to see all rounds",
+ "الجولة الأولى": "Round 1", "الجولة الثانية": "Round 2", "الجولة الثالثة": "Round 3", "الجولة الرابعة": "Round 4", "الجولة الخامسة": "Round 5", "الجولة السادسة": "Round 6",
+ "المجموعة الأولى": "Group 1", "المجموعة الثانية": "Group 2", "المجموعة الثالثة": "Group 3", "المجموعة الرابعة": "Group 4",
+ # about / app
+ "رسالتنا": "Our Mission", "سياستنا التحريرية": "Editorial Policy", "تواصل معنا": "Contact Us", "طلبات التصحيح": "Corrections", "صفحتنا على فيسبوك": "Our Facebook page",
+ "حمّل تطبيق Kora247 على هاتفك": "Get the Kora247 app on your phone", "📲 ثبّت التطبيق الآن": "📲 Install the app now", "اشترك للإشعارات": "Subscribe to alerts", "🔔 الإشعارات": "🔔 Alerts",
+ "طلبات إزالة المحتوى": "Content removal requests", "استخدام محتوى الموقع": "Using site content", "العلامات التجارية": "Trademarks", "التعديلات": "Changes", "حماية الأطفال": "Children's privacy",
+ "ملفات تعريف الارتباط (الكوكيز)": "Cookies", "الإحصاءات والطقس": "Statistics and weather", "المعلومات التي نجمعها": "Information we collect", "عداد الزوار والإشعارات": "Visitor counter and notifications",
+ "أزرار المشاركة والروابط الخارجية": "Share buttons and external links", "إعدادات الإعلانات في Google": "Google ad settings", "التواصل": "Contact",
+ "ثبّت التطبيق الآن": "Install the app now", "تثبيت": "Install", "السماح": "Allow", "المشاركة": "Share", "إضافة إلى الشاشة الرئيسية": "Add to Home Screen",
+ # share
+ "@نسخ الرابط": "Copy link", "نسخ الرابط": "Copy link", "واتساب": "WhatsApp", "فيسبوك": "Facebook", "تيليجرام": "Telegram", "ماسنجر": "Messenger", "إكس": "X", "مشاركة": "Share",
+}
+DAYS = {"الأحد": "Sunday", "الاثنين": "Monday", "الإثنين": "Monday", "الثلاثاء": "Tuesday", "الأربعاء": "Wednesday", "الخميس": "Thursday", "الجمعة": "Friday", "السبت": "Saturday"}
+MONTHS = {"يناير": "January", "فبراير": "February", "مارس": "March", "أبريل": "April", "مايو": "May", "يونيو": "June", "يوليو": "July", "أغسطس": "August",
+          "سبتمبر": "September", "أكتوبر": "October", "نوفمبر": "November", "ديسمبر": "December"}
+OVERRIDE = {"بيراميدز": "Pyramids FC", "الأهلي": "Al Ahly", "الزمالك": "Zamalek", "سيراميكا كليوباترا": "Ceramica Cleopatra", "الاتحاد السكندري": "Al Ittihad (Alexandria)",
+            "زد": "ZED FC", "المقاولون العرب": "Al Mokawloon Al Arab", "مودرن سبورت": "Modern Sport", "البنك الأهلي": "National Bank of Egypt", "سموحة": "Smouha",
+            "المصري": "Al Masry", "الشرقية إنبي": "Enppi", "إنبي": "Enppi", "وادي دجلة": "Wadi Degla", "غزل المحلة": "Ghazl El Mahalla", "طلائع الجيش": "Tala'ea El Gaish",
+            "القناة": "Canal SC", "أبو قير للأسمدة": "Abu Qir Fertilizers", "منتخب السويس": "Suez FC", "بترول أسيوط": "Petrol Asyut", "الجونة": "El Gouna",
+            "الاتحاد": "Al Ittihad (Jeddah)", "الهلال": "Al Hilal", "النصر": "Al Nassr", "مصر": "Egypt"}
+
+
+def build(site):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import ar_names
+    api = set()
+    for f in ("live/tables.json", "live/data.json"):
+        try:
+            d = json.load(open(os.path.join(site, f), encoding="utf-8"))
+            for lg in (d.get("leagues") or {}).values():
+                api |= {r["team"] for r in lg.get("rows", [])}
+            api |= {t["team"] for t in d.get("egypt_table", [])}
+            api |= {x for fx in d.get("fixtures", []) for x in (fx["home"], fx["away"])}
+        except Exception:
+            pass
+    best = {}
+    for en, ar in ar_names.ALL.items():
+        if not en or not re.search(r"[A-Za-z]", en) or en.startswith(" ") or ar.startswith(" "):
+            continue
+        sc = (0 if en in api else 1, 1 if "-" in en else 0, len(en))
+        if ar not in best or sc < best[ar][0]:
+            best[ar] = (sc, en)
+    names = {ar: en for ar, (sc, en) in best.items()}
+    names.update(OVERRIDE)
+    data = {"s": {k.lstrip("@"): v for k, v in STR.items()}, "n": names, "d": DAYS, "m": MONTHS}
+    js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lang_src.js"), encoding="utf-8").read()
+    json.dump(data, open(os.path.join(site, "lang-en.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    open(os.path.join(site, "lang.js"), "w", encoding="utf-8").write(js)
+    return hashlib.md5((js + json.dumps(data, sort_keys=True)).encode()).hexdigest()[:8]
+
+# __EXTRA2__
+STR.update({"آرسنال":"Arsenal","أرارات أرمينيا":"Ararat-Armenia","أسكو كارا":"ASKO Kara","أنغولا":"Angola","أورلاندو بايرتس":"Orlando Pirates","أورهوس":"Aarhus","أوروجواي":"Uruguay","أوفي كريت":"OFI Crete","أوكلاند":"Auckland City","أوليمبيا":"Olimpia","أومونيا":"Omonia","أوهيجينز":"O'Higgins","أيك أثينا":"AEK Athens","إجناتيا":"Egnatia","إستوديانتس":"Estudiantes","إنتر إسكالدس":"Inter d'Escaldes","إنتر ميلان":"Inter Milan","إندبندينتي ديل فالي":"Independiente del Valle","إندبندينتي ريفادافيا":"Independiente Rivadavia","إندبندينتي ميديين":"Independiente Medellín","إيبيريا 1999":"Iberia 1999","اتحاد العاصمة":"USM Alger","الأهلي الليبي":"Al Ahli Tripoli","المغرب الفاسي":"Maghreb de Fès","المنيا":"Minya","باراجواي":"Paraguay","باريس سان جيرمان":"Paris Saint-Germain","باناثينايكوس":"Panathinaikos","بايرن ميونخ":"Bayern Munich","بترو أتلتيكو":"Petro de Luanda","براجانتينو":"Bragantino","بران":"Brann","برشلونة":"Barcelona","بروكسي":"Pro Sports","بريميرو دي أجوستو":"Primeiro de Agosto","بشكتاش":"Besiktas","بلاتينسي":"Platense","بلاك بولز":"Black Bulls","بوراتس بانيا لوكا":"Borac Banja Luka","بوليفار":"Bolívar","تسيليه":"Celje","توريينسي":"Torreense","تولوكا":"Toluca","تون":"Thun","تيجري":"Tigre","جالطة سراي":"Galatasaray","جنت":"Gent","جوبا":"Juba","حوريا":"Horoya","ديبورتس توليما":"Deportes Tolima","ديربان سيتي":"Durban City","روساريو سنترال":"Rosario Central","ريال باماكو":"Real Bamako","ريال مدريد":"Real Madrid","ريجا":"Riga","ريد أروز":"Red Arrows","ريكوليتا":"Recoleta","سالزبورج":"Salzburg","سانت ترويدن":"Sint-Truiden","سانتا في":"Independiente Santa Fe","ساو تومي وبرينسيب":"São Tomé and Príncipe","سبورتنج كريستال":"Sporting Cristal","سبورتنج لشبونة":"Sporting CP","سسكا صوفيا":"CSKA Sofia","سلوفان براتيسلافا":"Slovan Bratislava","سيرو بورتينيو":"Cerro Porteño","سيلتيك":"Celtic","سينجيدا بلاك ستارز":"Singida Black Stars","سيينسيانو":"Cienciano","شتورم جراتس":"Sturm Graz","صباح":"Sabah","عزام":"Azam","فاسكو دا جاما":"Vasco da Gama","فايكنج":"Viking","فيرينتسفاروش":"Ferencváros","فيكتوريا بلزن":"Viktoria Plzeň","كاراكاس":"Caracas","كاونو زالجيريس":"Žalgiris Kaunas","كايرات":"Kairat","كرايوفا":"Universitatea Craiova","كوبس":"KuPS","كوكيمبو أونيدو":"Coquimbo Unido","كولومب سبورتيف":"Colombe Sportive","لاسك لينتس":"LASK Linz","لانوس":"Lanús","لوجانو":"Lugano","ليجا دي كيتو":"LDU Quito","ليخ بوزنان":"Lech Poznań","ليفسكي صوفيا":"Levski Sofia","ليلستروم":"Lillestrøm","لينكولن ريد إمبس":"Lincoln Red Imps","ماكارا":"Macará","مانييما يونيون":"Maniema Union","ميالبي":"Mjällby","ميتيلاند":"Midtjylland","ميراسول":"Mirassol","ميلان":"Milan","نواذيبو":"FC Nouadhibou","نوردشيلاند":"Nordsjælland","نيميخن":"NEC Nijmegen","هارتس":"Hearts","هايدوك سبليت":"Hajduk Split","هبوعيل بئر السبع":"Hapoel Beer Sheva","ويلييتي":"Wileitty","يابلونيتس":"Jablonec","ياجيلونيا":"Jagiellonia","يوفنتوس":"Juventus","يونيفرسيداد سنترال":"Universidad Central","يونيفرسيداد كاتوليكا":"Universidad Católica","يونيون سانت جيلواز":"Union Saint-Gilloise","مونتفيديو سيتي توركي":"Montevideo City Torque","القاهرة":"Cairo","• الإياب":"• 2nd leg","🏆 إسبانيا":"🏆 Spain","🏆 السنغال":"🏆 Senegal","🏆 بالميراس":"🏆 Palmeiras","🏆 بوكا جونيورز":"🏆 Boca Juniors","محمد صلاح":"Mohamed Salah","عمر مرموش":"Omar Marmoush","الأهلي أو بتروجت":"Al Ahly or Petrojet","الزمالك أو إنبي":"Zamalek or ENPPI","بيراميدز أو البنك الأهلي":"Pyramids or National Bank","الفائز من المواجهة الأولى":"Winner of match 1","الفائز من المواجهة الثانية":"Winner of match 2","الفائز من المواجهة الثالثة":"Winner of match 3","الفائز من المواجهة الرابعة":"Winner of match 4","مواجهة محتملة بين الأهلي والزمالك":"Possible Ahly vs Zamalek tie","من نتائج دور الـ32":"From the Round of 32","المصرية للاتصالات":"Telecom Egypt","سمنود":"Semouha Samannoud","ليلونجوي":"Lilongwe","نتائج المنتخب في التصفيات":"Team results in the qualifiers","ترتيب المجموعات بعد الجولة الثالثة":"Group standings after Round 3","يتأهل صاحبا المركزين الأول والثاني من كل مجموعة إلى ربع النهائي.":"The top two in each group advance to the quarter-finals.","الملحق المؤهل لدور الـ16":"Round of 16 play-off","كأس عاصمة مصر":"Egyptian Capital Cup","تصفيات أمم أفريقيا 2027":"2027 Africa Cup of Nations qualifiers","المنتخب الأول – تصفيات كأس الأمم الأفريقية 2027":"Senior team – 2027 Africa Cup of Nations qualifiers","موسم 2026 / 2027":"2026 / 2027 season","باقي مباريات المجموعات في يناير 2027 ▾":"Remaining group matches in January 2027 ▾","نتائج المجموعة ▾":"Group results ▾","النقطة الخضراء النابضة = الفريق يلعب الآن":"Pulsing green dot = team is playing now","🏆 يُحسم الأربعاء 16 ديسمبر":"🏆 Decided Wednesday 16 December","15–17 يناير 2027":"15–17 January 2027","22–24 يناير 2027":"22–24 January 2027","8–10 يناير 2027":"8–10 January 2027","2–3 بركلات الترجيح":"2–3 on penalties","5–3 بركلات الترجيح":"5–3 on penalties","الجولتان 5 و6":"Rounds 5 & 6"})

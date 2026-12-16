@@ -194,11 +194,14 @@ open(f'{SITE}/app.html', 'w', encoding='utf-8').write(page_shell('__none__', 'ح
 
 P = lambda t: f'<p style="margin: 0; line-height: 2; font-size: 17px; color: #e0e0e0">{t}</p>'
 # inject into every page: manifest, theme colour, iOS app tags, app.js, footer link
+import i18n_en
+LANGV = i18n_en.build(SITE)
 HEADTAGS = ('<script async src="https://www.googletagmanager.com/gtag/js?id=G-GM6FDXBQYL"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'G-GM6FDXBQYL\');</script>\n'
             '<style>@media (max-width:560px){.k247-long{display:none}#q{max-width:calc(100vw - 190px)!important}}</style>\n<link rel="manifest" href="/manifest.webmanifest">\n<meta name="theme-color" content="#0d0d0f">\n'
             '<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n'
             '<meta name="apple-mobile-web-app-title" content="Kora247">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
-            f'<script src="/app.js?v={__import__("hashlib").md5(APPJS.encode()).hexdigest()[:8]}" defer></script>\n')
+            f'<script src="/app.js?v={__import__("hashlib").md5(APPJS.encode()).hexdigest()[:8]}" defer></script>\n'
+            f'<script>window.__k247v="{LANGV}"</script>\n<script src="/lang.js?v={LANGV}" defer></script>\n')
 NOTIFYBTN = ('<button id="k247-notify" onclick="k247Notify()" class="b3d" style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-family: inherit; font-weight: 800; padding: 10px 18px; border-radius: 999px; font-size: 15px; border: 0; cursor: pointer">🔔 اشترك<span class="k247-long"> للإشعارات</span></button>')
 APPLINK = '<a href="app.html" style="color: #ff7a7a; font-weight: 800">📲 حمّل التطبيق</a>'
 TABVID = ['index', 'league', 'cup', 'league-cup', 'pros', 'national', 'world', 'maqalat', 'live', 'table']
