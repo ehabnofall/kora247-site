@@ -102,8 +102,7 @@ HOME_MAIN = f'''<main style="max-width: 1280px; margin: 0 auto; padding: 32px 24
 '''
 
 # round 11 fixtures
-R11 = [("الأربعاء 16 ديسمبر","5:00 م","المقاولون العرب","مودرن سبورت","استاد المقاولون العرب"),
-       ("الأربعاء 16 ديسمبر","8:00 م","الشرقية إنبي","طلائع الجيش","استاد السلام"),("الأربعاء 16 ديسمبر","8:00 م","المصري","غزل المحلة","استاد السويس الجديد")]
+R11 = []
 HOME_MAIN = HOME_MAIN.replace("for d, t, h, a, s in [] )", "for d, t, h, a, s in R11 )")
 HOME_MAIN = HOME_MAIN.replace('<h2 style="margin: 0; font-size: 20px; font-weight: 900">مباريات الجولة المقبلة</h2>',
     '<h2 style="margin: 0; font-size: 20px; font-weight: 900">مباريات الجولة المقبلة</h2>')
