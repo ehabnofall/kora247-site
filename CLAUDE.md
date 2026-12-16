@@ -1,4 +1,5 @@
 # Kora247.online – instructions for Claude
+!! OWNER 16 Dec 2026 (late): NEWS PUSHES ARE NOW AUTOMATIC. tools/push_news.py (inside the live GitHub Actions job) sends one OneSignal push per new story (headline + link + banner) about 4 minutes after it is published. Do NOT send news pushes by hand and do NOT open any browser or OneSignal page. Facebook posts are automatic too. A run only researches, writes stories and runs publish.sh. The PENDING lists below are obsolete.
 
 Owner: BOBOS (Egyptian singer/composer). Always reply to him in **Egyptian Arabic**. Write his name only as "BOBOS" in Latin letters; never write his real name anywhere.
 
