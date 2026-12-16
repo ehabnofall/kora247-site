@@ -1,13 +1,13 @@
 EN = {
 "ahly-shahat-qamsan-meeting": dict(
- t="El-Shahat's Anger on Camera: Kamsan Summons Him to a Private Meeting After Substituting Him",
+ t="El-Shahat's Anger on Camera: Qamsan Summons Him to a Private Meeting After Substituting Him",
  f=[("Player","Hussein El-Shahat – Al Ahly"),("Match","Al Ahly 4, Petrol Asyut 1 – Round 11"),("Incident","Substituted at half-time and protested in front of the cameras"),("Step","Private meeting with the coach when training resumes"),("Rest","48 hours, returning on Thursday")],
  b=["The cameras did not hide the anger of Al Ahly winger Hussein El-Shahat after the technical staff decided to substitute him at half-time in the Petrol Asyut match, which ended in a 4-1 win for the Reds in Round 11 of the Egyptian Premier League.",
-    "The player appeared upset at the decision, believing he deserved to keep playing, while assistant coach Amr Anwar moved quickly to contain the situation and stop it turning into a crisis with coach Samy Kamsan.",
-    "According to a source inside the club, Kamsan decided to hold a private meeting with El-Shahat when the team returns to training, to explain his point of view and stress that the substitution does not detract from the player's value or his long experience in the team.",
-    "In his comments after the match, Kamsan denied any disagreement with the player, while the technical staff gave the players 48 hours' rest, with training resuming on Thursday in preparation for the match against Morocco's Raja."],
+    "The player appeared upset at the decision, believing he deserved to keep playing, while assistant coach Amr Anwar moved quickly to contain the situation and stop it turning into a crisis with coach Samy Qamsan.",
+    "According to a source inside the club, Qamsan decided to hold a private meeting with El-Shahat when the team returns to training, to explain his point of view and stress that the substitution does not detract from the player's value or his long experience in the team.",
+    "In his comments after the match, Qamsan denied any disagreement with the player, while the technical staff gave the players 48 hours' rest, with training resuming on Thursday in preparation for the match against Morocco's Raja."],
  l=["Al Ahly's Squad Against Petrol Asyut and Rest for Dari"],
- c=dict(h1="El-Shahat's Anger<br>and Kamsan's Decisive Meeting",sub="Half-time substitution • 48 hours' rest • Back on Thursday")),
+ c=dict(h1="El-Shahat's Anger<br>and Qamsan's Decisive Meeting",sub="Half-time substitution • 48 hours' rest • Back on Thursday")),
 "salah-england-rehab": dict(
  t="A Treatment Trip Outside Turkey: Salah Flies to England to Complete His Injury Rehabilitation",
  f=[("Player","Mohamed Salah – Trabzonspor"),("Injury","Strain in the left thigh muscle"),("Destination","England to complete a rehabilitation programme"),("Return","No date set")],

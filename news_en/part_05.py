@@ -24,10 +24,10 @@ EN = {
     "The match is played on Saturday 19 December at Cairo International Stadium, and Zamalek enter it leading Group 2 with a perfect record after two wins, with tickets expected to go on sale in the next few days."],
  c=dict(big="45,000",h1="Zamalek Fans<br>Against Young Africans",sub="Security settles the attendance")),
 "ahly-squad-asyut-dari-rest": dict(
- t="Rest for Dari: Kamsan Announces Al Ahly's Squad for the Petrol Asyut Match",
+ t="Rest for Dari: Qamsan Announces Al Ahly's Squad for the Petrol Asyut Match",
  f=[("Match","Al Ahly and Petrol Asyut • Round 11"),("Absentee","Achraf Dari, rested"),("Goalkeepers","El-Shenawy, Shobeir and Hamza Alaa")],
- b=["Al Ahly coach Samy Kamsan announced the squad for the Petrol Asyut match in Round 11 of the Egyptian league, which saw defender Achraf Dari left out.",
-    "A source revealed that Dari's exclusion was a technical decision by Kamsan to rest him after the effort he put in during the latest Ghazl El Mahalla match, stressing that the player has no injury.",
+ b=["Al Ahly coach Samy Qamsan announced the squad for the Petrol Asyut match in Round 11 of the Egyptian league, which saw defender Achraf Dari left out.",
+    "A source revealed that Dari's exclusion was a technical decision by Qamsan to rest him after the effort he put in during the latest Ghazl El Mahalla match, stressing that the player has no injury.",
     "The squad's goalkeepers are Mohamed El-Shenawy, Mostafa Shobeir and Hamza Alaa, and in defence Yassin Marei, Hady Riad, Yasser Ibrahim, Mohamed Hany, Akram Tawfik, Karim El-Debes, Ahmed Nabil Koka and Karim Fouad.",
     "In midfield are Hussein El-Shahat, Omar El-Saay, Taher Mohamed Taher, Omar Sayed Moawad, Ali Mahmoud, Imam Ashour and Marwan Attia, and in attack Sofiane Boujdidi, Aktay Abdullah and Achraf Ben Sharqi."],
  c=dict(h1="Al Ahly's Squad<br>for Petrol Asyut",sub="Rest for Dari")),

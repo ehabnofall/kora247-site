@@ -30,11 +30,11 @@ EN = {
  c=dict(h1="'Amin Omar<br>Is Number One'",sub="The Competitions Committee responds to Zamalek")),
 "ahly-polish-load-planner": dict(
  t="First Experience Outside Europe: Al Ahly Sign Poland's Kasprzak as Load Planner",
- f=[("Name","Andrzej Kasprzak"),("Nationality","Polish • 47 years old"),("Role","Physical load planner for the first team"),("At the request of","Samy Kamsan")],
- b=["Al Ahly have signed Polish coach Andrzej Kasprzak, aged 47, to take on the task of planning the first team's physical loads as part of coach Samy Kamsan's backroom staff.",
-    "The move came after Kamsan asked for a new specialist in physical preparation, so the club's board decided to sign Kasprzak, whose spell with Al Ahly is his first outside Europe and outside the Polish league.",
+ f=[("Name","Andrzej Kasprzak"),("Nationality","Polish • 47 years old"),("Role","Physical load planner for the first team"),("At the request of","Samy Qamsan")],
+ b=["Al Ahly have signed Polish coach Andrzej Kasprzak, aged 47, to take on the task of planning the first team's physical loads as part of coach Samy Qamsan's backroom staff.",
+    "The move came after Qamsan asked for a new specialist in physical preparation, so the club's board decided to sign Kasprzak, whose spell with Al Ahly is his first outside Europe and outside the Polish league.",
     "The Polish coach is expected to arrive in Cairo in the coming hours to begin his job officially, alongside Mohamed El-Naggar, who currently handles the team's physical preparation.",
-    "The signing comes after Al Ahly announced that Samy Kamsan will remain coach of the team until the end of the current season."],
+    "The signing comes after Al Ahly announced that Samy Qamsan will remain coach of the team until the end of the current season."],
  c=dict(h1="A Polish Coach<br>at Al Ahly",sub="Kasprzak as load planner")),
 "raja-loses-before-ahly": dict(
  t="Before the Cairo Showdown: Raja Fall to Meknes and Arrive Wounded for the Al Ahly Match",

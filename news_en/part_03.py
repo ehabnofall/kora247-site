@@ -35,11 +35,11 @@ EN = {
  c=dict(h1="Two Absences in Pyramids' Defence<br>Before the Smouha Match",sub="Marei and Sami suspended • Match on 23 December")),
 "ahly-abdalla-loan-offers": dict(
  t="Being Sidelined Pushes Mohamed Abdallah to Leave: Three Clubs Compete for His Loan",
- f=[("Player","Mohamed Abdallah – Al Ahly"),("Desired destination","A loan next January"),("Interested clubs","Arab Contractors • Ceramica Cleopatra • Al Ittihad Alexandria"),("Decision","In the hands of coach Samy Kamsan")],
+ f=[("Player","Mohamed Abdallah – Al Ahly"),("Desired destination","A loan next January"),("Interested clubs","Arab Contractors • Ceramica Cleopatra • Al Ittihad Alexandria"),("Decision","In the hands of coach Samy Qamsan")],
  b=["Al Ahly's Mohamed Abdallah is weighing three offers to join a club next January, seeking a chance to play matches.",
     "The player suffers from being sidelined in the team, appearing for only a few minutes this season in domestic and continental matches, which has led him to insist on a temporary break from the club.",
-    "Offers from Arab Contractors, Ceramica Cleopatra and Al Ittihad Alexandria top the options in front of him, while Al Ahly have not set their final position. The matter will be referred to Samy Kamsan to decide, with a leaning towards approving the loan given the player's insistence."],
- c=dict(h1="Three Clubs<br>Compete for Mohamed Abdallah",sub="Wants a loan in January • Decision for Kamsan")),
+    "Offers from Arab Contractors, Ceramica Cleopatra and Al Ittihad Alexandria top the options in front of him, while Al Ahly have not set their final position. The matter will be referred to Samy Qamsan to decide, with a leaning towards approving the loan given the player's insistence."],
+ c=dict(h1="Three Clubs<br>Compete for Mohamed Abdallah",sub="Wants a loan in January • Decision for Qamsan")),
 "ahly-ben-sharqi-salary": dict(
  t="1.8 Million Dollars Complicate Ben Sharqi's Stay, and Al Ahly Ask for a Pay Cut",
  f=[("Player","Moroccan Achraf Ben Sharqi – Al Ahly winger"),("Contract ends","At the end of the current season"),("Current salary","1.8 million dollars a year"),("Al Ahly's offer","No more than 1.2 million dollars a season"),("Player's position","Rejects the cut")],
@@ -50,9 +50,9 @@ EN = {
  l=["The Mahalla Night Does Not End with Al Ahly's Win"],
  c=dict(h1="1.8 Million Dollars<br>Complicate Ben Sharqi's Stay",sub="Al Ahly ask for a cut • Player refuses")),
 "ahly-dari-returns-raja": dict(
- t="Dari Returns to Lead the Defence as Kamsan Gathers His Cards for the Raja Match",
+ t="Dari Returns to Lead the Defence as Qamsan Gathers His Cards for the Raja Match",
  f=[("Match","Al Ahly vs Morocco's Raja"),("Competition","CAF Confederation Cup – Round 3 of the group stage"),("Date","Sunday 20 December 2026"),("Returnee","Moroccan Achraf Dari"),("Al Ahly's position","Leading Group 1 with 6 points")],
- b=["Al Ahly coach Samy Kamsan has decided to bring Moroccan defender Achraf Dari back into the starting line-up for the match against Morocco's Raja, scheduled for next Sunday in Round 3 of the group stage of the CAF Confederation Cup.",
+ b=["Al Ahly coach Samy Qamsan has decided to bring Moroccan defender Achraf Dari back into the starting line-up for the match against Morocco's Raja, scheduled for next Sunday in Round 3 of the group stage of the CAF Confederation Cup.",
     "Dari had rested against Petrol Asyut in the league because of severe muscle fatigue from his run of consecutive appearances, which led the technical staff to protect him before the African match.",
     "Al Ahly enter the match leading Group 1 on six points, having won both previous matches, including the win over Angola's Primeiro de Agosto.",
     "The technical staff gave the players 48 hours' rest after the win over Petrol Asyut, with training resuming next Thursday in preparation for the Moroccan side."],

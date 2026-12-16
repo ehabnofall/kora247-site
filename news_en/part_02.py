@@ -45,14 +45,14 @@ EN = {
 "ahly-petrol-asyut-4-1": dict(
  t="Ben Sharqi Misses Then Makes Amends as Al Ahly Crush Petrol Asyut and Take Second Place",
  f=[("Match","Al Ahly 4, Petrol Asyut 1"),("Round","Round 11 – Egyptian Premier League"),("Stadium","El Salam Stadium"),("Goals","Ben Sharqi 7', Ali Mahmoud 61', Imam Ashour 63', Mohamed Hany 75' / Mohamed Eid 71' for Petrol Asyut"),("Referee","Ibrahim Mohamed, VAR Mahmoud El-Desouky"),("Standings","Al Ahly second on 26 points, Petrol Asyut 19th on 6 points")],
- b=["Al Ahly continued their domestic revival with a crushing 4-1 win over Petrol Asyut at El Salam Stadium in Round 11 of the Egyptian Premier League, their fourth win in a row under Samy Kamsan, taking second place alone on 26 points.",
+ b=["Al Ahly continued their domestic revival with a crushing 4-1 win over Petrol Asyut at El Salam Stadium in Round 11 of the Egyptian Premier League, their fourth win in a row under Samy Qamsan, taking second place alone on 26 points.",
     "Al Ahly opened the scoring early, in the seventh minute, when the referee awarded a penalty after Ali Mahmoud was brought down inside the box. Morocco's Achraf Ben Sharqi took it and the keeper saved, but the player followed up the rebound and put it in the net.",
     "In the second half Al Ahly's tally quickly doubled. Ali Mahmoud scored the second in the 61st minute after an organised attack and a cross from Ben Sharqi, then Imam Ashour added the third in the 63rd minute after pressing the man on the ball, winning it and shooting into the goal.",
     "Petrol Asyut reduced the gap in the 71st minute through Mohamed Eid, who followed up a cross in front of goal, before defender Mohamed Hany sealed the result with a fourth in the 75th minute, after running into the box and beating the keeper with a lob from a cross by Ahmed Sayed Zizo.",
     "Goalkeeper Mohamed El-Shenawy saved a powerful shot from Nigeria's Joshua Egbuji that threatened to bring the excitement back into the match.",
-    "Kamsan made several substitutions: Aktay Abdullah came on for Hussein El-Shahat at the start of the second half, Akram Tawfik and Omar El-Saay replaced Imam Ashour and Ali Mahmoud in the 65th minute, Sofiane Boujdidi replaced Ben Sharqi in the 72nd minute, and Omar El-Sayed Moawad replaced Zizo in the 78th minute.",
+    "Qamsan made several substitutions: Aktay Abdullah came on for Hussein El-Shahat at the start of the second half, Akram Tawfik and Omar El-Saay replaced Imam Ashour and Ali Mahmoud in the 65th minute, Sofiane Boujdidi replaced Ben Sharqi in the 72nd minute, and Omar El-Sayed Moawad replaced Zizo in the 78th minute.",
     "Al Ahly's starting line-up featured El-Shenawy, Mohamed Hany, Yasser Ibrahim, Yassin Marei and Ahmed Nabil Koka, then Marwan Attia, Imam Ashour, Ali Mahmoud, Hussein El-Shahat and Ahmed Sayed Zizo, with Ben Sharqi up front.",
     "With this win Al Ahly chase leaders Pyramids, who raised their tally to 33 points. The Red Castle now head to face Morocco's Raja in the CAF Confederation Cup on Sunday 20 December at Cairo International Stadium, then host Ceramica Cleopatra in the league on 24 December."],
- l=["El-Shahat's Anger on Camera and Kamsan's Decisive Meeting","Dari Returns Before the Raja Match"],
- c=dict(h1="Ben Sharqi Misses Then Makes Amends<br>Al Ahly Crush Petrol Asyut",sub="Second place on 26 points • Fourth win in a row under Kamsan")),
+ l=["El-Shahat's Anger on Camera and Qamsan's Decisive Meeting","Dari Returns Before the Raja Match"],
+ c=dict(h1="Ben Sharqi Misses Then Makes Amends<br>Al Ahly Crush Petrol Asyut",sub="Second place on 26 points • Fourth win in a row under Qamsan")),
 }
