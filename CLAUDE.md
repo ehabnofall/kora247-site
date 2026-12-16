@@ -17,7 +17,8 @@ Owner: BOBOS (Egyptian singer/composer). Always reply to him in **Egyptian Arabi
 
 ## !! OWNER TRAVEL (told 13 Dec 2026) — laptop OFF
 Owner flies back to Manchester: laptop closed from Thu 17 Dec 19:00 Cairo until he is home ~Fri 18 Dec 16:00 UK time (= 18:00 Cairo). In that window Chrome (Facebook, OneSignal, Search Console, Analytics) is NOT available. Do what works without the laptop: research, write stories, publish to the site (publish.sh from the cloud). Do NOT fail or retry Chrome steps: list every story that still needs a Facebook post + push under "PENDING AFTER TRAVEL" below, and when the laptop is back (first run after he's home) post them to Kora247.Online and push them (newest/most important first; old minor items can be skipped for push), then clear the list and tell him in one line.
-PENDING AFTER TRAVEL: (none yet)
+!! OWNER UPDATE 16 Dec 2026 (evening): home internet in Cairo is down, so Chrome/OneSignal cannot be reached. From now until the owner is back home in Manchester (Fri 18 Dec, he will say so): NO browser steps at all (no OneSignal pushes, no Chrome, no built-in browser, no site-permission prompts). Only research + publish.sh from the cloud, and add every new story id to PENDING AFTER TRAVEL below. Facebook is automatic anyway. When he is back: first run pushes the pending ones (newest/most important first, max 3 per run, old minor ones skipped), then clears the list.
+PENDING AFTER TRAVEL (push only): zamalek-moatamed-close-league-file, ahly-afsha-renewal-talks, zamalek-keeps-fotouh-dabbagh-banza (16 Dec 16:45)
 CARRY-OVER from 14 Dec follow-up (web fetch approvals went unanswered at 22:10): the 15 Dec run must ALSO report Ahly v Petrol Asyut and Pyramids v NBE (round 11, 14 Dec) results, and Facebook was left on the Kora247.Online page profile (switch back to personal at the end).
 PENDING FB+PUSH: (none — Mandouh + Raja posted and pushed 13 Dec 15:45)
 
