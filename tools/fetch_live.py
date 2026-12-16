@@ -58,6 +58,12 @@ try:
     print("pushes:", sent)
 except Exception as e:
     print("push step failed:", e)
+# New news stories -> Facebook page (banner photo + hook + link in the caption). Never stops the data update.
+try:
+    import post_news_fb
+    print("facebook news:", post_news_fb.run(os.environ.get("FACEBOOK_PAGE_TOKEN", "").strip() or None))
+except Exception as e:
+    print("facebook news step failed:", e)
 # Write only when scores/status/table changed (at most every 5 minutes), or every 15 minutes, so a 5-minute schedule does not flood GitHub Pages with builds
 def sig(o):
     return json.dumps([[(f["id"], f["status"], f["gh"], f["ga"]) for f in o.get("fixtures", [])],
