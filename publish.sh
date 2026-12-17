@@ -9,6 +9,8 @@ git -c user.name=Kora247 -c user.email=noreply@kora247.online pull -q --rebase -
 (cd "$SITE" && git pull -q --rebase --autostash origin main || true)
 python3 cards.py
 python3 cards_en.py
+# QA GATE 1 (before anything is published): banner layout (text over date/tag/logo/crests, wrong crests)
+python3 qa.py cards || { echo 'QA FAILED on banners: fix them, nothing was published'; exit 1; }
 python3 - <<'EOF'
 from PIL import Image
 import glob, os
@@ -22,6 +24,8 @@ for p in glob.glob('/home/claude/gen/cards_en/*.png'):
     Image.open(p).convert('RGB').save(out, quality=80, optimize=True, progressive=True)
 EOF
 python3 build.py
+# QA GATE 2: built site (broken images/links/og:image)
+python3 qa.py site || { echo 'QA FAILED on the built site: nothing was published'; exit 1; }
 MSG="${1:-Kora247 news update}"
 cd "$SITE"
 git pull -q --rebase --autostash origin main || true
@@ -36,4 +40,11 @@ if ! git diff --cached --quiet; then
   git -c user.name="Kora247" -c user.email="noreply@kora247.online" commit -qm "$MSG"
   git -c push.negotiate=true push -q origin source
 fi
-echo "published"
+# QA GATE 3 (after publishing): wait for the GitHub Pages deploy of our commit and report its result
+SHA=$(git -C "$SITE" rev-parse HEAD)
+for i in $(seq 1 18); do
+  R=$(gh api "repos/ehabnofall/kora247-site/actions/runs?per_page=6" --jq '[.workflow_runs[]|select(.name=="pages build and deployment")][0]|"\(.status) \(.conclusion) \(.head_sha)"' 2>/dev/null || true)
+  case "$R" in completed\ success*) echo "deploy OK ($R)"; break;; completed\ failure*) echo "DEPLOY FAILED: $R"; break;; esac
+  sleep 10
+done
+echo "published (check the live site in a browser: new story page + home + 1 banner, see CLAUDE.md QA)"

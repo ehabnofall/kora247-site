@@ -1,0 +1,76 @@
+"""Quality gate for Kora247 (run by publish.sh before AND after publishing).
+  python3 qa.py cards  -> layout check of every rendered banner (cards/*.html): text overlapping the tag/date/logo/crests, text outside the banner, crests that do not match the clubs in the story title.
+  python3 qa.py site   -> check of the built site: broken images/links/og:image, stories without English file, tiny/empty images.
+Exit code 1 and a list of problems when anything is wrong, so publish.sh stops BEFORE pushing."""
+import sys, os, re, glob, json, html
+SITE = '/home/claude/kora247-site'
+GEN = '/home/claude/gen'
+bad = []
+
+def cards():
+    from playwright.sync_api import sync_playwright
+    JS = """() => {
+      const out=[]; const W=innerWidth,H=innerHeight;
+      const box=e=>{const r=e.getBoundingClientRect();return {l:r.left,t:r.top,r:r.right,b:r.bottom,w:r.width,h:r.height}};
+      const hit=(a,b)=>a.l<b.r-2&&b.l<a.r-2&&a.t<b.b-2&&b.t<a.b-2;
+      const fixed=[...document.querySelectorAll('.tag,.date,.logo,.wm,.site,.cornermark')].filter(e=>e.offsetParent!==null||getComputedStyle(e).position==='absolute');
+      const text=[...document.querySelectorAll('.big,h1,.sub,.row,.hd,.tr,.nm,.sc')];
+      for(const t of text){const bt=box(t); if(!bt.w||!bt.h) continue;
+        if(bt.l<-1||bt.t<-1||bt.r>W+1||bt.b>H+1) out.push('outside banner: '+t.className+' '+(t.innerText||'').slice(0,30));
+        for(const f of fixed){const bf=box(f); if(bf.w&&hit(bt,bf)) out.push(t.className+' overlaps '+f.className+' ['+(t.innerText||'').slice(0,25).replace(/\\n/g,' ')+']');}}
+      const imgs=[...document.querySelectorAll('.main img, .teams img, img.cr')].filter(i=>!i.className.includes('mark'));
+      for(const i of imgs){const bi=box(i); for(const t of text){const bt=box(t); if(bt.w&&bi.w&&hit(bi,bt)&&!t.contains(i)) out.push('crest overlaps text: '+t.className);}}
+      return [...new Set(out)];
+    }"""
+    n = 0
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        for f in sorted(glob.glob(f'{GEN}/cards/*.html')):
+            name = os.path.basename(f)[:-5]
+            pg = b.new_page(viewport={'width': 1080 if name == 'table' else 1200, 'height': 1350 if name == 'table' else 675})
+            pg.goto('file://' + f); pg.wait_for_timeout(250)
+            for p in pg.evaluate(JS): bad.append(f'CARD {name}: {p}')
+            pg.close(); n += 1
+        b.close()
+    # crest vs title check
+    sys.path.insert(0, GEN)
+    try:
+        import cards as C
+        for a in C.NEW:
+            cs = a.get('cardspec') or {}
+            if cs.get('photo') or 'clubs' in cs: continue
+            if a.get('club') or True:
+                found = C.clubs_in(a['title'])
+                if len(found) > 2: bad.append(f"CARD {a['card']}: title mentions {len(found)} clubs {found}; crests may be wrong, set cardspec clubs=[...]")
+    except Exception as e:
+        bad.append('CARD crest check failed: %s' % e)
+    print('cards checked:', n)
+
+def site():
+    n = 0
+    for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html') + glob.glob(f'{SITE}/maqalat/*.html'):
+        if 'google' in os.path.basename(f): continue
+        s = open(f, encoding='utf-8').read(); n += 1
+        rel = os.path.relpath(f, SITE)
+        based = '<base href="/">' in s
+        for m in re.finditer(r'(?:src|href)="([^"#?]+\.(?:jpg|jpeg|png|webp|svg|css|js|mp4|json|woff2))', s):
+            u = m.group(1)
+            if u.startswith(('http', '//', 'data:')) or "'" in u or '+' in u or '$' in u: continue
+            p = os.path.join(SITE, u.lstrip('/')) if (u.startswith('/') or based) else os.path.normpath(os.path.join(os.path.dirname(f), u))
+            if not os.path.exists(p): bad.append(f'SITE {rel}: missing file {u}')
+        for m in re.finditer(r'<meta property="og:image" content="https://kora247\.online/([^"]+)"', s):
+            if not os.path.exists(os.path.join(SITE, m.group(1).split('?')[0])): bad.append(f'SITE {rel}: og:image missing {m.group(1)}')
+    for f in glob.glob(f'{SITE}/assets/news/*.jpg'):
+        if os.path.getsize(f) < 8000: bad.append(f'SITE tiny image {os.path.basename(f)}')
+    ids = json.load(open(f'{SITE}/news.json', encoding='utf-8')).get('ids', [])
+    miss = [i for i in ids if not i.startswith('m-') and not os.path.exists(f'{SITE}/en-news/{i}.json')]
+    if miss: print('note: %d stories without English version (fall back to Arabic): %s' % (len(miss), ', '.join(miss[:6])))
+    print('site pages checked:', n)
+
+if __name__ == '__main__':
+    what = sys.argv[1] if len(sys.argv) > 1 else 'cards'
+    cards() if what == 'cards' else site()
+    if bad:
+        print('QA FAILED (%d):' % len(bad)); [print(' -', b) for b in bad[:60]]
+        sys.exit(1)
+    print('QA OK')

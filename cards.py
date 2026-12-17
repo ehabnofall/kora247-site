@@ -85,7 +85,7 @@ h1{{position:absolute;right:56px;top:270px;width:520px;margin:0;color:#fff;font-
 <h1>{cs.get("h1", E(_a["title"]))}</h1><div class="sub">{E(cs.get("sub",""))}</div><div class="site">kora247.online</div><div class="bar"></div></body></html>'''
     else:
         _cl = ([_a['club']] if _a.get('club') else []) + [c for c in clubs_in(_a['title']) if c != _a.get('club')]
-        if cs.get('clubs'): _cl = list(cs['clubs'])
+        if 'clubs' in cs: _cl = list(cs['clubs'])
         import os as _os
         _cl = [c for c in _cl if _os.path.exists(f'{CLUB_SRC}/{c}.png')][:2]
         _extra = ''
