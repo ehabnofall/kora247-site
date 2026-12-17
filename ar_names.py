@@ -121,3 +121,18 @@ ALL.update({"Pyramids FC": "بيراميدز", "Al Ahly": "الأهلي", "Zamal
             "Petrojet": "منتخب السويس", "Masr": "زد", "El Mokawloon": "المقاولون العرب", "AL Masry": "المصري", "Enppi": "الشرقية إنبي",
             "Wadi Degla": "وادي دجلة", "Ghazl El Mehalla": "غزل المحلة", "El Geish": "طلائع الجيش", "Olympic El Qanah": "القناة",
             "Abu Qair Semad": "أبو قير للأسمدة", "Asyut Petrol": "بترول أسيوط", "El Gouna FC": "الجونة"})
+
+# 17 Dec 2026: names seen on the live page without Arabic
+ALL.update({"Abha": "أبها", "Al Riyadh": "الرياض", "FC Andorra": "أندورا", "Fleetwood Town": "فليتوود تاون", "Granada CF": "غرناطة",
+            "Real Ávila": "ريال أبيلا", "Real Avila": "ريال أبيلا", "Sporting Gijon": "سبورتينج خيخون", "Tenerife": "تنريفي",
+            "Salford City": "سالفورد سيتي", "Crewe": "كروي ألكسندرا", "Panathinaikos": "باناثينايكوس", "Lech Poznan": "ليخ بوزنان",
+            "Gent": "خنت", "NEC Nijmegen": "نايميخن", "Twente": "تفينتي", "SC Freiburg": "فرايبورج", "FC Midtjylland": "ميتييلاند",
+            "FC Lugano": "لوجانو", "FC Thun": "تون", "FK Crvena Zvezda": "النجم الأحمر", "FK Jablonec": "يابلونيتس", "Brann": "برون",
+            "Heart Of Midlothian": "هارتس", "Universitatea Craiova": "كرايوفا", "HNK Hajduk Split": "هايدوك سبليت", "CSKA Sofia": "سسكا صوفيا",
+            "Aarhus": "آرهوس", "FC Nordsjaelland": "نوردشيلاند", "Mjallby AIF": "ميلبي", "Tondela": "تونديلا", "Sarıyer": "ساريير",
+            "Horriya": "حرية", "Tanta SC": "طنطا", "El Dakhleya": "الداخلية", "Kahraba Ismailia": "كهرباء الإسماعيلية",
+            "El Entag EL Harby": "الانتاج الحربي", "Maleyet Kafr El Zayiat": "ملوي", "Al Shorta": "الشرطة", "Al Arabi": "العربي",
+            "Shabab Al Ahli Dubai": "شباب الأهلي دبي", "Sepahan FC": "سباهان", "Persib Bandung": "برسيب باندونج", "Muharraq": "المحرق",
+            "Khalidiya": "الخالدية", "Al Shamal": "الشمال", "Al Seeb": "السيب", "Sohar": "صحار", "Oman Club": "نادي عمان",
+            "Cape Town City": "كيب تاون سيتي", "Vita Club": "فيتا كلوب", "Santa Fe": "سانتا فيه", "Bucaramanga": "بوكارامانجا",
+            "LD Alajuelense": "ألخويلينسي", "Union St. Gilloise": "يونيون سان جيلواز", "St. Truiden": "سانت تروند", "Riga": "ريجا"})
