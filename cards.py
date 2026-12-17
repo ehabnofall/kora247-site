@@ -85,6 +85,7 @@ h1{{position:absolute;right:56px;top:270px;width:520px;margin:0;color:#fff;font-
 <h1>{cs.get("h1", E(_a["title"]))}</h1><div class="sub">{E(cs.get("sub",""))}</div><div class="site">kora247.online</div><div class="bar"></div></body></html>'''
     else:
         _cl = ([_a['club']] if _a.get('club') else []) + [c for c in clubs_in(_a['title']) if c != _a.get('club')]
+        if cs.get('clubs'): _cl = list(cs['clubs'])
         import os as _os
         _cl = [c for c in _cl if _os.path.exists(f'{CLUB_SRC}/{c}.png')][:2]
         _extra = ''
@@ -93,7 +94,7 @@ h1{{position:absolute;right:56px;top:270px;width:520px;margin:0;color:#fff;font-
             _imgs = ''.join(f'<img src="file://{CLUB_SRC}/{c}.png" style="width:{_sz}px;height:{_sz}px;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(0,0,0,.8)) drop-shadow(0 0 22px rgba(255,255,255,.18))">' for c in _cl)
             _extra = (f'<div style="position:absolute;left:60px;top:140px;bottom:110px;width:{_sz*len(_cl)+30*(len(_cl)-1)}px;display:flex;gap:30px;align-items:center;justify-content:center">{_imgs}</div>')
         _pg = page(inner, cs.get('tag', _a['tag']), cs.get('date', _a.get('date_ar', DATE_AR)),
-                   extra_css=('.main{left:%dpx}' % (60 + (330 if len(_cl) == 1 else 530) + 30)) if _cl else '')
+                   extra_css=('.main{left:%dpx;top:150px;bottom:100px;gap:10px;justify-content:flex-start;padding-top:46px}.main .big{font-size:104px}.main h1{font-size:46px;line-height:1.3}.main .sub{font-size:26px;line-height:1.4}.date{top:104px}' % (60 + (330 if len(_cl) == 1 else 530) + 30)) if _cl else '')
         cards[_a['card']] = _pg.replace('<div class="wm">', _extra + '<div class="wm">', 1)
 # table card (portrait), full columns
 def gd(x): return f'<span dir="ltr">{"+" if x>0 else ""}{x}</span>'
