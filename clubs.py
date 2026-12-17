@@ -1,6 +1,7 @@
 # Club crests (owner's official files in club_logos/). Arabic name -> slug.
 import os, re
 CLUB_AR = {
+ 'فليتوود تاون': 'fleetwood', 'تنريفي': 'tenerife', 'أندورا': 'andorra', 'غرناطة': 'granada', 'سبورتينج خيخون': 'sporting-gijon', 'ريال أبيلا': 'real-avila',
  'الأهلي': 'ahly', 'الزمالك': 'zamalek', 'بيراميدز': 'pyramids', 'سيراميكا كليوباترا': 'ceramica', 'سيراميكا': 'ceramica',
  'الاتحاد السكندري': 'ittihad', 'المقاولون العرب': 'mokawloon', 'المقاولون': 'mokawloon', 'البنك الأهلي': 'nbe', 'مودرن سبورت': 'modern-sport',
  'زد': 'zed', 'المصري': 'masry', 'سموحة': 'smouha', 'الشرقية إنبي': 'enppi', 'إنبي': 'enppi', 'انبي': 'enppi', 'طلائع الجيش': 'talaea-elgaish',
@@ -393,3 +394,7 @@ def clubs_in(text):
             if has(s) and s not in found: found.append(s)
             t = re.sub(r'(?<![\w])[وبلف]?' + re.escape(n) + r'(?![\w])', ' ', t)
     return [x for x in found if not x.startswith('fed-')] + [x for x in found if x.startswith('fed-')]
+
+# 17 Dec 2026: crests sent by the owner for Copa del Rey / League Cup clubs
+CLUB_AR.update({'فليتوود تاون': 'fleetwood', 'تنريفي': 'tenerife', 'أندورا': 'andorra', 'غرناطة': 'granada',
+                'سبورتينج خيخون': 'sporting-gijon', 'ريال أبيلا': 'real-avila'})
