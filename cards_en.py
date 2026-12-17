@@ -39,8 +39,14 @@ for a in list(NEW) + list(articles.ARTICLES):
         src = src.replace('</style>', 'h1,.sub{direction:ltr;text-align:left}h1{font-size:46px;line-height:1.2}.tag,.date{font-family:CairoL,Cairo}</style>', 1)
     else:
         src = C.cards[a['card']]
-        ml = re.search(r'\.main\{left:(\d+)px\}', src)
-        css = EXTRA + ('.main{left:%spx}' % ml.group(1) if ml else '')
+        # English text runs left-to-right but the crests keep the Arabic order (first club on the RIGHT): with two crests the score must be reversed so the number on the left belongs to the LEFT crest
+        _cm = re.search(r'(<div style="position:absolute;left:60px;top:140px;bottom:110px;.*?</div>)(?=<div class="wm">)', src, flags=re.S)
+        _bm = re.match(r'^\s*(\d+)\s*([-\u2013])\s*(\d+)\s*$', big or '')
+        if _cm and _cm.group(1).count('<img') == 2 and _bm:
+            big = f'{_bm.group(3)} {_bm.group(2)} {_bm.group(1)}'
+            inner = (f'<div class="big">{big}</div>') + f'<h1>{h1}</h1>' + (f'<div class="sub">{E(sub)}</div>' if sub else '')
+        ml = re.search(r'\.main\{left:(\d+)px', src)
+        css = EXTRA + (C.crest_css(int(ml.group(1))) if ml else '')
         base = C.page(inner, tag, date, extra_css=css)
         crest = re.search(r'(<div style="position:absolute;left:60px;top:140px;bottom:110px;.*?</div>)(?=<div class="wm">)', src, flags=re.S)
         src = base.replace('<div class="wm">', (crest.group(1) if crest else '') + '<div class="wm">', 1)

@@ -25,9 +25,9 @@ def cards():
     n = 0
     with sync_playwright() as pw:
         b = pw.chromium.launch()
-        for f in sorted(glob.glob(f'{GEN}/cards/*.html')):
-            name = os.path.basename(f)[:-5]
-            pg = b.new_page(viewport={'width': 1080 if name == 'table' else 1200, 'height': 1350 if name == 'table' else 675})
+        for f in sorted(glob.glob(f'{GEN}/cards/*.html') + glob.glob(f'{GEN}/cards_en/*.html')):
+            name = os.path.basename(os.path.dirname(f)).replace('cards_en','EN') + '/' + os.path.basename(f)[:-5]
+            pg = b.new_page(viewport={'width': 1080 if name.endswith('/table') else 1200, 'height': 1350 if name.endswith('/table') else 675})
             pg.goto('file://' + f); pg.wait_for_timeout(250)
             for p in pg.evaluate(JS): bad.append(f'CARD {name}: {p}')
             pg.close(); n += 1
