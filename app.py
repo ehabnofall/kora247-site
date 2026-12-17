@@ -98,7 +98,7 @@ var m=location.pathname.match(/\/news\/([a-z0-9-]+)\.html$/);
 function save(){try{localStorage.setItem(K,JSON.stringify(read));}catch(x){}
  if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({read:read});}
 fetch('/news.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
- if(!read){read=d.ids.slice();}            /* first visit: start from zero */
+ read=d.ids.slice();                      /* opening the site/app marks EVERYTHING as read: the icon badge clears and counts only stories published after this visit */
  if(m&&read.indexOf(m[1])<0)read.push(m[1]);
  save();
  var n=d.ids.filter(function(i){return read.indexOf(i)<0;}).length;
