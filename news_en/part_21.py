@@ -1,0 +1,38 @@
+EN = {
+"sisi-reassures-khatib-health": dict(
+ t="Presidential Message for Khatib: Sisi Wishes Him Swift Recovery and Directs the Health Minister to Follow His Case",
+ f=[("Message","President Abdel Fattah El-Sisi wished Mahmoud El-Khatib a swift recovery"),("Directive","Health minister to follow his condition and provide medical care on his return to Egypt"),("Surgery","At a hospital in Germany after he left Cairo on 13 December"),("Condition","Left the recovery room for intensive care and spoke to his family"),("Next step","Awaiting the result of a sample taken during surgery to decide treatment")],
+ b=["Al Ahly president Mahmoud El-Khatib received a message of support from the highest level of the state: President Abdel Fattah El-Sisi wished him a speedy recovery after his surgery in Germany and directed the health minister to follow his condition and provide any medical care he needs when he returns to Egypt.",
+    "According to reports on Thursday morning, the president said he wants Khatib to continue his role serving Egyptian sport; the report did not say how the message was conveyed and gave no direct quotes.",
+    "Khatib left Cairo on 13 December and underwent surgery at a German hospital lasting more than eight hours, according to former Al Ahly striker Osama Hosny, the president's son-in-law, who confirmed it was successful.",
+    "He was moved to the recovery room and then to intensive care about 24 hours after the operation and was able to speak with his family. He remains under medical observation until the result of the sample taken during surgery is known, which will determine the next treatment steps."],
+ l=["Khatib leaves the recovery room for intensive care","Khatib to Germany for surgery"],
+ c=dict(h1="Sisi Reassures on Khatib<br>and Directs the Health Minister",sub="Wishes for recovery • Care on return • Sample to decide treatment")),
+"ahly-hany-renewal-25m-package": dict(
+ t="Al Ahly Prepare a Lavish Package for Mohamed Hany: EGP 25m Plus Endorsements Worth Up to 25m More",
+ f=[("Player","Mohamed Hany – Al Ahly right-back"),("Proposed salary","EGP 25 million"),("Bonuses","EGP 20 million"),("Endorsement deal","EGP 20 to 25 million"),("Status","Positive talks; offer being prepared, nothing final")],
+ b=["Al Ahly are close to renewing right-back Mohamed Hany's contract in the coming period after positive progress in talks over recent days, Youm7 reported, citing unnamed sources.",
+    "The player has shown flexibility and a wish to stay, hoping to finish his career at the Red Castle, but is waiting for a better financial offer than the one he received weeks ago.",
+    "Al Ahly are preparing a package of EGP 25 million base, EGP 20 million in bonuses and incentives, plus an advertising contract worth EGP 20 to 25 million, the endorsement part being the key lever to persuade him.",
+    "The length of the new deal and the end date of the current one were not disclosed, and neither side has confirmed anything officially."],
+ l=["Al Ahly open renewal talks with Afsha"],
+ c=dict(h1="Al Ahly Tempt Mohamed Hany<br>With a Package Above EGP 60m",sub="Salary, bonuses and endorsements • Player wants to stay")),
+"ahly-january-transfer-meeting": dict(
+ t="Secret Al Ahly Meeting to Draw the January Map: Who Are the Targets?",
+ f=[("Official","Essam Serag El-Din – contracts manager"),("Counterpart","Scouting department headed by Ahmed Abu Muslim"),("Assistants","Nafea Abdel Dayem and Abdel Hamid Hassan"),("Date","In the coming days, not specified"),("Aim","Identify winter-window candidates according to the coaching staff's needs")],
+ b=["Al Ahly contracts manager Essam Serag El-Din will hold a private meeting in the coming days with scouting officials to discuss the latest on the winter transfer file and sketch the first lines of the planned reinforcements.",
+    "The scouting department is headed by former Al Ahly and Egypt player Ahmed Abu Muslim, assisted by Nafea Abdel Dayem and Abdel Hamid Hassan, who recently joined.",
+    "The department will prepare a list of names that fit the club's ambitions and the coaching staff's needs in all positions, after which the contracts department will study the financial and negotiating side.",
+    "No positions or names were mentioned, nor the budget or the exact date of the meeting."],
+ l=["Bencharki offer stalls"],
+ c=dict(h1="Secret Al Ahly Meeting<br>to Draw the January Map",sub="Serag El-Din and the scouts • Candidate list in preparation")),
+"egypt-u17-willard-leaves": dict(
+ t="Willard Leaves Egypt's Youth Team After the Under-15 World Cup Run",
+ f=[("Coach","Englishman Darrell Willard"),("Team","Egypt youth team, born 2011"),("Top achievement","14th of 189 teams at the FIFA U-15 Talent World Cup in Azerbaijan"),("New role","FIFA talent-identification project for players born 2012 and 2013 from January"),("Replacement","New Egyptian staff to be announced in January")],
+ b=["English coach Darrell Willard has ended his time with Egypt's youth team for players born in 2011, Youm7 reported; the report did not give a reason.",
+    "Willard built the squad from the start with FIFA support and led it at the FIFA U-15 Talent World Cup in Azerbaijan in October, where Egypt won all six group matches, beat Albania in the round of 32 and went out in the round of 16, finishing 14th of 189 teams, the second-best Arab side after Morocco in 13th.",
+    "From January Willard moves to a FIFA project identifying talent among boys and girls born in 2012 and 2013; FIFA pays his full salary and he will no longer coach national teams, according to the Egyptian FA.",
+    "The FA plans to form a new Egyptian technical staff and announce it in January without naming a successor, while the team awaits North Africa qualifiers for the Under-17 Africa Cup of Nations in April and a friendly tournament early in the new year."],
+ l=["Abdellatif leaves the youth national team"],
+ c=dict(h1="Willard Bids Farewell to Egypt's Youth<br>After a 14th-Place World Finish",sub="Six group wins • New FIFA role • Egyptian staff in January")),
+}
