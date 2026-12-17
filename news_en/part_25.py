@@ -25,10 +25,10 @@ EN = {
  c=dict(h1="Blow for Ceramica<br>Bobo Out Against Ahly",sub="Facial fracture • Round 12 on 24 December")),
 "pyramids-hilal-technical-meeting": dict(
  t="Pyramids and Al Hilal of Sudan: Technical Meeting Shapes the Air Defence Stadium Clash",
- f=[("Match","Pyramids v Al Hilal (Sudan) – Champions League, Matchday 3"),("Date","Sunday 20 December – 6 pm"),("Venue","Air Defence Stadium"),("Technical meeting","A hotel in Fifth Settlement"),("Pyramids goalkeeper","Full pink"),("Al Hilal goalkeeper","Full green")],
- b=["The technical meeting for Pyramids against Al Hilal of Sudan was held at a hotel in Fifth Settlement, ahead of the Matchday 3 Champions League group tie on Sunday at 6 pm at Air Defence Stadium.",
+ f=[("Match","Pyramids v Al Hilal (Sudan) – Champions League, Matchday 3"),("Date","Friday 18 December – 6 pm"),("Venue","Air Defence Stadium"),("Technical meeting","A hotel in Fifth Settlement"),("Pyramids goalkeeper","Full pink"),("Al Hilal goalkeeper","Full green")],
+ b=["The technical meeting for Pyramids against Al Hilal of Sudan was held at a hotel in Fifth Settlement, ahead of the Matchday 3 Champions League group tie on Friday at 6 pm at Air Defence Stadium.",
     "The teams' colours were settled: Al Hilal wear full blue with a full green goalkeeper kit, while Pyramids' goalkeeper wears full pink.",
     "Pyramids were represented by match director Mohamed Adel, PR manager Sherif Gamal, media centre director Atef Shadi, operations director Ahmed Samir and team administrator Ziad Ashraf."],
  l=["Egyptian clubs top their African groups"],
- c=dict(h1="Pyramids and Al Hilal<br>Technical Meeting Held",sub="Sunday 6 pm • Air Defence Stadium")),
+ c=dict(h1="Pyramids and Al Hilal<br>Technical Meeting Held",sub="Friday 6 pm • Air Defence Stadium")),
 }

@@ -135,3 +135,5 @@ STR.setdefault('أفريقيا والعالم','Africa & World')
 STR.setdefault('كأس مصر','Egypt Cup')
 STR.setdefault('كأس الرابطة','League Cup')
 STR.setdefault('دوري المحترفين','Professional League')
+
+STR.update({"مباريات الجولة الثانية عشرة":"Round 12 Fixtures","يُعلن لاحقًا":"To be announced"})

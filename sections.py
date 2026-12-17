@@ -102,7 +102,11 @@ HOME_MAIN = f'''<main style="max-width: 1280px; margin: 0 auto; padding: 32px 24
 '''
 
 # round 11 fixtures
-R11 = []
+R11 = [("الثلاثاء 22 ديسمبر","5:00 م","بترول أسيوط","الشرقية إنبي","يُعلن لاحقًا"),("الثلاثاء 22 ديسمبر","5:00 م","أبو قير للأسمدة","وادي دجلة","يُعلن لاحقًا"),
+       ("الثلاثاء 22 ديسمبر","8:00 م","غزل المحلة","المقاولون العرب","يُعلن لاحقًا"),("الثلاثاء 22 ديسمبر","8:00 م","البنك الأهلي","القناة","يُعلن لاحقًا"),
+       ("الأربعاء 23 ديسمبر","5:00 م","المصري","الجونة","يُعلن لاحقًا"),("الأربعاء 23 ديسمبر","8:00 م","سموحة","بيراميدز","يُعلن لاحقًا"),
+       ("الأربعاء 23 ديسمبر","8:00 م","الزمالك","طلائع الجيش","يُعلن لاحقًا"),("الخميس 24 ديسمبر","5:00 م","الاتحاد السكندري","زد","يُعلن لاحقًا"),
+       ("الخميس 24 ديسمبر","8:00 م","منتخب السويس","مودرن سبورت","يُعلن لاحقًا"),("الخميس 24 ديسمبر","8:00 م","سيراميكا كليوباترا","الأهلي","يُعلن لاحقًا")]
 HOME_MAIN = HOME_MAIN.replace("for d, t, h, a, s in [] )", "for d, t, h, a, s in R11 )")
 HOME_MAIN = HOME_MAIN.replace('<h2 style="margin: 0; font-size: 20px; font-weight: 900">مباريات الجولة المقبلة</h2>',
     '<h2 style="margin: 0; font-size: 20px; font-weight: 900">مباريات الجولة المقبلة</h2>')
@@ -117,7 +121,7 @@ open(f'{SITE}/index.html', 'w', encoding='utf-8').write(home_html)
 # ---------------- league ----------------
 fx = table(["اليوم", "الساعة", "المباراة", "الملعب"], [[E(d), E(t), f'<strong>{tl(h, 20, E)} × {tl(a, 20, E)}</strong>', E(s)] for d, t, h, a, s in R11], wide=True)
 league_inner = (box('أخبار الدوري', strip(sec_ids("league", ["pyramids-petrojet", "ghazl-ahly", "zamalek-masry", "zed-asyut", "abuqir-smouha", "results"])))
-    + f'<div id="fixtures" style="scroll-margin-top: 16px">{box("مباريات الجولة الحادية عشرة", fx)}</div>'
+    + f'<div id="fixtures" style="scroll-margin-top: 16px">{box("مباريات الجولة الثانية عشرة", fx)}</div>'
     + box('جدول الترتيب بعد نتائج الجولة 11', f'<a href="table.html" title="جدول الترتيب كاملًا"><img src="assets/news/table-{D}.jpg" alt="ترتيب الدوري المصري بعد الجولة العاشرة" loading="lazy" style="width: 100%; max-width: 640px; height: auto; border-radius: 16px; display: block; margin: 0 auto"></a>'))
 open(f'{SITE}/league.html', 'w', encoding='utf-8').write(page_shell('الدوري المصري', 'الدوري المصري الممتاز | Kora247', 'أخبار الدوري المصري الممتاز ومواعيد مباريات الجولة المقبلة وجدول الترتيب.', 'الدوري المصري الممتاز', league_inner))
 
