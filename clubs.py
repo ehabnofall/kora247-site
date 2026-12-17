@@ -398,3 +398,4 @@ def clubs_in(text):
 # 17 Dec 2026: crests sent by the owner for Copa del Rey / League Cup clubs
 CLUB_AR.update({'فليتوود تاون': 'fleetwood', 'تنريفي': 'tenerife', 'أندورا': 'andorra', 'غرناطة': 'granada',
                 'سبورتينج خيخون': 'sporting-gijon', 'ريال أبيلا': 'real-avila'})
+NAT.update({'باراغواي': 'flag-paraguay', 'غواتيمالا': 'flag-guatemala', 'لوكسمبورغ': 'flag-luxembourg', 'ترينيداد وتوباغو': 'flag-trinidad'})

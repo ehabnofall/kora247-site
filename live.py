@@ -10,7 +10,7 @@ var LIVE={'1H':1,'2H':1,ET:1,P:1,LIVE:1,HT:1,BT:1};
 var PL={};
 AR=Object.assign(AR,__EXTRA__);var SUF=__SUF__;
 function n(x){x=String(x==null?'':x);if(AR[x])return AR[x];for(var k in SUF){if(x.length>k.length&&x.slice(-k.length)===k){var b=x.slice(0,-k.length);if(AR[b])return AR[b]+SUF[k];}}return x;}
-var CL=__CLUBS__;function tl(x){var s=CL[x];return (s?'<img src="/assets/clubs/'+s+'.png" alt="" width="22" height="22" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-left:6px">':'')+esc(x);}
+var CL=__CLUBS__;function tl(x){var s=CL[x];if(!s){for(var k in SUF){var sx=SUF[k];if(x.length>sx.length&&x.slice(-sx.length)===sx){s=CL[x.slice(0,-sx.length)];if(s)break;}}}return (s?'<img src="/assets/clubs/'+s+'.png" alt="" width="22" height="22" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-left:6px">':'')+esc(x);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function row(f){var live=LIVE[f.status],sc=(f.gh==null?'–':f.gh)+' : '+(f.ga==null?'–':f.ga);
  var st=live?(f.status==='HT'?'بين الشوطين':'⏱ '+(f.elapsed||'')+"'"):(ST[f.status]||f.status);
@@ -55,11 +55,11 @@ if(/[?&]test/.test(location.search)){var tb=document.createElement('button');tb.
 </script>"""
 import json as _json
 _own = [dict(rank=i+1, team=r[0], p=r[1]+r[2]+r[3], w=r[1], d=r[2], l=r[3], gf=r[4], ga=r[5], gd=r[4]-r[5], pts=r[1]*3+r[2]) for i, r in enumerate(TABLE_FULL)]
-from clubs import CLUB_AR as _CA, has as _ch
+from clubs import CLUB_AR as _CA, NAT as _NAT, has as _ch
 import sys as _sys; _sys.path.insert(0, '/home/claude/gen')
 import ar_names as _an
 LIVE_JS = LIVE_JS.replace("__EXTRA__", _json.dumps(_an.ALL, ensure_ascii=False), 1).replace("__SUF__", _json.dumps(_an.SUFFIX, ensure_ascii=False), 1)
-LIVE_JS = LIVE_JS.replace("__CLUBS__", _json.dumps({k: v for k, v in _CA.items() if _ch(v)}, ensure_ascii=False), 1)
+LIVE_JS = LIVE_JS.replace("__CLUBS__", _json.dumps({k: v for k, v in {**_CA, **_NAT}.items() if _ch(v)}, ensure_ascii=False), 1)
 LIVE_JS = LIVE_JS.replace("var TOP=", "var OWN=" + _json.dumps(_own, ensure_ascii=False) + ";\nvar TOP=", 1)
 _inner = ('<div style="display: flex; flex-direction: column; gap: 22px">'
           '<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between"><div id="live-up" style="color: #9a9a9a; font-size: 14px"></div><button id="snd-btn" onclick="k247Snd()" class="n3d" style="font-family: inherit; font-weight: 800; font-size: 15px; padding: 10px 16px; border-radius: 999px; border: 0; cursor: pointer"></button></div>'
