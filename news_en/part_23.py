@@ -1,0 +1,38 @@
+EN = {
+"ahly-raja-40k-fans-prep": dict(
+ t="Al Ahly Begin the Countdown to Raja: 40,000 Fans and a Clean Sheet Record",
+ f=[("Match","Al Ahly v Raja Casablanca – Confederation Cup Matchday 3"),("Date","Sunday 20 December 2026 – 6 pm"),("Venue","Cairo International Stadium"),("Attendance","Security approval for 40,000 fans"),("Al Ahly record","6 points on top without conceding"),("Raja record","One point")],
+ b=["Al Ahly began preparations on Thursday for Moroccan side Raja Casablanca in Matchday 3 of the Confederation Cup group stage, due next Sunday at Cairo International Stadium, after a 48-hour rest following the 4-1 league win over Petrol Asyut.",
+    "Sami Qommsan oversees training at the club's Nasr City branch, with the staff focusing on fitness, technical sharpness, correcting recent errors and mental concentration. The team has won all four matches under Qommsan.",
+    "Al Ahly top Group 1 with six points after beating Angola's Primeiro de Agosto 4-0 and Togo's ASKO de Kara 2-0 without conceding. Raja lost their opener to Primeiro de Agosto and drew with ASKO, so they have one point.",
+    "Raja's 22-man squad, including Badr Banoun, has arrived in Cairo under coach Abdelkrim El Jnaini, who set three training sessions starting today. Reports say club president Jawad Zayat intends to pay exceptional bonuses, with no amount given.",
+    "Reports also say Al Ahly have security approval for 40,000 fans, while Raja need points before their Casablanca derby against Wydad."],
+ l=["Raja land in Cairo without their fitness coach"],
+ c=dict(h1="Al Ahly Prepare for Raja<br>Before 40,000 Fans",sub="Sunday 6 pm • Cairo Stadium • Four wins for Qommsan")),
+"zamalek-injured-trio-kayed-debut": dict(
+ t="Injured Trio Race Against Time Before Young Africans as Adam Kayed Nears Debut",
+ f=[("Match","Zamalek v Young Africans (Tanzania) – CAF Champions League"),("Date","Next Saturday"),("Injured","Mohamed Ibrahim, Amr Nasser, Ahmed El-Gafaly"),("Awaited debut","Adam Kayed"),("Decision","Medical staff, player by player")],
+ b=["Zamalek's coaching staff led by Moatamed Gamal is working with the medical team to get injured players ready for the CAF Champions League match against Tanzania's Young Africans next Saturday.",
+    "The injured are Mohamed Ibrahim, Amr Nasser and Ahmed El-Gafaly; their return to group training and matches depends on each player's condition and response to rehabilitation.",
+    "Reports stress that the final word belongs to the medical staff and fitness levels, and no injured player will be rushed back before full recovery. Fans are also waiting for the first appearance of Adam Kayed."],
+ l=["Zamalek reassured on Saeed's fitness before Young Africans"],
+ c=dict(h1="Injured Trio Race the Clock<br>Before Young Africans",sub="Moatamed Gamal and medics • Adam Kayed awaits debut")),
+"salah-england-treatment-red-star": dict(
+ t="Salah Flies to England for Treatment and Misses Trabzonspor's Belgrade Trip Tonight",
+ f=[("Player","Mohamed Salah – Trabzonspor"),("Decision","Travel to England to continue treatment and tests (Turkish reports)"),("Tonight's match","Red Star v Trabzonspor – Conference League Matchday 6"),("Time","Thursday 17 December – 10 pm Cairo time"),("Venue","Rajko Mitic Stadium, Belgrade"),("Next match","Kocaelispor on 21 December – participation uncertain")],
+ b=["Mohamed Salah has decided to travel to England to continue his treatment programme and undergo medical tests, Masrawy reported citing Turkish media, under his private doctor and a physiotherapist who treated him there before.",
+    "Salah felt pain in his left thigh muscle in the Conference League match against Jablonec and was substituted at half-time as a precaution, then played against Fenerbahce and scored his side's only goal in a 3-1 defeat before leaving the pitch in the second half because of the pain.",
+    "Trabzonspor announced on Wednesday that he will follow an individual treatment and training programme set by the medical staff and will miss tonight's match against Serbia's Red Star in Belgrade, the sixth and final league-phase round.",
+    "The reports did not say how long he will stay in England or when he will return to group training; his availability against Kocaelispor on 21 December depends on test results and his response to rehabilitation."],
+ l=["Trabzonspor announce Salah injury and confirm absence"],
+ c=dict(h1="Salah Flies to England<br>for Treatment",sub="Misses Red Star tonight • Kocaelispor in doubt")),
+"egypt-clubs-top-african-groups": dict(
+ t="Three Egyptian Clubs Sit Top Before Matchday 3: Six Points Each",
+ f=[("Al Ahly","Top of Confederation Cup Group 1 – 6 points, 6 goals, none conceded"),("Zamalek","Top of Champions League Group 2 – 6 points, 2 goals, none conceded"),("Pyramids","Top of Champions League Group 4 – 6 points, 5 goals, none conceded"),("Stage","Group stage Matchday 3")],
+ b=["Egypt's three clubs Al Ahly, Zamalek and Pyramids lead their African groups before Matchday 3, each having won both matches for six points without conceding, according to Youm7.",
+    "In the Confederation Cup Al Ahly lead Group 1 with six clean goals, ahead of Angola's Primeiro de Agosto on three points, then Raja and Togo's ASKO de Kara on one each. In the Champions League Zamalek lead Group 2 with two goals and none against, ahead of Esperance and Mouloudia Alger on three points each, while Young Africans have none.",
+    "Pyramids lead Group 4 with five goals and none conceded; Sudan's Al Hilal have two points, while Guinea's Horoya and a Moroccan side have one each.",
+    "The coverage sees Matchday 3 as a chance for the Egyptian clubs to keep winning and move closer to the quarter-finals."],
+ l=["Al Ahly prepare for Raja before 40,000 fans"],
+ c=dict(h1="Egypt's Trio Top Africa<br>Without Conceding",sub="Al Ahly, Zamalek, Pyramids • Six points each • Matchday 3")),
+}
