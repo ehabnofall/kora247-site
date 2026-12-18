@@ -20,16 +20,31 @@ var ios=/iPhone|iPad|iPod/.test(navigator.userAgent), standalone=window.navigato
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 function loadOS(){var os=document.createElement('script');os.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';os.defer=true;document.head.appendChild(os);}
 if(document.readyState==='complete')setTimeout(loadOS,2000);else addEventListener('load',function(){setTimeout(loadOS,2000);});
-function showBtn(on){var b=document.getElementById('k247-notify');if(b)b.style.display=on?'inline-flex':'none';}
+var K247EN=false;try{K247EN=localStorage.getItem('k247lang')==='en';}catch(e){}
+function showBtn(state){var b=document.getElementById('k247-notify');if(!b)return;
+ if(state==='on'){b.innerHTML=K247EN?'🔕 Turn off<span class="k247-long"> alerts</span>':'🔕 إلغاء<span class="k247-long"> الإشعارات</span>';b.setAttribute('data-on','1');}
+ else{b.innerHTML=K247EN?'🔔 Subscribe<span class="k247-long"> to alerts</span>':'🔔 اشترك<span class="k247-long"> للإشعارات</span>';b.removeAttribute('data-on');}
+ b.classList.add('k247-ready');}
+setTimeout(function(){var b=document.getElementById('k247-notify');if(b&&!b.classList.contains('k247-ready'))showBtn('off');},9000);
+function osState(OneSignal){try{return (OneSignal.Notifications.permission&&OneSignal.User.PushSubscription.optedIn)?'on':'off';}catch(e){return 'off';}}
 OneSignalDeferred.push(async function(OneSignal){
  await OneSignal.init({appId:'5d0fc148-c4e9-4061-ae34-ab470f7bdf69',safari_web_id:'web.onesignal.auto.4dbe0dd2-36c1-4474-980b-740086f7dd0e',
   serviceWorkerPath:'sw.js',serviceWorkerParam:{scope:'/'},notifyButton:{enable:false}});
- showBtn(!OneSignal.Notifications.permission);
- OneSignal.Notifications.addEventListener('permissionChange',function(p){showBtn(!p);});
+ showBtn(osState(OneSignal));
+ OneSignal.Notifications.addEventListener('permissionChange',function(){showBtn(osState(OneSignal));});
+ try{OneSignal.User.PushSubscription.addEventListener('change',function(){showBtn(osState(OneSignal));});}catch(e){}
 });
 window.k247Notify=function(){
  if(ios&&!standalone){location.href='/app.html#notify';return;}
- OneSignalDeferred.push(function(OneSignal){OneSignal.Notifications.requestPermission();});
+ var b=document.getElementById('k247-notify'),on=b&&b.getAttribute('data-on')==='1';
+ OneSignalDeferred.push(async function(OneSignal){
+  try{
+   if(on){await OneSignal.User.PushSubscription.optOut();}
+   else if(OneSignal.Notifications.permission){await OneSignal.User.PushSubscription.optIn();}
+   else{await OneSignal.Notifications.requestPermission();}
+  }catch(e){}
+  showBtn(osState(OneSignal));
+ });
 };
 /* visitor's local time + city + weather (like the radio site): city from ipwho.is, weather from Open-Meteo, cached in the visitor's browser */
 (function(){var geo=null,wx=null,busy=false,EN=false,LC='ar-EG',GK='k247-geo2';try{EN=localStorage.getItem('k247lang')==='en'||/[?&]lang=en/.test(location.search);}catch(e){}if(EN){LC='en-US';GK='k247-geo2en';}
