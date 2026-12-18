@@ -57,4 +57,12 @@ EN = {
     "Wael Riad said the door remains open to every player until the final squad for the tournament is announced."],
  l=["Abdellatif leaves Egypt U20"],
  c=dict(h1="8 Overseas Players<br>in Egypt U20",sub="Camp 25 December • Preparing for AFCON in Ghana",tag="Egypt U20")),
+"ahly-sofascore-best-caf-cc-raja": dict(
+ t="Before the Raja Clash: Al Ahly Rated Best Team in the Confederation Cup by SofaScore",
+ f=[("Ranking","Al Ahly top of all Confederation Cup group-stage teams"),("Rating","7.56 out of 10 by SofaScore"),("Second","CS Sfaxien (Tunisia) – 7.25"),("Third","Al Ahly Tripoli (Libya) – 7.18"),("Next match","Raja Casablanca on Sunday evening, matchday 3")],
+ b=["Al Ahly sit top of the teams in the Confederation Cup group stage according to SofaScore's ratings, ahead of matchday 3 of the competition.",
+    "The Red Giants earned a rating of 7.56 out of 10, ahead of Tunisia's CS Sfaxien in second on 7.25, while Libya's Al Ahly Tripoli, coached by Egyptian Hossam El Badry, are third on 7.18.",
+    "Al Ahly lead their group with six points from two wins and face Raja Casablanca on Sunday evening in matchday 3, under head coach Samy Qamsan."],
+ l=["Tawfik Mohamed's gradual return","Shobeir back against Raja"],
+ c=dict(h1="Al Ahly Rated Best<br>in the Confederation Cup",sub="SofaScore rating • Before Raja on Sunday")),
 }
