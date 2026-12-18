@@ -118,6 +118,11 @@ home_html = home_html.replace('<h2 style="margin: 0; font-size: 20px; font-weigh
     '<h2 style="margin: 0; font-size: 20px; font-weight: 900">مباريات الجولة المقبلة</h2>\n' + r11_side + '\n<a href="league.html#fixtures" class="b3d" style="align-self: flex-start; padding: 8px 16px; border-radius: 10px; font-weight: 800; font-size: 14px">كل المواعيد والملاعب ←</a>\n', 1)
 open(f'{SITE}/index.html', 'w', encoding='utf-8').write(home_html)
 
+# ---- full news archive (button "المزيد من الأخبار"): every story, newest day first; old akhbar.html#id links still redirect ----
+_all_ids = [a['id'] for a in NEWEST] + [i for i in BYID if i not in {a['id'] for a in NEWEST}]
+_old_js = '<script>var m=' + json.dumps(OLD) + ';var h=(location.hash||"").slice(1);if(m[h])location.replace("news/"+m[h]+".html");</script>'
+open(f'{SITE}/akhbar.html', 'w', encoding='utf-8').write(page_shell('الرئيسية', 'كل الأخبار | Kora247', 'أرشيف كامل لأخبار الكرة المصرية على Kora247، الأحدث أولًا.', 'كل الأخبار', _old_js + strip(_all_ids)))
+
 # ---------------- league ----------------
 fx = table(["اليوم", "الساعة", "المباراة", "الملعب"], [[E(d), E(t), f'<strong>{tl(h, 20, E)} × {tl(a, 20, E)}</strong>', E(s)] for d, t, h, a, s in R11], wide=True)
 league_inner = (box('أخبار الدوري', strip(sec_ids("league", ["pyramids-petrojet", "ghazl-ahly", "zamalek-masry", "zed-asyut", "abuqir-smouha", "results"])))
