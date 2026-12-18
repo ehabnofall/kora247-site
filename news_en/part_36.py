@@ -1,0 +1,25 @@
+EN = {
+"salah-trabzon-seventh-conference-record": dict(
+ t="7 Goal Involvements in 5 Games: Salah Leads Trabzonspor to an Unprecedented Turkish Feat",
+ f=[("Team","Trabzonspor"),("Competition","UEFA Conference League – league phase"),("Final position","7th with 12 points"),("Feat","First Turkish club to finish 7th – straight into the round of 16"),("Salah's numbers","5 matches • 3 goals • 4 assists")],
+ b=["Despite missing the final matchday through injury, Mohamed Salah was the key to Trabzonspor's achievement in the Conference League, as the team finished the league phase seventh with 12 points.",
+    "That makes Trabzonspor the first Turkish club to finish seventh in the competition's league phase, qualifying directly for the round of 16 without a play-off, according to Turkish newspaper 61saat.",
+    "The Egyptian star played five league-phase matches, scoring three goals and providing four assists, seven direct goal involvements in total, according to Transfermarkt.",
+    "Direct qualification came despite a 2-1 defeat to Red Star Belgrade on Matchday 6 without Salah, who is continuing his rehabilitation from an injury to the front muscle of his left thigh.",
+    "Among the other Turkish clubs, Fenerbahce and Sivasspor also progressed from the league phase, Samsunspor finished in the top 24, and Besiktas were the weakest with only four points."],
+ l=["Trabzonspor lose to Red Star without Salah"],
+ c=dict(h1="Salah Leads Trabzonspor<br>to a Turkish First",sub="7th place • Straight to the last 16 • 3 goals, 4 assists",tag="Egyptians Abroad")),
+"pyramids-hilal-draw-streak-ends-21": dict(
+ t="Al Hilal Stop Mokwena's Train: Draw Ends Pyramids' Historic Run at 21 Wins",
+ f=[("Match","Pyramids 1, Al Hilal (Sudan) 1"),("Competition","CAF Champions League – Matchday 3, Group D"),("Venue","Air Defence Stadium"),("Goals","Ahmed Samy (12) for Pyramids • Ahmed El Mokhtar (30) for Al Hilal"),("Bookings","Walid El Karti and Mohamed El Shibi (34)"),("Standings","Pyramids first on 7 points • Al Hilal 3 points")],
+ b=["Pyramids' historic winning run under coach Rhulani Mokwena ended at 21 straight victories after Sudan's Al Hilal held them to a 1-1 draw on Friday evening at the Air Defence Stadium in Matchday 3 of the CAF Champions League group stage.",
+    "Pyramids took the lead in the 12th minute through defender Ahmed Samy, who rose to meet Mohamed El Shibi's corner and powered a header into the net.",
+    "Al Hilal replied in the 30th minute when Ahmed El Mokhtar met a low cross from Adama Coulibaly on the right and fired it straight in.",
+    "The first half was tense: Walid El Karti was booked in the 34th minute for a heavy challenge, followed by Mohamed El Shibi for dissent, and stoppage time saw a scuffle between the two sets of players.",
+    "In the second half Pyramids wasted several chances: Mostafa Zico shot straight at goalkeeper Sofiane Farid, Abdelrahman Magdy fired over, and the keeper kept out an Ahmed Abdelkader header. At the other end Ahmed El Shenawy, helped by the post, saved a dangerous Al Hilal chance in the 73rd minute, and Ivan Nana blazed another over in the 80th.",
+    "Mokwena sent on Ahmed Abdelkader, Everton da Silva, Hamed Hamdan, Youssef Obama and Ahmed Atef Qatta, but the late attempts, including an Obama header in stoppage time, could not change the score.",
+    "The draw takes Pyramids to seven points at the top of Group D after wins over Maghreb de Fes and Horoya, while Al Hilal have three points from three draws."],
+ l=["Pyramids v Al Hilal technical meeting"],
+ lu=[("Pyramids","Ahmed El Shenawy; Mohamed El Shibi, Ahmed Samy, Mahmoud Marei, Karim Hafez; Nasser Maher, Mostafa Fathi, Abdelrahman Magdy, Walid El Karti, Mohanad Lasheen; Mostafa Zico"),("Al Hilal (Sudan)","Sofiane Farid; Stephen Eboela, Mostafa Karshoum, Ambrosius Peters, Ernest Luzolo; Salah Adel, Mohamed Rowa, Ahmed Salem, Adama Coulibaly, Ivan Nana; Ahmed El Mokhtar")],
+ c=dict(h1="Al Hilal Stop Mokwena's Train<br>21-Win Run Ends",sub="Samy scores • El Mokhtar levels • Pyramids on 7 points",tag="CAF Champions League")),
+}
