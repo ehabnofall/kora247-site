@@ -1,0 +1,36 @@
+EN = {
+"ahly-khatib-icu-extended-three-days": dict(
+ t="Three More Days in Intensive Care: What Did Al Ahly's Doctor Say About Khatib's Condition?",
+ f=[("Patient","Mahmoud El Khatib – Al Ahly president"),("Speaker","Dr Mohamed Shawky – head of Al Ahly's medical committee"),("Decision","Intensive care stay extended by three days"),("Tissue results","Due next week"),("Return date","Not set")],
+ b=["Dr Mohamed Shawky, head of Al Ahly's medical committee and a former board member, told the club's channel that the condition of club president Mahmoud El Khatib is reassuring and that his response to surgery is very good.",
+    "He explained that Khatib speaks normally and follows his treatment protocol but remains in intensive care. He was due to leave today, but doctors extended his stay by three more days because they do not want to risk his discharge at this time, which Shawky called the better option.",
+    "According to Shawky, the operation Khatib underwent in Germany to remove a pancreatic tumour was extremely delicate, covered several areas and lasted many hours, handled by a highly experienced surgical team. Khatib left Cairo on 13 December.",
+    "He added that the results of the tissue sample taken during surgery will not be ready before next week, hoping Khatib returns to Cairo as soon as possible, without naming a date."],
+ l=["Khatib in intensive care","Sisi reassures on Khatib's health"],
+ c=dict(h1="Three More Days<br>in Khatib's Intensive Care",sub="Ahly doctor: condition reassuring, results next week")),
+"ahly-gazzar-tops-january-defence-list": dict(
+ t="A Familiar Face Returns? El Gazzar Tops Al Ahly's January Defensive Shortlist",
+ f=[("Player","Mahmoud El Gazzar – National Bank defender (former Ahly player)"),("Other candidates","Ahmed Kalosha (ENPPI) and Mostafa Ibrahim (Ittihad Alexandria)"),("Aim","Strengthen centre-back in the winter window"),("Status","Shortlist only, no confirmed deal")],
+ b=["Defender Mahmoud El Gazzar, of National Bank and a former Al Ahly player, tops the list of candidates to strengthen Al Ahly's defence in the January transfer window, because of his recent performances.",
+    "The list also includes ENPPI defender Ahmed Kalosha and Ittihad Alexandria defender Mostafa Ibrahim.",
+    "Al Ahly want to reinforce the centre-back position as Hady Riyad and Yassin Marei have dipped in form recently, and the football department is weighing signing two of the three defenders, or at least one.",
+    "No fees or contract details have been announced, and no deal has been confirmed."],
+ l=["Ahly set their January priorities"],
+ c=dict(h1="El Gazzar Tops Ahly's<br>January Defence List",sub="Kalosha and Mostafa Ibrahim also shortlisted")),
+"zamalek-goalkeeper-awad-or-mahdi-young-africans": dict(
+ t="Awad or Mahdi Soliman? Moatamed Gamal Torn Over Zamalek's Goalkeeper Before Young Africans",
+ f=[("Match","Zamalek vs Young Africans (Tanzania)"),("Date","Saturday 19 December 2026"),("Competition","Matchday 3 – CAF Champions League"),("Goalkeepers","Mohamed Awad and Mahdi Soliman"),("How it is decided","Meeting with goalkeeping coach Ayman Taher and the final training session")],
+ b=["Zamalek coach Moatamed Gamal has not yet decided which goalkeeper will start tomorrow's Saturday clash with Tanzania's Young Africans on Matchday 3 of the CAF Champions League.",
+    "The choice lies between Mohamed Awad, the regular starter lately, and Mahdi Soliman, who is close to returning from injury.",
+    "The coach will meet goalkeeping coach Ayman Taher to decide, based on each keeper's form and technical and physical readiness, with the final training session the last word."],
+ l=["El Said fit for Young Africans"],
+ c=dict(h1="Awad or Mahdi Soliman?<br>Zamalek's Goalkeeper Puzzle",sub="Decision after the final session before Young Africans")),
+"trabzonspor-red-star-salah-absent": dict(
+ t="Trabzonspor Fall to Red Star Without Salah: What Did the Club Doctor Say About His Injury?",
+ f=[("Match","Trabzonspor 1, Red Star 2"),("Competition","Conference League – league phase, Matchday 6"),("Reason for Salah's absence","Strain with swelling in the front of the left thigh muscle"),("Medical source","Ahmed Bashir – head of Trabzonspor's medical committee")],
+ b=["Trabzonspor lost 2-1 to Serbia's Red Star on the sixth and final matchday of the Conference League league phase, without Egyptian star Mohamed Salah.",
+    "Salah was left out of the squad to continue his rehabilitation after a strain with swelling in the front of his left thigh muscle, according to Ahmed Bashir, head of the club's medical committee.",
+    "Trabzonspor went into the match with 12 points from five games, four wins and a defeat, third in the table, needing a top-eight finish to reach the round of 16 directly. The final standing after this defeat was not yet available."],
+ l=["Salah receives treatment in England before Red Star"],
+ c=dict(h1="Trabzonspor Lose to Red Star<br>With Salah Out",sub="Injury: swelling in the front of the thigh")),
+}
