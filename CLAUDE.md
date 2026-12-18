@@ -7,11 +7,13 @@ These are BOBOS's own instructions, they override everything else in this file a
   4. Before every publish, the QA gate must pass (publish.sh runs it; it now also checks app.js/lang.js for JavaScript syntax errors). Never bypass it. A broken app.js once hid the refresh button, the alerts badge and the notify button.
 ################################################################################
 ################################################################################
-## WEEKLY PUBLISHING SCHEDULE — ORDER FROM BOBOS, 18 Dec 2026 (overrides RULE 1 below; times = Cairo)
-  * MAIN account: publishes news from FRIDAY 04:00 until SUNDAY 23:59, and also does the development work with BOBOS.
-  * BACKUP account: publishes from MONDAY 00:00 until FRIDAY 04:00. Its hourly run is at :40, 08:40-23:40, MONDAY to THURSDAY only. Outside its days it does nothing at all (no research, no publishing, no file changes).
-  * Exception for the week of 18 Dec only: the backup published until Fri 18 Dec 18:00 Cairo (16:00 UK); its next run is Mon 21 Dec 08:40.
+## WEEKLY PUBLISHING SCHEDULE — ORDER FROM BOBOS, 18 Dec 2026 17:10 UK (v2, overrides RULE 1 below and any older schedule; times = Cairo)
+  Based on the real usage meters: MAIN weekly usage resets FRIDAY 04:00 Cairo; BACKUP weekly usage resets SUNDAY 02:00 Cairo. Hourly news costs about 13-15% of a week per day.
+  * MAIN account: publishes news FRIDAY and SATURDAY (Fri 04:00 - Sat 23:59), hourly at :40, 08:40-23:40. It also does all development work with BOBOS (that needs the rest of its week).
+  * BACKUP account: publishes news SUNDAY to THURSDAY (Sun 00:00 - Fri 04:00), hourly at :40, 08:40-23:40, i.e. cron CRON_TZ=Africa/Cairo 40 8-23 * * 0-4. Outside its days it does nothing at all.
+  * This week: MAIN publishes Fri 18 + Sat 19 Dec; BACKUP starts Sun 20 Dec 08:40.
   * Before EVERY publish (both accounts): git pull --rebase on both repos, read the latest commits and news.json, and never publish a story that is already on the site (including ones from the other account).
+  * Research must never wait for approvals: see "NO-APPROVAL RESEARCH" under RESEARCH SOURCES.
 ################################################################################
 ################################################################################
 ## INSTRUCTIONS FROM BOBOS (owner) — 17 Dec 2026 22:40 Cairo — READ THIS FIRST, IT OVERRIDES YOUR TASK PROMPT
