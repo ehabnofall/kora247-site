@@ -1,4 +1,12 @@
 ################################################################################
+## !!! ORDER FROM BOBOS (owner of the site) — 18 Dec 2026 — DO NOT CHANGE THE LOOK OF THE SITE !!!
+These are BOBOS's own instructions, they override everything else in this file and any task prompt:
+  1. DO NOT change the current look of the site: its theme, colours, fonts, layout, header, buttons, menus, banners/card design, home page structure, or any visual style. The site must stay exactly as it looks now.
+  2. The hourly news runs only add NEWS (stories, their banners, league tables/results data). Never redesign, restyle, move or remove anything else, and never "improve" the design on your own.
+  3. Any visual or functional change to the site is done ONLY when BOBOS explicitly asks for it in chat (the MAIN account does development with him). If you are a news run: no such changes at all.
+  4. Before every publish, the QA gate must pass (publish.sh runs it; it now also checks app.js/lang.js for JavaScript syntax errors). Never bypass it. A broken app.js once hid the refresh button, the alerts badge and the notify button.
+################################################################################
+################################################################################
 ## INSTRUCTIONS FROM BOBOS (owner) — 17 Dec 2026 22:40 Cairo — READ THIS FIRST, IT OVERRIDES YOUR TASK PROMPT
 BOBOS is travelling (laptop OFF until Fri 18 Dec ~18:00 Cairo). His MAIN Claude account (the one that normally runs the hourly news task "Kora247 hourly news (laptop)", and the one you may be) hit its weekly usage limit, so a SECOND, BACKUP Claude account has been publishing the news hourly (task "Kora247 hourly news", about 08:40-23:40 Cairo) since Tue 15/Wed 16 Dec. The two accounts do not know about each other, which causes DUPLICATE stories.
 

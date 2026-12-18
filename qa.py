@@ -65,6 +65,12 @@ def site():
     ids = json.load(open(f'{SITE}/news.json', encoding='utf-8')).get('ids', [])
     miss = [i for i in ids if not i.startswith('m-') and not os.path.exists(f'{SITE}/en-news/{i}.json')]
     if miss: print('note: %d stories without English version (fall back to Arabic): %s' % (len(miss), ', '.join(miss[:6])))
+    import subprocess
+    for jf in ('app.js', 'lang.js'):
+        fp = f'{SITE}/{jf}'
+        if os.path.exists(fp):
+            r = subprocess.run(['node', '--check', fp], capture_output=True, text=True)
+            if r.returncode != 0: bad.append(f'SITE {jf}: JavaScript syntax error: ' + (r.stderr.strip().splitlines() or ['?'])[-1][:150])
     print('site pages checked:', n)
 
 if __name__ == '__main__':
