@@ -7,6 +7,13 @@ function addBtn(){
  var b=document.createElement('button');b.id='k247-lang';b.type='button';b.className='b3d';b.setAttribute('aria-label','Language');b.textContent=en?'عربي':'EN';
  b.style.cssText='display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-family:inherit;font-weight:800;padding:10px 18px;border-radius:999px;font-size:15px;border:0;cursor:pointer;margin-inline-end:8px';
  b.onclick=function(){try{if(en)localStorage.removeItem(KEY);else localStorage.setItem(KEY,'en');}catch(e){}location.reload();};if(nb)nav.insertBefore(b,nb);else nav.appendChild(b);var st0=document.createElement('style');st0.textContent='@media (max-width:560px){#q{max-width:calc(100vw - 255px)!important}#k247-lang{padding:10px 12px!important}}';document.head.appendChild(st0);}
+function addBack(){
+ var pn=location.pathname.replace(/\/+$/,'');if(pn===''||/\/index\.html$/.test(pn))return;if(document.getElementById('k247-back'))return;
+ var lb=document.getElementById('k247-lang');var nb=document.getElementById('k247-notify');var ref=lb||nb;if(!ref)return;var nav=ref.parentNode;
+ var b=document.createElement('button');b.id='k247-back';b.type='button';b.className='b3d';b.setAttribute('aria-label','Back');b.textContent=en?'\u2190 Back':'رجوع \u2192';
+ b.style.cssText='display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-family:inherit;font-weight:800;padding:10px 18px;border-radius:999px;font-size:15px;border:0;cursor:pointer;margin-inline-end:8px';
+ b.onclick=function(){var same=false;try{same=document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}if(same&&history.length>1)history.back();else location.href='/';};
+ nav.insertBefore(b,lb||nb);var st=document.createElement('style');st.textContent='@media (max-width:560px){#k247-back{padding:10px 12px!important}}';document.head.appendChild(st);}
 var AR=/[؀-ۿ]/;
 function pad(n){return n}
 function date(s){var m=s.match(/^(?:(\S+) )?(\d{1,2}) (\S+)(?: (\d{4}))?$/);if(!m)return null;var mo=D.m[m[3]];if(!mo)return null;var wd=m[1]?D.d[m[1]]:'';if(m[1]&&!wd)return null;
@@ -52,7 +59,7 @@ function start(){
  walk(document.body);title();
  obs=new MutationObserver(function(ms){if(busy)return;busy=true;requestAnimationFrame(function(){busy=false;ms.forEach(function(m){m.addedNodes.forEach(function(n){walk(n);});if(m.type==='characterData')tx(m.target);if(m.type==='attributes')el(m.target);});});});
  obs.observe(document.body,{childList:true,subtree:true,characterData:true});}
-function init(n){if(n===undefined){addBtn();n=0;}if(!en)return;fetch('/lang-en.json?v='+(window.__k247v||''),{cache:n?'reload':'force-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){D=d;
+function init(n){if(n===undefined){addBtn();addBack();n=0;}if(!en)return;fetch('/lang-en.json?v='+(window.__k247v||''),{cache:n?'reload':'force-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){D=d;
  var m=location.pathname.match(/\/news\/([^\/]+)\.html$/);
  if(!m){start();return;}
  fetch('/en-news/'+m[1]+'.json?v='+(window.__k247v||''),{cache:'force-cache'}).then(function(r){return r.ok?r.json():{s:{}};}).then(function(x){for(var k in x.s)D.s[k]=x.s[k];start();}).catch(function(){start();});
