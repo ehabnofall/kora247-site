@@ -162,6 +162,7 @@ club_logos/ai-old/ = older AI-made versions the owner sent first (do not use whe
 
 
 ## RESEARCH SOURCES — NEVER DEPEND ON ONE SITE (owner, 12 Dec 2026)
+!! NO-APPROVAL RESEARCH (BOBOS 18 Dec 2026): scheduled runs must never stop on a site-approval prompt. Do NOT WebFetch the listing pages below directly. Use WebSearch (standard, allowed_domains youm7.com, yallakora.com, filgoal.com, masrawy.com; several short Arabic queries in one turn: الأهلي اليوم، الزمالك اليوم، الدوري المصري، بيراميدز، محمد صلاح، مرموش، منتخب مصر، كأس مصر), then WebFetch ONLY article URLs that came back in the search results. If anything needs approval or fails, skip it and go on.
 Check ALL of these every run, each with a cache-busting ?d=YYYYMMDD-HHMM query, and confirm today's date on items:
 1. https://www.youm7.com/Section/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9/298/1  (times shown, very fresh)
 2. https://www.yallakora.com/news
