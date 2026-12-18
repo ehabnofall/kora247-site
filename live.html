@@ -181,7 +181,10 @@ function events(d){var now={};(d.fixtures||[]).forEach(function(f){if(!TOP[f.lea
  if(g1>g0)play('goal');
  else if(f.status!==o.status){if(f.status==='HT')play('ht');else if(f.status==='FT'||f.status==='AET'||f.status==='PEN')play('ft');}
 });prev=now;}
-function load(){fetch('/live/data.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){events(d);
+// Live scores: the matches come from the kora-live function (API-Football, refreshed every 30 s); the table and the fallback from /live/data.json.
+var KL='https://jhgowslwawyoiqevhivz.supabase.co/functions/v1/kora-live';
+function getLive(){return Promise.all([fetch('/live/data.json?t='+Date.now()).then(function(r){return r.json();}).catch(function(){return {};}),fetch(KL).then(function(r){return r.json();}).catch(function(){return null;})]).then(function(a){var s=a[0]||{},l=a[1];if(l&&l.fixtures&&l.fixtures.length){s.fixtures=l.fixtures;if(l.updated)s.updated=l.updated;}return s;});}
+function load(){getLive().then(function(d){events(d);
  var box=document.getElementById('live-box'),tb=document.getElementById('live-table'),up=document.getElementById('live-up');
  up.textContent=d.updated?('آخر تحديث: '+d.updated+' بتوقيت القاهرة'):'جارٍ تجهيز البيانات…';
  var g={};(d.fixtures||[]).forEach(function(f){if(TOP[f.league_id]){(g[f.league_id]=g[f.league_id]||[]).push(f);}});
@@ -193,7 +196,7 @@ function load(){fetch('/live/data.json?t='+Date.now()).then(function(r){return r
   t.map(function(r){return '<tr style="border-top:1px solid #26262b;text-align:center"><td style="padding:8px">'+r.rank+'</td><td style="padding:8px;text-align:right;font-weight:800">'+(PL[n(r.team)]?'<span class="k247-dot" title="تلعب الآن"></span>':'')+tl(n(r.team))+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td>'+r.gf+'</td><td>'+r.ga+'</td><td dir="ltr">'+r.gd+'</td><td style="font-weight:900;color:#ff7a7a">'+r.pts+'</td></tr>';}).join('')+'</tbody></table></div>';}
  else{var hh=document.getElementById('live-th');if(hh)hh.style.display='none';}
 }).catch(function(){});}
-sbtn();load();setInterval(load,60000);
+sbtn();load();setInterval(load,30000);
 function toast(t){var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#d90f0f;color:#fff;font:900 20px Cairo,sans-serif;padding:14px 26px;border-radius:999px;z-index:9999;box-shadow:0 8px 22px rgba(0,0,0,.6)';document.body.appendChild(d);setTimeout(function(){d.remove();},2600);}
 function unlock(){['goal','ht','ft'].forEach(function(k){try{var a=A[k];a.muted=true;var pr=a.play();if(pr&&pr.then)pr.then(function(){if(a.muted){a.pause();a.currentTime=0;a.muted=false;}}).catch(function(){a.muted=false;});}catch(x){}});}
 window.k247Test=function(){unlock();snd=true;try{localStorage.setItem('k247_snd','1');}catch(x){}sbtn();
