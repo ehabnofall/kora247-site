@@ -217,6 +217,7 @@ HEADTAGS = ('<script>addEventListener(\'load\',function(){setTimeout(function(){
             '<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n'
             '<meta name="apple-mobile-web-app-title" content="Kora247">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
             f'<script src="/app.js?v={__import__("hashlib").md5(APPJS.encode()).hexdigest()[:8]}" defer></script>\n'
+            f'<style>html.k247-pre body{{opacity:0}}</style><script>try{{if(localStorage.getItem("k247lang")==="en"||/[?&]lang=en/.test(location.search)){{document.documentElement.classList.add("k247-pre");setTimeout(function(){{document.documentElement.classList.remove("k247-pre")}},2500)}}}}catch(e){{}}</script>\n'
             f'<script>window.__k247v="{LANGV}"</script>\n<script src="/lang.js?v={LANGV}" defer></script>\n')
 NOTIFYBTN = ('<button id="k247-notify" onclick="k247Notify()" class="b3d" style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-family: inherit; font-weight: 800; padding: 10px 18px; border-radius: 999px; font-size: 15px; border: 0; cursor: pointer">🔔 اشترك<span class="k247-long"> للإشعارات</span></button>')
 APPLINK = '<a href="app.html" style="color: #ff7a7a; font-weight: 800">📲 حمّل التطبيق</a>'
