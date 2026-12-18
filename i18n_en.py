@@ -137,3 +137,11 @@ STR.setdefault('كأس الرابطة','League Cup')
 STR.setdefault('دوري المحترفين','Professional League')
 
 STR.update({"مباريات الجولة الثانية عشرة":"Round 12 Fixtures","يُعلن لاحقًا":"To be announced"})
+
+STR.update({"كأس الرابطة المصرية":"Egyptian League Cup","كأس ألمانيا":"DFB-Pokal","كأس الاتحاد الإنجليزي":"FA Cup","كأس فرنسا":"Coupe de France",
+ "تصفيات أفريقيا لكأس العالم":"CAF World Cup Qualifiers","كأس أمم أفريقيا":"Africa Cup of Nations","مباريات ودية دولية":"International Friendlies",
+ "لم تبدأ":"Not started","لم يحدد":"TBD","انتهت بعد الأشواط الإضافية":"Full time (AET)","انتهت بركلات الترجيح":"Full time (pens)","بين الشوطين":"Half time",
+ "متوقفة":"Suspended","ملغاة":"Cancelled","استراحة":"Break","ركلات الترجيح":"Penalties","مباشر":"Live",
+ "لا توجد مباريات للبطولات الكبرى اليوم.":"No matches in the major competitions today.","جارٍ تجهيز البيانات…":"Preparing data…","تلعب الآن":"Playing now",
+ "🔊 الأصوات مفعّلة (اضغط للإيقاف)":"🔊 Sounds on (tap to turn off)"})
+STR.update({"كأس العالم 2030":"World Cup 2030","كل الأخبار":"All News","أرشيف كامل لأخبار الكرة المصرية":"Full archive of Egyptian football news"})
