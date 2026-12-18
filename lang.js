@@ -22,6 +22,7 @@ function time(s){var m=s.match(/^(\d{1,2}:\d{2}) ([مص])$/);return m?m[1]+(m[2]
 function team(s){return D.n[s]||null;}
 function T(s){
  if(D.s[s]!==undefined)return D.s[s];var t=team(s);if(t)return t;var m,r;
+ if((m=s.match(/^آخر تحديث: (.+) بتوقيت القاهرة$/)))return 'Last updated: '+m[1]+' Cairo time';
  if(/^[٠-٩٬]+$/.test(s))return s.replace(/[٠-٩]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-1632);}).replace(/٬/g,',');
  if(s.indexOf('🕘')===0&&/[٠-٩]/.test(s))return s.replace(/[٠-٩]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-1632);}).replace(/ م /,' PM ').replace(/ ص /,' AM ');
  if((r=date(s)))return r;if((r=time(s)))return r;
