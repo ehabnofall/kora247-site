@@ -6,7 +6,9 @@
 <title>كل الأخبار | Kora247</title>
 <meta name="description" content="أرشيف كامل لأخبار الكرة المصرية على Kora247، الأحدث أولًا.">
 <meta property="og:title" content="كل الأخبار | Kora247">
-<meta property="og:image" content="https://kora247.online/assets/logo.png">
+<meta property="og:image" content="https://kora247.online/assets/og-share.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="icon" type="image/png" href="assets/favicon.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=2">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
@@ -79,6 +81,26 @@ article.news img{width:100%;height:auto;display:block}
 
 @media (max-width:420px){.stage{zoom:.85}}
 </style>
+<script>addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-GM6FDXBQYL';document.head.appendChild(s);},1200);});</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GM6FDXBQYL');</script>
+<style>@media (max-width:560px){.k247-long{display:none}#q{max-width:calc(100vw - 190px)!important}}</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d0d0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kora247">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="/app.js?v=4660b61a" defer></script>
+<script>window.__k247v="3a4f88fe"</script>
+<script src="/lang.js?v=3a4f88fe" defer></script>
+<script>addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4447262074377071";document.head.appendChild(s);},1500);});</script>
+<meta property="og:site_name" content="Kora247">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://kora247.online/">
+<meta property="og:type" content="website">
+<meta property="og:description" content="أرشيف كامل لأخبار الكرة المصرية على Kora247، الأحدث أولًا.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="كل الأخبار | Kora247">
 </head>
 <body>
 <div dir="rtl" style="font-family: 'Cairo', sans-serif; background: #0d0d0f; color: #f2f2f2; min-height: 100vh">
@@ -102,6 +124,7 @@ article.news img{width:100%;height:auto;display:block}
 <div style="display: flex; align-items: center; gap: 12px">
 <label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden">بحث</label>
 <input id="q" placeholder="ابحث عن لاعب أو فريق…" style="font-family: inherit; font-size: 15px; padding: 10px 16px; border: 2px solid #55555c; background:#141416; color:#f2f2f2; border-radius: 999px; width: 240px; max-width: calc(100vw - 170px); box-sizing: border-box">
+<button id="k247-notify" onclick="k247Notify()" class="b3d" style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-family: inherit; font-weight: 800; padding: 10px 18px; border-radius: 999px; font-size: 15px; border: 0; cursor: pointer">🔔 اشترك<span class="k247-long"> للإشعارات</span></button>
 </div>
 </div>
 <nav style="background: #141416">
@@ -118,6 +141,7 @@ article.news img{width:100%;height:auto;display:block}
 <a href="live.html" class="n3d" style="padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 16px; color: #ff6b6b">⚽ مباريات اليوم</a>
 </div>
 </nav>
+<div id="k247-visitor" style="display: none; text-align: center; background: #0d0d0f; color: #ff7a7a; font-weight: 800; font-size: clamp(11px, 3.3vw, 15px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 8px 10px; border-bottom: 1px solid #222"></div>
 </header>
 
 <main style="max-width: 1000px; margin: 0 auto; padding: 28px 18px; display: flex; flex-direction: column; gap: 30px">
