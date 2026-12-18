@@ -145,3 +145,5 @@ STR.update({"كأس الرابطة المصرية":"Egyptian League Cup","كأس
  "لا توجد مباريات للبطولات الكبرى اليوم.":"No matches in the major competitions today.","جارٍ تجهيز البيانات…":"Preparing data…","تلعب الآن":"Playing now",
  "🔊 الأصوات مفعّلة (اضغط للإيقاف)":"🔊 Sounds on (tap to turn off)"})
 STR.update({"كأس العالم 2030":"World Cup 2030","كل الأخبار":"All News","أرشيف كامل لأخبار الكرة المصرية":"Full archive of Egyptian football news"})
+
+STR.update({"جدول الدوري الإنجليزي":"Premier League Table","جدول الدوري الإسباني":"La Liga Table","جدول الدوري الإيطالي":"Serie A Table","جدول الدوري الألماني":"Bundesliga Table","جدول الدوري الفرنسي":"Ligue 1 Table","جدول الدوري السعودي":"Saudi Pro League Table","جدول الدوري التركي":"Turkish Süper Lig Table","جارٍ تجهيز الجدول… يتحدث تلقائيًا كل نصف ساعة.":"Preparing the table… it updates automatically every half hour.","جارٍ التحميل…":"Loading…"})
