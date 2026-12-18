@@ -7,6 +7,13 @@ These are BOBOS's own instructions, they override everything else in this file a
   4. Before every publish, the QA gate must pass (publish.sh runs it; it now also checks app.js/lang.js for JavaScript syntax errors). Never bypass it. A broken app.js once hid the refresh button, the alerts badge and the notify button.
 ################################################################################
 ################################################################################
+## WEEKLY PUBLISHING SCHEDULE — ORDER FROM BOBOS, 18 Dec 2026 (overrides RULE 1 below; times = Cairo)
+  * MAIN account: publishes news from FRIDAY 04:00 until SUNDAY 23:59, and also does the development work with BOBOS.
+  * BACKUP account: publishes from MONDAY 00:00 until FRIDAY 04:00. Its hourly run is at :40, 08:40-23:40, MONDAY to THURSDAY only. Outside its days it does nothing at all (no research, no publishing, no file changes).
+  * Exception for the week of 18 Dec only: the backup published until Fri 18 Dec 18:00 Cairo (16:00 UK); its next run is Mon 21 Dec 08:40.
+  * Before EVERY publish (both accounts): git pull --rebase on both repos, read the latest commits and news.json, and never publish a story that is already on the site (including ones from the other account).
+################################################################################
+################################################################################
 ## INSTRUCTIONS FROM BOBOS (owner) — 17 Dec 2026 22:40 Cairo — READ THIS FIRST, IT OVERRIDES YOUR TASK PROMPT
 BOBOS is travelling (laptop OFF until Fri 18 Dec ~18:00 Cairo). His MAIN Claude account (the one that normally runs the hourly news task "Kora247 hourly news (laptop)", and the one you may be) hit its weekly usage limit, so a SECOND, BACKUP Claude account has been publishing the news hourly (task "Kora247 hourly news", about 08:40-23:40 Cairo) since Tue 15/Wed 16 Dec. The two accounts do not know about each other, which causes DUPLICATE stories.
 
