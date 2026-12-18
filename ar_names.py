@@ -136,3 +136,9 @@ ALL.update({"Abha": "أبها", "Al Riyadh": "الرياض", "FC Andorra": "أن
             "Khalidiya": "الخالدية", "Al Shamal": "الشمال", "Al Seeb": "السيب", "Sohar": "صحار", "Oman Club": "نادي عمان",
             "Cape Town City": "كيب تاون سيتي", "Vita Club": "فيتا كلوب", "Santa Fe": "سانتا فيه", "Bucaramanga": "بوكارامانجا",
             "LD Alajuelense": "ألخويلينسي", "Union St. Gilloise": "يونيون سان جيلواز", "St. Truiden": "سانت تروند", "Riga": "ريجا"})
+
+ALL.update({"ES Tunis": "الترجي", "Petro de Luanda": "بترو دي لواندا", "Maniema Union": "مانييما يونيون",
+            "Nimes": "نيم", "Cannes": "كان", "Rouen": "روان", "Bayonne": "بايون", "Clermont Foot": "كليرمون فوت", "RED Star FC 93": "ريد ستار",
+            "Oberlauterbach": "أوبرلاوتربخ", "Stade Bordelais": "ستاد بوردو", "Versailles": "فرساي", "Pontarlier": "بونتارلييه",
+            "Al Khaleej Saihat": "الخليج", "Al Diriyah": "الدرعية", "Al Taawon": "التعاون", "Al Ta'awon": "التعاون", "Al-Faisaly FC": "الفيصلي",
+            "Al Faisaly": "الفيصلي", "Amed": "آمد", "Göztepe": "جوزتيبي", "Kasımpaşa": "كاسم باشا", "Reims": "ريمس", "Saint Etienne": "سانت إتيان"})
