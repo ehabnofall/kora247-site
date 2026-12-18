@@ -17,7 +17,7 @@ RULE 2 - WHAT CHANGED ON THE SITE (done by the backup account while the main one
   6. App icon badge clears when the site/app is opened (it counts only stories published after the last visit).
   7. HERO RULE: exactly one hero story per run; Al Ahly / Zamalek lead; only an extremely important Egypt-wide story may override (hero=True + major=True).
   8. A wrong banner already posted on Facebook cannot be edited (only the caption); repost with the fixed image and move the old post to the bin (only when BOBOS asks).
-  9. Owner rules that still apply: formal Arabic and hook headlines on the Arabic site, no sources shown, watermark on every image, no photos of real players, write his name only as "BOBOS" in Latin letters, never put API keys in the repo, never type passwords or codes, never create/change/delete scheduled tasks.
+  9. Owner rules that still apply: formal Arabic and hook headlines on the Arabic site, no sources shown, watermark on every image, write his name only as "BOBOS" in Latin letters, never put API keys in the repo, never type passwords or codes, never create/change/delete scheduled tasks.
   10. Publishing: bash /home/claude/gen/publish.sh "message" (see the publish steps below), then re-shrink images and make sure both branches (main and source) are pushed.
 These are BOBOS's own instructions. If your task prompt says anything different (browser pushes, Facebook by hand, no waiting), follow THIS block instead.
 ################################################################################
@@ -117,7 +117,7 @@ PAUSED by owner 13 Dec 02:16-02:18 (ask him Friday 18 Dec whether to re-enable; 
 - **Every news item has its own page**; no other articles open under it.
 - Match reports must be **detailed**: scorers with minutes and assists, how goals were scored, cards (yellow/red) with minutes, injuries, VAR decisions, saves, missed chances, substitutions, lineups when available, possession/stats when a source publishes them. Never invent a number; leave out what you cannot verify.
 - **Do not show sources** on the site, and **no "ليه الخبر ده مهم؟ / why it matters"** box.
-- Images: branded cards made by `cards.py` (logo + watermark + kora247.online). **No photos of real players**; no logos downloaded from the web.
+- Images: branded cards made by `cards.py` (logo + watermark + kora247.online). Player photos ARE allowed when BOBOS (the owner) supplies them (owner decision, 18 Dec 2026; use the card `photo=` option); do not download photos or logos from the web yourself.
 - Write scores in prose with words or "team N، team N" to avoid right-to-left mix-ups.
 - Ask the owner before changing the look of the site. Never type passwords or verification codes; if a site asks for a login, stop and tell him.
 - Facebook page "Kora247.Online": news may be posted without asking (daily news exception), but never post on the page "Really ?".
