@@ -5,7 +5,7 @@ from banner import chrome_bin, CREST, ROOT
 from players_ar import ar as par
 
 W, H = 1080, 1350
-PT, PB = 262, 1222          # pitch top / bottom
+PT, PB = 256, 1232          # pitch top / bottom
 PL, PR = 40, 1040
 
 
@@ -24,6 +24,20 @@ def _short(n):
     return n if len(n) <= 13 or len(parts) < 2 else " ".join(parts[-2:]) if len(" ".join(parts[-2:])) <= 13 else parts[-1]
 
 
+SHIRT = "M30 8 L19 12 L3 27 L14 43 L24 37 L24 95 L76 95 L76 37 L86 43 L97 27 L81 12 L70 8 Q62 19 50 19 Q38 19 30 8 Z"
+
+
+def _shirt(num, c):
+    """A team shirt (SVG) with the player's number. c = {body, trim, num, stripe?}."""
+    stripe = ('<path d="M10 34 L90 34 L90 40 L10 40 Z M10 44 L90 44 L90 49 L10 49 Z" fill="%s" clip-path="url(#c)"/>' % c["stripe"]) if c.get("stripe") else ""
+    return ('<svg class="sh" viewBox="0 0 100 100"><defs><clipPath id="c"><path d="%s"/></clipPath></defs>'
+            '<path d="%s" fill="%s" stroke="rgba(0,0,0,.55)" stroke-width="2.5" stroke-linejoin="round"/>%s'
+            '<path d="M30 8 Q38 19 50 19 Q62 19 70 8" fill="none" stroke="%s" stroke-width="5"/>'
+            '<path d="M5 29 L15 41 M95 29 L85 41" stroke="%s" stroke-width="5"/>'
+            '<text x="50" y="86" text-anchor="middle" font-family="CairoL" font-weight="900" font-size="33" fill="%s" '
+            'stroke="rgba(0,0,0,.25)" stroke-width="1">%s</text></svg>') % (SHIRT, SHIRT, c["body"], stripe, c["trim"], c["trim"], c["num"], num)
+
+
 def _side(team, home):
     """Dots for one team. API grid 'row:col': row 1 = goalkeeper, col 1 = the team's left."""
     xi = team["xi"]
@@ -36,7 +50,7 @@ def _side(team, home):
     out = []
     for r, ps in rows.items():
         # goalkeeper near own goal line, last row near the halfway line
-        frac = 0.10 + 0.80 * (r - 1) / max(nr - 1, 1)
+        frac = (0.125 if home else 0.085) + (0.80 if home else 0.83) * (r - 1) / max(nr - 1, 1)
         y = PB - frac * (PB - mid) if home else PT + frac * (PB - mid) - 0  # away mirrored
         if not home:
             y = PT + frac * (mid - PT)
@@ -45,8 +59,10 @@ def _side(team, home):
         for i, (c, name, num) in enumerate(ps):
             fx = (i + 1) / (n + 1)
             x = PL + fx * (PR - PL) if home else PR - fx * (PR - PL)
-            out.append('<div class="p %s" style="left:%dpx;top:%dpx"><div class="dot">%s</div><div class="pn">%s</div></div>'
-                       % ("h" if home else "a", x, y, num, html.escape(_short(name))))
+            gk = r == 1
+            col = team.get("gk" if gk else "kit") or ({"body": "#222", "trim": "#fff", "num": "#fff"} if gk else {"body": "#d90f0f", "trim": "#fff", "num": "#fff"})
+            out.append('<div class="p" style="left:%dpx;top:%dpx">%s<div class="pn">%s</div></div>'
+                       % (x, y, _shirt(num, col), html.escape(_short(name))))
     return "".join(out)
 
 
@@ -69,10 +85,10 @@ background:repeating-linear-gradient(0deg,#1d7a3a 0 68px,#1a6f35 68px 136px);box
 .half{left:0;right:0;top:50%%;height:0;border-width:3px 0 0 0!important}
 .circ{left:50%%;top:50%%;width:200px;height:200px;border-radius:50%%;transform:translate(-50%%,-50%%)}
 .boxt{left:50%%;top:-3px;width:440px;height:150px;transform:translateX(-50%%)}.boxb{left:50%%;bottom:-3px;width:440px;height:150px;transform:translateX(-50%%)}
-.p{position:absolute;transform:translate(-50%%,-50%%);width:180px;text-align:center}
+.p{position:absolute;transform:translate(-50%%,-33px);width:180px;text-align:center}.sh{display:block;margin:0 auto;width:66px;height:66px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55))}
 .dot{margin:0 auto;width:58px;height:58px;border-radius:50%%;display:flex;align-items:center;justify-content:center;font-family:CairoL,Cairo;font-weight:900;font-size:27px;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 .h .dot{background:%(hc)s;color:%(htc)s}.a .dot{background:%(ac)s;color:%(atc)s}
-.pn{margin-top:2px;font-size:24px;font-weight:900;line-height:1.15;text-shadow:0 2px 4px #000,0 0 8px #000;white-space:nowrap}
+.pn{margin-top:0;font-size:23px;font-weight:900;line-height:1.15;text-shadow:0 2px 4px #000,0 0 8px #000;white-space:nowrap}
 .tb{position:absolute;left:%(PL)dpx;right:%(PL)dpx;display:flex;align-items:center;gap:14px;direction:rtl;padding:0 22px}
 .tb img{width:60px;height:60px;object-fit:contain}.tb b{font-size:34px;font-weight:900}.tb span{margin-right:auto;font-family:CairoL,Cairo;font-weight:900;font-size:32px;background:rgba(0,0,0,.45);padding:2px 16px;border-radius:10px}
 .wm{position:absolute;left:48px;top:118px;font-family:CairoL,Cairo;font-weight:900;font-size:26px;text-shadow:0 2px 6px #000}
