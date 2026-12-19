@@ -203,6 +203,13 @@ Resolved 12 Dec 22:17 — owner confirmed identity; all 4 pending stories posted
 - Owner rule (13 Dec): group names stay English letters (المجموعة A), never Arabic letters. Knockouts are shown as bracket charts (intl_bracket.py).
 - Refresh after each round: CAF CL/CC MD3 18-20 Dec, Intercontinental final 16 Dec (PSG v Sundowns), UECL MD6 17 Dec, UCL/UEL MD7 19-21 Jan.
 
+
+## FACEBOOK REELS — AUTOMATIC 3x DAILY (BOBOS approved 19 Dec 2026)
+- tools/reel/check.py (inside the live job) starts .github/workflows/reels.yml at 11:00 (أخبار الصباح), 16:00 (أخبار الظهيرة), 23:30 (أخبار المساء, after results) Cairo. The workflow renders a 1080x1920 roundup reel (tools/reel/reel.html + make_reel.py: intro, up to 4 top stories with crests from source club_logos, end card) and posts it to Kora247.Online with FACEBOOK_PAGE_TOKEN (video_reels API). State live/reels.json.
+- Data comes from reels.json (built by legal.py from each story's cardspec h1/sub/clubs), so good banner text = good reels. Needs at least 2 stories in the window.
+- BOBOS: keep the SAME music every time (it is our branding): the original generated theme in make_reel.py audio() with fixed seed and beat-aligned scene lengths. Do not change it or the look without BOBOS.
+- First reel posted 19 Dec 16:43 Cairo (noon slot, post_id 122110767777571894).
+
 ## FACEBOOK MONETISATION (13 Dec 2026)
 - Kora247.Online: Content monetisation = invitation only → pressed «Notify me». Stars: 1/3 criteria (needs 500 followers for 30 days; page has 29). Subscriptions: 2/3 (needs 5,000 followers). Pressed «Notify me» on both. Branded content tag: eligible (not enabled).
 
