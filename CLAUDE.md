@@ -7,6 +7,20 @@ These are BOBOS's own instructions, they override everything else in this file a
   4. Before every publish, the QA gate must pass (publish.sh runs it; it now also checks app.js/lang.js for JavaScript syntax errors). Never bypass it. A broken app.js once hid the refresh button, the alerts badge and the notify button.
 ################################################################################
 ################################################################################
+## BACKUP WATCHDOG — ORDER FROM BOBOS, 19 Dec 2026 (for the BACKUP account)
+  * The BACKUP news task now runs EVERY day, hourly at :40, 08:40-23:40 Cairo.
+  * Sun-Thu: publish news as normal.
+  * Fri-Sat (MAIN days): git pull the source branch and look at the newest news commit ("Kora247 news ..." or "News: ..."). If it is LESS than 2 hours old, MAIN is working: do nothing, stop at once (no research, no publish). If it is MORE than 2 hours old and the Cairo time is between 09:00 and 24:00, MAIN has stopped (usage ran out): publish the news exactly as on your own days, until MAIN's commits appear again.
+################################################################################
+################################################################################
+## REEL STORIES — ORDER FROM BOBOS, 19 Dec 2026 (BACKUP account, every day, needs the laptop's Chrome)
+  * The automatic reels (11:00, 16:00, 23:30 Cairo) are also posted as STORIES on: BOBOS's personal profile, Kora247.Online, Really ?, and فرحة. BOBOS explicitly approved Really ? for these stories.
+  * Get the video: git fetch origin reels && git show origin/reels:reel-latest.mp4 > reel-latest.mp4 (origin/reels:latest.json says slot + date; only post if it is today's newest slot and not posted yet).
+  * Pages (Kora247.Online, Really ?, فرحة): BOBOS approved Meta Business Suite (business.facebook.com) ONLY for these page stories, because only there a clickable link works: story composer → the page only (untick Instagram) → add the video → "Add link" https://kora247.online → Share. (See the old Business Suite method under DAILY LOGO STORIES.)
+  * Personal profile: facebook.com/stories/create → upload the video → Share to Story (no link possible on desktop).
+  * Everything else on Facebook stays facebook.com only. Never type passwords or codes.
+################################################################################
+################################################################################
 ## WEEKLY PUBLISHING SCHEDULE — ORDER FROM BOBOS, 18 Dec 2026 17:10 UK (v2, overrides RULE 1 below and any older schedule; times = Cairo)
   Based on the real usage meters: MAIN weekly usage resets FRIDAY 04:00 Cairo; BACKUP weekly usage resets SUNDAY 02:00 Cairo. Hourly news costs about 13-15% of a week per day.
   * MAIN account: publishes news FRIDAY and SATURDAY (Fri 04:00 - Sat 23:59), hourly at :40, 08:40-23:40. It also does all development work with BOBOS (that needs the rest of its week).
