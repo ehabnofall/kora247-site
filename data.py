@@ -105,3 +105,28 @@ PROS = [
 
 NATIONAL = dict(text="يملك منتخب مصر 8 نقاط من أربع مباريات في تصفيات كأس الأمم الأفريقية 2027، بعد التعادل مع أنغولا، والفوز بخماسية على كل من جنوب السودان ومالاوي، ثم التعادل السلبي.",
                 src=("سيناء الإخبارية", "https://www.sinai.news/sports/%D9%85%D8%AD%D9%85%D8%AF-%D8%B5%D9%84%D8%A7%D8%AD-%D9%88%D9%85%D8%B1%D9%85%D9%88%D8%B4-%D8%A8%D9%82%D9%85%D9%8A%D8%B5-%D9%85%D9%86%D8%AA%D8%AE%D8%A8-%D9%85%D8%B5%D8%B1-%D9%84%D8%A3%D9%88%D9%84-%D9%85/"))
+
+# ---- OFFICIAL TABLE FROM API-FOOTBALL (Pro plan, BOBOS 19 Dec 2026) ----
+# live/data.json (refreshed every few minutes by the GitHub job) has the official standings.
+# When all 20 teams map to our Arabic names, it replaces the hand-typed TABLE_FULL above.
+def _official_table():
+    import json, os, sys
+    p = '/home/claude/kora247-site/live/data.json'
+    if not os.path.exists(p): return None
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import ar_names as _a
+        rows = json.load(open(p, encoding='utf-8')).get('egypt_table') or []
+        ours = {r[0] for r in TABLE_FULL}
+        out = []
+        for r in sorted(rows, key=lambda r: r['rank']):
+            n = _a.ALL.get(r['team'])
+            if n not in ours: return None
+            out.append((n, r['w'], r['d'], r['l'], r['gf'], r['ga']))
+        return out if len(out) == len(TABLE_FULL) else None
+    except Exception:
+        return None
+_off = _official_table()
+if _off:
+    TABLE_FULL = _off
+    TABLE = [(r[0], r[1]*3+r[2]) for r in TABLE_FULL]
