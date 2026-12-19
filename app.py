@@ -250,7 +250,7 @@ def _reelbox():
           '<div style="position:relative;max-width:340px;margin:0 auto">'
           '<video autoplay muted loop playsinline preload="none" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;display:block;box-shadow:0 8px 30px rgba(200,15,25,.3)"></video>'
           '<button type="button" style="position:absolute;bottom:14px;left:50%;transform:translateX(-50%);border:0;border-radius:999px;padding:10px 22px;'
-          'background:rgba(200,15,25,.92);color:#fff;font:900 16px Cairo,sans-serif;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.5)"></button></div></div>' + REEL_JS)
+          'background:rgba(200,15,25,.92);color:#fff;font:900 16px Cairo,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.5)"></button></div></div>' + REEL_JS)
 def _tabvid(k):
   if k == 'index' and os.path.exists(f'{SITE}/assets/reel.json'):
     return _reelbox()

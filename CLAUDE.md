@@ -222,6 +222,7 @@ Resolved 12 Dec 22:17 — owner confirmed identity; all 4 pending stories posted
 - tools/reel/check.py (inside the live job) starts .github/workflows/reels.yml at 11:00 (أخبار الصباح), 16:00 (أخبار الظهيرة), 23:30 (أخبار المساء, after results) Cairo. The workflow renders a 1080x1920 roundup reel (tools/reel/reel.html + make_reel.py: intro, up to 4 top stories with crests from source club_logos, end card) and posts it to Kora247.Online with FACEBOOK_PAGE_TOKEN (video_reels API). State live/reels.json.
 - Data comes from reels.json (built by legal.py from each story's cardspec h1/sub/clubs), so good banner text = good reels. Needs at least 2 stories in the window.
 - BOBOS: keep the SAME music every time (it is our branding): the original generated theme in make_reel.py audio() with fixed seed and beat-aligned scene lengths. Do not change it or the look without BOBOS.
+- HOME PAGE (BOBOS 19 Dec): the newest reel replaces the logo video on index.html (app.py _reelbox: 9:16 box, starts muted because browsers forbid autoplay with sound, button «شغّل بالصوت»). reels.yml puts reel-web.mp4 + reel-poster.jpg on branch reels and writes assets/reel.json {sha}; the page loads https://cdn.jsdelivr.net/gh/ehabnofall/kora247-site@<sha>/reel-web.mp4. Fully automatic every day, no account needed. Never commit reel videos to main (repo is already ~600 MB).
 - First reel posted 19 Dec 16:43 Cairo (noon slot, post_id 122110767777571894).
 
 ## FACEBOOK MONETISATION (13 Dec 2026)
