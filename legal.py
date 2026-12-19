@@ -90,7 +90,26 @@ for a in ALL:
            f'<news:title>{_html.escape(a["title"])}</news:title></news:news></url>\n')
 ns += '</urlset>\n'
 open(f'{SITE}/news-sitemap.xml', 'w', encoding='utf-8').write(ns)
-open(f'{SITE}/robots.txt', 'w').write('User-agent: *\nAllow: /\nDisallow: /akhbar.html\n\nSitemap: https://kora247.online/sitemap.xml\nSitemap: https://kora247.online/news-sitemap.xml\n')
+# RSS feed (newest 50 stories, real first-publish times) + WebSub hub; Google reads feeds fast and the hub is pinged by .github/workflows/indexnow.yml
+_rss_items = sorted(ALL, key=lambda a: _pt[a['id']], reverse=True)[:50]
+rss = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n'
+       '<title>Kora247 - أخبار الكرة المصرية</title>\n<link>https://kora247.online/</link>\n<description>آخر أخبار الكرة المصرية والعربية والعالمية</description>\n<language>ar</language>\n'
+       '<atom:link href="https://kora247.online/feed.xml" rel="self" type="application/rss+xml"/>\n<atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>\n')
+for a in _rss_items:
+    t = _dt.datetime.fromisoformat(_pt[a['id']])
+    u = f"https://kora247.online/news/{a['id']}.html"
+    rss += (f'<item><title>{_html.escape(a["title"])}</title><link>{u}</link><guid isPermaLink="true">{u}</guid>'
+            f'<pubDate>{t.strftime("%a, %d %b %Y %H:%M:%S +0200")}</pubDate></item>\n')
+rss += '</channel>\n</rss>\n'
+open(f'{SITE}/feed.xml', 'w', encoding='utf-8').write(rss)
+# akhbar.html (all stories) must be crawlable so Google follows its links; noindex,follow keeps the list page itself out of results
+_ak = f'{SITE}/akhbar.html'
+if os.path.exists(_ak):
+    _s = open(_ak, encoding='utf-8').read()
+    _s = re.sub(r'<meta name="robots"[^>]*>', '', _s)
+    _s = _s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, follow">', 1)
+    open(_ak, 'w', encoding='utf-8').write(_s)
+open(f'{SITE}/robots.txt', 'w').write('User-agent: *\nAllow: /\n\nSitemap: https://kora247.online/sitemap.xml\nSitemap: https://kora247.online/news-sitemap.xml\nSitemap: https://kora247.online/feed.xml\n')
 
 # canonical links
 for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html') + glob.glob(f'{SITE}/maqalat/*.html'):
