@@ -9,7 +9,7 @@ var LIVE={'1H':1,'2H':1,ET:1,P:1,LIVE:1,HT:1,BT:1};
 (function(){var st=document.createElement('style');st.textContent='.k247-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22e55c;margin-left:8px;vertical-align:middle;animation:k247p 1.4s infinite}@keyframes k247p{0%{box-shadow:0 0 0 0 rgba(34,229,92,.75)}70%{box-shadow:0 0 0 9px rgba(34,229,92,0)}100%{box-shadow:0 0 0 0 rgba(34,229,92,0)}}';document.head.appendChild(st);})();
 var PL={};
 AR=Object.assign(AR,__EXTRA__);var SUF=__SUF__;
-function n(x){x=String(x==null?'':x);if(AR[x])return AR[x];for(var k in SUF){if(x.length>k.length&&x.slice(-k.length)===k){var b=x.slice(0,-k.length);if(AR[b])return AR[b]+SUF[k];}}return x;}
+var NM={};function n(x){x=String(x==null?'':x);if(AR[x])return AR[x];for(var k in SUF){if(x.length>k.length&&x.slice(-k.length)===k){var b=x.slice(0,-k.length);if(AR[b])return AR[b]+SUF[k];}}if(NM[x])return NM[x];return x;}
 var EN=false;try{EN=localStorage.getItem('k247lang')==='en'||/[?&]lang=en/.test(location.search);}catch(e){}
 function tle(raw){var a=n(raw);return tl(a,EN?raw:null);}
 var CL=__CLUBS__;function tl(x,lab){var s=CL[x];if(!s){for(var k in SUF){if(x.length>k.length&&x.slice(-k.length)===k){s=CL[x.slice(0,-k.length)];break;}}}if(!s){for(var k in SUF){var sx=SUF[k];if(x.length>sx.length&&x.slice(-sx.length)===sx){s=CL[x.slice(0,-sx.length)];if(s)break;}}}return (s?'<img src="/assets/clubs/'+s+'.png" alt="" width="22" height="22" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-left:6px">':'')+esc(lab==null?x:lab);}
@@ -33,7 +33,7 @@ function events(d){var now={};(d.fixtures||[]).forEach(function(f){if(!TOP[f.lea
  if(g1>g0)play('goal');
  else if(f.status!==o.status){if(f.status==='HT')play('ht');else if(f.status==='FT'||f.status==='AET'||f.status==='PEN')play('ft');}
 });prev=now;}
-function load(){fetch('/live/data.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){events(d);
+function load(){fetch('/live/data.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){NM=d.names||{};events(d);
  var box=document.getElementById('live-box'),tb=document.getElementById('live-table'),up=document.getElementById('live-up');
  up.textContent=d.updated?('آخر تحديث: '+d.updated+' بتوقيت القاهرة'):'جارٍ تجهيز البيانات…';
  var g={};(d.fixtures||[]).forEach(function(f){if(TOP[f.league_id]){(g[f.league_id]=g[f.league_id]||[]).push(f);}});

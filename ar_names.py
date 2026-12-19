@@ -40,6 +40,14 @@ COUNTRIES = {
  "Curacao": "كوراساو", "Suriname": "سورينام",
 }
 CLUBS = {
+ "1899 Hoffenheim": "هوفنهايم", "Anglet Genets": "أنجليه", "Borussia Mönchengladbach": "بوروسيا مونشنجلادباخ", "Bourg-en-bresse 01": "بورج أون بريس",
+ "Bressuire": "بريسوير", "Castanet": "كاستانيه", "Concarneau": "كونكارنو", "Deportivo La Coruna": "ديبورتيفو لاكورونيا", "Fleury 91": "فلوري",
+ "Gaziantep FK": "غازي عنتاب", "Gençlerbirliği S.K.": "جينشلربيرليجي", "Malaga": "ملقة", "Marseille Endoume": "مارسيليا أندوم", "Nancy": "نانسي",
+ "Racing Besançon": "راسينج بيزانسون", "Real Madrid": "ريال مدريد", "Reipertswiller": "رايبرتسفيلر", "Riviera": "ريفييرا", "Rizespor": "ريزه سبور",
+ "Sablé": "سابليه", "Saint-Omer": "سانت أومير", "Sochaux": "سوشو", "Valenciennes": "فالنسيان", "Çorum FK": "تشوروم",
+ "Colombe": "كولومب سبورتيف", "Colombe Sportive": "كولومب سبورتيف", "Wiliete": "ويلييتي", "Wiliete SC": "ويلييتي",
+ "Nouadhibou": "نواذيبو", "FC Nouadhibou": "نواذيبو", "Réal Bamako": "ريال باماكو", "Real Bamako": "ريال باماكو",
+ "Black Bulls Maputo": "بلاك بولز", "Black Bulls": "بلاك بولز",
  # England
  "Manchester City": "مانشستر سيتي", "Bradford": "برادفورد", "Arsenal": "أرسنال", "Chelsea": "تشيلسي", "Manchester United": "مانشستر يونايتد", "Tottenham": "توتنهام", "Newcastle": "نيوكاسل",
  "Aston Villa": "أستون فيلا", "West Ham": "وست هام", "Everton": "إيفرتون", "Brighton": "برايتون", "Wolves": "وولفرهامبتون",
