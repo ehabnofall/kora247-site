@@ -7,7 +7,7 @@ EN = {
     "Zamalek lead Group B with six points from two wins, three points clear of Club Africain in second, while MC Alger are third on three points and Young Africans are bottom without a point.",
     "The White Knights want to put their league defeat at Smouha in round 11 behind them and get back to winning through the continental competition. The two sides have met twice before in the Champions League, the first in February 2012 ending 1-1 in Tanzania."],
  l=["Motamed Gamal's pre-match press conference","Zamalek's goalkeeping dilemma"],
- c=dict(h1="Zamalek Ready<br>for Young Africans",sub="Saturday • Cairo Stadium • Matchday 3",big="6 pm",tag="CAF Champions League")),
+ c=dict(h1="Zamalek Ready<br>for Young Africans",sub="Saturday 6 pm • Cairo Stadium • Matchday 3",tag="CAF Champions League")),
 "ahly-qamsan-shahat-presser-raja": dict(
  t="Qamsan and El Shahat Speak Before the Raja Showdown as Al Ahly Finish Preparations on Saturday",
  f=[("Press conference","Saturday 11 am at Cairo International Stadium"),("Speakers","Samy Qamsan and Hussein El Shahat"),("Final training","Saturday 5 pm at the Nasr City branch"),("Match","Al Ahly v Raja Casablanca, Sunday 6 pm"),("Fans","Security approval for 40,000 supporters")],
