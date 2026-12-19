@@ -88,7 +88,8 @@ LEAGUE_AR = {"CAF Confederation Cup": "كأس الكونفدرالية الأف�
 HOURS = ["الثانية عشرة", "الواحدة", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة", "الحادية عشرة"]
 KITS = {"Al Ahly": {"body": "#d90f0f", "trim": "#ffffff", "num": "#ffffff"},
         "Zamalek SC": {"body": "#ffffff", "trim": "#c8102e", "num": "#c8102e", "stripe": "#c8102e"},
-        "Egypt": {"body": "#c8102e", "trim": "#ffffff", "num": "#ffffff"}}
+        "Egypt": {"body": "#c8102e", "trim": "#ffffff", "num": "#ffffff"},
+        "Raja Casablanca": {"body": "#0a7a3c", "trim": "#ffffff", "num": "#ffffff"}}
 
 
 def time_words(hhmm):
