@@ -246,3 +246,9 @@ EVERY NEW STORY must get an English entry: after adding it to articles_new.py, a
 NOT translated yet (still Arabic in English mode): opinion/maqalat articles (opinions.py), legal pages (about, privacy, terms, copyright, contact), app-install page, owner's posting page.
 HOME PAGE: hero + 9 stories = 10 news, then a «المزيد من الأخبار» button to akhbar.html (sections.py).
 SPEED/CREST WORK (16 Dec): crests are 64px quantized in assets/clubs (built from gen/club_logos), lazy-loaded; tab videos deferred; JPGs shrunk (run optimize_assets.py after every publish).
+
+## MAN OF THE MATCH + RATINGS (19 Dec 2026, BOBOS asked)
+- tools/push_live.py: 8-60 min after the final whistle of a watched match (Ahly, Zamalek, Egypt), it calls fixtures/players once per poll and, when ratings exist, posts "⭐ رجل المباراة" (highest API-Football rating) + top 3 ratings per team, with a "motm" banner (tools/banner.py). State: live/push.json "motm".
+- API-Football has no official MOTM field: we use the highest rating. Plan: Pro, 7500 calls/day, ENDS 15 Jan 2027 (tell BOBOS to renew).
+- Match reports for Ahly/Zamalek: add a facts row «رجل المباراة» and a line with the best ratings (from the motm post, or fixtures/players via a workflow).
+- Lineups: fixtures/lineups works (formation + startXI), usually ~20-40 min before kick-off. Automatic lineup posts are NOT built yet — only if BOBOS asks.
