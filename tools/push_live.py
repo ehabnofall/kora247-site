@@ -194,5 +194,7 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
     # keep the state small
     for fid in list(fx)[:-60]:
         del fx[fid]
-    state["done"] = sorted(done)[-200:]
+    # keep every finished match that is still in today's list (a numeric/lexical cap of 200 once dropped new ids and re-posted full time every 2 minutes)
+    ids = {str(f["id"]) for f in fixtures}
+    state["done"] = sorted(d for d in done if d in ids)
     return state, sent
