@@ -100,6 +100,7 @@ PAUSED by owner 13 Dec 02:16-02:18 (ask him Friday 18 Dec whether to re-enable; 
 - Owner said (11 Dec 2026) he will subscribe to Pro (~$16/month) in about 3 days. Then: poll every minute during matches (e.g. a Cloudflare Worker or a faster schedule), use the official table (live.html already plays goal/whistle sounds in-page when the owner's visitors enable them; sounds in assets/sounds on main), and add instant push alerts for goals and full-time ONLY for Al Ahly, Zamalek, Egypt national team, Salah and Marmoush.
 
 ## Adding news (hourly task)
+- !! LEAGUE TABLE IS AUTOMATIC (19 Dec 2026): data.py replaces TABLE_FULL with the OFFICIAL API-Football standings from kora247-site/live/data.json (egypt_table) on every build. Do not hand-edit the table; if a team name is new, add it to gen/ar_names.py. "Played" and "after round N" are computed, never typed.
 - Add each new item as a dict at the END of `NEW` in `articles_new.py` (format documented at the top of that file). Unique `id` and `card`.
 - Sections: `league` (الدوري المصري), `cup` (كأس مصر), `leaguecup` (كأس الرابطة/كأس عاصمة مصر), `pros` (المحترفون), `national` (المنتخبات), `world` (أفريقيا والعالم: big foreign clubs/national teams popular in Egypt).
 - Update data when it changes: league table `TABLE_FULL`, latest results `TODAY`/`YESTERDAY`, `DATE_AR` in `data.py`; round fixtures `R11` in `sections.py`; cup bracket, League Cup groups, national team tables in `articles2.py`.
