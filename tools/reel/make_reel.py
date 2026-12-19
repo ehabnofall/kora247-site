@@ -40,14 +40,14 @@ def pick(slot, now, crest_dir, max_items=4):
     return out
 
 
-def render(data, out_mp4):
+def render(data, out_mp4, page='reel.html'):
     from playwright.sync_api import sync_playwright
     open(os.path.join(HERE, 'data.js'), 'w', encoding='utf-8').write('window.DATA=' + json.dumps(data, ensure_ascii=False) + ';')
     tmp = out_mp4 + '.tmp.mp4'
     with sync_playwright() as pw:
         b = pw.chromium.launch(args=['--allow-file-access-from-files'])
         pg = b.new_page(viewport={'width': 1080, 'height': 1920})
-        pg.goto('file://' + os.path.join(HERE, 'reel.html'))
+        pg.goto('file://' + os.path.join(HERE, page))
         pg.wait_for_timeout(1500)
         pg.evaluate("Promise.all(['900 130px C','700 42px C'].map(f=>document.fonts.load(f,'الزمالك kora'))).then(()=>document.fonts.ready).then(()=>1)")
         pg.wait_for_timeout(300)
@@ -147,6 +147,9 @@ def fb_reel(token, mp4, caption):
 def main():
     args = sys.argv[1:]
     slot = args[0]
+    if slot == 'matchday':
+        import matchday
+        return matchday.main(args)
     crest_dir = os.path.abspath(args[args.index('--crests') + 1] if '--crests' in args else os.path.join(ROOT, '..', 'gen', 'club_logos'))
     now = dt.datetime.fromisoformat(args[args.index('--now') + 1]) if '--now' in args else dt.datetime.now(CAIRO)
     items = pick(slot, now, crest_dir)
@@ -160,7 +163,7 @@ def main():
     if '--post' in args:
         token = os.environ.get('FACEBOOK_PAGE_TOKEN')
         if not token: print('no FACEBOOK_PAGE_TOKEN'); return
-        cap = f'أخبار {SLOTS[slot][0]} من Kora247 ⚽\n\n' + '\n'.join('• ' + a['title'] for a in items) + '\n\nالتفاصيل كاملة 👇\nhttps://kora247.online'
+        cap = f'أخبار {SLOTS[slot][0]} من Kora247 ⚽\n\n' + '\n'.join('• ' + a['title'] for a in items) + '\n\nالتفاصيل كاملة 👇\nhttps://kora247.online\n\n' + ' '.join(dict.fromkeys([{'ahly': '#الأهلي', 'zamalek': '#الزمالك', 'pyramids': '#بيراميدز'}.get(a.get('club'), '') for a in items if a.get('club') in ('ahly', 'zamalek', 'pyramids')])) + ' #الكرة_المصرية #Kora247'
         vid, fin = fb_reel(token, out, cap)
         print('facebook reel', vid, fin)
         st_path = os.path.join(ROOT, 'live', 'reels.json')
