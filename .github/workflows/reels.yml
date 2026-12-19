@@ -70,5 +70,5 @@ jobs:
       - name: Save state
         run: |
           git config user.name "Kora247"; git config user.email "noreply@kora247.online"
-          git add live/reels.json assets/reel.json 2>/dev/null || true
-          if ! git diff --cached --quiet; then git commit -q -m "Reel update"; git pull -q --rebase origin main && git push -q || true; fi
+          git add assets/reel.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then git commit -q -m "Reel update"; for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep 5; done || true; fi
