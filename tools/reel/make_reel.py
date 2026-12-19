@@ -49,7 +49,10 @@ def render(data, out_mp4):
         pg = b.new_page(viewport={'width': 1080, 'height': 1920})
         pg.goto('file://' + os.path.join(HERE, 'reel.html'))
         pg.wait_for_timeout(1500)
-        pg.evaluate('document.fonts.ready.then(()=>1)')
+        pg.evaluate("Promise.all(['900 130px C','700 42px C'].map(f=>document.fonts.load(f,'الزمالك kora'))).then(()=>document.fonts.ready).then(()=>1)")
+        pg.wait_for_timeout(300)
+        bad = pg.evaluate("[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src)")
+        if bad: print('reel: images not loaded', bad)
         pg.evaluate('fit()')
         total = pg.evaluate('TOTAL'); segs = pg.evaluate('SEGS')
         n = int(total * FPS)
@@ -144,7 +147,7 @@ def fb_reel(token, mp4, caption):
 def main():
     args = sys.argv[1:]
     slot = args[0]
-    crest_dir = args[args.index('--crests') + 1] if '--crests' in args else os.path.join(ROOT, '..', 'gen', 'club_logos')
+    crest_dir = os.path.abspath(args[args.index('--crests') + 1] if '--crests' in args else os.path.join(ROOT, '..', 'gen', 'club_logos'))
     now = dt.datetime.fromisoformat(args[args.index('--now') + 1]) if '--now' in args else dt.datetime.now(CAIRO)
     items = pick(slot, now, crest_dir)
     if len(items) < 2:

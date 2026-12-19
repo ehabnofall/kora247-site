@@ -35,8 +35,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 .vs.x{font-size:110px;color:#ff4747}
 .glow{left:50%;top:730px;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),rgba(255,40,40,.22) 35%,transparent 65%)}
 .ring{left:50%;top:730px;width:600px;height:600px;margin:-300px 0 0 -300px;border-radius:50%;border:10px solid rgba(255,255,255,.85)}
-.h1{left:50px;right:50px;text-align:center;top:1060px}
-.h1 .ln{display:block;white-space:nowrap}
+.h1{left:40px;right:40px;text-align:center;top:1060px;line-height:1.25}
+.h1 .ln{display:block;white-space:nowrap;width:max-content;margin:0 auto;padding:0 6px}
 .h1 .ln:nth-child(2){color:#ff4747}
 .subs{left:50%;display:flex;gap:18px;justify-content:center}
 .bignum{left:0;right:0;text-align:center;top:520px;font-size:300px;font-weight:900;direction:ltr;color:#fff;text-shadow:0 20px 60px rgba(255,0,0,.5)}
@@ -87,7 +87,7 @@ const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const p=(t,a,b)=>cl((t-a)/(b-a));
 const eo=x=>1-Math.pow(1-x,4), ei=x=>x*x*x, eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const back=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
-const wipeIn=k=>`inset(0 0 0 ${(1-k)*100}%)`;
+const wipeIn=k=>`inset(-30% -2% -30% ${(1-k)*100}%)`;
 function T(e,{o=1,x=0,y=0,s=1,r=0,b=0,base=''}={}){e.style.opacity=o;e.style.transform=`${base}translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;e.style.filter=b?`blur(${b}px)`:'';}
 const D=window.DATA, INTRO=2.4, ITEM=3.36, END=2.88;
 const N=D.items.length; const TOTAL=INTRO+N*ITEM+END; window.TOTAL=TOTAL;
@@ -106,15 +106,15 @@ D.items.forEach((it,i)=>{
  d.innerHTML=`<div class="abs idx">${i+1}</div><div class="abs glow"></div><div class="abs ring"></div>${mid}
   <div class="abs pill tagp">${esc(it.tag)}</div>
   <div class="abs h1 big" style="top:${h1top}px">${lines.map(l=>`<span class="ln">${esc(l)}</span>`).join('')}</div>
-  <div class="abs subs" style="top:${h1top+60+lines.length*150}px">${subs.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>`;
+  <div class="abs subs" style="top:${h1top+50+lines.length*170}px">${subs.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>`;
  $('items').appendChild(d);
 });
 // progress segments
 for(let i=0;i<N+2;i++){const s=document.createElement('i');s.innerHTML='<b></b>';$('top').appendChild(s);}
 // fit text widths
 function fit(){document.querySelectorAll('.h1').forEach(h=>{let fs=130;h.style.fontSize=fs+'px';
-  const w=()=>Math.max(...[...h.querySelectorAll('.ln')].map(l=>l.scrollWidth));
-  while(w()>980&&fs>60){fs-=4;h.style.fontSize=fs+'px';}});
+  const w=()=>Math.max(...[...h.querySelectorAll('.ln')].map(l=>l.getBoundingClientRect().width));
+  while(w()>940&&fs>60){fs-=4;h.style.fontSize=fs+'px';}});
  document.querySelectorAll('.subs').forEach(s=>{let fs=42;while(s.scrollWidth>1000&&fs>26){fs-=2;s.querySelectorAll('.chip').forEach(c=>c.style.fontSize=fs+'px');}});
  [['iBig2',190],['iDate',62]].forEach(([id,fs])=>{const e=$(id);e.style.whiteSpace='nowrap';e.innerHTML='<span>'+e.textContent+'</span>';const sp=e.firstChild;e.style.fontSize=fs+'px';while(sp.getBoundingClientRect().width>1000&&fs>40){fs-=4;e.style.fontSize=fs+'px';}});}
 window.fit=fit;
