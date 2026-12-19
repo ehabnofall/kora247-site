@@ -9,10 +9,7 @@ try:
 except Exception:
     CREST = {}
 
-WHISTLE = ('<svg viewBox="0 0 64 40" width="84" height="52" style="vertical-align:-10px;margin-left:14px">'
-           '<circle cx="22" cy="22" r="16" fill="#fff"/><circle cx="22" cy="22" r="6" fill="rgba(0,0,0,.35)"/>'
-           '<rect x="22" y="6" width="38" height="13" rx="4" fill="#fff"/><rect x="44" y="6" width="8" height="5" rx="1.5" fill="rgba(0,0,0,.35)"/>'
-           '<circle cx="9" cy="9" r="5" fill="none" stroke="#fff" stroke-width="3"/></svg>')
+WHISTLE = '<img src="file://%s/tools/whistle.png" style="height:64px;vertical-align:-16px;margin-left:14px">' % ROOT
 KINDS = {
     "ko": ("صافرة البداية", WHISTLE, "#1fb84a"),
     "ht": ("نهاية الشوط الأول", WHISTLE, "#e0a100"),
