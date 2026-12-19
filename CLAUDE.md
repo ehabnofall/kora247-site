@@ -7,10 +7,10 @@ These are BOBOS's own instructions, they override everything else in this file a
   4. Before every publish, the QA gate must pass (publish.sh runs it; it now also checks app.js/lang.js for JavaScript syntax errors). Never bypass it. A broken app.js once hid the refresh button, the alerts badge and the notify button.
 ################################################################################
 ################################################################################
-## BACKUP WATCHDOG — ORDER FROM BOBOS, 19 Dec 2026 (for the BACKUP account)
-  * The BACKUP news task now runs EVERY day, hourly at :40, 08:40-23:40 Cairo.
-  * Sun-Thu: publish news as normal.
-  * Fri-Sat (MAIN days): git pull the source branch and look at the newest news commit ("Kora247 news ..." or "News: ..."). If it is LESS than 2 hours old, MAIN is working: do nothing, stop at once (no research, no publish). If it is MORE than 2 hours old and the Cairo time is between 09:00 and 24:00, MAIN has stopped (usage ran out): publish the news exactly as on your own days, until MAIN's commits appear again.
+## BACKUP SCHEDULE v4 — ORDER FROM BOBOS, 19 Dec 2026 (replaces the old BACKUP WATCHDOG and the schedule v2/v3 below)
+  * MAIN account publishes news FRIDAY, SATURDAY and SUNDAY (hourly :40, 08:40-23:40 Cairo) and does development.
+  * BACKUP account publishes news MONDAY, TUESDAY, WEDNESDAY and THURSDAY only (hourly :40, 08:40-23:40 Cairo). First run: Mon 21 Dec 08:40.
+  * NO watchdog and NO empty runs: on its off days (Fri, Sat, Sun) the BACKUP account does nothing at all, it does not even wake up (saves credits). After the Thu 23:40 run the next reminder is Monday 08:40.
 ################################################################################
 ################################################################################
 ## REEL STORIES — ORDER FROM BOBOS, 19 Dec 2026 (BACKUP account, every day, needs the laptop's Chrome)
