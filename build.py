@@ -97,11 +97,13 @@ def pro_card(p):
 <span style="color: #ff5c5c; font-size: 13px; font-weight: 700">{E(p["note"])}</span>
 </a>'''
 
+_PLAYED = {r[0]: r[1]+r[2]+r[3] for r in TABLE_FULL}
+_ROUND = max(_PLAYED.values())
 def table_rows(rows, start=1):
     out = ''
     for i, (t, p) in enumerate(rows, start):
         top = ' background: rgba(217,15,15,.18);' if i <= 3 else ''
-        out += f'<tr style="border-top: 1px solid #2a2a2e;{top}"><td style="padding: 10px 6px; color: #ff5c5c; font-weight: 900">{i}</td><td style="padding: 10px 6px; font-weight: 700">{tl(t, 22, E)}</td><td style="padding: 10px 6px">10</td><td style="padding: 10px 6px; font-weight: 900">{p}</td></tr>'
+        out += f'<tr style="border-top: 1px solid #2a2a2e;{top}"><td style="padding: 10px 6px; color: #ff5c5c; font-weight: 900">{i}</td><td style="padding: 10px 6px; font-weight: 700">{tl(t, 22, E)}</td><td style="padding: 10px 6px">{_PLAYED.get(t, "")}</td><td style="padding: 10px 6px; font-weight: 900">{p}</td></tr>'
     return out
 
 THEAD = '<thead><tr style="color: #b5b5b5; text-align: right"><th style="padding: 8px 6px">#</th><th style="padding: 8px 6px">الفريق</th><th style="padding: 8px 6px">لعب</th><th style="padding: 8px 6px">نقاط</th></tr></thead>'
@@ -131,7 +133,7 @@ MAIN = f'''<main style="max-width: 1280px; margin: 0 auto; padding: 32px 24px; d
 <aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
 <section style="background: #18181b; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-size: 20px; font-weight: 900">ترتيب الدوري المصري</h2>
-<div style="color: #9a9a9a; font-size: 13px">بعد الجولة 10 • أول 4 فرق</div>
+<div style="color: #9a9a9a; font-size: 13px">بعد الجولة {_ROUND} • أول 4 فرق</div>
 <div style="overflow-x: auto"><table style="width: 100%; border-collapse: collapse; font-size: 15px">{THEAD}<tbody>{table_rows(TABLE[:4])}</tbody></table></div>
 <a href="table.html" class="b3d" style="align-self: flex-start; padding: 8px 16px; border-radius: 10px; font-weight: 800; font-size: 14px">الجدول كامل ←</a>
 </section>
@@ -226,7 +228,7 @@ open(f'{SITE}/akhbar.html', 'w', encoding='utf-8').write('''<!doctype html><html
 TABLEPAGE = f'''<main style="max-width: 800px; margin: 0 auto; padding: 32px 20px; display: flex; flex-direction: column; gap: 20px">
 <h1 style="margin: 0; font-size: 30px; font-weight: 900; border-right: 6px solid #d90f0f; padding-right: 12px">ترتيب الدوري المصري الممتاز</h1>
 <div style="color: #9a9a9a; font-size: 14px">موسم 2026 / 2027 • بعد نتائج الاثنين 14 ديسمبر (الجولة 11) • آخر تحديث {E(DATE_AR)}</div>
-<img src="assets/news/table-{D}.jpg" alt="ترتيب الدوري المصري بعد الجولة 10: {E("، ".join(f"{i}- {t} {p} نقطة" for i,(t,p) in enumerate(TABLE,1)))}" style="width: 100%; max-width: 720px; height: auto; border-radius: 16px; align-self: center; box-shadow: 0 8px 22px rgba(0,0,0,.6)">
+<img src="assets/news/table-{D}.jpg" alt="ترتيب الدوري المصري بعد الجولة {_ROUND}: {E("، ".join(f"{i}- {t} {p} نقطة" for i,(t,p) in enumerate(TABLE,1)))}" style="width: 100%; max-width: 720px; height: auto; border-radius: 16px; align-self: center; box-shadow: 0 8px 22px rgba(0,0,0,.6)">
 </main>
 '''
 open(f'{SITE}/table.html', 'w', encoding='utf-8').write(set_title(nav_active(HEAD, 'الدوري المصري'), 'ترتيب الدوري المصري الممتاز | Kora247', 'جدول ترتيب الدوري المصري الممتاز كامل بعد الجولة العاشرة.') + TABLEPAGE + FOOT)
