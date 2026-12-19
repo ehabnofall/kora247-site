@@ -11,7 +11,7 @@ trig = st.setdefault('triggered', {})
 for k in list(trig):
     if k < (now - dt.timedelta(days=7)).strftime('%Y-%m-%d'): del trig[k]
 for slot, (a, b) in WINDOWS.items():
-    if a <= hm <= b and slot not in trig.get(day, []):
+    if a <= hm <= b and slot not in trig.get(day, []) and slot not in st.get('posted', {}).get(day, []):
         r = subprocess.run(['gh', 'workflow', 'run', 'reels.yml', '-f', 'slot=' + slot], capture_output=True, text=True)
         print('reel trigger', slot, r.returncode, r.stderr.strip()[:200])
         if r.returncode == 0:
