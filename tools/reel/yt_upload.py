@@ -1,0 +1,54 @@
+"""Kora247 Shorts Uploader - uploads one of our own rendered news videos to our own
+YouTube channel (Kora247, @kora247online) as a Short.
+
+Runs inside our GitHub Actions workflow (reels.yml) right after the video is rendered.
+Auth: OAuth 2.0 refresh token of the channel owner (scope youtube.upload), stored as
+GitHub repository secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
+API calls: 1 x videos.insert per video (about 3-4 per day). Nothing else is read or stored.
+
+Usage: python3 yt_upload.py VIDEO.mp4 "Title" "Description" [tag1,tag2,...]
+"""
+import json, os, sys, urllib.parse, urllib.request
+
+TOKEN_URL = "https://oauth2.googleapis.com/token"
+UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status"
+
+
+def access_token():
+    data = urllib.parse.urlencode({
+        "client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
+        "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode()
+    with urllib.request.urlopen(urllib.request.Request(TOKEN_URL, data=data), timeout=30) as r:
+        return json.load(r)["access_token"]
+
+
+def upload(path, title, description, tags):
+    tok = access_token()
+    meta = {
+        "snippet": {"title": title[:100], "description": description[:4900], "tags": tags,
+                    "categoryId": "17", "defaultLanguage": "ar"},       # 17 = Sports
+        "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
+                   "containsSyntheticMedia": False},
+    }
+    size = os.path.getsize(path)
+    # 1) start a resumable upload session
+    req = urllib.request.Request(UPLOAD_URL, data=json.dumps(meta).encode(), method="POST", headers={
+        "Authorization": "Bearer " + tok, "Content-Type": "application/json; charset=UTF-8",
+        "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        session = r.headers["Location"]
+    # 2) send the video bytes
+    with open(path, "rb") as f:
+        req = urllib.request.Request(session, data=f.read(), method="PUT", headers={
+            "Authorization": "Bearer " + tok, "Content-Type": "video/mp4", "Content-Length": str(size)})
+    with urllib.request.urlopen(req, timeout=600) as r:
+        video = json.load(r)
+    print("uploaded: https://youtube.com/shorts/" + video["id"])
+    return video["id"]
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 4:
+        sys.exit(__doc__)
+    tags = sys.argv[4].split(",") if len(sys.argv) > 4 else ["Kora247", "الكرة المصرية"]
+    upload(sys.argv[1], sys.argv[2], sys.argv[3], tags)
