@@ -2,7 +2,7 @@ name: IndexNow ping
 on:
   push:
     branches: [main]
-    paths: ["*.html", "news/**", "maqalat/**", "news-sitemap.xml"]
+    paths: ["*.html", "news/**", "maqalat/**", "news-sitemap.xml", "feed.xml"]
   workflow_dispatch: {}
 permissions:
   contents: read
@@ -14,3 +14,5 @@ jobs:
         with: { fetch-depth: 2 }
       - run: sleep 90   # let GitHub Pages publish first
       - run: python3 tools/indexnow.py "${{ github.event.before }}" "${{ github.sha }}"
+      - name: WebSub ping (Google reads feed.xml)
+        run: curl -s -o /dev/null -w "websub %{http_code}\n" -d hub.mode=publish -d hub.url=https://kora247.online/feed.xml https://pubsubhubbub.appspot.com/ || true
