@@ -37,7 +37,14 @@ except Exception:
 
 
 def ar(name):
-    return AR.get(name) or _ALL.get(name, name)
+    r = AR.get(name) or _ALL.get(name)
+    if r:
+        return r
+    try:
+        from translit_ar import translit
+        return translit(name)
+    except Exception:
+        return name
 
 
 def load_state():

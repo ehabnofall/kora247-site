@@ -22,6 +22,32 @@ out["fixtures"] = [{
     "country": f["league"]["country"], "round": f["league"].get("round"),
     "home": f["teams"]["home"]["name"], "away": f["teams"]["away"]["name"],
     "gh": f["goals"]["home"], "ga": f["goals"]["away"]} for f in d.get("response", [])]
+# 1b) Arabic name for every team (ar_names.py first, then automatic transliteration) so no Latin name ever shows
+try:
+    import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from ar_names import ALL as _AR, SUFFIX as _SUF
+    from translit_ar import translit as _tr
+    _names, _missing = {}, []
+    _TOP = {233,714,895,12,20,2,3,39,48,45,143,137,81,66,140,135,78,61,307,203,6,1,29,10}  # leagues shown on the live page (live.py TOP)
+    def _ar(x):
+        if x in _AR: return _AR[x]
+        for k, v in _SUF.items():
+            if x.endswith(k) and x[:-len(k)] in _AR: return _AR[x[:-len(k)]] + v
+        return None
+    for f in out["fixtures"]:
+        for t in (f["home"], f["away"]):
+            if t in _names: continue
+            a = _ar(t)
+            if a is None:
+                a = _tr(t)
+                if f.get("league_id") in _TOP: _missing.append(t)
+            _names[t] = a
+    out["names"] = _names
+    try: _old = json.load(open("live/missing_names.json"))
+    except Exception: _old = []
+    json.dump(sorted(set(_old) | set(_missing)), open("live/missing_names.json", "w"), ensure_ascii=False, indent=0)
+except Exception as e:
+    print("names failed:", e)
 # 2) Egyptian Premier League table (league 233); try the current season
 season = now.year if now.month >= 8 else now.year - 1
 t = get(f"standings?league=233&season={season}")
