@@ -219,6 +219,15 @@ HEADTAGS = ('<script>addEventListener(\'load\',function(){setTimeout(function(){
             f'<script src="/app.js?v={__import__("hashlib").md5(APPJS.encode()).hexdigest()[:8]}" defer></script>\n'
             f'<style>html.k247-pre body{{opacity:0}}</style><script>try{{if(localStorage.getItem("k247lang")==="en"||/[?&]lang=en/.test(location.search)){{document.documentElement.classList.add("k247-pre");setTimeout(function(){{document.documentElement.classList.remove("k247-pre")}},2500)}}}}catch(e){{}}</script>\n'
             f'<script>window.__k247v="{LANGV}"</script>\n<script src="/lang.js?v={LANGV}" defer></script>\n')
+SOCIALBAR = ('<div id="k247-social" style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:#141417;border-bottom:1px solid #222;padding:8px 10px">'
+ '<span style="color:#fff;font-weight:800;font-size:clamp(13px,3.6vw,16px)">يمكنكم أيضًا متابعتنا على</span>'
+ '<span style="display:inline-flex;gap:8px">'
+ '<a href="https://www.facebook.com/kora247online" target="_blank" rel="noopener" aria-label="Facebook" style="width:34px;height:34px;border-radius:50%;background:#1877F2;display:inline-flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#fff" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></a>'
+ '<a href="https://www.youtube.com/@kora247online" target="_blank" rel="noopener" aria-label="YouTube" style="width:34px;height:34px;border-radius:50%;background:#FF0000;display:inline-flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#fff" d="M9 7.5v9l7.5-4.5z"/></svg></a>'
+ '<a href="https://www.instagram.com/kora247_online" target="_blank" rel="noopener" aria-label="Instagram" style="width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%);display:inline-flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="#fff"/></svg></a>'
+ '<a href="https://www.tiktok.com/@kora247.online" target="_blank" rel="noopener" aria-label="TikTok" style="width:34px;height:34px;border-radius:50%;background:#000;border:1px solid #333;display:inline-flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#25F4EE" d="M15.5 3c.3 2.3 1.8 3.9 4 4.1v3a7 7 0 0 1-4-1.3V15a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.1a2.8 2.8 0 1 0 2 2.7V3z" transform="translate(-0.8,-0.6)"/><path fill="#FE2C55" d="M15.5 3c.3 2.3 1.8 3.9 4 4.1v3a7 7 0 0 1-4-1.3V15a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.1a2.8 2.8 0 1 0 2 2.7V3z" transform="translate(0.8,0.6)"/><path fill="#fff" d="M15.5 3c.3 2.3 1.8 3.9 4 4.1v3a7 7 0 0 1-4-1.3V15a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.1a2.8 2.8 0 1 0 2 2.7V3z"/></svg></a>'
+ '</span></div>')
+
 NOTIFYBTN = ('<button id="k247-notify" onclick="k247Notify()" class="b3d" style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-family: inherit; font-weight: 800; padding: 10px 18px; border-radius: 999px; font-size: 15px; border: 0; cursor: pointer">🔔 اشترك<span class="k247-long"> للإشعارات</span></button>')
 APPLINK = '<a href="app.html" style="color: #ff7a7a; font-weight: 800">📲 حمّل التطبيق</a>'
 TABVID = ['index', 'league', 'cup', 'league-cup', 'pros', 'national', 'world', 'maqalat', 'live', 'table']
@@ -311,9 +320,13 @@ def inject_app():
         s = s[:j] + '\n' + NOTIFYBTN + s[j:]
     if 'k247-visitor' not in s:
         s = s.replace('</nav>', '</nav>\n<div id="k247-visitor" style="display: none; text-align: center; background: #0d0d0f; color: #ff7a7a; font-weight: 800; font-size: clamp(11px, 3.3vw, 15px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 8px 10px; border-bottom: 1px solid #222"></div>', 1)
+    if 'k247-social' not in s and 'id="k247-visitor"' in s:
+        i = s.index('id="k247-visitor"'); j = s.index('</div>', i) + 6
+        s = s[:j] + '\n' + SOCIALBAR + s[j:]
     _base = os.path.basename(f)[:-5]
     if os.path.dirname(f) == SITE and _base in TABVID and 'k247-tabvid' not in s and 'k247-reel' not in s and 'id="k247-visitor"' in s:
-        i = s.index('id="k247-visitor"'); j = s.index('</div>', i) + 6
+        i = s.index('id="k247-social"') if 'id="k247-social"' in s else s.index('id="k247-visitor"')
+        j = s.index('</span></div>', i) + 13 if 'id="k247-social"' in s else s.index('</div>', i) + 6
         s = s[:j] + '\n' + _tabvid(_base) + s[j:]
     if 'href="app.html"' not in s:
         s = s.replace('<a href="about.html" style="color: #cfcfcf">من نحن</a>', APPLINK + '<a href="about.html" style="color: #cfcfcf">من نحن</a>', 1)
