@@ -82,6 +82,59 @@ def fb_send(token, text, url, image=None):
         return r.status
 
 
+LEAGUE_AR = {"CAF Confederation Cup": "كأس الكونفدرالية الأفريقية", "CAF Champions League": "دوري أبطال أفريقيا",
+             "Premier League": "الدوري المصري", "Egypt Cup": "كأس مصر", "League Cup": "كأس الرابطة",
+             "Africa Cup of Nations": "كأس الأمم الأفريقية", "World Cup": "كأس العالم", "Friendlies": "مباراة ودية"}
+HOURS = ["الثانية عشرة", "الواحدة", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة", "الحادية عشرة"]
+KITS = {"Al Ahly": {"body": "#d90f0f", "trim": "#ffffff", "num": "#ffffff"},
+        "Zamalek SC": {"body": "#ffffff", "trim": "#c8102e", "num": "#c8102e", "stripe": "#c8102e"},
+        "Egypt": {"body": "#c8102e", "trim": "#ffffff", "num": "#ffffff"}}
+
+
+def time_words(hhmm):
+    h, m = (int(x) for x in hhmm.split(":"))
+    t = HOURS[h % 12] + ("" if m == 0 else " والنصف" if m == 30 else " و%d دقيقة" % m)
+    return t + (" صباحًا" if h < 12 else " مساءً" if h >= 17 else " عصرًا")
+
+
+def _kit(team, colors, gk):
+    c = (colors or {}).get("goalkeeper" if gk else "player") or {}
+    if c.get("primary"):
+        k = {"body": "#" + c["primary"], "num": "#" + (c.get("number") or "ffffff"), "trim": "#" + (c.get("border") or c.get("number") or "ffffff")}
+        if not gk and team == "Zamalek SC" and c["primary"].lower() in ("ffffff", "fefefe"):
+            k["stripe"] = "#c8102e"
+        return k
+    if gk:
+        return {"body": "#1d1d1f", "trim": "#ffd400", "num": "#ffd400"}
+    return KITS.get(team) or {"body": "#444", "trim": "#fff", "num": "#fff"}
+
+
+def lineup_post(f, resp):
+    """resp = fixtures/lineups response. Returns (text, spec) or (None, None) until both XIs are out."""
+    if len(resp) < 2 or any(len(t.get("startXI") or []) < 11 for t in resp):
+        return None, None
+    from players_ar import ar as par
+    sides, lines = {}, []
+    for t in resp:
+        nm = (t.get("team") or {}).get("name") or ""
+        xi = [[p["player"]["name"], p["player"]["number"], p["player"].get("pos"), p["player"].get("grid") or ""] for p in t["startXI"]]
+        if any(not g for *_, g in xi):
+            return None, None
+        side = {"team": nm, "ar": ar(nm), "formation": t.get("formation") or "",
+                "xi": xi, "kit": _kit(nm, (t.get("team") or {}).get("colors"), False), "gk": _kit(nm, (t.get("team") or {}).get("colors"), True)}
+        sides[nm] = side
+        subs = [par(p["player"]["name"]) for p in (t.get("substitutes") or [])]
+        lines += ["", "%s (%s):" % (side["ar"], side["formation"]), "، ".join(par(n) for n, *_ in xi)]
+        if subs:
+            lines.append("الاحتياط: " + "، ".join(subs))
+    h, a = sides.get(f["home"]), sides.get(f["away"])
+    if not h or not a:
+        return None, None
+    info = "%s • %s" % (LEAGUE_AR.get(f.get("league"), ar(f.get("league") or "")), time_words(f["time"])) if f.get("time") else ""
+    text = "📋 التشكيل الرسمي: %s × %s" % (h["ar"], a["ar"]) + "\n" + "\n".join(lines)
+    return text, {"home": h, "away": a, "info": info}
+
+
 def motm_post(f, teams):
     """teams = fixtures/players response. Returns (text, banner event) or (None, None) while ratings are missing."""
     best, tops = None, []
@@ -167,6 +220,7 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
 
     # man of the match: API-Football ratings settle a few minutes after the final whistle.
     # From 8 to 60 minutes after full time, ask once per poll; post when ratings exist, then forget the match.
+    lu = set(state.get("lu", []))
     motm = state.setdefault("motm", {})
     byid = {str(f["id"]): f for f in fixtures}
     for fid, t0 in list(motm.items()):
@@ -189,6 +243,37 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
         fid = str(f["id"])
         home, away = f["home"], f["away"]
         watched = home in WATCH_TEAMS or away in WATCH_TEAMS
+        # 0) official line-ups: from 75 minutes before kick-off, ask once per poll until both XIs are out, then post once
+        if watched and not first_run and f["status"] in ("NS", "TBD") and f.get("time") and fid not in lu:
+            try:
+                import datetime as _dt
+                cai = _dt.timezone(_dt.timedelta(hours=2))
+                now = _dt.datetime.now(cai)
+                hh, mm = (int(x) for x in f["time"].split(":"))
+                mins = (now.replace(hour=hh, minute=mm, second=0, microsecond=0) - now).total_seconds() / 60
+                if -5 <= mins <= 75:
+                    text, spec = lineup_post(f, get("fixtures/lineups?fixture=%s" % fid).get("response", []))
+                    if text:
+                        lu.add(fid)
+                        img = None
+                        try:
+                            import lineup_banner
+                            img = lineup_banner.make(spec)
+                        except Exception as e:
+                            print("lineup banner failed:", e)
+                        sent.append(text)
+                        if fb_token:
+                            try:
+                                fb_post(fb_token, text, SITE + "/live.html", img)
+                            except Exception as e:
+                                print("facebook lineup post failed:", e)
+                        if key:
+                            try:
+                                post(key, "📋 التشكيل الرسمي: %s × %s" % (ar(home), ar(away)), SITE + "/live.html")
+                            except Exception as e:
+                                print("push failed:", e)
+            except Exception as e:
+                print("lineups failed for", fid, e)
         # 1) full time (first run only marks old finished matches as done, without notifying)
         if f["status"] in DONE:
             if fid not in done:
@@ -248,4 +333,5 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
     # keep every finished match that is still in today's list (a numeric/lexical cap of 200 once dropped new ids and re-posted full time every 2 minutes)
     ids = {str(f["id"]) for f in fixtures}
     state["done"] = sorted(d for d in done if d in ids)
+    state["lu"] = sorted(d for d in lu if d in ids)
     return state, sent
