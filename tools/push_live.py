@@ -149,7 +149,7 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
                     except Exception as e:
                         print("final events failed for", fid, e)
                 if watched and not first_run:
-                    push("🏁 نهاية المباراة: %s %s-%s %s" % (ar(home), f["gh"] or 0, f["ga"] or 0, ar(away)),
+                    push("صافرة النهاية: %s %s-%s %s" % (ar(home), f["gh"] or 0, f["ga"] or 0, ar(away)),
                          ("ft", home, away, f["gh"] or 0, f["ga"] or 0, None, None))
             continue
         # 2) live matches that matter
@@ -167,16 +167,16 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
             if "ko" not in fl:
                 fl.add("ko")
                 if not first_run and st == "1H" and el <= 15:
-                    push("🟢 انطلقت المباراة: %s × %s" % (ar(home), ar(away)), ("ko", home, away, 0, 0, None, None))
+                    push("صافرة البداية: %s × %s" % (ar(home), ar(away)), ("ko", home, away, 0, 0, None, None))
             if st == "HT" and "ht" not in fl:
                 fl.add("ht")
                 if not first_run:
-                    push("⏸️ نهاية الشوط الأول: " + score, ("ht", home, away, f["gh"] or 0, f["ga"] or 0, None, None))
+                    push("صافرة نهاية الشوط الأول: " + score, ("ht", home, away, f["gh"] or 0, f["ga"] or 0, None, None))
             if st in ("2H", "ET", "BT", "P") and "h2" not in fl:
                 fl.add("h2")
                 fl.add("ht")
                 if not first_run and st == "2H" and el <= 55:
-                    push("▶️ بدأ الشوط الثاني: " + score, ("h2", home, away, f["gh"] or 0, f["ga"] or 0, None, None))
+                    push("صافرة بداية الشوط الثاني: " + score, ("h2", home, away, f["gh"] or 0, f["ga"] or 0, None, None))
         else:
             fl.add("ko")
         cur["fl"] = sorted(fl)
