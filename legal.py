@@ -120,3 +120,18 @@ for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html') + glob.g
     s = s.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<link rel="canonical" href="{loc(rel)}">', 1)
     open(f, 'w', encoding='utf-8').write(s)
 print('legal + sitemap built', len(pages))
+# ---- reels.json: data for the automatic Facebook Reels (tools/reels on main). Newest 40 stories with banner text + crest slugs.
+try:
+    from clubs import clubs_in as _clubs_in, SRC as _CSRC
+    _rl = []
+    for a in sorted(ALL, key=lambda a: _pt[a['id']], reverse=True)[:40]:
+        cs = a.get('cardspec') or {}
+        cl = ([a['club']] if a.get('club') else []) + [c for c in _clubs_in(a['title']) if c != a.get('club')]
+        if 'clubs' in cs: cl = list(cs['clubs'])
+        cl = [c for c in cl if os.path.exists(f'{_CSRC}/{c}.png')][:2]
+        _rl.append(dict(id=a['id'], title=a['title'], h1=cs.get('h1', a['title']), sub=cs.get('sub', ''), big=cs.get('big', ''),
+                        tag=cs.get('tag', a.get('tag', '')), clubs=cl, club=a.get('club', ''), hero=bool(a.get('hero')), section=a.get('section', ''),
+                        time=_pt[a['id']]))
+    _json.dump(_rl, open(f'{SITE}/reels.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+except Exception as _e:
+    print('reels.json failed', _e)
