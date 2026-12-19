@@ -236,7 +236,24 @@ VID_JS = ("<script>(function(){var v=document.querySelector('#k247-tabvid video'
           "var c=navigator.connection||{};if(c.saveData||/2g|3g/.test(c.effectiveType||''))return;"
           "function go(){v.src=v.getAttribute('data-src');var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});}"
           "if(document.readyState==='complete')setTimeout(go,800);else addEventListener('load',function(){setTimeout(go,800)});})();</script>")
+REEL_JS = ("<script>(function(){var b=document.getElementById('k247-reel');if(!b)return;var v=b.querySelector('video'),btn=b.querySelector('button');"
+  "var en=false;try{en=localStorage.getItem('k247lang')==='en'}catch(e){}"
+  "function lbl(){btn.textContent=v.muted?(en?'\\ud83d\\udd0a Play with sound':'\\ud83d\\udd0a شغّل بالصوت'):(en?'\\ud83d\\udd07 Mute':'\\ud83d\\udd07 كتم الصوت')}"
+  "btn.onclick=function(){if(v.muted){v.muted=false;v.currentTime=0;}else{v.muted=true;}var p=v.play();if(p&&p.catch)p.catch(function(){});lbl();};"
+  "function go(){fetch('/assets/reel.json?t='+Date.now()).then(function(r){return r.json()}).then(function(j){if(!j||!j.sha)return;"
+  "var u='https://cdn.jsdelivr.net/gh/ehabnofall/kora247-site@'+j.sha+'/';v.poster=u+'reel-poster.jpg';v.src=u+'reel-web.mp4';b.style.display='block';lbl();"
+  "var p=v.play();if(p&&p.catch)p.catch(function(){});}).catch(function(){});}"
+  "if(document.readyState==='complete')setTimeout(go,600);else addEventListener('load',function(){setTimeout(go,600)});})();</script>")
+def _reelbox():
+  # the newest Facebook reel (made by .github/workflows/reels.yml) replaces the logo video on the home page; starts muted (browsers forbid sound before a tap), button turns sound on
+  return ('<div id="k247-reel" style="display:none;background:#050506;padding:14px 12px 6px;text-align:center">'
+          '<div style="position:relative;max-width:340px;margin:0 auto">'
+          '<video autoplay muted loop playsinline preload="none" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;display:block;box-shadow:0 8px 30px rgba(200,15,25,.3)"></video>'
+          '<button type="button" style="position:absolute;bottom:14px;left:50%;transform:translateX(-50%);border:0;border-radius:999px;padding:10px 22px;'
+          'background:rgba(200,15,25,.92);color:#fff;font:900 16px Cairo,sans-serif;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.5)"></button></div></div>' + REEL_JS)
 def _tabvid(k):
+  if k == 'index' and os.path.exists(f'{SITE}/assets/reel.json'):
+    return _reelbox()
   # the poster shows at once; the 0.7-1.2 MB video only loads after the page finished and only on a good connection
   return (f'<div id="k247-tabvid" style="background:#050506;padding:14px 12px 4px;text-align:center">'
           f'<video data-src="/assets/tabs/{k}.mp4?v={_vv(k)}" poster="/assets/tabs/{k}.jpg?v={_vv(k)}" autoplay muted loop playsinline preload="none" '
@@ -295,7 +312,7 @@ def inject_app():
     if 'k247-visitor' not in s:
         s = s.replace('</nav>', '</nav>\n<div id="k247-visitor" style="display: none; text-align: center; background: #0d0d0f; color: #ff7a7a; font-weight: 800; font-size: clamp(11px, 3.3vw, 15px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 8px 10px; border-bottom: 1px solid #222"></div>', 1)
     _base = os.path.basename(f)[:-5]
-    if os.path.dirname(f) == SITE and _base in TABVID and 'k247-tabvid' not in s and 'id="k247-visitor"' in s:
+    if os.path.dirname(f) == SITE and _base in TABVID and 'k247-tabvid' not in s and 'k247-reel' not in s and 'id="k247-visitor"' in s:
         i = s.index('id="k247-visitor"'); j = s.index('</div>', i) + 6
         s = s[:j] + '\n' + _tabvid(_base) + s[j:]
     if 'href="app.html"' not in s:
