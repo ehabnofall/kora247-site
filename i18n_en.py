@@ -49,6 +49,8 @@ STR = {
  # share
  "@نسخ الرابط": "Copy link", "نسخ الرابط": "Copy link", "واتساب": "WhatsApp", "فيسبوك": "Facebook", "تيليجرام": "Telegram", "ماسنجر": "Messenger", "إكس": "X", "مشاركة": "Share",
 }
+STR.update({"قناتنا على يوتيوب":"Our YouTube channel","يوتيوب (YouTube API Services)":"YouTube (YouTube API Services)","محتوى Kora247 على يوتيوب":"Kora247 content on YouTube","آخر تحديث: 19 ديسمبر 2026":"Last updated: 19 December 2026"})
+
 DAYS = {"الأحد": "Sunday", "الاثنين": "Monday", "الإثنين": "Monday", "الثلاثاء": "Tuesday", "الأربعاء": "Wednesday", "الخميس": "Thursday", "الجمعة": "Friday", "السبت": "Saturday"}
 MONTHS = {"يناير": "January", "فبراير": "February", "مارس": "March", "أبريل": "April", "مايو": "May", "يونيو": "June", "يوليو": "July", "أغسطس": "August",
           "سبتمبر": "September", "أكتوبر": "October", "نوفمبر": "November", "ديسمبر": "December"}
