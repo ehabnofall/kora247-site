@@ -121,3 +121,35 @@ ALL.update({"Pyramids FC": "بيراميدز", "Al Ahly": "الأهلي", "Zamal
             "Petrojet": "منتخب السويس", "Masr": "زد", "El Mokawloon": "المقاولون العرب", "AL Masry": "المصري", "Enppi": "الشرقية إنبي",
             "Wadi Degla": "وادي دجلة", "Ghazl El Mehalla": "غزل المحلة", "El Geish": "طلائع الجيش", "Olympic El Qanah": "القناة",
             "Abu Qair Semad": "أبو قير للأسمدة", "Asyut Petrol": "بترول أسيوط", "El Gouna FC": "الجونة"})
+
+# 17 Dec 2026: names seen on the live page without Arabic
+ALL.update({"Abha": "أبها", "Al Riyadh": "الرياض", "FC Andorra": "أندورا", "Fleetwood Town": "فليتوود تاون", "Granada CF": "غرناطة",
+            "Real Ávila": "ريال أبيلا", "Real Avila": "ريال أبيلا", "Sporting Gijon": "سبورتينج خيخون", "Tenerife": "تنريفي",
+            "Salford City": "سالفورد سيتي", "Crewe": "كروي ألكسندرا", "Panathinaikos": "باناثينايكوس", "Lech Poznan": "ليخ بوزنان",
+            "Gent": "خنت", "NEC Nijmegen": "نايميخن", "Twente": "تفينتي", "SC Freiburg": "فرايبورج", "FC Midtjylland": "ميتييلاند",
+            "FC Lugano": "لوجانو", "FC Thun": "تون", "FK Crvena Zvezda": "النجم الأحمر", "FK Jablonec": "يابلونيتس", "Brann": "برون",
+            "Heart Of Midlothian": "هارتس", "Universitatea Craiova": "كرايوفا", "HNK Hajduk Split": "هايدوك سبليت", "CSKA Sofia": "سسكا صوفيا",
+            "Aarhus": "آرهوس", "FC Nordsjaelland": "نوردشيلاند", "Mjallby AIF": "ميلبي", "Tondela": "تونديلا", "Sarıyer": "ساريير",
+            "Horriya": "حرية", "Tanta SC": "طنطا", "El Dakhleya": "الداخلية", "Kahraba Ismailia": "كهرباء الإسماعيلية",
+            "El Entag EL Harby": "الانتاج الحربي", "Maleyet Kafr El Zayiat": "ملوي", "Al Shorta": "الشرطة", "Al Arabi": "العربي",
+            "Shabab Al Ahli Dubai": "شباب الأهلي دبي", "Sepahan FC": "سباهان", "Persib Bandung": "برسيب باندونج", "Muharraq": "المحرق",
+            "Khalidiya": "الخالدية", "Al Shamal": "الشمال", "Al Seeb": "السيب", "Sohar": "صحار", "Oman Club": "نادي عمان",
+            "Cape Town City": "كيب تاون سيتي", "Vita Club": "فيتا كلوب", "Santa Fe": "سانتا فيه", "Bucaramanga": "بوكارامانجا",
+            "LD Alajuelense": "ألخويلينسي", "Union St. Gilloise": "يونيون سان جيلواز", "St. Truiden": "سانت تروند", "Riga": "ريجا"})
+
+ALL.update({"ES Tunis": "الترجي", "Petro de Luanda": "بترو دي لواندا", "Maniema Union": "مانييما يونيون",
+            "Nimes": "نيم", "Cannes": "كان", "Rouen": "روان", "Bayonne": "بايون", "Clermont Foot": "كليرمون فوت", "RED Star FC 93": "ريد ستار",
+            "Oberlauterbach": "أوبرلاوتربخ", "Stade Bordelais": "ستاد بوردو", "Versailles": "فرساي", "Pontarlier": "بونتارلييه",
+            "Al Khaleej Saihat": "الخليج", "Al Diriyah": "الدرعية", "Al Taawon": "التعاون", "Al Ta'awon": "التعاون", "Al-Faisaly FC": "الفيصلي",
+            "Al Faisaly": "الفيصلي", "Amed": "آمد", "Göztepe": "جوزتيبي", "Kasımpaşa": "كاسم باشا", "Reims": "ريمس", "Saint Etienne": "سانت إتيان"})
+# added 19 Dec 2026 (BOBOS: no English names on the live page)
+ALL.update({"Alanyaspor": "ألانيا سبور", "Başakşehir": "باشاك شهير", "Erzurumspor FK": "أرضروم سبور", "Eyüpspor": "أيوب سبور",
+            "Annecy": "أنسي", "Chambly Thelle FC": "شامبلي", "Châteaubriant": "شاتوبريان", "Epinal": "إبينال", "Estac Troyes": "تروا",
+            "La Tamponnaise": "لا تامبونيز", "Lannion": "لانيون", "Le Mans": "لومان", "Les Ulis": "ليه أوليس", "Limonest": "ليمونست",
+            "Orleans": "أورليان", "Quevilly": "كيفيي", "Racing Colombes 92": "راسينج كولومب", "Saint Paul en Jarez": "سان بول أون جاريز",
+            "Saint-Pierre Milizac": "سان بيير ميليزاك", "St Ouen l'Aumône": "سان أوين لومون", "St-Pryvé St-Hilaire": "سان بريفيه سان هيلير",
+            "Stade Brestois 29": "بريست", "Thaon": "تاون", "Union Cosnoise": "يونيون كوسنواز", "Racing Santander": "راسينج سانتاندير",
+            "1º de Agosto": "بريميرو دي أوجوستو", "ASC Kara": "أسكو دي كارا", "Al Ahli Tripoli": "أهلي طرابلس", "Azam": "عزام",
+            "Durban City": "ديربان سيتي", "Red Arrows": "ريد أروز", "Singida Black Stars": "سينجيدا بلاك ستارز",
+            "FC Augsburg": "أوجسبورج", "FSV Mainz 05": "ماينز", "SC Paderborn 07": "بادربورن", "SV Elversberg": "إلفرسبيرج",
+            "Hull City": "هال سيتي", "Horoya": "حوريا كوناكري", "Maghreb Fès": "المغرب الفاسي", "Renaissance Berkane": "نهضة بركان"})
