@@ -1,0 +1,38 @@
+name: Facebook Reels
+# Started by tools/reel/check.py (inside the live job) 3 times a day: morning, noon, evening (Cairo).
+on:
+  workflow_dispatch:
+    inputs:
+      slot: { description: "morning | noon | evening", required: true, default: "noon" }
+      post: { description: "post to Facebook (yes/no)", required: false, default: "yes" }
+permissions:
+  contents: write
+concurrency:
+  group: reels
+  cancel-in-progress: false
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: source, path: gen, sparse-checkout: club_logos }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji >/dev/null
+          pip install -q playwright numpy scipy
+          python3 -m playwright install --with-deps chromium >/dev/null
+      - name: Render and post
+        env:
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+        run: |
+          if [ "${{ github.event.inputs.post }}" = "yes" ]; then P=--post; else P=; fi
+          python3 tools/reel/make_reel.py "${{ github.event.inputs.slot }}" $P --crests gen/club_logos
+      - uses: actions/upload-artifact@v4
+        with: { name: reel, path: "reel-*.mp4", retention-days: 7 }
+      - name: Save state
+        run: |
+          git config user.name "Kora247"; git config user.email "noreply@kora247.online"
+          git add live/reels.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then git commit -q -m "Reel posted"; git pull -q --rebase origin main && git push -q || true; fi

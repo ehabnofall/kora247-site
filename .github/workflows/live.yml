@@ -23,6 +23,7 @@ jobs:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "Kora247"
           git config user.email "noreply@kora247.online"
@@ -32,6 +33,7 @@ jobs:
           while [ $SECONDS -lt $end ]; do
             git pull -q --rebase --autostash origin main || true
             python3 tools/fetch_live.py || true
+            python3 tools/reel/check.py || true
             git add live
             if ! git diff --cached --quiet && [ $((SECONDS-last)) -ge 360 ]; then
               git commit -q -m "Live scores update"
