@@ -16,6 +16,7 @@ KINDS = {
     "h2": ("بداية الشوط الثاني", WHISTLE, "#1fb84a"),
     "goal": ("جووول!", "⚽", "#d90f0f"),
     "ft": ("صافرة النهاية", WHISTLE, "#d90f0f"),
+    "motm": ("رجل المباراة", "⭐", "#e0a100"),
 }
 
 
@@ -32,7 +33,7 @@ def page(kind, home, away, gh, ga, minute=None, scorer=None):
     f = lambda n: "file://%s/assets/fonts/%s" % (ROOT, n)
     logo = "file://%s/assets/logo-clear.png" % ROOT
     sub = ""
-    if kind == "goal":
+    if kind in ("goal", "motm"):
         sub = html.escape(((scorer + " • ") if scorer else "") + ("الدقيقة %s" % minute if minute else "")).strip(" •")
     score = "%s - %s" % (ga if False else gh if gh is not None else 0, ga if ga is not None else 0)
     # the score is kept LTR: home goals on the right team's side is handled by visual order below

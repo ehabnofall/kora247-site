@@ -4,6 +4,7 @@ Runs inside tools/fetch_live.py (GitHub Actions). Only for: Al Ahly, Zamalek, Eg
 and goals by Salah / Marmoush. State lives in live/push.json (event keys only, nothing secret).
 The OneSignal key comes from the repository secret ONESIGNAL_API_KEY (never stored in the repo).
 """
+import time
 import json, os, re, urllib.request
 
 APP_ID = "5d0fc148-c4e9-4061-ae34-ab470f7bdf69"
@@ -81,6 +82,35 @@ def fb_send(token, text, url, image=None):
         return r.status
 
 
+def motm_post(f, teams):
+    """teams = fixtures/players response. Returns (text, banner event) or (None, None) while ratings are missing."""
+    best, tops = None, []
+    for t in teams:
+        rated = []
+        for x in t.get("players", []):
+            g = (x.get("statistics") or [{}])[0].get("games") or {}
+            try:
+                r = float(g.get("rating"))
+            except (TypeError, ValueError):
+                continue
+            rated.append((r, (x.get("player") or {}).get("name") or ""))
+        if not rated:
+            continue
+        rated.sort(reverse=True)
+        tm = ar((t.get("team") or {}).get("name") or "")
+        tops.append((tm, rated[:3]))
+        if best is None or rated[0][0] > best[0]:
+            best = (rated[0][0], rated[0][1], tm)
+    if not best or len(tops) < 2:
+        return None, None
+    home, away = f["home"], f["away"]
+    lines = ["⭐ رجل المباراة: %s (%s) • التقييم %.1f" % (best[1], best[2], best[0]),
+             "%s %s-%s %s" % (ar(home), f["gh"] or 0, f["ga"] or 0, ar(away)), "", "أعلى التقييمات:"]
+    for tm, rs in tops:
+        lines.append("%s: %s" % (tm, " • ".join("%s %.1f" % (n, r) for r, n in rs)))
+    return "\n".join(lines), ("motm", home, away, f["gh"] or 0, f["ga"] or 0, None, "%s • التقييم %.1f" % (best[1], best[0]))
+
+
 def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=fb_send, banner_fn=None):
     """fixtures: list from data.json. get(path)->json. Returns (new_state, list_of_messages_sent)."""
     first_run = state is None
@@ -135,6 +165,26 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
         cur["ev"] = sorted(seen)
         cur["seeded"] = True
 
+    # man of the match: API-Football ratings settle a few minutes after the final whistle.
+    # From 8 to 60 minutes after full time, ask once per poll; post when ratings exist, then forget the match.
+    motm = state.setdefault("motm", {})
+    byid = {str(f["id"]): f for f in fixtures}
+    for fid, t0 in list(motm.items()):
+        age = time.time() - t0
+        if age > 3600 or fid not in byid:
+            motm.pop(fid, None)
+            continue
+        if age < 480:
+            continue
+        try:
+            text, ev = motm_post(byid[fid], get("fixtures/players?fixture=%s" % fid).get("response", []))
+        except Exception as e:
+            print("ratings failed for", fid, e)
+            continue
+        if text:
+            motm.pop(fid, None)
+            push(text, ev)
+
     for f in fixtures:
         fid = str(f["id"])
         home, away = f["home"], f["away"]
@@ -149,6 +199,7 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
                     except Exception as e:
                         print("final events failed for", fid, e)
                 if watched and not first_run:
+                    state.setdefault("motm", {})[fid] = time.time()
                     push("صافرة النهاية: %s %s-%s %s" % (ar(home), f["gh"] or 0, f["ga"] or 0, ar(away)),
                          ("ft", home, away, f["gh"] or 0, f["ga"] or 0, None, None))
             continue
