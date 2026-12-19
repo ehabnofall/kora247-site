@@ -29,6 +29,14 @@ jobs:
         run: |
           if [ "${{ github.event.inputs.post }}" = "yes" ]; then P=--post; else P=; fi
           python3 tools/reel/make_reel.py "${{ github.event.inputs.slot }}" $P --crests gen/club_logos
+      - name: Keep the latest reel on branch "reels" (one commit, force-pushed, for the story uploads)
+        if: github.event.inputs.post == 'yes'
+        run: |
+          S="${{ github.event.inputs.slot }}"; D=$(TZ=Africa/Cairo date +%F)
+          mkdir -p /tmp/r && cp reel-$S.mp4 /tmp/r/reel-latest.mp4 && echo "{\"slot\":\"$S\",\"date\":\"$D\",\"made\":\"$(TZ=Africa/Cairo date -Iseconds)\"}" > /tmp/r/latest.json
+          cd /tmp/r && git init -q -b reels && git config user.name Kora247 && git config user.email noreply@kora247.online
+          git add . && git commit -q -m "latest reel $D $S"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reels
       - uses: actions/upload-artifact@v4
         with: { name: reel, path: "reel-*.mp4", retention-days: 7 }
       - name: Save state
