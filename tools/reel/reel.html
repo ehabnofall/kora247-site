@@ -92,7 +92,7 @@ function T(e,{o=1,x=0,y=0,s=1,r=0,b=0,base=''}={}){e.style.opacity=o;e.style.tra
 const D=window.DATA, INTRO=2.4, ITEM=3.36, END=2.88;
 const N=D.items.length; const TOTAL=INTRO+N*ITEM+END; window.TOTAL=TOTAL;
 // build
-$('iBig2').textContent=D.slot; $('iDate').textContent=D.date; $('iCount').textContent=`أهم ${['','','خبرين','3 أخبار','4 أخبار','5 أخبار'][N]||N+' أخبار'}`;
+$('iBig').textContent=D.big||'أخبار'; $('iBig2').textContent=D.slot; $('iDate').textContent=D.date; $('iCount').textContent=`أهم ${['','','خبرين','3 أخبار','4 أخبار','5 أخبار'][N]||N+' أخبار'}`;
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 D.items.forEach((it,i)=>{
  const d=document.createElement('div'); d.className='abs scene'; d.id='it'+i;

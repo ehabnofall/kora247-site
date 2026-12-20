@@ -12,7 +12,7 @@ PAGE = "1467601473107029"
 SLOTS = {  # title, window start (hour, minute, days back)
     'morning': ('الصباح', (23, 30, 1)),
     'noon': ('الظهيرة', (11, 0, 0)),
-    'evening': ('المساء', (16, 0, 0)),
+    'evening': ('اليوم', (0, 0, 0)),  # BOBOS 20 Dec: evening reel = «حصيلة اليوم», the whole day, posted on all four networks
 }
 DAYS = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد']
 MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
@@ -168,16 +168,17 @@ def main():
         return matchday.main(args)
     crest_dir = os.path.abspath(args[args.index('--crests') + 1] if '--crests' in args else os.path.join(ROOT, '..', 'gen', 'club_logos'))
     now = dt.datetime.fromisoformat(args[args.index('--now') + 1]) if '--now' in args else dt.datetime.now(CAIRO)
-    items = pick(slot, now, crest_dir)
+    items = pick(slot, now, crest_dir, max_items=5 if slot == 'evening' else 4)
     if len(items) < 2:
         print('reel: not enough stories for', slot, len(items)); return
     d = now
-    data = dict(slot=SLOTS[slot][0], date=f'{DAYS[d.weekday()]} {d.day} {MONTHS[d.month - 1]} {d.year}', items=items)
+    big = 'حصيلة' if slot == 'evening' else 'أخبار'
+    data = dict(big=big, slot=SLOTS[slot][0], date=f'{DAYS[d.weekday()]} {d.day} {MONTHS[d.month - 1]} {d.year}', items=items)
     out = os.path.join(ROOT, f'reel-{slot}.mp4')
     total = render(data, out)
     print('reel rendered', out, round(total, 1), 's', os.path.getsize(out) // 1024, 'KB', [a['id'] for a in items])
-    cap = f'أخبار {SLOTS[slot][0]} من Kora247 ⚽\n\n' + '\n'.join('• ' + a['title'] for a in items) + '\n\nالتفاصيل كاملة 👇\nhttps://kora247.online\n\n' + ' '.join(dict.fromkeys([{'ahly': '#الأهلي', 'zamalek': '#الزمالك', 'pyramids': '#بيراميدز'}.get(a.get('club'), '') for a in items if a.get('club') in ('ahly', 'zamalek', 'pyramids')])) + ' #الكرة_المصرية #Kora247'
-    meta(out, cap, f'أخبار {SLOTS[slot][0]} | {data["date"]} | Kora247')
+    cap = f'{big} {SLOTS[slot][0]} من Kora247 ⚽\n\n' + '\n'.join('• ' + a['title'] for a in items) + '\n\nالتفاصيل كاملة 👇\nhttps://kora247.online\n\n' + ' '.join(dict.fromkeys([{'ahly': '#الأهلي', 'zamalek': '#الزمالك', 'pyramids': '#بيراميدز'}.get(a.get('club'), '') for a in items if a.get('club') in ('ahly', 'zamalek', 'pyramids')])) + ' #الكرة_المصرية #Kora247'
+    meta(out, cap, f'{big} {SLOTS[slot][0]} | {data["date"]} | Kora247')
     if '--post' in args:
         token = os.environ.get('FACEBOOK_PAGE_TOKEN')
         if not token: print('no FACEBOOK_PAGE_TOKEN'); return
