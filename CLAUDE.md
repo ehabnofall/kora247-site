@@ -285,3 +285,9 @@ Match data: run workflow match.yml (REST: gh api -X POST repos/ehabnofall/kora24
 -f ref=main -f "inputs[fixture]=<id>"), then read the job log (gh api repos/.../actions/jobs/<job>/logs): STATUS/EV/ST/LU/PL lines
 = events, team stats, line-ups, player ratings. Artifacts can't be downloaded here (blob host blocked) — use the log.
 Confirm the final whistle (STATUS FT) before publishing; add details from yallakora/filgoal live pages.
+
+## BROWSERS (updated 20 Dec 2026 evening — names shift when Chrome reconnects; check list_connected_browsers)
+Now: Browser 1 = Windows (never). Browser 2 = Mac (Metricool/Facebook side). Browser 3 = Mac signed in to YouTube (BOBOS's Google
+account; switch account to the Kora247 channel @kora247online before uploading — NEVER upload to the BOBOS channel).
+Manual YouTube upload: file_upload limit 3.8 MB → re-encode to 720x1280 ~900k video first; title + #Shorts, "not made for kids", Public.
+Ready reels to Facebook + Instagram: put mp4 + mp4.json (caption) on branch reels, then dispatch workflow post_reel.yml (input file).
