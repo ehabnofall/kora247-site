@@ -17,6 +17,17 @@ jobs:
           F="${{ github.event.inputs.fixture }}"
           case "$F" in (*[!0-9]*|'') echo "bad id"; exit 1;; esac
           curl -sf -H "x-apisports-key: $KEY" "https://v3.football.api-sports.io/fixtures?id=$F" -o match.json
-          python3 -c "import json;d=json.load(open('match.json'));r=d['response'][0];print(r['fixture']['status'],r['goals'],len(r.get('events',[])))"
+          python3 - <<'PY'
+          import json
+          r=json.load(open('match.json'))['response'][0]
+          print("STATUS",r['fixture']['status']['short'],r['goals'],r['fixture']['referee'])
+          for e in r['events']: print("EV",e['time']['elapsed'],e['time']['extra'],e['team']['name'],e['type'],e['detail'],e['player']['name'],'|',(e.get('assist') or {}).get('name'))
+          for s in r.get('statistics',[]): print("ST",s['team']['name'],json.dumps({x['type']:x['value'] for x in s['statistics']}))
+          for t in r.get('lineups',[]): print("LU",t['team']['name'],t['formation'],t['coach']['name'],[p['player']['name'] for p in t['startXI']])
+          for t in r.get('players',[]):
+              for p in t['players']:
+                  g=p['statistics'][0]
+                  if g['games']['minutes']: print("PL",t['team']['name'],'|',p['player']['name'],g['games']['rating'],g['games']['minutes'],'G',g['goals']['total'],'A',g['goals']['assists'],'shOn',g['shots']['on'],'sv',g['goals'].get('saves'),'kp',g['passes']['key'],'pass%',g['passes']['accuracy'],'drb',g['dribbles']['success'],'tk',g['tackles']['total'],'duelsW',g['duels']['won'])
+          PY
       - uses: actions/upload-artifact@v4
         with: { name: match, path: match.json, retention-days: 3 }
