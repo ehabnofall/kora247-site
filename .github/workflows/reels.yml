@@ -42,7 +42,7 @@ jobs:
           rm -rf /tmp/r/.git
           if [ "$S" = "matchday" ]; then
             NEW=""; CL=""
-            for f in reel-matchday-*.mp4; do c=${f#reel-matchday-}; c=${c%.mp4}; cp "$f" /tmp/r/matchday-$c.mp4; NEW=${NEW:-$f}; CL="$CL\"$c\","; done
+            for f in reel-matchday-*.mp4; do c=${f#reel-matchday-}; c=${c%.mp4}; cp "$f" /tmp/r/matchday-$c.mp4; NEW=${NEW:-$f}; CL="$CL\"$c\","; MC="$MC matchday-$c.mp4 $f"; done
             python3 - "$D" "[${CL%,}]" <<'PY'
           import json,sys; p='/tmp/r/latest.json'
           try: j=json.load(open(p))
@@ -50,7 +50,7 @@ jobs:
           j['matchday_date']=sys.argv[1]; j['matchday']=json.loads(sys.argv[2]); json.dump(j,open(p,'w'))
           PY
           else
-            NEW=reel-$S.mp4; cp $NEW /tmp/r/reel-latest.mp4
+            NEW=reel-$S.mp4; cp $NEW /tmp/r/reel-latest.mp4; MC="reel-latest.mp4 $NEW"
             python3 - "$S" "$D" <<'PY'
           import json,sys; p='/tmp/r/latest.json'
           try: j=json.load(open(p))
@@ -65,6 +65,12 @@ jobs:
             && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reels )
           SHA=$(git -C /tmp/r rev-parse HEAD)
           echo "{\"sha\":\"$SHA\",\"slot\":\"$S\",\"date\":\"$D\"}" > assets/reel.json
+          echo "MC_SHA=$SHA" >> $GITHUB_ENV; echo "MC_FILES=$MC" >> $GITHUB_ENV
+      - name: YouTube + Instagram + TikTok through Metricool (Facebook is posted above)
+        if: ${{ github.event.inputs.post == 'yes' && env.MC_SHA != '' }}
+        env:
+          METRICOOL_TOKEN: ${{ secrets.METRICOOL_TOKEN }}
+        run: python3 tools/reel/mc_post.py "$MC_SHA" $MC_FILES
       - uses: actions/upload-artifact@v4
         with: { name: reel, path: "reel-*.mp4", retention-days: 7 }
       - name: Save state

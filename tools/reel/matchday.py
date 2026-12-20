@@ -109,12 +109,13 @@ def main(args):
         out = os.path.join(M.ROOT, f'reel-matchday-{m["club"]}.mp4')
         total = M.render(data, out, page='matchday.html')
         print('matchday reel rendered', out, round(total, 1), 's')
+        tags = ' '.join(m.get('hashtags') or []) or CLUBS[m['club']][2]
+        comp_tag = '#' + data['comp'].replace(' ', '_') if data['comp'] else ''
+        cap = (f'{data["kicker"]}.. {m["home"]} × {m["away"]} ⚽\n{data["comp"]} • {data["time_l1"]} {data["time_l2"]}'
+               + (f' • {m["venue"]}' if m.get('venue') else '') + '\n\nكل التفاصيل والنتائج لحظة بلحظة 👇\nhttps://kora247.online\n\n'
+               + f'{tags} {comp_tag} #Kora247')
+        M.meta(out, cap, f'{m["home"]} ضد {m["away"]} {data["kicker"]} | Kora247')
         if '--post' in args and os.environ.get('FACEBOOK_PAGE_TOKEN'):
-            tags = ' '.join(m.get('hashtags') or []) or CLUBS[m['club']][2]
-            comp_tag = '#' + data['comp'].replace(' ', '_') if data['comp'] else ''
-            cap = (f'{data["kicker"]}.. {m["home"]} × {m["away"]} ⚽\n{data["comp"]} • {data["time_l1"]} {data["time_l2"]}'
-                   + (f' • {m["venue"]}' if m.get('venue') else '') + '\n\nكل التفاصيل والنتائج لحظة بلحظة 👇\nhttps://kora247.online\n\n'
-                   + f'{tags} {comp_tag} #Kora247')
             vid, fin = M.fb_reel(os.environ['FACEBOOK_PAGE_TOKEN'], out, cap)
             print('facebook matchday reel', vid, fin)
             done.append(m['club'])
