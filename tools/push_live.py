@@ -117,6 +117,24 @@ def _kit(team, colors, gk):
     return KITS.get(team) or {"body": "#444", "trim": "#fff", "num": "#fff"}
 
 
+def pname(name):
+    """Player name in Arabic: the squad list first (players_ar), else rule-based transliteration."""
+    if not name:
+        return name
+    try:
+        from players_ar import ar as _par
+        out = _par(name)
+    except Exception:
+        out = name
+    if out == name and any("a" <= c.lower() <= "z" for c in name):
+        try:
+            from translit_ar import translit
+            out = translit(name) or name
+        except Exception:
+            pass
+    return out
+
+
 def lineup_post(f, resp):
     """resp = fixtures/lineups response. Returns (text, spec) or (None, None) until both XIs are out."""
     if len(resp) < 2 or any(len(t.get("startXI") or []) < 11 for t in resp):
@@ -154,7 +172,7 @@ def motm_post(f, teams):
                 r = float(g.get("rating"))
             except (TypeError, ValueError):
                 continue
-            rated.append((r, (x.get("player") or {}).get("name") or ""))
+            rated.append((r, pname((x.get("player") or {}).get("name") or "")))
         if not rated:
             continue
         rated.sort(reverse=True)
@@ -220,9 +238,9 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
             star = bool(PLAYER_RE.search(p.get("name") or ""))
             if watched or star:
                 extra = " (ركلة جزاء)" if e.get("detail") == "Penalty" else " (هدف عكسي)" if e.get("detail") == "Own Goal" else ""
-                who = (" • " + p["name"]) if p.get("name") else ""
+                who = (" • " + pname(p["name"])) if p.get("name") else ""
                 push("⚽ جووول! %s %s-%s %s%s%s د%s" % (ar(home), f["gh"] or 0, f["ga"] or 0, ar(away), who, extra, t.get("elapsed")),
-                     ("goal", home, away, f["gh"] or 0, f["ga"] or 0, t.get("elapsed"), p.get("name")))
+                     ("goal", home, away, f["gh"] or 0, f["ga"] or 0, t.get("elapsed"), pname(p.get("name"))))
         cur["ev"] = sorted(seen)
         cur["seeded"] = True
 
