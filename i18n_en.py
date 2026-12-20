@@ -117,6 +117,8 @@ def build(site):
         for (k, v), (ek, ev) in zipit(a.get("facts", []), en.get("f", []), "facts"):
             s2[norm(k)] = ek; s2[norm(v)] = ev
         for p_, e_ in zipit(a["body"], en["b"], "body"):
+            if p_.startswith("## ") and e_.startswith("## "):  # sub-heading paragraphs
+                p_, e_ = p_[3:], e_[3:]
             s2[norm(p_)] = e_
         for (i_, t_), e_ in zipit(a.get("links", []), en.get("l", []), "links"):
             s2[norm(t_)] = e_

@@ -194,7 +194,7 @@ def fact_rows(facts):
     return ''.join(f'<tr style="border-top: 1px solid #2a2a2e"><th style="padding: 10px 12px; text-align: right; color: #ff7a7a; font-weight: 800; white-space: nowrap; vertical-align: top">{E(k)}</th><td style="padding: 10px 12px; line-height: 1.8">{E(v)}</td></tr>' for k, v in facts)
 for a in ALL:
     URL = f'https://kora247.online/news/{a["id"]}.html'
-    paras = ''.join(f'<p style="margin: 0; line-height: 2; font-size: 18px; color: #e6e6e6">{E(p)}</p>' for p in a['body'])
+    paras = ''.join((f'<h2 style="margin: 10px 0 0; font-size: 21px; color: #fff; border-right: 4px solid #e30613; padding-right: 10px">{E(p[3:])}</h2>' if p.startswith('## ') else f'<p style="margin: 0; line-height: 2; font-size: 18px; color: #e6e6e6">{E(p)}</p>') for p in a['body'])
     lin = ''
     for t, v in a.get('lineups', []):
         lin += f'<div style="background: #18181b; border-radius: 12px; padding: 14px 16px; line-height: 1.9"><strong style="color: #ff7a7a">{E(t)}:</strong> {E(v)}</div>'
