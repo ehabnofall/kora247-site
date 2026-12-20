@@ -55,6 +55,9 @@ def render(data, out_mp4, page='reel.html'):
         if bad: print('reel: images not loaded', bad)
         pg.evaluate('fit()')
         total = pg.evaluate('TOTAL'); segs = pg.evaluate('SEGS')
+        # match-day clock: one tick each time the minute hand passes a 30-degree mark, a bell when it stops
+        ticks = pg.evaluate("""(()=>{if(typeof SEG==='undefined'||!SEG.S5)return [];const a=SEG.S5[0],out=[];let last=0;
+          for(let lt=.25;lt<=1.16;lt+=.002){const n=Math.floor(eio(p(lt,.25,1.15))*24);if(n>last){out.push(a+lt);last=n;}}return out;})()""")
         n = int(total * FPS)
         ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', str(FPS), '-c:v', 'mjpeg', '-i', '-',
                                '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-r', str(FPS), tmp], stdin=subprocess.PIPE)
@@ -64,7 +67,7 @@ def render(data, out_mp4, page='reel.html'):
         ff.stdin.close(); rc = ff.wait(); b.close()
     if rc: raise SystemExit('ffmpeg failed')
     wav = out_mp4 + '.wav'
-    audio(total, segs, wav)
+    audio(total, segs, wav, ticks)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k',
                     '-shortest', '-movflags', '+faststart', out_mp4], check=True)
     os.remove(tmp); os.remove(wav)
@@ -84,7 +87,7 @@ def _lp(x, fc):
         return y
 
 
-def audio(total, segs, path):
+def audio(total, segs, path, ticks=()):
     rng = np.random.default_rng(7)
     n = int(SR * total); t = np.arange(n) / SR; out = np.zeros(n)
     def add(sig, at, g=1.0):
@@ -120,6 +123,14 @@ def audio(total, segs, path):
     for k in np.arange(0.4 + beat, ends, beat * 2): add(clap(), k, .32)
     for c in cuts: add(whoosh(.6), c - .4, .55); add(boom(), c + .2, .7)
     add(boom(), .35, .75); add(shimmer(), ends + .6, 1.0)
+    def tick(hi):
+        x = X(.05); w = rng.normal(0, 1, len(x)); w = w - _lp(w, 2500)
+        return (w * .6 + np.sin(2 * np.pi * (3200 if hi else 2400) * x)) * np.exp(-x * 140)
+    def bell():
+        x = X(1.4)
+        return sum(np.sin(2 * np.pi * f * x) * g * np.exp(-x * d) for f, g, d in [(880, 1, 3), (1760, .5, 5), (2640, .25, 7), (1318.5, .3, 4)])
+    for i, k in enumerate(ticks): add(tick(i % 2 == 0), k, .55)
+    if ticks: add(bell(), ticks[-1] + .03, .5)
     out = np.tanh(out * 1.2); out /= np.max(np.abs(out)) * 1.12
     pcm = (np.stack([out, out], 1) * 32767).astype('<i2')
     w = wave.open(path, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes()); w.close()
