@@ -83,4 +83,4 @@ jobs:
         run: |
           git config user.name "Kora247"; git config user.email "noreply@kora247.online"
           git add assets/reel.json 2>/dev/null || true
-          if ! git diff --cached --quiet; then git commit -q -m "Reel update"; for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep 5; done || true; fi
+          if ! git diff --cached --quiet; then git commit -q -m "Reel update"; git reset -q --hard HEAD; for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep 5; done || true; fi
