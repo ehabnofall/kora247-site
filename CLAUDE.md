@@ -299,12 +299,13 @@ take the mp4 from branch reels (reel-latest.mp4 / matchday-<club>.mp4 / summary-
 YouTube Studio → Upload → title "<what> | <day date> | Kora247 #Shorts", short description + kora247.online + hashtags,
 "No, it's not made for kids", Public. Do it in the first news run after each reel. Metricool is then only needed for TikTok.
 
-## EDITORIAL VOICE (standing, BOBOS 20 Dec 2026: «لازم يكون للموقع شخصيه ورأي ونقد لاي حد ولاي فريق»)
-Kora247 has a personality: every story that has something to judge (results, performances, coach decisions, signings, club
-management, refereeing, federation decisions) ends with a short "## رأينا" section (2-4 sentences) giving OUR clear opinion,
-praise where earned and criticism where due — for ANY team or person: Ahly, Zamalek, Pyramids, the national team, the federation,
-referees, Egyptian pros, foreign clubs. No favourites: Ahly gets criticised as hard as anyone.
-Rules for the opinion: facts first and accurate (opinion never changes a fact); criticise performance, decisions and numbers,
-never insult people, their families, religion or origin; no unproven accusations (corruption, match-fixing, doping); bold but fair.
-Pure announcements (fixture times, TV channels, squad lists) need no opinion. Big matches still get the full POST-MATCH ANALYSIS.
-English entry gets the same "## Our view" section.
+## EDITORIAL VOICE (standing, BOBOS 20 Dec 2026: «لازم يكون للموقع شخصيه ورأي ونقد لاي حد ولاي فريق»;
+## same evening: «مش عاوزها تبقى مبوبه.. المقال المفروض يمشي انسيابي وفي الرأي واضح في الكلام»)
+Kora247 has a personality: our opinion — praise where earned, criticism where due, for ANY team or person (Ahly as hard as
+Zamalek, Pyramids, the national team, the federation, referees, pros, foreign clubs) — is WOVEN INTO THE WRITING ITSELF.
+NO sections, NO sub-headings, NO "رأينا" / "ما الذي نجح" / "تقييمات" blocks, no ratings lists: the article flows as one
+continuous piece where the verdict is clear from the words (e.g. «...لكن الحقيقة أن الأهلي فاز بالعزيمة أكثر من الأداء»).
+Rules: facts first and accurate (opinion never changes a fact); criticise performance, decisions and numbers, never insult
+people, families, religion or origin; no unproven accusations (corruption, match-fixing, doping); bold but fair.
+Pure announcements (fixture times, TV channels, squad lists) stay plain. English entry follows the same flowing style.
+This REPLACES the section structure in POST-MATCH ANALYSIS above: the analysis is a long flowing article, no "## " headings.
