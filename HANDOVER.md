@@ -49,7 +49,7 @@ here; add your own dated section at the bottom when you change something, so the
   file_upload limit 3.8 MB → re-encode to 720x1280 ~600–900k. Title "... | Kora247 #Shorts", "not made for kids", Public.
   If your session has no browser access, tell BOBOS in one line instead of skipping silently.
 - Metricool connector must be connected to the Kora247 Metricool account (brand blogId 9075302); if it says
-  "Access denied to blog 9075302" it is connected to the wrong Metricool account → BOBOS reconnects it.
+  "Access denied to blog 9075302" it is connected to the wrong Metricool account → BOBOS reconnects it. Meanwhile do the TikTok post by hand: app.metricool.com in Claude in Chrome (laptop, already signed in; Planning → Create post, brand Kora247.Online blogId 9075302 userId 7237068). Never use brand 8722535 (BOBOS personal). Check the planner first: the evening reel is often already posted automatically (21 Dec check: TikTok + YouTube had all 20 Dec reels).
 - Metricool (free plan, 20 posts/month) is now ONLY for TikTok (evening reel + match-day reels), blogId 9075302,
   provider tiktok, tiktokData.title required; check getScheduledPosts first. BOBOS refused paid plans.
 - Facebook/Instagram posts other than the automatic news reels/stories need BOBOS's approval (except daily news).
@@ -63,7 +63,7 @@ account runs inside its own chat. Runs that fire inside that chat need no approv
   text: hourly at :40, 08:40–23:40 Cairo, Monday–Thursday. After Thu 23:40 → schedule Monday 08:40 (Fri–Sun = MAIN).
   Keep ONE chain only: before scheduling, check there is no other pending Kora247 reminder (list_triggers), never two.
 - Mon 21 Dec: if nothing is scheduled yet, BOBOS starts the chain by writing in that chat; the run then schedules itself.
-- The run's text must say "read HANDOVER.md first" and include the reel stories (Mon–Thu are yours) and YouTube uploads.
+- The run's text must say "read HANDOVER.md first" and include YouTube uploads by hand. Reel STORIES are NOT part of the news run: the three laptop story tasks (see 4b) post them every day, Fri–Sun included — the run must not post stories itself (avoids doubles).
 - In Claude in Chrome on the laptop: youtube.com, studio.youtube.com, facebook.com, business.facebook.com = "Always allow".
 
 ## 4. Coming up this week (for the backup runs)
@@ -84,3 +84,4 @@ Indexing task (00:15) stays too.
 
 ## 5. Changes log (add yours below, dated)
 - 20 Dec (main): everything above.
+- 21 Dec (backup): 4b confirmed by BOBOS (story tasks stay, daily incl. Fri–Sun; main posts no stories). 3b: news run no longer posts stories itself. Metricool: Chrome fallback added. Metricool connector in the backup chat is linked to the wrong account (only brand 8722535 visible) → use Chrome web UI.
