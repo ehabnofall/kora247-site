@@ -24,6 +24,7 @@ jobs:
           for e in r['events']: print("EV",e['time']['elapsed'],e['time']['extra'],e['team']['name'],e['type'],e['detail'],e['player']['name'],'|',(e.get('assist') or {}).get('name'))
           for s in r.get('statistics',[]): print("ST",s['team']['name'],json.dumps({x['type']:x['value'] for x in s['statistics']}))
           for t in r.get('lineups',[]): print("LU",t['team']['name'],t['formation'],t['coach']['name'],[p['player']['name'] for p in t['startXI']])
+          print("LJ", json.dumps(r.get('lineups',[]), ensure_ascii=False))
           for t in r.get('players',[]):
               for p in t['players']:
                   g=p['statistics'][0]
