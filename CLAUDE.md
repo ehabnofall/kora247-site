@@ -263,3 +263,9 @@ SPEED/CREST WORK (16 Dec): crests are 64px quantized in assets/clubs (built from
 ## ARABIC TEAM NAMES — FINAL FIX (19 Dec 2026, BOBOS: "never see Latin names again")
 - fetch_live.py now writes data.json "names": an Arabic name for EVERY team (ar_names.py first, then tools/translit_ar.py automatic transliteration), and live.html uses it, so no Latin name can appear. push_live.py posts also fall back to translit.
 - Teams of the leagues shown on the live page that were transliterated automatically are listed in live/missing_names.json. EVERY news run (main and backup): read it, add the proper Arabic name to gen/ar_names.py (CLUBS), copy to kora247-site/tools/ar_names.py, and empty missing_names.json ([]) in the same publish.
+
+## REELS AUTO-POST TO ALL FOUR (20 Dec 2026)
+- reels.yml now calls tools/reel/mc_post.py after pushing the videos: posts YouTube Short + Instagram Reel + TikTok through the Metricool REST API (blogId 9075302, userId 7237068), caption/title from reel-*.mp4.json written by make_reel.meta().
+- Needs GitHub secret METRICOOL_TOKEN (BOBOS adds it himself; never put it in the repo). Without it the step prints "skipped" and the hourly runs keep posting manually.
+- Once the token is set and a run log shows "mc_post ... 200/201": STOP posting reels manually through the Metricool connector (would double-post). Check getScheduledPosts instead.
+- Reel end screen line is now «تابعنا للمزيد من الأخبار ⚽» (BOBOS asked). Match-day clock has tick + bell sound.
