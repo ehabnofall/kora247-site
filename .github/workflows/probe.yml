@@ -1,9 +1,0 @@
-name: probe
-on: workflow_dispatch
-jobs:
-  p:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - env: { FACEBOOK_PAGE_TOKEN: "${{ secrets.FACEBOOK_PAGE_TOKEN }}" }
-        run: python3 tools/probe_ig.py
