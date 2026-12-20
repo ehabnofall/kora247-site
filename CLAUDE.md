@@ -274,3 +274,14 @@ SPEED/CREST WORK (16 Dec): crests are 64px quantized in assets/clubs (built from
 - NAME SPELLING (BOBOS 20 Dec): write «أشرف بن شرقي» / «بن شرقي» (two words), never «بنشرقي». Don't edit old stories for this; apply to new ones.
 - FUN POST (BOBOS 20 Dec, standing): in every big Ahly/Zamalek match make ONE light, funny engagement post for Kora247.Online (square 1080 image in Kora247 style: dark red gradient, logo-clear.png, kora247.online watermark, Cairo font; caption ending with a question to get comments + 2 hashtags). Show BOBOS the idea/text first and post only after his OK (facebook.com, page profile Kora247.Online). First one: «Coffee Break» joke, 20 Dec v Raja.
 - REELS PLAN (BOBOS 20 Dec): 3 reels a day stay. Morning + noon = Facebook + Instagram only (automatic). Evening reel is now «حصيلة اليوم» (whole day, up to 5 stories, make_reel.py slot evening) and goes to ALL FOUR: FB + IG automatic, YouTube + TikTok via Metricool (one createScheduledPost, providers youtube+tiktok). Match-day reels also go to YouTube + TikTok. That keeps Metricool's free 20/month enough.
+
+## POST-MATCH ANALYSIS (standing, BOBOS 20 Dec 2026)
+After every Ahly / Zamalek match (and other big Egyptian matches): publish a FULL ANALYSIS story as hero right after full time —
+not just a report. Readers love it: it must carry OUR OPINION and CRITICISM. Structure (body paragraphs starting with "## " render
+as sub-headings): intro with result + table effect • ## سير المباراة • ## رأينا: ما الذي نجح؟ • ## رأينا: ما الذي يجب إصلاحه؟ •
+## الخلاصة • ## تقييمات كورة 247 (من 10). English entry uses the same "## " paragraphs. BOBOS may dictate the headline
+(e.g. «الأهلي يعود من بعيد») — use it.
+Match data: run workflow match.yml (REST: gh api -X POST repos/ehabnofall/kora247-site/actions/workflows/match.yml/dispatches
+-f ref=main -f "inputs[fixture]=<id>"), then read the job log (gh api repos/.../actions/jobs/<job>/logs): STATUS/EV/ST/LU/PL lines
+= events, team stats, line-ups, player ratings. Artifacts can't be downloaded here (blob host blocked) — use the log.
+Confirm the final whistle (STATUS FT) before publishing; add details from yallakora/filgoal live pages.
