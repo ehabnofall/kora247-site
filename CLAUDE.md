@@ -309,3 +309,10 @@ Rules: facts first and accurate (opinion never changes a fact); criticise perfor
 people, families, religion or origin; no unproven accusations (corruption, match-fixing, doping); bold but fair.
 Pure announcements (fixture times, TV channels, squad lists) stay plain. English entry follows the same flowing style.
 This REPLACES the section structure in POST-MATCH ANALYSIS above: the analysis is a long flowing article, no "## " headings.
+
+## REEL RULES (BOBOS 20 Dec 2026)
+- OUTRO: assets/sounds/outro-kora247.mp3 («هوية» Kora247) closes EVERY reel — make_reel.render() mixes it into the last ~4 s
+  automatically; any hand-made video (summaries, cartoons) must end with it too.
+- SCORE NEXT TO ITS CREST: with two crests the home crest is on the RIGHT, so the home goals must sit on the right
+  (reel.html scoreLR). A wrong-way score (looked like Raja 3-1 Ahly) went out on 20 Dec — CHECK every frame with a score
+  before posting anything.
