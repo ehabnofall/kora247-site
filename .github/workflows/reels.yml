@@ -50,12 +50,16 @@ jobs:
           j['matchday_date']=sys.argv[1]; j['matchday']=json.loads(sys.argv[2]); json.dump(j,open(p,'w'))
           PY
           else
-            NEW=reel-$S.mp4; cp $NEW /tmp/r/reel-latest.mp4; MC="reel-latest.mp4 $NEW"
+            NEW=reel-$S.mp4; cp $NEW /tmp/r/reel-latest.mp4; cp $NEW /tmp/r/reel-$S.mp4; MC="reel-latest.mp4 $NEW"
             python3 - "$S" "$D" <<'PY'
-          import json,sys; p='/tmp/r/latest.json'
+          import json,sys,datetime as dt; p='/tmp/r/latest.json'
           try: j=json.load(open(p))
           except Exception: j={}
-          j.update(slot=sys.argv[1], date=sys.argv[2]); json.dump(j,open(p,'w'))
+          now=dt.datetime.now(dt.timezone(dt.timedelta(hours=2))).isoformat(timespec='seconds')
+          j.update(slot=sys.argv[1], date=sys.argv[2], made=now)
+          j.setdefault('slots',{}); j['slots']={k:v for k,v in j['slots'].items() if v.get('date')==sys.argv[2]}
+          j['slots'][sys.argv[1]]={'date':sys.argv[2],'made':now,'file':'reel-%s.mp4'%sys.argv[1]}
+          json.dump(j,open(p,'w'))
           PY
           fi
           ffmpeg -y -loglevel error -i $NEW -vf scale=720:1280 -c:v libx264 -preset veryfast -crf 27 -c:a aac -b:a 128k -movflags +faststart /tmp/r/reel-web.mp4
