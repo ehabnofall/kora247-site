@@ -149,8 +149,8 @@ def lineup_post(f, resp):
         side = {"team": nm, "ar": ar(nm), "formation": t.get("formation") or "",
                 "xi": xi, "kit": _kit(nm, (t.get("team") or {}).get("colors"), False), "gk": _kit(nm, (t.get("team") or {}).get("colors"), True)}
         sides[nm] = side
-        subs = [par(p["player"]["name"]) for p in (t.get("substitutes") or [])]
-        lines += ["", "%s (%s):" % (side["ar"], side["formation"]), "، ".join(par(n) for n, *_ in xi)]
+        subs = [pname(p["player"]["name"]) for p in (t.get("substitutes") or [])]
+        lines += ["", "%s (%s):" % (side["ar"], side["formation"]), "، ".join(pname(n) for n, *_ in xi)]
         if subs:
             lines.append("الاحتياط: " + "، ".join(subs))
     h, a = sides.get(f["home"]), sides.get(f["away"])

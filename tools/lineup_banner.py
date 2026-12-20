@@ -19,7 +19,14 @@ def _short(n):
     a = par(n)
     if a != n:
         return a
-    n = a
+    try:  # not in the squad lists: Arabic by transliteration of the surname (keeps the shirt label short)
+        from translit_ar import translit
+        last = n.split()[-1] if n.split() else n
+        t = translit(last if len(n) > 13 else n)
+        if t:
+            return t
+    except Exception:
+        pass
     parts = n.split()
     return n if len(n) <= 13 or len(parts) < 2 else " ".join(parts[-2:]) if len(" ".join(parts[-2:])) <= 13 else parts[-1]
 
