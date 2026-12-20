@@ -1,0 +1,22 @@
+name: match-dump
+# Full match data (events, line-ups, team stats, player ratings) for writing the post-match analysis.
+on:
+  workflow_dispatch:
+    inputs:
+      fixture: { description: "API-Football fixture id", required: true }
+permissions:
+  contents: read
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch the fixture with everything
+        env:
+          KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          F="${{ github.event.inputs.fixture }}"
+          case "$F" in (*[!0-9]*|'') echo "bad id"; exit 1;; esac
+          curl -sf -H "x-apisports-key: $KEY" "https://v3.football.api-sports.io/fixtures?id=$F" -o match.json
+          python3 -c "import json;d=json.load(open('match.json'));r=d['response'][0];print(r['fixture']['status'],r['goals'],len(r.get('events',[])))"
+      - uses: actions/upload-artifact@v4
+        with: { name: match, path: match.json, retention-days: 3 }
