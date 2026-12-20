@@ -73,5 +73,10 @@ BOBOS allowed the BACKUP account to set up its OWN schedule once, so it runs by 
 - Deportivo v Real Madrid (Sun 20 Dec, 22:00) result — published in the 23:40 run if available; if not, publish it.
 - API-Football renewal before 15 Jan 2027; Facebook token renewal ~Feb 2027.
 
+## 4b. Reel stories — who posts them (fixed 20 Dec)
+On Sun 20 Dec NO reel story went out: the stories were "backup, every day" but the backup does nothing Fri–Sun.
+Now: Mon–Thu = BACKUP posts the reel stories (laptop Chrome); Fri–Sun = MAIN posts them (Mac Chrome). Same 4 places
+(BOBOS's profile, Kora247.Online, Really ?, فرحة), same method as "REEL STORIES" in CLAUDE.md.
+
 ## 5. Changes log (add yours below, dated)
 - 20 Dec (main): everything above.
