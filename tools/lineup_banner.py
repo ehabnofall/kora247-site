@@ -18,11 +18,12 @@ def _crest(name):
 def _short(n):
     a = par(n)
     if a != n:
-        return a
+        return a[2:] if len(a) > 3 and a[1] == " " else a   # drop a one-letter initial ("م أجبكبورنو")
     try:  # not in the squad lists: Arabic by transliteration of the surname (keeps the shirt label short)
         from translit_ar import translit
-        last = n.split()[-1] if n.split() else n
-        t = translit(last if len(n) > 13 else n)
+        words = [w for w in n.split() if len(w.rstrip(".")) > 1] or n.split()   # no initials ("M.")
+        nn = " ".join(words)
+        t = translit(words[-1] if len(nn) > 13 else nn)
         if t:
             return t
     except Exception:
@@ -57,7 +58,7 @@ def _side(team, home):
     out = []
     for r, ps in rows.items():
         # goalkeeper near own goal line, last row near the halfway line
-        frac = (0.125 if home else 0.085) + (0.80 if home else 0.83) * (r - 1) / max(nr - 1, 1)
+        frac = (0.125 if home else 0.085) + (0.72 if home else 0.74) * (r - 1) / max(nr - 1, 1)
         y = PB - frac * (PB - mid) if home else PT + frac * (PB - mid) - 0  # away mirrored
         if not home:
             y = PT + frac * (mid - PT)
