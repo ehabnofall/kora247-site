@@ -45,6 +45,7 @@ var cur=location.hash.replace('#','')||'egypt',DATA=null,TABS=null;
 var st=document.createElement('style');st.textContent='.k247-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22e55c;margin-left:8px;vertical-align:middle;animation:k247p 1.4s infinite}@media(max-width:560px){.xs-h{display:none}}@keyframes k247p{0%{box-shadow:0 0 0 0 rgba(34,229,92,.7)}70%{box-shadow:0 0 0 9px rgba(34,229,92,0)}100%{box-shadow:0 0 0 0 rgba(34,229,92,0)}}';document.head.appendChild(st);
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
 function ar(x){return NM[x]||x;}
+var EN=false;try{EN=localStorage.getItem('k247lang')==='en'||/[?&]lang=en/.test(location.search);}catch(e){}
 function crest(a){var s=CL[a];return s?'<img src="/assets/clubs/'+s+'.png" alt="" width="22" height="22" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-left:6px">':'';}
 function render(){
  var L=LG.filter(function(l){return l[0]===cur;})[0]||LG[0];cur=L[0];
@@ -58,7 +59,7 @@ function render(){
  if(!rows.length){h+='<p style="color:#bdbdbd;font-size:17px">جارٍ تجهيز الجدول… يتحدث تلقائيًا كل نصف ساعة.</p>';}
  else{h+='<div style="background:#18181b;border-radius:14px;padding:6px 10px;overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px;min-width:0"><thead><tr style="color:#b5b5b5"><th style="padding:8px">#</th><th style="padding:8px;text-align:start">الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th class="xs-h">له</th><th class="xs-h">عليه</th><th>الفارق</th><th>نقاط</th></tr></thead><tbody>'+
   rows.map(function(r){var on=pl[r.team]?'<span class="k247-dot" title="تلعب الآن"></span>':'';var a=ar(r.team);
-   return '<tr style="border-top:1px solid #26262b;text-align:center"><td style="padding:8px">'+r.rank+'</td><td style="padding:8px;text-align:start;font-weight:800">'+on+crest(a)+esc(a)+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td class="xs-h">'+r.gf+'</td><td class="xs-h">'+r.ga+'</td><td dir="ltr">'+(r.gd>0?'+':'')+r.gd+'</td><td style="font-weight:900;color:#fff">'+r.pts+'</td></tr>';}).join('')+'</tbody></table></div>';
+   return '<tr style="border-top:1px solid #26262b;text-align:center"><td style="padding:8px">'+r.rank+'</td><td style="padding:8px;text-align:start;font-weight:800">'+on+crest(a)+esc(EN?r.team:a)+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td class="xs-h">'+r.gf+'</td><td class="xs-h">'+r.ga+'</td><td dir="ltr">'+(r.gd>0?'+':'')+r.gd+'</td><td style="font-weight:900;color:#fff">'+r.pts+'</td></tr>';}).join('')+'</tbody></table></div>';
   h+='<div style="color:#8a8a8a;font-size:13px;font-weight:700">'+(upd?('آخر تحديث: '+esc(upd)+' بتوقيت القاهرة • '):'')+'النقطة الخضراء النابضة = الفريق يلعب الآن</div>';}
  document.getElementById('tb-box').innerHTML=h;if(window.__k247lastcur!==cur){window.__k247lastcur=cur;var sc=document.querySelector('#tb-box div[style*="overflow-x"]');if(sc)sc.scrollLeft=0;}
  Array.prototype.forEach.call(document.querySelectorAll('#tb-box a[data-k]'),function(a){a.onclick=function(e){e.preventDefault();cur=a.getAttribute('data-k');history.replaceState(null,'','#'+cur);render();};});
