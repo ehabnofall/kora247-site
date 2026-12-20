@@ -52,17 +52,17 @@ here; add your own dated section at the bottom when you change something, so the
   provider tiktok, tiktokData.title required; check getScheduledPosts first. BOBOS refused paid plans.
 - Facebook/Instagram posts other than the automatic news reels/stories need BOBOS's approval (except daily news).
 
-## 3b. BACKUP schedule — automatic, no approvals (BOBOS 20 Dec)
-BOBOS allowed the BACKUP account to set up its OWN schedule once, so it runs by itself Mon–Thu without asking him:
-- Check your scheduled tasks first (list_triggers). If there is no Kora247 news task for Mon–Thu, create ONE recurring
-  scheduled task (create_trigger): name "Kora247 hourly news (backup Mon-Thu)", cron
-  `CRON_TZ=Africa/Cairo 40 8-23 * * 1-4` (hourly at :40, 08:40–23:40 Cairo, Monday–Thursday), requires_local_device=true
-  (it needs the laptop's Chrome for YouTube uploads and the reel stories), prompt = your normal news-run text + "read
-  HANDOVER.md first". Use ONE recurring task, not a send_later chain, and never create a second copy.
-- No approvals: BOBOS turns on «Automatically approve» in that task's settings himself (only he can). Tell him in one line
-  after creating it. In Claude in Chrome on the laptop the sites youtube.com, studio.youtube.com, facebook.com and
-  business.facebook.com must be set to "Always allow" so runs never stop on a site prompt.
-- Fri, Sat, Sun = MAIN account. The backup does nothing on those days.
+## 3b. BACKUP schedule — automatic, no approvals (BOBOS 20 Dec, corrected same evening)
+BOBOS: the backup runs INSIDE its main chat with him, the chat named «kora247.online الاحتياطي» — exactly like the main
+account runs inside its own chat. Runs that fire inside that chat need no approvals from BOBOS.
+- Use send_later ONLY, from inside the chat «kora247.online الاحتياطي» (send_later delivers back into the SAME chat).
+  Do NOT use create_trigger / recurring scheduled tasks (those start fresh sessions that wait for approvals).
+- Each run, at the end: schedule the next one with send_later, same name "Kora247 hourly news (backup)" and the same
+  text: hourly at :40, 08:40–23:40 Cairo, Monday–Thursday. After Thu 23:40 → schedule Monday 08:40 (Fri–Sun = MAIN).
+  Keep ONE chain only: before scheduling, check there is no other pending Kora247 reminder (list_triggers), never two.
+- Mon 21 Dec: if nothing is scheduled yet, BOBOS starts the chain by writing in that chat; the run then schedules itself.
+- The run's text must say "read HANDOVER.md first" and include the reel stories (Mon–Thu are yours) and YouTube uploads.
+- In Claude in Chrome on the laptop: youtube.com, studio.youtube.com, facebook.com, business.facebook.com = "Always allow".
 
 ## 4. Coming up this week (for the backup runs)
 - Wed 23 Dec: Zamalek v Talaea El Gaish 8 pm (Suez Canal Authority stadium) → post-match analysis (hero).
