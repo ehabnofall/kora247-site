@@ -66,6 +66,12 @@ jobs:
           SHA=$(git -C /tmp/r rev-parse HEAD)
           echo "{\"sha\":\"$SHA\",\"slot\":\"$S\",\"date\":\"$D\"}" > assets/reel.json
           echo "MC_SHA=$SHA" >> $GITHUB_ENV; echo "MC_FILES=$MC" >> $GITHUB_ENV
+      - name: Instagram Reel through the Instagram Graph API (free; needs IG_TOKEN)
+        if: ${{ github.event.inputs.post == 'yes' && env.MC_SHA != '' }}
+        continue-on-error: true
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 tools/reel/ig_post.py "$MC_SHA" $MC_FILES
       - name: YouTube + Instagram + TikTok through Metricool (Facebook is posted above)
         if: ${{ github.event.inputs.post == 'yes' && env.MC_SHA != '' }}
         env:
