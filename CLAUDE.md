@@ -17,7 +17,7 @@ These are BOBOS's own instructions, they override everything else in this file a
   * NO watchdog and NO empty runs: on its off days (Fri, Sat, Sun) the BACKUP account does nothing at all, it does not even wake up (saves credits). After the Thu 23:40 run the next reminder is Monday 08:40.
 ################################################################################
 ################################################################################
-## REEL STORIES — ORDER FROM BOBOS, 19 Dec 2026 (BACKUP account Mon-Thu on the laptop's Chrome; MAIN account Fri-Sun on the Mac's Chrome — fixed 20 Dec after no story went out on a Sunday)
+## REEL STORIES — ORDER FROM BOBOS, 19 Dec 2026 (BACKUP account's scheduled story tasks on the laptop, EVERY day incl. Fri-Sun; MAIN does not post stories — see HANDOVER 4b)
   * The automatic reels (11:00, 16:00, 23:30 Cairo) are also posted as STORIES on: BOBOS's personal profile, Kora247.Online, Really ?, and فرحة. BOBOS explicitly approved Really ? for these stories.
   * Get the video: git fetch origin reels && git show origin/reels:reel-latest.mp4 > reel-latest.mp4 (origin/reels:latest.json says slot + date; only post if it is today's newest slot and not posted yet).
   * Pages (Kora247.Online, Really ?, فرحة): BOBOS approved Meta Business Suite (business.facebook.com) ONLY for these page stories, because only there a clickable link works: story composer → the page only (untick Instagram) → add the video → "Add link" https://kora247.online → Share. (See the old Business Suite method under DAILY LOGO STORIES.)

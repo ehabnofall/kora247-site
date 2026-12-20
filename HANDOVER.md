@@ -48,6 +48,8 @@ here; add your own dated section at the bottom when you change something, so the
   opens on BOBOS's personal channel — SWITCH ACCOUNT to «Kora247 @kora247online» first. NEVER upload to the BOBOS channel.
   file_upload limit 3.8 MB → re-encode to 720x1280 ~600–900k. Title "... | Kora247 #Shorts", "not made for kids", Public.
   If your session has no browser access, tell BOBOS in one line instead of skipping silently.
+- Metricool connector must be connected to the Kora247 Metricool account (brand blogId 9075302); if it says
+  "Access denied to blog 9075302" it is connected to the wrong Metricool account → BOBOS reconnects it.
 - Metricool (free plan, 20 posts/month) is now ONLY for TikTok (evening reel + match-day reels), blogId 9075302,
   provider tiktok, tiktokData.title required; check getScheduledPosts first. BOBOS refused paid plans.
 - Facebook/Instagram posts other than the automatic news reels/stories need BOBOS's approval (except daily news).
@@ -73,10 +75,12 @@ account runs inside its own chat. Runs that fire inside that chat need no approv
 - Deportivo v Real Madrid (Sun 20 Dec, 22:00) result — published in the 23:40 run if available; if not, publish it.
 - API-Football renewal before 15 Jan 2027; Facebook token renewal ~Feb 2027.
 
-## 4b. Reel stories — who posts them (fixed 20 Dec)
-On Sun 20 Dec NO reel story went out: the stories were "backup, every day" but the backup does nothing Fri–Sun.
-Now: Mon–Thu = BACKUP posts the reel stories (laptop Chrome); Fri–Sun = MAIN posts them (Mac Chrome). Same 4 places
-(BOBOS's profile, Kora247.Online, Really ?, فرحة), same method as "REEL STORIES" in CLAUDE.md.
+## 4b. Reel stories — who posts them (corrected 20 Dec, 23:55)
+The real reason no story went out on Sun 20 Dec was a bug: latest.json "made" was stuck on 19 Dec, so the story tasks
+thought every reel was old. Fixed in reels.yml (made + slots now written on every reel).
+The BACKUP's three scheduled story tasks on the laptop (≈11:20, 16:20, 23:45 Cairo + the 10:00 match-day one) post the
+reel stories EVERY DAY, Fri–Sun included. Keep them running. The MAIN account does NOT post stories (avoids doubles).
+Indexing task (00:15) stays too.
 
 ## 5. Changes log (add yours below, dated)
 - 20 Dec (main): everything above.
