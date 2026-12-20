@@ -1,0 +1,39 @@
+name: post-reel
+# Post one ready-made reel from branch "reels" (mp4 + mp4.json with caption) to the Facebook page + Instagram.
+on:
+  workflow_dispatch:
+    inputs:
+      file: { description: "mp4 file name on branch reels", required: true }
+permissions:
+  contents: read
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the reel
+        run: |
+          F="${{ github.event.inputs.file }}"
+          case "$F" in (*[!A-Za-z0-9._-]*|'') echo "bad name"; exit 1;; esac
+          git fetch -q --depth 1 origin reels
+          SHA=$(git rev-parse FETCH_HEAD)
+          git show "$SHA:$F" > "$F"; git show "$SHA:$F.json" > "$F.json"
+          echo "SHA=$SHA" >> $GITHUB_ENV; echo "F=$F" >> $GITHUB_ENV
+          ls -la "$F" "$F.json"
+      - run: pip install -q numpy
+      - name: Facebook Reel
+        env:
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          sys.path.insert(0, 'tools/reel')
+          import make_reel as M
+          f = os.environ['F']; cap = json.load(open(f + '.json', encoding='utf-8'))['caption']
+          print('facebook', M.fb_reel(os.environ['FACEBOOK_PAGE_TOKEN'], f, cap))
+          PY
+      - name: Instagram Reel
+        continue-on-error: true
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 tools/reel/ig_post.py "$SHA" "$F" "$F"

@@ -92,7 +92,7 @@ function T(e,{o=1,x=0,y=0,s=1,r=0,b=0,base=''}={}){e.style.opacity=o;e.style.tra
 const D=window.DATA, INTRO=2.4, ITEM=3.36, END=2.88;
 const N=D.items.length; const TOTAL=INTRO+N*ITEM+END; window.TOTAL=TOTAL;
 // build
-$('iBig').textContent=D.big||'أخبار'; $('iBig2').textContent=D.slot; $('iDate').textContent=D.date; $('iCount').textContent=`أهم ${['','','خبرين','3 أخبار','4 أخبار','5 أخبار'][N]||N+' أخبار'}`;
+$('iBig').textContent=D.big||'أخبار'; $('iBig2').textContent=D.slot; $('iDate').textContent=D.date; $('iCount').textContent=D.count||`أهم ${['','','خبرين','3 أخبار','4 أخبار','5 أخبار'][N]||N+' أخبار'}`;
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 D.items.forEach((it,i)=>{
  const d=document.createElement('div'); d.className='abs scene'; d.id='it'+i;
@@ -100,7 +100,7 @@ D.items.forEach((it,i)=>{
  const subs=(it.sub||'').split('•').map(s=>s.trim()).filter(Boolean).slice(0,3);
  let mid='';
  if(it.crests.length===2) mid=`<div class="abs crests two"><img src="${it.crests[0]}"><span class="vs ${it.big?'':'x'}">${it.big?esc(it.big):'×'}</span><img src="${it.crests[1]}"></div>`;
- else if(it.crests.length===1) mid=`<div class="abs crests"><img src="${it.crests[0]}"></div>`+(it.big?`<div class="abs vs" style="left:0;right:0;text-align:center;top:930px;font-size:120px">${esc(it.big)}</div>`:'');
+ else if(it.crests.length===1) mid=`<div class="abs crests"><img src="${it.crests[0]}"></div>`+(it.big?`<div class="abs vs" style="left:0;right:0;text-align:center;top:895px;font-size:120px">${esc(it.big)}</div>`:'');
  else if(it.big) mid=`<div class="abs bignum">${esc(it.big)}</div>`;
  const h1top=(it.crests.length||it.big)?1080:720;
  d.innerHTML=`<div class="abs idx">${i+1}</div><div class="abs glow"></div><div class="abs ring"></div>${mid}
