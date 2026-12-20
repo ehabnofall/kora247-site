@@ -198,6 +198,8 @@ for a in ALL:
     lin = ''
     for t, v in a.get('lineups', []):
         lin += f'<div style="background: #18181b; border-radius: 12px; padding: 14px 16px; line-height: 1.9"><strong style="color: #ff7a7a">{E(t)}:</strong> {E(v)}</div>'
+    for src, alt in a.get('images', []):
+        lin += f'<img src="{src}" alt="{E(alt)}" loading="lazy" style="width: 100%; max-width: 640px; height: auto; align-self: center; border-radius: 16px; display: block; box-shadow: 0 8px 22px rgba(0,0,0,.6)">'
     links = ''
     if a.get('links'):
         links = '<div style="display: flex; flex-direction: column; gap: 8px">' + ''.join(f'<a href="news/{i}.html" class="n3d" style="padding: 12px 16px; border-radius: 10px; font-weight: 700">{E(t)} ←</a>' for i, t in a['links']) + '</div>'

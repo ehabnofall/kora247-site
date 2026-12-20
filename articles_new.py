@@ -1866,4 +1866,5 @@ _n(id="ahly-official-lineup-raja-bencharki-zizo-debes", section="world", tag="ك
   "في المقابل، يلعب الرجاء بطريقة 4-3-3، بالمهدي الحرار في حراسة المرمى، وأمامه محمد بولكسوت وإسماعيل مقدم وبدر بنون وأيوب العملود، وفي الوسط آدم النفاتي وأجبيكبورنو وأيمن بركوك، وفي الهجوم بالطيب وأويووسي والدحماني.",
   "ويتصدر الأهلي المجموعة برصيد ست نقاط من مباراتين، بينما يملك الرجاء نقطة واحدة."],
  links=[["ahly-expected-lineup-raja-shobeir-ashour-zizo","تشكيل الأهلي المتوقع أمام الرجاء"],["raja-five-out-ahly-khammas-hoja-return","خمسة غيابات تضرب الرجاء"]],
+ images=[["assets/inline/ahly-raja-lineup-20261220.jpg","رسم التشكيل الرسمي للأهلي والرجاء"]],
  card="ahly-official-lineup-raja-bencharki-zizo-debes", cardspec=dict(tag="كأس الكونفدرالية", date="الأحد 20 ديسمبر 2026", big="", h1="التشكيل الرسمي للأهلي<br>أمام الرجاء", sub="بن شرقي وزيزو في الهجوم • الدبيس في الدفاع", clubs=["ahly","raja"]))
