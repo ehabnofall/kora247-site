@@ -68,6 +68,17 @@ def render(data, out_mp4, page='reel.html'):
     if rc: raise SystemExit('ffmpeg failed')
     wav = out_mp4 + '.wav'
     audio(total, segs, wav, ticks)
+    # BOBOS 20 Dec 2026: the Kora247 identity sound closes EVERY reel (assets/sounds/outro-kora247.mp3, ~4 s)
+    outro = os.path.join(ROOT, 'assets', 'sounds', 'outro-kora247.mp3')
+    if os.path.exists(outro):
+        st = max(0.0, total - 4.05)
+        mixed = wav + '.mix.wav'
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-i', outro, '-filter_complex',
+                        f"[0:a]aformat=sample_rates=44100:channel_layouts=stereo,afade=t=out:st={st:.2f}:d=0.4[b];"
+                        f"[1:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay={int(st*1000)}|{int(st*1000)}[o];"
+                        f"[b][o]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]",
+                        '-map', '[a]', mixed], check=True)
+        os.replace(mixed, wav)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k',
                     '-shortest', '-movflags', '+faststart', out_mp4], check=True)
     os.remove(tmp); os.remove(wav)
