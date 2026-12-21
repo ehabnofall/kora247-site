@@ -1,5 +1,64 @@
 [
 {
+"id": "abdelnasser-hearing-ends-alone-respects-referees-no-decision-yet",
+"title": "عبد الناصر محمد ينهي جلسة الانضباط وحيدًا: «أحترم منظومة التحكيم».. والقرار لم يصدر بعد",
+"h1": "انتهت جلسة<br>الانضباط",
+"sub": "عبد الناصر محمد بلا محامٍ والقرار لاحقًا",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-21T17:50:46+02:00"
+},
+{
+"id": "mourinho-real-madrid-referees-criticism-complaint-vinicius-fans",
+"title": "مورينيو في مواجهة لجنة الحكام: دراسة شكوى بعد انتقاداته.. ومنعه فينيسيوس من الاشتباك مع الجماهير",
+"h1": "مورينيو والحكام<br>جولة جديدة",
+"sub": "لجنة الحكام تدرس شكوى بعد ديبورتيفو",
+"big": "",
+"tag": "الدوري الإسباني",
+"clubs": [
+"real-madrid"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-21T17:50:46+02:00"
+},
+{
+"id": "liverpool-reject-ngumoha-bayern-january-no-contact",
+"title": "ليفربول يغلق الباب أمام بايرن: ريو نجوموها ليس للبيع في يناير",
+"h1": "ليفربول يرفض<br>بيع نجوموها",
+"sub": "بايرن مهتم ولا اتصال رسمي بعد",
+"big": "",
+"tag": "الانتقالات",
+"clubs": [
+"liverpool",
+"bayern"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-21T17:50:46+02:00"
+},
+{
+"id": "tevez-farewell-la-bombonera-messi-hat-trick-four-goals",
+"title": "ليلة وداع الأباتشي: هاتريك ميسي ورباعية تيفيز في مباراة اعتزال كارلوس تيفيز",
+"h1": "وداع<br>الأباتشي",
+"sub": "هاتريك ميسي ورباعية تيفيز في لا بومبونيرا",
+"big": "",
+"tag": "الكرة العالمية",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-21T17:50:46+02:00"
+},
+{
 "id": "ahly-bekrar-returns-squad-ceramica-staff-rejects-january-exit",
 "title": "الأهلي يدرس إعادة منصف بقرار أمام سيراميكا.. والجهاز الفني يرفض رحيله في يناير",
 "h1": "بقرار يعود<br>أمام سيراميكا؟",
@@ -552,69 +611,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-20T13:50:15+02:00"
-},
-{
-"id": "deportivo-real-madrid-riazor-mbappe-back",
-"title": "لا بديل عن الفوز في ريازور.. ريال مدريد يحل ضيفًا على ديبورتيفو لمطاردة برشلونة وعودة مبابي",
-"h1": "ريال مدريد في ريازور<br>ومبابي يعود",
-"sub": "العاشرة مساءً • مطاردة برشلونة",
-"big": "",
-"tag": "الدوري الإسباني",
-"clubs": [
-"deportivo-la-coruna",
-"real-madrid"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-20T13:50:15+02:00"
-},
-{
-"id": "ahly-final-training-raja-kits-red-white",
-"title": "الأحمر التقليدي أمام الأبيض والأخضر.. الأهلي يختتم استعداداته والاجتماع الفني يحسم تفاصيل موقعة الرجاء",
-"h1": "الأهلي جاهز<br>لموقعة الرجاء",
-"sub": "الأحمر التقليدي • الرجاء بالأبيض والأخضر",
-"big": "",
-"tag": "كأس الكونفدرالية",
-"clubs": [
-"ahly",
-"raja"
-],
-"club": "ahly",
-"hero": true,
-"section": "world",
-"time": "2026-12-20T12:49:41+02:00"
-},
-{
-"id": "salah-trabzon-r16-possible-opponents-ibrahim-adel",
-"title": "صدام مصري محتمل في أوروبا.. إبراهيم عادل ونوردشيلاند بين أربعة منافسين ينتظرون صلاح وطرابزون",
-"h1": "صلاح وإبراهيم عادل<br>صدام مصري محتمل",
-"sub": "دوري المؤتمر الأوروبي • دور الـ16",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"trabzonspor",
-"nordsjaelland"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-20T12:49:41+02:00"
-},
-{
-"id": "zamalek-close-young-africans-page-talaea-yahya-mostafa",
-"title": "الصفحة الأفريقية أُغلقت.. الزمالك يبدأ الاستعداد لطلائع الجيش لاستعادة نغمة الانتصارات في الدوري",
-"h1": "الزمالك يبدأ<br>الاستعداد للطلائع",
-"sub": "الأربعاء • الثامنة مساءً • الجولة 12",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"zamalek",
-"talaea-elgaish"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-20T11:53:42+02:00"
 }
 ]
