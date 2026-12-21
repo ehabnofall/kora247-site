@@ -1,5 +1,52 @@
 [
 {
+"id": "ahly-refuses-afsha-january-exit-local-offers-qamsan-keeps",
+"title": "الأهلي يغلق الباب أمام رحيل أفشة في يناير رغم العروض المحلية",
+"h1": "الأهلي يرفض<br>رحيل أفشة",
+"sub": "عروض محلية والإدارة تتمسك",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-21T18:50:09+02:00"
+},
+{
+"id": "moetamad-gamal-zamalek-close-africa-file-focus-league-talaea",
+"title": "معتمد جمال يطلب من لاعبي الزمالك إغلاق ملف أفريقيا والتركيز على الدوري قبل الطلائع",
+"h1": "أغلقوا ملف<br>أفريقيا",
+"sub": "معتمد جمال يوجه لاعبي الزمالك للدوري",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"talaea-elgaish"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-21T18:50:09+02:00"
+},
+{
+"id": "ahly-starts-ceramica-preparation-thursday-after-raja-win",
+"title": "الأهلي يبدأ الاستعداد لسيراميكا بعد ثلاثية الرجاء.. وصدارة الكونفدرالية بالعلامة الكاملة",
+"h1": "سيراميكا<br>في الطريق",
+"sub": "الأهلي يبدأ الاستعداد بعد ثلاثية الرجاء",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ceramica"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-21T18:50:09+02:00"
+},
+{
 "id": "abdelnasser-hearing-ends-alone-respects-referees-no-decision-yet",
 "title": "عبد الناصر محمد ينهي جلسة الانضباط وحيدًا: «أحترم منظومة التحكيم».. والقرار لم يصدر بعد",
 "h1": "انتهت جلسة<br>الانضباط",
@@ -563,53 +610,5 @@
 "hero": false,
 "section": "world",
 "time": "2026-12-20T15:49:20+02:00"
-},
-{
-"id": "saudi-super-cup-ahli-beat-qadsiah-ronaldo-nassr-kholood",
-"title": "الأهلي يعبر القادسية إلى النهائي.. ورونالدو يطارد لقبه الأول في السوبر السعودي أمام الخلود",
-"h1": "الأهلي إلى النهائي<br>ورونالدو يطارد اللقب",
-"sub": "القادسية 0-2 الأهلي • النصر والخلود الليلة",
-"big": "",
-"tag": "كأس السوبر السعودي",
-"clubs": [
-"nassr",
-"kholood"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-20T14:49:10+02:00"
-},
-{
-"id": "raja-five-out-ahly-khammas-hoja-return",
-"title": "خمسة غيابات تضرب الرجاء قبل موقعة الأهلي.. وعودة خماس وهوجا إلى قائمة الجيناني",
-"h1": "خمسة غيابات<br>تضرب الرجاء",
-"sub": "قبل موقعة الأهلي الليلة",
-"big": "",
-"tag": "كأس الكونفدرالية",
-"clubs": [
-"raja",
-"ahly"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-20T13:50:15+02:00"
-},
-{
-"id": "pyramids-smouha-marei-sami-suspended-mokwena-options",
-"title": "المتصدر بلا ثنائي دفاعه.. موكوينا يبحث عن البدائل قبل رحلة بيراميدز إلى سموحة",
-"h1": "بيراميدز بلا ثنائي دفاعه<br>أمام سموحة",
-"sub": "الأربعاء • الثامنة مساءً • برج العرب",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"pyramids",
-"smouha"
-],
-"club": "pyramids",
-"hero": false,
-"section": "league",
-"time": "2026-12-20T13:50:15+02:00"
 }
 ]
