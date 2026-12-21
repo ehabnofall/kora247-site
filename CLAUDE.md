@@ -1,4 +1,12 @@
 ################################################################################
+## !!! NO SOURCES — EVER (BOBOS 21 Dec 2026: «عدم ذكر اي مصادر نهائيا») !!!
+Never name ANY source anywhere on the site — Arabic or English, title, banner (cardspec h1/sub), facts, body, links:
+no news sites or papers (يلا كورة، في الجول، مصراوي، اليوم السابع، الأهرام، كووورة، foreign sites/papers/TV), and no
+«مصدر لـ...» / «بحسب موقع...» / «وفق ما نشره...» / «نقل موقع...» / "told Yalla Kora" / "according to the website".
+Allowed: «مصدر في الأهلي/الزمالك/الاتحاد»، «مصدر مطلع»، or a named person's own statement (coach, player, official, club channel).
+qa.py now BLOCKS publishing if a story dated 21 Dec 2026 or later names a source. Fix the text, never bypass the gate.
+################################################################################
+################################################################################
 ## !!! FIRST READ HANDOVER.md (same folder) — BOBOS 20 Dec 2026: the newest rules and everything added Fri-Sun.
 ## It wins over any older line below. Do not undo anything listed there; log your own changes at its bottom.
 ################################################################################

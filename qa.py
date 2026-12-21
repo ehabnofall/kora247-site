@@ -73,8 +73,30 @@ def site():
             if r.returncode != 0: bad.append(f'SITE {jf}: JavaScript syntax error: ' + (r.stderr.strip().splitlines() or ['?'])[-1][:150])
     print('site pages checked:', n)
 
+def sources():
+    # BOBOS 21 Dec 2026: NEVER name any source on the site (no news sites, papers, TV/web outlets, «مصدر لـ...»).
+    # Checked for stories dated 21 Dec 2026 or later, Arabic and English.
+    import importlib.util
+    sys.path.insert(0, GEN)
+    from articles_new import NEW
+    AR = re.compile(r'يلا ?كورة|في ?الجول(?![ةا])|فيلجول|مصراوي|اليوم السابع|كووورة|الأهرام|مصدر لـ|لموقع(?!ة)|موقع «|صحيفة|جريدة|بحسب «|وفق ما (نقله|نشره|ذكره)|بحسب ما (نقله|نقلته|نشره|نشرته|ذكره|ذكرته)|نقلت? عنه')
+    EN = re.compile(r'yalla ?kora|filgoal|masrawy|youm7|al-?ahram|kooora|according to (the )?\w+ (site|website|newspaper|outlet)|told (the )?(site|website|newspaper)|quoted by|newspaper', re.I)
+    new_ids = {a['id'] for a in NEW if a.get('date_iso', '') >= '2026-12-21'}
+    for a in NEW:
+        if a['id'] not in new_ids: continue
+        txt = ' '.join([a.get('title', '')] + [' '.join(map(str, f)) for f in a.get('facts', [])] + list(a.get('body', [])) + [str(a.get('cardspec', ''))])
+        m = AR.search(txt)
+        if m: bad.append(f'SOURCE NAMED in {a["id"]}: «{m.group(0)}» — never mention sources (BOBOS rule)')
+    for f in glob.glob(f'{GEN}/news_en/part_*.py'):
+        sp = importlib.util.spec_from_file_location('p', f); mod = importlib.util.module_from_spec(sp); sp.loader.exec_module(mod)
+        for k, v in mod.EN.items():
+            if k in new_ids:
+                m = EN.search(str(v))
+                if m: bad.append(f'SOURCE NAMED in English {k}: «{m.group(0)}»')
+
 if __name__ == '__main__':
     what = sys.argv[1] if len(sys.argv) > 1 else 'cards'
+    if what == 'cards': sources()
     cards() if what == 'cards' else site()
     if bad:
         print('QA FAILED (%d):' % len(bad)); [print(' -', b) for b in bad[:60]]
