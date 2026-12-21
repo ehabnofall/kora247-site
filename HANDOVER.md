@@ -83,6 +83,11 @@ reel stories EVERY DAY, Fri–Sun included. Keep them running. The MAIN account 
 Indexing task (00:15) stays too.
 
 ## 5. Changes log (add yours below, dated)
+- 21 Dec: VIDEO ARCHIVE (BOBOS: keep every video on the site for Google). Every reel is kept for good on branch `videos` (append-only,
+  never force-push it) and gets its own page videos/<id>.html (+ videos.html, sitemap, VideoObject). reels.yml does it automatically via
+  tools/reel/archive.py → videos/videos.json on main → gen/videos.py builds the pages. Hand-made videos (summaries, cartoons):
+  run `python3 tools/reel/archive.py FILE.mp4 YYYY-MM-DD-name META.json` in kora247-site (META = {title, caption, items:[{id,title}]}),
+  then publish.sh. Never archive a video with a mistake in it. Home video share buttons now link to that video's page.
 - 21 Dec: home-page news video now has a vertical share rail (native share, Facebook, WhatsApp, Messenger, X, Telegram, copy link) — app.py _reelshare(). BOBOS asked; do not remove.
 - 20 Dec (main): everything above.
 - 21 Dec (backup): 4b confirmed by BOBOS (story tasks stay, daily incl. Fri–Sun; main posts no stories). 3b: news run no longer posts stories itself. Metricool: Chrome fallback added. Metricool connector in the backup chat is linked to the wrong account (only brand 8722535 visible) → use Chrome web UI.
