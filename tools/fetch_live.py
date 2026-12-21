@@ -71,6 +71,23 @@ if not out["fixtures"] and out["errors"].get("fixtures"):
 if not rows and out["errors"].get("standings"):
     out["egypt_table"] = prev.get("egypt_table", [])
     out["egypt_season"] = prev.get("egypt_season", season)
+# 3) Al Ahly's next match, for the iPhone Lock Screen widget: {"next": {...}}. The match can be days away, so it is not in
+#    "fixtures" (today only). Asked at most every 30 minutes, or once the stored kick-off has passed; the last good one is kept.
+AHLY = 1029
+nxt = prev.get("next") or None
+try:
+    ts = int(now.timestamp())
+    if not nxt or ts - nxt.get("checked", 0) >= 1800 or (ts >= nxt.get("ts", 0) and ts - nxt.get("checked", 0) >= 600):
+        r = get(f"fixtures?team={AHLY}&next=1&timezone=Africa/Cairo").get("response") or []
+        if r:
+            f = r[0]; home = f["teams"]["home"]["id"] == AHLY
+            nxt = {"id": f["fixture"]["id"], "ts": f["fixture"]["timestamp"], "date": f["fixture"]["date"][:10], "time": f["fixture"]["date"][11:16],
+                   "status": f["fixture"]["status"]["short"], "league": f["league"]["name"], "venue": (f["fixture"].get("venue") or {}).get("name"),
+                   "home": f["teams"]["home"]["name"], "away": f["teams"]["away"]["name"],
+                   "opponent": f["teams"]["away" if home else "home"]["name"], "is_home": home, "checked": ts}
+except Exception as e:
+    print("next match failed:", type(e).__name__)
+if nxt: out["next"] = nxt
 # Goal / full-time pushes (Ahly, Zamalek, Egypt, Salah, Marmoush). Never lets a push error stop the data update.
 try:
     import sys
@@ -99,7 +116,7 @@ except Exception as e:
 # Write only when scores/status/table changed (at most every 5 minutes), or every 15 minutes, so a 5-minute schedule does not flood GitHub Pages with builds
 def sig(o):
     return json.dumps([[(f["id"], f["status"], f["gh"], f["ga"]) for f in o.get("fixtures", [])],
-                       [(r["team"], r["p"], r["pts"]) for r in o.get("egypt_table", [])], o.get("errors")], sort_keys=True)
+                       [(r["team"], r["p"], r["pts"]) for r in o.get("egypt_table", [])], o.get("errors"), [(o.get("next") or {}).get(k) for k in ("id", "ts", "status")]], sort_keys=True)
 try:
     age = (now - datetime.datetime.strptime(prev["updated"], "%Y-%m-%d %H:%M").replace(tzinfo=CAIRO)).total_seconds()
 except Exception:
