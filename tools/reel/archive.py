@@ -35,7 +35,7 @@ def main():
     web, jpg = os.path.join(tmp, vid + '.mp4'), os.path.join(tmp, vid + '.jpg')
     sh('ffmpeg', '-y', '-loglevel', 'error', '-i', mp4, '-vf', 'scale=720:1280', '-c:v', 'libx264', '-preset', 'veryfast',
        '-crf', '28', '-c:a', 'aac', '-b:a', '112k', '-movflags', '+faststart', web)
-    sh('ffmpeg', '-y', '-loglevel', 'error', '-ss', '4.6', '-i', mp4, '-frames:v', '1', '-vf', 'scale=720:1280', '-q:v', '4', jpg)
+    sh('ffmpeg', '-y', '-loglevel', 'error', '-ss', '8', '-i', mp4, '-frames:v', '1', '-vf', 'scale=720:1280', '-q:v', '4', jpg)
     dur = float(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', web) or 0)
     # branch "videos": only the new files travel (blobless, sparse clone); history is kept
     rep = os.path.join(tmp, 'rep')
