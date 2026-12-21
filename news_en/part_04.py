@@ -11,7 +11,7 @@ EN = {
 "salah-england-rehab": dict(
  t="A Treatment Trip Outside Turkey: Salah Flies to England to Complete His Injury Rehabilitation",
  f=[("Player","Mohamed Salah – Trabzonspor"),("Injury","Strain in the left thigh muscle"),("Destination","England to complete a rehabilitation programme"),("Return","No date set")],
- b=["Trabzonspor star Mohamed Salah is heading to England to continue a treatment and rehabilitation programme for a muscle injury, according to Turkey's 61 Saat newspaper.",
+ b=["Trabzonspor star Mohamed Salah is heading to England to continue a treatment and rehabilitation programme for a muscle injury, according to Turkish reports.",
     "Salah is suffering from a strain in his left thigh muscle sustained in the Jablonec match in the Conference League, when he felt pain in the first half and the technical staff decided to substitute him at half-time as a precaution.",
     "Salah had started the Fenerbahce clash after reassuring tests and scored Trabzonspor's opening goal in the 10th minute, before being substituted in the 64th minute. Coach Thomas Reis explained that the change was his decision to avoid aggravating the injury, as the match ended in a 3-1 win for Fenerbahce.",
     "How long Salah will stay in England, or when he will return to training and matches, has not been specified."],

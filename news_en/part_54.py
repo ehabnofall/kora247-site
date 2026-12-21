@@ -12,7 +12,7 @@ EN = {
  t="One Condition Stands Between Marmoush and a Permanent Tottenham Move.. Deal Could Reach £60m",
  f=[("Player","Omar Marmoush"),("Status","On loan from Manchester City at Tottenham"),("Fee","£50m + £10m add-ons"),("Expected","During 2027")],
  b=["Egypt international Omar Marmoush is close to staying at Tottenham for good, as his loan from Manchester City includes an obligation to buy if a specific condition linked to Spurs' Premier League future is met.",
-    "According to Italian journalist Fabrizio Romano, Tottenham are preparing to complete the deal in 2027 for a guaranteed £50m plus another £10m in add-ons.",
+    "Reports say Tottenham are preparing to complete the deal in 2027 for a guaranteed £50m plus another £10m in add-ons.",
     "Marmoush came off the bench for the last 20 minutes of Tottenham's 2-1 defeat at Liverpool on Saturday."],
  l=["Liverpool beat Tottenham, Marmoush off the bench"],
  c=dict(h1="One Condition<br>Decides Marmoush's Future",sub="Tottenham • £50m + £10m add-ons",tag="Egyptian Pros")),

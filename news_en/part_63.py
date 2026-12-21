@@ -11,9 +11,9 @@ EN = {
  c=dict(h1="Komsan Dedicates<br>the Win to El Khatib",sub="Last-minute spirit a gain • and the first half?",tag="Al Ahly")),
 "benjdida-after-raja-special-night-quarterfinal-step": dict(
  t="A Special Night Against Raja.. Benjdida Speaks After the Win as El Saeey and Bencharki Steal the Show",
- f=[("Speaker","Sofiane Benjdida, Al Ahly player"),("His role","Came on on 73 minutes"),("Top rated","Achraf Bencharki 8.7 on SofaScore"),("Next aim","Reaching the quarter-finals")],
+ f=[("Speaker","Sofiane Benjdida, Al Ahly player"),("His role","Came on on 73 minutes"),("Top rated","Achraf Bencharki 8.7"),("Next aim","Reaching the quarter-finals")],
  b=["Al Ahly's Moroccan forward Sofiane Benjdida said the win over Raja is an important step towards the Confederation Cup quarter-finals, explaining that Samy Komsan's staff prepared the players well technically and tactically, and that the game had a special meaning for him against a club from his own country.",
-    "Benjdida came on on 73 minutes alongside Omar El Saeey in the change that turned the game, but the truth is the spotlight went elsewhere: his compatriot Achraf Bencharki earned Al Ahly's top rating of 8.7 on SofaScore after scoring the second and setting up the third, while El Saeey scored the clincher minutes after missing a one-on-one.",
+    "Benjdida came on on 73 minutes alongside Omar El Saeey in the change that turned the game, but the truth is the spotlight went elsewhere: his compatriot Achraf Bencharki earned Al Ahly's top rating of 8.7 after scoring the second and setting up the third, while El Saeey scored the clincher minutes after missing a one-on-one.",
     "Benjdida himself is still looking for a regular place since Komsan chose to rely on Bencharki up front, and a few minutes at the end of a big game are not enough to judge him, but they send a clear message that the fight for Al Ahly's attack will not be settled by names but by what each player does when his chance comes."],
  l=["Al Ahly come back from afar"],
  c=dict(h1="Benjdida: A Special Night<br>Against Raja",sub="Bencharki top rated with 8.7",tag="Al Ahly")),

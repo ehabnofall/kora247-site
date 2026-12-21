@@ -51,9 +51,9 @@ EN = {
  c=dict(h1="Anger at Zamalek<br>over Mahmoud Ashour",sub="An apology that opens the door to doubt • Club source")),
 "ahly-haitham-hassan-celtic": dict(
  t="Haitham Hassan Opens the Door to a Surprise Move to Al Ahly in the Winter",
- f=[("Player","Haitham Hassan – Scotland's Celtic"),("Source","Football Insider report"),("This season","17 official matches, 804 minutes and two assists"),("Official position","No comment from Al Ahly, Celtic or the player")],
+ f=[("Player","Haitham Hassan – Scotland's Celtic"),("This season","17 official matches, 804 minutes and two assists"),("Official position","No comment from Al Ahly, Celtic or the player")],
  b=["International reports have spoken of a possible move for Egyptian Haitham Hassan of Scotland's Celtic to Al Ahly in the coming period, given his limited appearances since joining.",
-    "Football Insider reported that the player is open to joining Al Ahly in the winter window, seeking a fresh chance to play regularly and regain his form, and that Celtic manager Martin O'Neill no longer relies on him.",
+    "English reports say the player is open to joining Al Ahly in the winter window, seeking a fresh chance to play regularly and regain his form, and that Celtic manager Martin O'Neill no longer relies on him.",
     "The report added that Al Ahly are ready to offer him a starting role. Haitham has played 17 official matches this season for a total of 804 minutes, with two assists in the Scottish league and European competitions.",
     "No official comment has been issued by Al Ahly, Celtic or the player, and the story relies only on published reports."],
  c=dict(h1="Haitham Hassan Hints at a<br>Winter Move to Al Ahly",sub="International reports • Only 804 minutes at Celtic")),

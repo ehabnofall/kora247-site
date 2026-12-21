@@ -19,7 +19,7 @@ EN = {
  t="After the Run Stopped at 21: Mokwena Says Competing With Al Ahly and Zamalek Is Not Easy",
  f=[("Coach","Rulani Mokwena – Pyramids"),("Run","21 straight wins in all competitions before the Al Hilal draw"),("Position","Top of the league, their Champions League group and the Capital Cup")],
  b=["Pyramids coach Rulani Mokwena called the Champions League draw with Al Hilal of Sudan a good test, saying the winning run is not talked about in the dressing room, after his side's streak ended at 21 straight wins in all competitions.",
-    "Speaking to South Africa's Omni radio, Mokwena said he is not sure the Egyptian league is easy, explaining that joining a club that has never won the league makes that conclusion hard to reach, a nod to the strength of Al Ahly and Zamalek.",
+    "Speaking on radio, Mokwena said he is not sure the Egyptian league is easy, explaining that joining a club that has never won the league makes that conclusion hard to reach, a nod to the strength of Al Ahly and Zamalek.",
     "The South African added that he has become more mature, which is why he appears less in the media and prefers to focus on the work. Pyramids top the Premier League with a perfect 33 points."],
  l=["Al Hilal end Pyramids' run"],
  c=dict(h1="Mokwena: Competing With<br>Al Ahly and Zamalek Is Hard",sub="After the winning run ended against Al Hilal",big="21",tag="Pyramids")),

@@ -2,7 +2,7 @@ EN = {
 "ahly-afsha-ghazl-loan-request": dict(
  t="Ghazl El Mahalla Knock on Al Ahly's Door: Formal Request to Borrow Afsha in January",
  f=[("Player","Mohamed Magdy Afsha – Al Ahly midfielder"),("Requested by","Ghazl El Mahalla"),("Type of request","Loan until the end of the season in the winter window"),("Driven by","Coach Khaled Galal"),("Status","Ghazl await Al Ahly's reply")],
- b=["Ghazl El Mahalla officials have asked Al Ahly to loan midfielder Mohamed Magdy Afsha during the coming winter transfer window until the end of the current season, Youm7 reported on Thursday morning.",
+ b=["Ghazl El Mahalla officials have asked Al Ahly to loan midfielder Mohamed Magdy Afsha during the coming winter transfer window until the end of the current season.",
     "The request follows the wish of coach Khaled Galal to strengthen the squad with experienced players, hoping Afsha can help the team in the Egyptian Premier League in the second half of the season.",
     "Ghazl are waiting for Al Ahly's response. The player is under contract with the Red Castle, which, according to its technical staff's plans, wants to settle the situation of departing players in the winter.",
     "Afsha has missed Al Ahly's recent matches after an appendectomy and continues his rehabilitation, hoping to return to group training before the Confederation Cup group-stage Matchday 3 against Raja Casablanca.",

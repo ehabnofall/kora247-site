@@ -11,7 +11,7 @@ EN = {
 "ahly-hany-renewal-25m-package": dict(
  t="Al Ahly Prepare a Lavish Package for Mohamed Hany: EGP 25m Plus Endorsements Worth Up to 25m More",
  f=[("Player","Mohamed Hany – Al Ahly right-back"),("Proposed salary","EGP 25 million"),("Bonuses","EGP 20 million"),("Endorsement deal","EGP 20 to 25 million"),("Status","Positive talks; offer being prepared, nothing final")],
- b=["Al Ahly are close to renewing right-back Mohamed Hany's contract in the coming period after positive progress in talks over recent days, Youm7 reported, citing unnamed sources.",
+ b=["Al Ahly are close to renewing right-back Mohamed Hany's contract in the coming period after positive progress in talks over recent days, according to informed sources.",
     "The player has shown flexibility and a wish to stay, hoping to finish his career at the Red Castle, but is waiting for a better financial offer than the one he received weeks ago.",
     "Al Ahly are preparing a package of EGP 25 million base, EGP 20 million in bonuses and incentives, plus an advertising contract worth EGP 20 to 25 million, the endorsement part being the key lever to persuade him.",
     "The length of the new deal and the end date of the current one were not disclosed, and neither side has confirmed anything officially."],
@@ -29,7 +29,7 @@ EN = {
 "egypt-u17-willard-leaves": dict(
  t="Willard Leaves Egypt's Youth Team After the Under-15 World Cup Run",
  f=[("Coach","Englishman Darrell Willard"),("Team","Egypt youth team, born 2011"),("Top achievement","14th of 189 teams at the FIFA U-15 Talent World Cup in Azerbaijan"),("New role","FIFA talent-identification project for players born 2012 and 2013 from January"),("Replacement","New Egyptian staff to be announced in January")],
- b=["English coach Darrell Willard has ended his time with Egypt's youth team for players born in 2011, Youm7 reported; the report did not give a reason.",
+ b=["English coach Darrell Willard has ended his time with Egypt's youth team for players born in 2011; no reason was given.",
     "Willard built the squad from the start with FIFA support and led it at the FIFA U-15 Talent World Cup in Azerbaijan in October, where Egypt won all six group matches, beat Albania in the round of 32 and went out in the round of 16, finishing 14th of 189 teams, the second-best Arab side after Morocco in 13th.",
     "From January Willard moves to a FIFA project identifying talent among boys and girls born in 2012 and 2013; FIFA pays his full salary and he will no longer coach national teams, according to the Egyptian FA.",
     "The FA plans to form a new Egyptian technical staff and announce it in January without naming a successor, while the team awaits North Africa qualifiers for the Under-17 Africa Cup of Nations in April and a friendly tournament early in the new year."],

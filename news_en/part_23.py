@@ -20,7 +20,7 @@ EN = {
 "salah-england-treatment-red-star": dict(
  t="Salah Flies to England for Treatment and Misses Trabzonspor's Belgrade Trip Tonight",
  f=[("Player","Mohamed Salah – Trabzonspor"),("Decision","Travel to England to continue treatment and tests (Turkish reports)"),("Tonight's match","Red Star v Trabzonspor – Conference League Matchday 6"),("Time","Thursday 17 December – 10 pm Cairo time"),("Venue","Rajko Mitic Stadium, Belgrade"),("Next match","Kocaelispor on 21 December – participation uncertain")],
- b=["Mohamed Salah has decided to travel to England to continue his treatment programme and undergo medical tests, Masrawy reported citing Turkish media, under his private doctor and a physiotherapist who treated him there before.",
+ b=["Mohamed Salah has decided to travel to England to continue his treatment programme and undergo medical tests, according to Turkish reports, under his private doctor and a physiotherapist who treated him there before.",
     "Salah felt pain in his left thigh muscle in the Conference League match against Jablonec and was substituted at half-time as a precaution, then played against Fenerbahce and scored his side's only goal in a 3-1 defeat before leaving the pitch in the second half because of the pain.",
     "Trabzonspor announced on Wednesday that he will follow an individual treatment and training programme set by the medical staff and will miss tonight's match against Serbia's Red Star in Belgrade, the sixth and final league-phase round.",
     "The reports did not say how long he will stay in England or when he will return to group training; his availability against Kocaelispor on 21 December depends on test results and his response to rehabilitation."],
@@ -29,7 +29,7 @@ EN = {
 "egypt-clubs-top-african-groups": dict(
  t="Three Egyptian Clubs Sit Top Before Matchday 3: Six Points Each",
  f=[("Al Ahly","Top of Confederation Cup Group 1 – 6 points, 6 goals, none conceded"),("Zamalek","Top of Champions League Group 2 – 6 points, 2 goals, none conceded"),("Pyramids","Top of Champions League Group 4 – 6 points, 5 goals, none conceded"),("Stage","Group stage Matchday 3")],
- b=["Egypt's three clubs Al Ahly, Zamalek and Pyramids lead their African groups before Matchday 3, each having won both matches for six points without conceding, according to Youm7.",
+ b=["Egypt's three clubs Al Ahly, Zamalek and Pyramids lead their African groups before Matchday 3, each having won both matches for six points without conceding.",
     "In the Confederation Cup Al Ahly lead Group 1 with six clean goals, ahead of Angola's Primeiro de Agosto on three points, then Raja and Togo's ASKO de Kara on one each. In the Champions League Zamalek lead Group 2 with two goals and none against, ahead of Esperance and Mouloudia Alger on three points each, while Young Africans have none.",
     "Pyramids lead Group 4 with five goals and none conceded; Sudan's Al Hilal have two points, while Guinea's Horoya and a Moroccan side have one each.",
     "The coverage sees Matchday 3 as a chance for the Egyptian clubs to keep winning and move closer to the quarter-finals."],

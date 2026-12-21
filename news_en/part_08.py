@@ -11,7 +11,7 @@ EN = {
  t="\"I Don't Answer Rumours\"... Cruyff Responds to Ajax's Link with Hamza Abdelkarim",
  f=[("Speaker","Jordi Cruyff – Ajax's head coach"),("Rumour","Hamza's loan from Barcelona in January"),("Minutes with the first team","12 minutes in two matches"),("Condition","Thigh injury since late November")],
  b=["Jordi Cruyff, head coach of Dutch club Ajax, refused to confirm or deny his club's interest in signing Egyptian Hamza Abdelkarim on loan from Barcelona, saying only that he does not answer rumours.",
-    "The Spanish newspaper Sport had reported that Ajax are seeking to borrow Hamza in the coming winter transfer window, with striker Marcus Leonardo close to leaving for a Brazilian club.",
+    "Spanish reports had said that Ajax are seeking to borrow Hamza in the coming winter transfer window, with striker Marcus Leonardo close to leaving for a Brazilian club.",
     "Hamza has played only 12 minutes in two La Liga matches for Barcelona's first team this season, and has been out since late November with a thigh injury, with his absence expected to last until the end of the year."],
  c=dict(h1="\"I Don't Answer Rumours\"",sub="Cruyff responds to Ajax's link with Hamza")),
 "mahalla-shika-apology": dict(
@@ -47,7 +47,7 @@ EN = {
 "salah-mri-fener": dict(
  t="The MRI Scan Decides His Fate... Will Salah Make the Fenerbahce Clash?",
  f=[("Injury","Muscle strain in the left thigh"),("Next step","MRI scan after arriving in Istanbul"),("Match","Fenerbahce (6th – 24 points) vs Trabzonspor (2nd – 34 points)"),("His numbers this season","13 goals and 8 assists in 21 matches")],
- b=["Trabzonspor await the result of the MRI scan Egypt's Mohamed Salah will undergo as soon as the team's delegation arrives in Istanbul, to determine his status for the match against Fenerbahce in the Turkish league, according to the Turkish site 61saat.",
+ b=["Trabzonspor await the result of the MRI scan Egypt's Mohamed Salah will undergo as soon as the team's delegation arrives in Istanbul, to determine his status for the match against Fenerbahce in the Turkish league, according to Turkish reports.",
     "The club had announced that Salah has a muscle strain in his left thigh, suffered during the 2-0 win over Jablonec in the Conference League, a match in which he played 45 minutes and set up a goal, and the player is currently on a treatment programme and will travel with the team on Saturday.",
     "Trabzonspor enter the match in second place on 34 points, against 24 points for sixth-placed Fenerbahce, which makes Salah's fitness an important issue for the team in one of its toughest matches.",
     "Salah is having a standout season with Trabzonspor, scoring 13 goals and providing 8 assists in 21 matches, and he leads the list of top contributors in the Conference League with three goals and three assists."],
@@ -61,8 +61,8 @@ EN = {
  c=dict(h1="Ahmed Radwan<br>Settles the Controversy Himself",sub="\"Al Ahly is an honour... and no official contact\"")),
 "ahly-trio-caf-xi": dict(
  t="Dari, Yasser and Attia... Al Ahly Trio Make the Confederation Cup Team of the Round Two",
- f=[("Players","Achraf Dari, Yasser Ibrahim, Marwan Attia"),("Team of the round","Round 2 of the group stage – SofaScore"),("Match","Al Ahly 2-0 ASKO de Kara of Togo – 6 December"),("Round 1","Al Ahly 4-0 Primeiro de Agosto of Angola"),("Record","Full marks after two rounds")],
- b=["Al Ahly were strongly present in the team of the round for Round 2 of the group stage of the CAF Confederation Cup, with three players: Morocco's Achraf Dari, Yasser Ibrahim and Marwan Attia, according to the selections of the statistics site SofaScore.",
+ f=[("Players","Achraf Dari, Yasser Ibrahim, Marwan Attia"),("Team of the round","Round 2 of the group stage"),("Match","Al Ahly 2-0 ASKO de Kara of Togo – 6 December"),("Round 1","Al Ahly 4-0 Primeiro de Agosto of Angola"),("Record","Full marks after two rounds")],
+ b=["Al Ahly were strongly present in the team of the round for Round 2 of the group stage of the CAF Confederation Cup, with three players: Morocco's Achraf Dari, Yasser Ibrahim and Marwan Attia, according to the round's statistical selections.",
     "The trio were chosen after Al Ahly beat Togo's ASKO de Kara 2-0 on Sunday 6 December, as the Red team continued their perfect start after thrashing Angola's Primeiro de Agosto 4-0 in the first round.",
     "The team also included Tunisia's Ali Maaloul, captain of Sfaxien, who joined Yasser Ibrahim in the back line, while Dari's inclusion comes hours after Al Ahly's decision to reject the offers made for him and keep him until the end of the season.",
     "Al Ahly are preparing to face Morocco's Raja in the third round on 18 December, after the Petrol Asyut match in the Egyptian Premier League."],

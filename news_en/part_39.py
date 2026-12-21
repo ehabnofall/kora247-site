@@ -1,12 +1,12 @@
 EN = {
 "transfermarkt-hamza-10m-marmoush-drops": dict(
  t="Pharaohs' Market Heats Up: Hamza Abdelkarim Jumps to €10m as Marmoush Loses €5m",
- f=[("Hamza Abdelkarim","€10m – third most valuable Egyptian"),("Omar Marmoush","Down €5m, still Egypt's most valuable player"),("Source","Latest Transfermarkt update")],
- b=["The market values of Egypt's players abroad moved sharply in Transfermarkt's latest update, led by a big jump for Barcelona's young striker Hamza Abdelkarim.",
+ f=[("Hamza Abdelkarim","€10m – third most valuable Egyptian"),("Omar Marmoush","Down €5m, still Egypt's most valuable player"),("Update","Latest market-value update")],
+ b=["The market values of Egypt's players abroad moved sharply in the latest market-value update, led by a big jump for Barcelona's young striker Hamza Abdelkarim.",
     "Hamza Abdelkarim's value rose to €10m, making him the third most valuable Egyptian player, a sign of the growing interest in his talent in Europe.",
     "Omar Marmoush, meanwhile, lost €5m of his value during his difficult spell at Tottenham, on loan from Manchester City, though he remains the most valuable player in the national team."],
  l=["Marmoush against Liverpool today"],
- c=dict(h1="Hamza Rises<br>Marmoush Drops",sub="Egyptian stars' market values • Transfermarkt",tag="Egyptians Abroad")),
+ c=dict(h1="Hamza Rises<br>Marmoush Drops",sub="Egyptian stars' market values",tag="Egyptians Abroad")),
 "marmoush-liverpool-tottenham-anfield-today": dict(
  t="Marmoush at Anfield: Tottenham Visit Liverpool Tonight",
  f=[("Match","Liverpool v Tottenham"),("Kick-off","Today, Saturday, 7:30 pm Cairo time"),("Competition","Premier League – matchday 16"),("Marmoush's last game","Came on in the 80th minute as Tottenham lost 2-0 at Hull City")],

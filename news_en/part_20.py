@@ -40,7 +40,7 @@ EN = {
  t="Raja Land in Cairo Without Their Fitness Coach – and Banoun Returns to Face His Old Club",
  f=[("Match","Al Ahly v Raja Casablanca – Confederation Cup"),("Date","Sunday 20 December – 6pm"),("Venue","Cairo International Stadium"),("Raja squad","22 players including Badr Banoun"),("Absent","Fitness coach Frederic Jacquon, lost passport"),("Points","Al Ahly 6, Raja 1")],
  b=["Raja Casablanca's delegation arrived in Cairo on Wednesday evening ahead of their Matchday 3 Confederation Cup group match against Al Ahly, having left Mohammed V Airport in Casablanca that morning.",
-    "The squad of 22 includes defender Badr Banoun, a former Al Ahly player, while French fitness coach Frederic Jacquon missed the trip after losing his passport, according to Moroccan outlet Tii Vee; Raja have not said officially whether he will join before the match.",
+    "The squad of 22 includes defender Badr Banoun, a former Al Ahly player, while French fitness coach Frederic Jacquon missed the trip after losing his passport. Raja have not said officially whether he will join before the match.",
     "The match is on Sunday at 6pm at Cairo International Stadium; Al Ahly enter it with six points from two games against one for Raja.",
     "Al Ahly have also announced the time of their open final training session for the media, and the match press conference has been scheduled."],
  l=["Al Ahly reassure fans about Khatib after surgery"],
