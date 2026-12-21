@@ -73,7 +73,7 @@ if not rows and out["errors"].get("standings"):
     out["egypt_season"] = prev.get("egypt_season", season)
 # 3) Al Ahly's next match, for the iPhone Lock Screen widget: {"next": {...}}. The match can be days away, so it is not in
 #    "fixtures" (today only). Asked at most every 30 minutes, or once the stored kick-off has passed; the last good one is kept.
-AHLY = 1029
+AHLY = next((r["team"]["id"] for lg in t.get("response", []) for grp in lg["league"]["standings"] for r in grp if r["team"]["name"] in ("Al Ahly", "Al Ahly SC", "Al Ahly Cairo")), 1577)
 nxt = prev.get("next") or None
 try:
     ts = int(now.timestamp())
