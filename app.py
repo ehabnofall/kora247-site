@@ -251,6 +251,8 @@ REEL_JS = ("<script>(function(){var b=document.getElementById('k247-reel');if(!b
   "btn.onclick=function(){if(v.muted){v.muted=false;v.currentTime=0;}else{v.muted=true;}var p=v.play();if(p&&p.catch)p.catch(function(){});lbl();};"
   "function go(){fetch('/assets/reel.json?t='+Date.now()).then(function(r){return r.json()}).then(function(j){if(!j||!j.sha)return;"
   "var u='https://cdn.jsdelivr.net/gh/ehabnofall/kora247-site@'+j.sha+'/';v.poster=u+'reel-poster.jpg';v.src=u+'reel-web.mp4';b.style.display='block';lbl();"
+  "if(j.page){var pu='/videos/'+j.page+'.html';fetch(pu,{method:'HEAD'}).then(function(r){if(!r.ok)return;var bar=b.querySelector('.sharebar'),full='https://kora247.online'+pu,e=encodeURIComponent(full);bar.dataset.url=full;"
+  "[].forEach.call(bar.querySelectorAll('a.shr'),function(a){if(a.href.indexOf('kora247.online')>=0)a.href=a.href.replace(/https%3A%2F%2Fkora247\\.online%2F/g,e);});}).catch(function(){});}"
   "var p=v.play();if(p&&p.catch)p.catch(function(){});}).catch(function(){});}"
   "if(document.readyState==='complete')setTimeout(go,600);else addEventListener('load',function(){setTimeout(go,600)});})();</script>")
 def _reelbox():
@@ -302,7 +304,7 @@ ADSENSE = '<script>addEventListener("load",function(){setTimeout(function(){var 
 open(f'{SITE}/ads.txt', 'w').write('google.com, pub-4447262074377071, DIRECT, f08c47fec0942fa0\n')
 
 def inject_app():
-  for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html') + glob.glob(f'{SITE}/maqalat/*.html'):
+  for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html') + glob.glob(f'{SITE}/maqalat/*.html') + glob.glob(f'{SITE}/videos/*.html'):
     if 'google' in os.path.basename(f): continue
     s = open(f, encoding='utf-8').read()
     s = s.replace(ADSENSE_OLD, ADSENSE).replace(GTAG_OLD, GTAG_NEW)

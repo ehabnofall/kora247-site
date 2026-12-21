@@ -54,7 +54,7 @@ for k, (title, desc, blocks) in LEGAL.items():
     open(f'{SITE}/{k}.html', 'w', encoding='utf-8').write(page_shell('__none__', f'{title} | Kora247', desc, title, inner))
 
 # add footer links + copyright to every page
-for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html') + glob.glob(f'{SITE}/maqalat/*.html'):
+for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html') + glob.glob(f'{SITE}/maqalat/*.html') + glob.glob(f'{SITE}/videos/*.html'):
     if f.endswith('akhbar.html'): continue
     s = open(f, encoding='utf-8').read()
     if 'privacy.html' in s and 'جميع الحقوق محفوظة' in s: continue
@@ -62,16 +62,19 @@ for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html') + glob.g
     open(f, 'w', encoding='utf-8').write(s)
 
 # sitemap + robots
-pages = ['index.html', 'league.html', 'table.html', 'cup.html', 'league-cup.html', 'pros.html', 'national.html', 'world.html'] + [f'news/{a["id"]}.html' for a in ALL] + [f'{k}.html' for k in LEGAL] + ['app.html', 'live.html', 'tables.html', 'maqalat.html', 'intl.html'] + [f'intl-{k}.html' for k, _, _ in INTL] + [f'maqalat/{o["id"]}.html' for o in OPINIONS]
+pages = ['index.html', 'league.html', 'table.html', 'cup.html', 'league-cup.html', 'pros.html', 'national.html', 'world.html'] + [f'news/{a["id"]}.html' for a in ALL] + [f'{k}.html' for k in LEGAL] + ['app.html', 'live.html', 'tables.html', 'maqalat.html', 'intl.html'] + [f'intl-{k}.html' for k, _, _ in INTL] + [f'maqalat/{o["id"]}.html' for o in OPINIONS] + ((['videos.html'] + [f'videos/{v["id"]}.html' for v in VIDEOS]) if VIDEOS else [])
 def loc(p): return 'https://kora247.online/' + ('' if p == 'index.html' else p)
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for p in pages:
     img = ''
+    if p.startswith('videos/'):
+        v = next(x for x in VIDEOS if x['id'] == p[7:-5])
+        img = f'<image:image><image:loc>{E(v["jpg"])}</image:loc></image:image>'
     if p.startswith('news/'):
         a = BYID[p[5:-5]]
         img = f'<image:image><image:loc>https://kora247.online/assets/news/{a["card"]}-{D}.jpg</image:loc></image:image>'
     pr = '1.0' if p == 'index.html' else ('0.8' if p.startswith('news/') or p in ('league.html', 'table.html') else ('0.3' if p[:-5] in LEGAL else '0.7'))
-    lm = BYID[p[5:-5]].get('date_iso', TODAY_ISO) if p.startswith('news/') else TODAY_ISO
+    lm = BYID[p[5:-5]].get('date_iso', TODAY_ISO) if p.startswith('news/') else (p[7:17] if p.startswith('videos/') else TODAY_ISO)
     sm += f'<url><loc>{loc(p)}</loc><lastmod>{lm}</lastmod><priority>{pr}</priority>{img}</url>\n'
 sm += '</urlset>\n'
 open(f'{SITE}/sitemap.xml', 'w', encoding='utf-8').write(sm)
@@ -116,7 +119,7 @@ if os.path.exists(_ak):
 open(f'{SITE}/robots.txt', 'w').write('User-agent: *\nAllow: /\n\nSitemap: https://kora247.online/sitemap.xml\nSitemap: https://kora247.online/news-sitemap.xml\nSitemap: https://kora247.online/feed.xml\n')
 
 # canonical links
-for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html') + glob.glob(f'{SITE}/maqalat/*.html'):
+for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html') + glob.glob(f'{SITE}/maqalat/*.html') + glob.glob(f'{SITE}/videos/*.html'):
     if f.endswith('akhbar.html'): continue
     s = open(f, encoding='utf-8').read()
     if 'rel="canonical"' in s: continue

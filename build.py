@@ -236,6 +236,7 @@ TABLEPAGE = f'''<main style="max-width: 800px; margin: 0 auto; padding: 32px 20p
 open(f'{SITE}/table.html', 'w', encoding='utf-8').write(set_title(nav_active(HEAD, 'الدوري المصري'), 'ترتيب الدوري المصري الممتاز | Kora247', 'جدول ترتيب الدوري المصري الممتاز كامل بعد الجولة العاشرة.') + TABLEPAGE + FOOT)
 print('built')
 
+exec(open('/home/claude/gen/videos.py', encoding='utf-8').read())
 exec(open('/home/claude/gen/sections.py', encoding='utf-8').read())
 exec(open('/home/claude/gen/opinion.py', encoding='utf-8').read())
 exec(open('/home/claude/gen/intl.py', encoding='utf-8').read())
