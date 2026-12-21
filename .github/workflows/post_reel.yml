@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       file: { description: "mp4 file name on branch reels", required: true }
+      story: { description: "also post it as a Story on both (yes/no)", required: false, default: "no" }
 permissions:
   contents: read
 jobs:
@@ -37,3 +38,9 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: python3 tools/reel/ig_post.py "$SHA" "$F" "$F"
+      - name: Facebook + Instagram Story
+        if: ${{ github.event.inputs.story == 'yes' }}
+        env:
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 tools/reel/story_post.py "$SHA" "$F"
