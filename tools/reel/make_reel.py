@@ -25,6 +25,15 @@ def pick(slot, now, crest_dir, max_items=4):
     items = json.load(open(os.path.join(ROOT, 'reels.json'), encoding='utf-8'))
     win = [a for a in items if start <= dt.datetime.fromisoformat(a['time']) <= now]
 
+    # BOBOS 21 Dec 2026: the Mohamed Mounir death story must LEAD the noon reel (and any reel of that day).
+    # PIN_IDS: substring match on the story id; a pinned story is always first and always included.
+    PIN_IDS = ('mounir',)
+    pins = [a for a in win if any(k in a['id'] for k in PIN_IDS)]
+    if pins and now.date().isoformat() == '2026-12-21':
+        win = [a for a in win if a not in pins]
+    else:
+        pins = []
+
     def rank(a):
         r = 0
         if a.get('hero'): r -= 100
@@ -32,6 +41,7 @@ def pick(slot, now, crest_dir, max_items=4):
         if a.get('section') in ('national', 'pros'): r -= 20
         return (r, -dt.datetime.fromisoformat(a['time']).timestamp())
     win.sort(key=rank)
+    win = pins + win
     out = []
     for a in win[:max_items]:
         cr = [os.path.join(crest_dir, c + '.png') for c in a.get('clubs', [])]
