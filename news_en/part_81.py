@@ -41,12 +41,12 @@ EN = {
  c=dict(h1="Marmoush brings in<br>a finishing coach",sub="Fayek: extra sessions to improve his last touch",tag="Egyptians abroad")),
 "fayek-ahly-not-interested-tarek-alaa-mamdouh-shika-bobo-clause": dict(
  t="Three Names Out of Ahly's Plans.. and Fayek Reveals the 30 Million Clause in Bobo's Contract",
- f=[("Out of the plans","Tarek Alaa, Mamdouh, Shika"),("Makhlouf","Talk stopped because of his age"),("Mohamed Reda Bobo","Admired, but midfield is crowded"),("Pyramids' clause","Can take Bobo back for 30 million pounds")],
- b=["Presenter Ibrahim Fayek denied that Ahly want three players whose names came up often of late: Tarek Alaa of ZED, Mamdouh of Modern Sport and Shika of Ghazl El Mahalla. He said they are good players but not in the club's plans now.",
-    "He added that talk of Makhlouf stopped because Ahly have doubts over his age, 28. Mohamed Reda Bobo of Ceramica Cleopatra is admired, but his chance is slim because the number 8 position is crowded, and Pyramids hold a clause that lets them take him back for 30 million Egyptian pounds.",
+ f=[("Out of the plans","Tarek Alaa, Mahmoud Mamdouh, Shika"),("Mohamed Makhlouf","Talk stopped because of his age"),("Mohamed Reda Bobo","Admired, but midfield is crowded"),("Pyramids' clause","Can take Bobo back for 30 million pounds")],
+ b=["Presenter Ibrahim Fayek denied that Ahly want three players whose names came up often of late: Tarek Alaa of ZED, Mahmoud Mamdouh of Modern Sport and Shika of Ghazl El Mahalla. He said they are good players but not in the club's plans now.",
+    "He added that talk of Al Masry's Mohamed Makhlouf stopped because Ahly have doubts over his age, 28. Mohamed Reda Bobo of Ceramica Cleopatra is admired, but his chance is slim because the number 8 position is crowded, and Pyramids hold a clause that lets them take him back for 30 million Egyptian pounds.",
     "Denying names matters as much as revealing them, for each one that goes round with no basis raises one player's price and distracts another. Turning a deal down over age is a fair rule if it is applied to all. What matters more is that the number 8 position is full already, and any addition there will push another talent into the stands."],
  l=["Mohamed Reda Bobo's injury"],
- c=dict(h1="Three players<br>out of Ahly's plans",sub="Fayek: no interest in Tarek Alaa, Mamdouh and Shika",tag="Transfers")),
+ c=dict(h1="Three players<br>out of Ahly's plans",sub="Fayek: no interest in Tarek Alaa, Mahmoud Mamdouh and Shika",tag="Transfers")),
 "fayek-ahly-january-transfer-map-two-centre-backs-number-six-winger": dict(
  t="Ahly's January Map, With Names.. Qamsan Wants Two Defenders and a Holding Midfielder, Fayek Reveals",
  f=[("Priority","Two centre-backs"),("Midfield","A number 6"),("Attack","A skilful winger is welcome"),("Names","Amr Qalawa, Mohamed Maghraby"),("Who asked","Sami Qamsan, in a meeting with Yassin Mansour")],
