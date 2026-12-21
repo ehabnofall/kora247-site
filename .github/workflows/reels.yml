@@ -35,6 +35,8 @@ jobs:
           if [ "${{ github.event.inputs.post }}" = "yes" ]; then P=--post; else P=; fi
           python3 tools/reel/make_reel.py "${{ github.event.inputs.slot }}" $P --crests gen/club_logos
       - name: Keep the latest reels on branch "reels" (one commit, force-pushed) + point the home page at the newest
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           S="${{ github.event.inputs.slot }}"; D=$(TZ=Africa/Cairo date +%F)
           ls reel-*.mp4 >/dev/null 2>&1 || { echo "no reel made"; exit 0; }
@@ -68,7 +70,14 @@ jobs:
             && git add . && git commit -q -m "reels $D $S" \
             && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reels )
           SHA=$(git -C /tmp/r rev-parse HEAD)
-          echo "{\"sha\":\"$SHA\",\"slot\":\"$S\",\"date\":\"$D\"}" > assets/reel.json
+          # keep every video for good on branch "videos" + its own page on the site (videos/videos.json -> gen build)
+          VID=""
+          if [ "$S" = "matchday" ]; then
+            for f in reel-matchday-*.mp4; do c=${f#reel-matchday-}; c=${c%.mp4}; python3 tools/reel/archive.py "$f" "$D-matchday-$c" "$f.json" && VID=${VID:-$D-matchday-$c} || true; done
+          else
+            python3 tools/reel/archive.py "$NEW" "$D-$S" "$NEW.json" && VID="$D-$S" || true
+          fi
+          echo "{\"sha\":\"$SHA\",\"slot\":\"$S\",\"date\":\"$D\",\"page\":\"$VID\"}" > assets/reel.json
           echo "MC_SHA=$SHA" >> $GITHUB_ENV; echo "MC_FILES=$MC" >> $GITHUB_ENV
       - name: Instagram Reel through the Instagram Graph API (free; needs IG_TOKEN)
         if: ${{ github.event.inputs.post == 'yes' && env.MC_SHA != '' }}
@@ -86,5 +95,5 @@ jobs:
       - name: Save state
         run: |
           git config user.name "Kora247"; git config user.email "noreply@kora247.online"
-          git add assets/reel.json 2>/dev/null || true
+          git add assets/reel.json videos/videos.json 2>/dev/null || true
           if ! git diff --cached --quiet; then git commit -q -m "Reel update"; git reset -q --hard HEAD; for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep 5; done || true; fi

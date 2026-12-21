@@ -147,9 +147,11 @@ def audio(total, segs, path, ticks=()):
     w = wave.open(path, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes()); w.close()
 
 
-def meta(mp4, caption, title):
+def meta(mp4, caption, title, items=None):
     # caption + title beside the video, for tools/reel/mc_post.py (YouTube, Instagram, TikTok through Metricool)
-    json.dump(dict(caption=caption, title=title[:95]), open(mp4 + '.json', 'w', encoding='utf-8'), ensure_ascii=False)
+    # items = the stories in the video, for its page on the site (tools/reel/archive.py)
+    json.dump(dict(caption=caption, title=title[:95], items=[dict(id=a['id'], title=a['title']) for a in (items or [])]),
+              open(mp4 + '.json', 'w', encoding='utf-8'), ensure_ascii=False)
 
 
 # ---------------- Facebook Reels upload ----------------
@@ -189,7 +191,7 @@ def main():
     total = render(data, out)
     print('reel rendered', out, round(total, 1), 's', os.path.getsize(out) // 1024, 'KB', [a['id'] for a in items])
     cap = f'{big} {SLOTS[slot][0]} من Kora247 ⚽\n\n' + '\n'.join('• ' + a['title'] for a in items) + '\n\nالتفاصيل كاملة 👇\nhttps://kora247.online\n\n' + ' '.join(dict.fromkeys([{'ahly': '#الأهلي', 'zamalek': '#الزمالك', 'pyramids': '#بيراميدز'}.get(a.get('club'), '') for a in items if a.get('club') in ('ahly', 'zamalek', 'pyramids')])) + ' #الكرة_المصرية #Kora247'
-    meta(out, cap, f'{big} {SLOTS[slot][0]} | {data["date"]} | Kora247')
+    meta(out, cap, f'{big} {SLOTS[slot][0]} | {data["date"]} | Kora247', items)
     if '--post' in args:
         token = os.environ.get('FACEBOOK_PAGE_TOKEN')
         if not token: print('no FACEBOOK_PAGE_TOKEN'); return
