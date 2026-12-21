@@ -100,3 +100,4 @@ Indexing task (00:15) stays too.
 - 20 Dec (main): everything above.
 - 21 Dec (backup): 4b confirmed by BOBOS (story tasks stay, daily incl. Fri–Sun; main posts no stories). 3b: news run no longer posts stories itself. Metricool: Chrome fallback added. Metricool connector in the backup chat is linked to the wrong account (only brand 8722535 visible) → use Chrome web UI.
 - 21 Dec (backup): BOBOS corrected — morning/noon reels ALSO go to YouTube + TikTok (Metricool). Backup uploads them by hand each run.
+- 21 Dec (backup): BOBOS ordered the Mohamed Mounir death story to LEAD the noon reel. make_reel.py now pins any story whose id contains 'mounir' first (21 Dec only). MAIN must publish the story (id mohamed-mounir-king-dies-72-farewell) BEFORE 16:00 Cairo.
