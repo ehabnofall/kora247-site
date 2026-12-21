@@ -45,6 +45,8 @@ here; add your own dated section at the bottom when you change something, so the
 - POST-MATCH ANALYSIS: after EVERY Ahly / Zamalek match (and big Egyptian matches) publish a full analysis as hero right
   after the final whistle — long flowing article with our opinion and criticism. Data: `match.yml` job log + yallakora /
   filgoal live pages. BOBOS may dictate the headline — use it exactly.
+- **THE HERO CHANGES EVERY HOUR (BOBOS 21 Dec 2026, both accounts): every news run picks the strongest NEW Ahly/Zamalek story
+  of THAT run and publishes it with hero=True, so it leads the home page. Never finish a run with the old hero still on top.**
 - Hero is always Ahly or Zamalek. Headlines = hooks in formal Arabic. Spell «أشرف بن شرقي / بن شرقي» as TWO words.
 - One fun post per big Ahly/Zamalek match (like the «coffee break» joke) — SHOW BOBOS FIRST, never post it alone.
 
@@ -106,3 +108,4 @@ Indexing task (00:15) stays too.
 - 21 Dec (backup): Kora247 AD video (7 slides, 23 s, reel look + 24/7 clock) ordered and approved by BOBOS; posted on Facebook + Instagram (reel + story), YouTube, TikTok. Do NOT post it again without his order. Sources in gen/ad/ (ad copies of reel.html/make_reel.py; site tools/reel untouched). post_reel.yml has a new input story=yes (tools/reel/story_post.py) = Story on Facebook + Instagram.
 - 21 Dec (backup): BOBOS: hand-made videos / ads he approves for «everywhere» must ALSO go to his personal Facebook profile as a STORY (reel → Share → Your story), like every reel.
 - 21 Dec (backup): BOBOS: ONLY ads need his approval before posting. News reels (morning, noon, evening, match-day) post straight away, never ask him.
+- 21 Dec (backup): BOBOS: the hero changes with every hourly run, picked from that run's new stories (see §2). Applies to MAIN and BACKUP.
