@@ -1,0 +1,40 @@
+{
+ "skill": "b2231ac8.0d7e2508",
+ "harness": "1.1",
+ "name": "مباريات Kora247",
+ "prompt": "Football widget of my site Kora247, like my screenshot: Kora247 logo, the date, today's important matches with both crests, Arabic names, kick-off time or score with FT or the minute, and a red card with the countdown to the first match. A proper state when there are no matches. Lock Screen for Al Ahly in English, like Apple's sports widget: Al Ahly SC, the opponent with a home or away sign, day and time, the score and minute during the match, FT after it. Also a small round one and one line above the clock.",
+ "look": {
+  "level": 3,
+  "style": "Night score cards",
+  "idea": "Today's matches, scores and the next kick-off",
+  "hero": "the score or time in the middle of each match card",
+  "archetype": "color-coded list",
+  "palette": "near black to deep red, white ink, translucent cards",
+  "type": "default, 28 to 34 bold, names 13 to 15"
+ },
+ "hosts": [
+  "jhgowslwawyoiqevhivz.supabase.co",
+  "kora247.online"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 10
+  },
+  {
+   "kind": "clock",
+   "origin": "asked",
+   "words": "the countdown to the first match",
+   "every": "second"
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 120
+  }
+ ]
+}
