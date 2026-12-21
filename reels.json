@@ -1,5 +1,36 @@
 [
 {
+"id": "zamalek-enppi-egypt-cup-moved-3pm-dec31-extra-time-penalties",
+"title": "رسميًا: تقديم مباراة الزمالك وإنبي في كأس مصر إلى الثالثة عصرًا.. والحسم بالأشواط الإضافية والترجيح",
+"h1": "الزمالك وإنبي<br>3 عصرًا",
+"sub": "تقديم الموعد والحسم بالترجيح",
+"big": "",
+"tag": "كأس مصر",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-21T19:50:29+02:00"
+},
+{
+"id": "egypt-cup-round16-dates-ahly-petrojet-jan1-pyramids-bank-ahly",
+"title": "خريطة دور الـ16 في كأس مصر: الأهلي مع بتروجت 1 يناير وبيراميدز أمام البنك الأهلي",
+"h1": "دور الـ16<br>في الكأس",
+"sub": "الأهلي وبتروجت 1 يناير",
+"big": "",
+"tag": "كأس مصر",
+"clubs": [
+"ahly",
+"pyramids"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-21T19:50:29+02:00"
+},
+{
 "id": "ahly-refuses-afsha-january-exit-local-offers-qamsan-keeps",
 "title": "الأهلي يغلق الباب أمام رحيل أفشة في يناير رغم العروض المحلية",
 "h1": "الأهلي يرفض<br>رحيل أفشة",
@@ -579,36 +610,5 @@
 "hero": false,
 "section": "world",
 "time": "2026-12-20T18:49:24+02:00"
-},
-{
-"id": "ahly-official-lineup-raja-bencharki-zizo-debes",
-"title": "بن شرقي يقود الهجوم وعودة داري.. التشكيل الرسمي للأهلي أمام الرجاء",
-"h1": "التشكيل الرسمي للأهلي<br>أمام الرجاء",
-"sub": "بن شرقي في الهجوم • عودة داري للدفاع",
-"big": "",
-"tag": "كأس الكونفدرالية",
-"clubs": [
-"ahly",
-"raja"
-],
-"club": "ahly",
-"hero": true,
-"section": "world",
-"time": "2026-12-20T17:30:17+02:00"
-},
-{
-"id": "ahly-volleyball-bronze-foolad-sirjan-club-world",
-"title": "البرونزية على المحك.. طائرة الأهلي تواجه بطل إيران في ختام مشوارها التاريخي بمونديال الأندية",
-"h1": "طائرة الأهلي<br>على موعد مع البرونزية",
-"sub": "أمام فولاد سيرجان الإيراني • مونديال الأندية",
-"big": "",
-"tag": "الكرة الطائرة",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "world",
-"time": "2026-12-20T15:49:20+02:00"
 }
 ]
