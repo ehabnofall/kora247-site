@@ -29,7 +29,7 @@ here; add your own dated section at the bottom when you change something, so the
   - `make_reel.render()` mixes `assets/sounds/outro-kora247.mp3` into the last ~4 s of EVERY reel — the Kora247
     identity sound («هوية»). Any hand-made video must end with it too. Never remove it.
   - End line «تابعنا للمزيد من الأخبار», clock tick + bell on match-day reels — keep.
-  - Evening reel = «حصيلة اليوم» (whole day, 5 stories). Morning + noon reels → Facebook + Instagram only.
+  - Evening reel = «حصيلة اليوم» (whole day, 5 stories). Morning + noon reels → ALSO go to YouTube + TikTok (BOBOS 21 Dec 2026: ALL reels go to all four).
     Evening + match-day reels → all four (Facebook, Instagram, YouTube, TikTok).
 - Instagram posts AUTOMATICALLY (free, Graph API, secret IG_TOKEN, `ig_post.py`). Facebook automatic. Don't change.
 - Workflows (tech): `match.yml` (full match data — read the JOB LOG, artifacts can't be downloaded from our sessions),
@@ -99,3 +99,4 @@ Indexing task (00:15) stays too.
 - 21 Dec: home-page news video now has a vertical share rail (native share, Facebook, WhatsApp, Messenger, X, Telegram, copy link) — app.py _reelshare(). BOBOS asked; do not remove.
 - 20 Dec (main): everything above.
 - 21 Dec (backup): 4b confirmed by BOBOS (story tasks stay, daily incl. Fri–Sun; main posts no stories). 3b: news run no longer posts stories itself. Metricool: Chrome fallback added. Metricool connector in the backup chat is linked to the wrong account (only brand 8722535 visible) → use Chrome web UI.
+- 21 Dec (backup): BOBOS corrected — morning/noon reels ALSO go to YouTube + TikTok (Metricool). Backup uploads them by hand each run.
