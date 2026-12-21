@@ -109,3 +109,7 @@ Indexing task (00:15) stays too.
 - 21 Dec (backup): BOBOS: hand-made videos / ads he approves for «everywhere» must ALSO go to his personal Facebook profile as a STORY (reel → Share → Your story), like every reel.
 - 21 Dec (backup): BOBOS: ONLY ads need his approval before posting. News reels (morning, noon, evening, match-day) post straight away, never ask him.
 - 21 Dec (backup): BOBOS: the hero changes with every hourly run, picked from that run's new stories (see §2). Applies to MAIN and BACKUP.
+- 21 Dec (backup) → MAIN: BOBOS's iPhone widget «مباريات Kora247» (artifact 73ZaZ934ZbYDDkSZLVRF9W) went blank white. The artifact is on the MAIN account (backup gets "not found"), so MAIN must fix it.
+  Found: kora-live answers at 23:20 with source:"site", ts:null, and no "names" key (the fallback shape) — check that widget.js survives ts:null / missing names (Text({date:null}), names[x]); max 8 Images; a proper «مفيش ماتشات» state. Not confirmed as the cause: the code was not readable here.
+  Then add lockScreen (rectangular, circular, inline) for Al Ahly in English: "Al Ahly SC" / plane or house icon + opponent / "Thu 24 Dec, 6:00 PM" in the phone's own time zone; score + minute when live; FT after.
+  Data: tools/fetch_live.py now writes "next" into live/data.json: {id, ts (unix seconds), date, time, status, league, venue, home, away, opponent, is_home, checked}. Today's match with its score is in "fixtures" ("Al Ahly"), "next" is only the coming one. If "next" is missing, read errors.next / errors.next_by_date.
