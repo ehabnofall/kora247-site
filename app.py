@@ -259,7 +259,24 @@ def _reelbox():
           '<div style="position:relative;max-width:340px;margin:0 auto">'
           '<video autoplay muted loop playsinline preload="none" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;display:block;box-shadow:0 8px 30px rgba(200,15,25,.3)"></video>'
           '<button type="button" style="position:absolute;bottom:14px;left:50%;transform:translateX(-50%);border:0;border-radius:999px;padding:10px 22px;'
-          'background:rgba(200,15,25,.92);color:#fff;font:900 16px Cairo,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.5)"></button></div></div>' + REEL_JS)
+          'background:rgba(200,15,25,.92);color:#fff;font:900 16px Cairo,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.5)"></button>' + _reelshare() + '</div></div>' + REEL_JS + SHARE_JS)
+def _reelshare():
+  # BOBOS 21 Dec: share buttons beside the home-page news video (vertical rail on the video's side, like Reels/TikTok)
+  from urllib.parse import quote
+  url, title = 'https://kora247.online/', 'أخبار الكرة المصرية في دقيقة | Kora247'
+  u, t = quote(url, safe=''), quote(title, safe='')
+  items = [
+    ('share', 'مشاركة', 'linear-gradient(135deg,#ff4fa3,#7b6dff)', '#', 'data-native="1"'),
+    ('fb', 'فيسبوك', '#1877f2', f'https://www.facebook.com/sharer/sharer.php?u={u}', ''),
+    ('wa', 'واتساب', '#25d366', f'https://wa.me/?text={t}%20{u}', ''),
+    ('ms', 'ماسنجر', 'linear-gradient(135deg,#0099ff,#a033ff)', f'fb-messenger://share/?link={u}', ''),
+    ('x', 'إكس', '#000', f'https://x.com/intent/post?text={t}&url={u}', ''),
+    ('tg', 'تيليجرام', '#2aa3df', f'https://t.me/share/url?url={u}&text={t}', ''),
+    ('link', 'نسخ الرابط', 'rgba(0,0,0,.55)', '#', 'data-copy="1"'),
+  ]
+  btns = ''.join(f'<a href="{h}" {x} target="_blank" rel="noopener" aria-label="{E(l)}" title="{E(l)}" class="shr" style="width:40px;height:40px;border-radius:50%;background:{bg};display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,.35)"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">{ICONS[k]}</svg></a>' for k, l, bg, h, x in items)
+  return (f'<div class="sharebar" data-url="{E(url)}" data-title="{E(title)}" style="position:absolute;top:50%;right:8px;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;z-index:2">'
+          f'{btns}<span class="copied" style="display:none;position:absolute;right:48px;bottom:8px;white-space:nowrap;background:#000c;color:#4ade80;font:700 13px Cairo,sans-serif;padding:4px 8px;border-radius:8px">تم نسخ الرابط</span></div>')
 def _tabvid(k):
   if k == 'index' and os.path.exists(f'{SITE}/assets/reel.json'):
     return _reelbox()
