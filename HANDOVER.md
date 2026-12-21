@@ -83,5 +83,6 @@ reel stories EVERY DAY, Fri–Sun included. Keep them running. The MAIN account 
 Indexing task (00:15) stays too.
 
 ## 5. Changes log (add yours below, dated)
+- 21 Dec: home-page news video now has a vertical share rail (native share, Facebook, WhatsApp, Messenger, X, Telegram, copy link) — app.py _reelshare(). BOBOS asked; do not remove.
 - 20 Dec (main): everything above.
 - 21 Dec (backup): 4b confirmed by BOBOS (story tasks stay, daily incl. Fri–Sun; main posts no stories). 3b: news run no longer posts stories itself. Metricool: Chrome fallback added. Metricool connector in the backup chat is linked to the wrong account (only brand 8722535 visible) → use Chrome web UI.
