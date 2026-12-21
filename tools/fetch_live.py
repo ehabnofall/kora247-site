@@ -78,7 +78,13 @@ nxt = prev.get("next") or None
 try:
     ts = int(now.timestamp())
     if not nxt or ts - nxt.get("checked", 0) >= 1800 or (ts >= nxt.get("ts", 0) and ts - nxt.get("checked", 0) >= 600):
-        r = get(f"fixtures?team={AHLY}&next=1&timezone=Africa/Cairo").get("response") or []
+        d = get(f"fixtures?team={AHLY}&next=1&timezone=Africa/Cairo")
+        r = d.get("response") or []
+        if not r:  # "next" is not in every API plan: the same by dates
+            out["errors"]["next"] = d.get("errors")
+            d = get(f"fixtures?team={AHLY}&season={season}&from={now:%Y-%m-%d}&to={now + datetime.timedelta(days=30):%Y-%m-%d}&timezone=Africa/Cairo")
+            r = sorted((x for x in d.get("response") or [] if x["fixture"]["timestamp"] > ts), key=lambda x: x["fixture"]["timestamp"])
+            if not r: out["errors"]["next_by_date"] = d.get("errors")
         if r:
             f = r[0]; home = f["teams"]["home"]["id"] == AHLY
             nxt = {"id": f["fixture"]["id"], "ts": f["fixture"]["timestamp"], "date": f["fixture"]["date"][:10], "time": f["fixture"]["date"][11:16],
@@ -86,7 +92,7 @@ try:
                    "home": f["teams"]["home"]["name"], "away": f["teams"]["away"]["name"],
                    "opponent": f["teams"]["away" if home else "home"]["name"], "is_home": home, "checked": ts}
 except Exception as e:
-    print("next match failed:", type(e).__name__)
+    print("next match failed:", type(e).__name__); out["errors"]["next"] = type(e).__name__
 if nxt: out["next"] = nxt
 # Goal / full-time pushes (Ahly, Zamalek, Egypt, Salah, Marmoush). Never lets a push error stop the data update.
 try:
