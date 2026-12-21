@@ -94,6 +94,15 @@ try:
 except Exception as e:
     print("next match failed:", type(e).__name__); out["errors"]["next"] = type(e).__name__
 if nxt: out["next"] = nxt
+# 4) Crest file (assets/clubs/<slug>.png) of each team in the big leagues today, for the iPhone widget. The map is the one of live.html.
+try:
+    import re
+    _cl = json.loads(re.search(r"var CL=(\{.*?\})", open("live.html", encoding="utf-8").read(), re.S).group(1))
+    _slug = lambda t: _cl.get((out.get("names") or {}).get(t) or "")
+    out["crests"] = {t: _slug(t) for f in out["fixtures"] if f.get("league_id") in _TOP for t in (f["home"], f["away"])
+                     if _slug(t) and os.path.exists(f"assets/clubs/{_slug(t)}.png")}
+except Exception as e:
+    print("crests failed:", type(e).__name__)
 # Goal / full-time pushes (Ahly, Zamalek, Egypt, Salah, Marmoush). Never lets a push error stop the data update.
 try:
     import sys
