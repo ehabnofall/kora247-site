@@ -1,5 +1,20 @@
 [
 {
+"id": "yasser-ibrahim-shabab-offer-rejected-numbers-renewal-crisis-ahly",
+"title": "بالأرقام.. عرض الشباب السعودي الذي رفضه الأهلي وأشعل أزمة تجديد ياسر إبراهيم",
+"h1": "العرض الذي<br>رفضه الأهلي",
+"sub": "ياسر إبراهيم والشباب السعودي بالأرقام",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-21T23:09:22+02:00"
+},
+{
 "id": "abdelnasser-statement-words-aimed-at-mechanisms-not-people-zamalek-fans",
 "title": "عبد الناصر محمد بعد جلسة الانضباط: عباراتي لآليات العمل لا للأشخاص.. وجماهير الزمالك الحصن الحصين",
 "h1": "كلامي للمنظومة<br>لا للأشخاص",
@@ -195,7 +210,7 @@
 "zamalek"
 ],
 "club": "zamalek",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-21T17:50:46+02:00"
 },
@@ -543,7 +558,7 @@
 "zamalek"
 ],
 "club": "zamalek",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-21T08:50:40+02:00"
 },
@@ -592,21 +607,6 @@
 ],
 "club": "ahly",
 "hero": true,
-"section": "league",
-"time": "2026-12-20T22:49:55+02:00"
-},
-{
-"id": "pyramids-no-january-exits-saber-taawoun-denied",
-"title": "لا بيع في يناير.. بيراميدز يغلق الباب أمام العروض وينفي عرض التعاون لمحمود صابر",
-"h1": "لا بيع في يناير<br>داخل بيراميدز",
-"sub": "نفي عرض التعاون لمحمود صابر",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"pyramids"
-],
-"club": "pyramids",
-"hero": false,
 "section": "league",
 "time": "2026-12-20T22:49:55+02:00"
 }
