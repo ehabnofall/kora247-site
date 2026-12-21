@@ -1,18 +1,21 @@
 """Cover (YouTube Shorts thumbnail) of a reel, 1080x1920, in the look of the reels.
-Usage: python3 tools/reel/cover.py morning|noon|evening|matchday 2026-12-21 out.jpg"""
+Usage: python3 tools/reel/cover.py morning|noon|evening|matchday 2026-12-21 out.jpg
+Other videos: the slot can be "line 1/line 2", and the day "-" or any text for the red pill."""
 import sys, pathlib, datetime
 from playwright.sync_api import sync_playwright
 T = {"morning": ("أخبار", "الصباح"), "noon": ("أخبار", "الظهيرة"), "evening": ("حصيلة", "اليوم"), "matchday": ("يوم", "المباراة")}
 DAYS = ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"]
 MON = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
 slot, day, out = sys.argv[1:4]
-d = datetime.date.fromisoformat(day)
+if day[:4].isdigit() and len(day) == 10:
+    d = datetime.date.fromisoformat(day)
+    day = f"{DAYS[d.weekday()]} {d.day} {MON[d.month-1]} {d.year}"
 with sync_playwright() as p:
     b = p.chromium.launch(args=["--allow-file-access-from-files"])
     g = b.new_page(viewport={"width": 1080, "height": 1920})
     g.goto((pathlib.Path(__file__).parent / "cover.html").resolve().as_uri())
     g.evaluate("Promise.all(['900 90px C','700 90px C'].flatMap(f=>[document.fonts.load(f,'أ'),document.fonts.load(f,'k')]))")
-    g.evaluate("a=>set(...a)", [*T[slot], f"{DAYS[d.weekday()]} {d.day} {MON[d.month-1]} {d.year}"])
+    g.evaluate("a=>set(...a)", [*(T.get(slot) or slot.split("/")), day])
     g.wait_for_timeout(300)
     g.screenshot(path=out, type="jpeg", quality=90)
     b.close()
