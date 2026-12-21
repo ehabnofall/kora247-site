@@ -257,11 +257,14 @@ REEL_JS = ("<script>(function(){var b=document.getElementById('k247-reel');if(!b
   "if(document.readyState==='complete')setTimeout(go,600);else addEventListener('load',function(){setTimeout(go,600)});})();</script>")
 def _reelbox():
   # the newest Facebook reel (made by .github/workflows/reels.yml) replaces the logo video on the home page; starts muted (browsers forbid sound before a tap), button turns sound on
-  return ('<div id="k247-reel" style="display:none;background:#050506;padding:14px 12px 6px;text-align:center">'
+  # BOBOS 22 Dec: the share buttons stand OUTSIDE the video, never on its text: beside it on wide screens, in a row under it on phones
+  css = ('<style>#k247-reel .sharebar{position:relative;display:flex;justify-content:center;gap:9px;margin:12px 0 6px}'
+         '@media (min-width:480px){#k247-reel .sharebar{position:absolute;left:calc(100% + 14px);top:50%;transform:translateY(-50%);flex-direction:column;margin:0}}</style>')
+  return (css + '<div id="k247-reel" style="display:none;background:#050506;padding:14px 12px 6px;text-align:center">'
           '<div style="position:relative;max-width:340px;margin:0 auto">'
-          '<video autoplay muted loop playsinline preload="none" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;display:block;box-shadow:0 8px 30px rgba(200,15,25,.3)"></video>'
+          '<div style="position:relative"><video autoplay muted loop playsinline preload="none" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;display:block;box-shadow:0 8px 30px rgba(200,15,25,.3)"></video>'
           '<button type="button" style="position:absolute;bottom:14px;left:50%;transform:translateX(-50%);border:0;border-radius:999px;padding:10px 22px;'
-          'background:rgba(200,15,25,.92);color:#fff;font:900 16px Cairo,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.5)"></button>' + _reelshare() + '</div></div>' + REEL_JS + SHARE_JS)
+          'background:rgba(200,15,25,.92);color:#fff;font:900 16px Cairo,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.5)"></button></div>' + _reelshare() + '</div></div>' + REEL_JS + SHARE_JS)
 def _reelshare():
   # BOBOS 21 Dec: share buttons beside the home-page news video (vertical rail on the video's side, like Reels/TikTok)
   from urllib.parse import quote
@@ -277,8 +280,8 @@ def _reelshare():
     ('link', 'نسخ الرابط', 'rgba(0,0,0,.55)', '#', 'data-copy="1"'),
   ]
   btns = ''.join(f'<a href="{h}" {x} target="_blank" rel="noopener" aria-label="{E(l)}" title="{E(l)}" class="shr" style="width:40px;height:40px;border-radius:50%;background:{bg};display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,.35)"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">{ICONS[k]}</svg></a>' for k, l, bg, h, x in items)
-  return (f'<div class="sharebar" data-url="{E(url)}" data-title="{E(title)}" style="position:absolute;top:50%;right:8px;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;z-index:2">'
-          f'{btns}<span class="copied" style="display:none;position:absolute;right:48px;bottom:8px;white-space:nowrap;background:#000c;color:#4ade80;font:700 13px Cairo,sans-serif;padding:4px 8px;border-radius:8px">تم نسخ الرابط</span></div>')
+  return (f'<div class="sharebar" data-url="{E(url)}" data-title="{E(title)}" >'
+          f'{btns}<span class="copied" style="display:none;position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);z-index:3;white-space:nowrap;background:#000c;color:#4ade80;font:700 13px Cairo,sans-serif;padding:4px 8px;border-radius:8px">تم نسخ الرابط</span></div>')
 def _tabvid(k):
   if k == 'index' and os.path.exists(f'{SITE}/assets/reel.json'):
     return _reelbox()

@@ -2,7 +2,7 @@ EN = {
 "fayek-bencharki-renewal-not-opened-salary-two-million-euro-ahly": dict(
  t="Ibrahim Fayek: Ahly Have Not Opened Ben Sharki's Renewal.. and His Current Pay Won't Be Repeated",
  f=[("Player","Achraf Ben Sharki"),("Renewal","Not opened yet"),("Current pay","Between 1.8 and 2 million euros a year"),("Expected","Long talks over a lower figure")],
- b=["Presenter Ibrahim Fayek said Ahly have not yet opened the file of Achraf Ben Sharki's new contract, denying all talk that it was settled after the Raja match: no meeting, no offer, not even a first feeler.",
+ b=["Presenter Ibrahim Fayek stated that Ahly have not yet opened the file of Achraf Ben Sharki's new contract, denying all talk that it was settled after the Raja match: no meeting, no offer, not even a first feeler.",
     "Fayek said the Moroccan earns between 1.8 and 2 million euros a season and that Ahly do not intend to pay that figure in a new deal. He expects a series of talks ruled by two things: the player's wish to stay, and the number the club is ready to put on the table.",
     "One big match does not write a contract, but putting the file off has a price too. Ben Sharki is one of Ahly's main keys in attack today, and each week that passes makes his hand stronger. The board has the right to protect its wage ceiling, yet earlier files show that waiting until the last moment is the most expensive way to renew."],
  l=["Yasser Ibrahim's renewal crisis in numbers"],
@@ -18,7 +18,7 @@ EN = {
 "fayek-amr-qalawa-ahly-very-close-qamsan-request-ceramica": dict(
  t="Ibrahim Fayek: Amr Qalawa Is Very Close to Ahly.. and Qamsan Asked for Him Himself",
  f=[("Player","Amr Qalawa, Ceramica Cleopatra midfielder"),("Status","Very close to Ahly, says Fayek"),("Contract","Six months left"),("What decides it","Who leaves Ahly's midfield")],
- b=["Presenter Ibrahim Fayek said Amr Qalawa, the Ceramica Cleopatra midfielder, is now very close to joining Ahly, and that Sami Qamsan asked for him and gave his approval, with only six months left on the player's contract.",
+ b=["Presenter Ibrahim Fayek stated that Amr Qalawa, the Ceramica Cleopatra midfielder, is now very close to joining Ahly, and that Sami Qamsan asked for him and gave his approval, with only six months left on the player's contract.",
     "Fayek tied the deal to who leaves Ahly's midfield, noting that Ceramica are keen on Ahmed Reda. It comes hours after a source at Ceramica denied receiving any official offer from Ahly, which means the understanding has not yet become an official step between the clubs.",
     "On paper the deal makes sense: a ready player who knows the league, on a contract near its end. But the timing, two days before the sides meet on Thursday, puts Qalawa under pressure he did nothing to earn, as any mistake will be read in bad faith. It would have been better for all if this file had waited for the final whistle."],
  l=["Ceramica: no official offer for Qalawa","When Ceramica play Ahly"],
@@ -26,7 +26,7 @@ EN = {
 "fayek-hamza-abdelkarim-barcelona-prefers-loan-ajax-roma-no-offer": dict(
  t="Fayek on Hamza Abdelkarim: Barcelona Prefer a Loan.. Ajax Closest, No Offer From Roma",
  f=[("Player","Hamza Abdelkarim, Barcelona striker"),("Barcelona's view","A loan is better for his growth"),("Closest","Ajax Amsterdam"),("Roma","No official offer"),("Decision","Early January")],
- b=["Presenter Ibrahim Fayek said Barcelona see a loan as the best option for Hamza Abdelkarim right now, so that he gets more minutes, after only 12 with the first team as a substitute in two matches.",
+ b=["Presenter Ibrahim Fayek stated that Barcelona see a loan as the best option for Hamza Abdelkarim right now, so that he gets more minutes, after only 12 with the first team as a substitute in two matches.",
     "He added that the club does not believe playing for the reserves in the fourth tier will improve the Egyptian striker. People close to the player lean towards Ajax Amsterdam, who are keen on him, while Roma have made no official offer and opened no talks. His future will be discussed with his agent in early January.",
     "A loan here is a step forward, not a way out. An 18-year-old striker learns nothing on the bench, whatever the name on the shirt, and Ajax are a school that has made big names out of talents his age. The one condition is that the minutes are guaranteed, or Hamza will only swap one bench for another."],
  l=["Hamza Abdelkarim's market value"],

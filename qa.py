@@ -86,6 +86,7 @@ def sources():
         if a['id'] not in new_ids: continue
         txt = ' '.join([a.get('title', '')] + [' '.join(map(str, f)) for f in a.get('facts', [])] + list(a.get('body', [])) + [str(a.get('cardspec', ''))])
         m = AR.search(txt)
+        if re.search(r'(قال|يقول) الإعلامي', txt): bad.append(f'WORDING in {a["id"]}: write «صرّح الإعلامي», not «قال الإعلامي» (BOBOS 22 Dec)')
         if m: bad.append(f'SOURCE NAMED in {a["id"]}: «{m.group(0)}» — never mention sources (BOBOS rule)')
     for f in glob.glob(f'{GEN}/news_en/part_*.py'):
         sp = importlib.util.spec_from_file_location('p', f); mod = importlib.util.module_from_spec(sp); sp.loader.exec_module(mod)
