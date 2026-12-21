@@ -187,6 +187,7 @@ if(navigator.clipboard){navigator.clipboard.writeText(url).then(done,done);}else
 '''
 
 # ---------- one page per article ----------
+import json
 import os
 os.makedirs(f'{SITE}/news', exist_ok=True)
 AHEAD = HEAD.replace('<head>', '<head>\n<base href="/">', 1)
@@ -200,6 +201,13 @@ for a in ALL:
         lin += f'<div style="background: #18181b; border-radius: 12px; padding: 14px 16px; line-height: 1.9"><strong style="color: #ff7a7a">{E(t)}:</strong> {E(v)}</div>'
     for src, alt in a.get('images', []):
         lin += f'<img src="{src}" alt="{E(alt)}" loading="lazy" style="width: 100%; max-width: 640px; height: auto; align-self: center; border-radius: 16px; display: block; box-shadow: 0 8px 22px rgba(0,0,0,.6)">'
+    if a.get('video'):  # a video kept in the archive (videos/videos.json), shown inside the story (BOBOS 21 Dec)
+        try:
+            _vv = next(v for v in json.load(open(f'{SITE}/videos/videos.json', encoding='utf-8')) if v['id'] == a['video'])
+            lin += (f'<video controls playsinline preload="metadata" poster="{_vv["jpg"]}" src="{_vv["mp4"]}" style="width: 100%; max-width: 400px; aspect-ratio: 9/16; align-self: center; border-radius: 16px; background: #000; display: block; box-shadow: 0 8px 30px rgba(200,15,25,.3)"></video>'
+                    f'<a href="videos/{_vv["id"]}.html" class="n3d" style="align-self: center; padding: 10px 18px; border-radius: 10px; font-weight: 700">▶ صفحة الفيديو</a>')
+        except Exception as _e:
+            print('story video missing', a['id'], _e)
     links = ''
     if a.get('links'):
         links = '<div style="display: flex; flex-direction: column; gap: 8px">' + ''.join(f'<a href="news/{i}.html" class="n3d" style="padding: 12px 16px; border-radius: 10px; font-weight: 700">{E(t)} ←</a>' for i, t in a['links']) + '</div>'
