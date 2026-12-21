@@ -1,5 +1,112 @@
 [
 {
+"id": "fayek-bencharki-renewal-not-opened-salary-two-million-euro-ahly",
+"title": "إبراهيم فايق: الأهلي لم يفتح ملف تجديد بن شرقي.. وراتبه الحالي لن يتكرر",
+"h1": "تجديد بن شرقي<br>الملف لم يُفتح",
+"sub": "إبراهيم فايق: راتبه يقترب من 2 مليون يورو",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T01:19:45+02:00"
+},
+{
+"id": "fayek-ahly-january-exits-kabaka-debes-raafat-reda-karim-fouad",
+"title": "فايق يكشف قائمة الراحلين عن الأهلي في يناير: كباكا والدبيس ورأفت ورضا.. وكريم فؤاد احتمال",
+"h1": "قائمة الراحلين<br>عن الأهلي في يناير",
+"sub": "فايق: كباكا والدبيس ورأفت ورضا • كريم فؤاد احتمال",
+"big": "",
+"tag": "الانتقالات",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T01:19:45+02:00"
+},
+{
+"id": "fayek-amr-qalawa-ahly-very-close-qamsan-request-ceramica",
+"title": "إبراهيم فايق: عمرو قلاوة اقترب جدًا من الأهلي.. وقمصان طلب ضمه بنفسه",
+"h1": "عمرو قلاوة<br>قريب جدًا من الأهلي",
+"sub": "فايق: قمصان طلب ضمه وعقده ينتهي بعد 6 أشهر",
+"big": "",
+"tag": "الانتقالات",
+"clubs": [
+"ceramica",
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T01:19:45+02:00"
+},
+{
+"id": "fayek-hamza-abdelkarim-barcelona-prefers-loan-ajax-roma-no-offer",
+"title": "فايق عن حمزة عبد الكريم: برشلونة يفضل إعارته.. وأياكس الأقرب وروما لم يتقدم بعرض",
+"h1": "حمزة عبد الكريم<br>برشلونة يفضل الإعارة",
+"sub": "فايق: أياكس الأقرب ولا عرض من روما",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"barcelona",
+"ajax"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-22T01:19:45+02:00"
+},
+{
+"id": "fayek-marmoush-hires-finishing-coach-tottenham",
+"title": "مرموش يستعين بمدرب متخصص في إنهاء الهجمات.. وفايق يذكّره بطريق محمد صلاح",
+"h1": "مرموش يستعين<br>بمدرب لإنهاء الهجمات",
+"sub": "فايق: حصص إضافية لتحسين اللمسة الأخيرة",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"tottenham"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-22T01:19:45+02:00"
+},
+{
+"id": "fayek-ahly-not-interested-tarek-alaa-mamdouh-shika-bobo-clause",
+"title": "ثلاثة أسماء خارج حسابات الأهلي.. وفايق يكشف بند الـ30 مليون في عقد بوبو",
+"h1": "ثلاثة لاعبين<br>خارج حسابات الأهلي",
+"sub": "فايق: لا اهتمام بطارق علاء وممدوح وشيكا",
+"big": "",
+"tag": "الانتقالات",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T01:19:45+02:00"
+},
+{
+"id": "fayek-ahly-january-transfer-map-two-centre-backs-number-six-winger",
+"title": "خريطة الأهلي في يناير بالأسماء.. قمصان يطلب مدافعين ولاعب ارتكاز وفايق يكشف التفاصيل",
+"h1": "خريطة الأهلي<br>في يناير بالأسماء",
+"sub": "فايق: قلبا دفاع ولاعب ارتكاز بطلب قمصان",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-22T01:19:45+02:00"
+},
+{
 "id": "ahly-mahmoud-salah-not-for-sale-january-no-official-offers",
 "title": "الأهلي يغلق باب يناير أمام محمود صلاح.. موهبة المحلة باقية بلا دقائق كافية",
 "h1": "محمود صلاح<br>ليس للبيع",
@@ -10,7 +117,7 @@
 "ahly"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-22T00:15:53+02:00"
 },
@@ -496,114 +603,5 @@
 "hero": false,
 "section": "world",
 "time": "2026-12-21T13:56:37+02:00"
-},
-{
-"id": "serie-a-milan-como-1-1-lazio-leads-by-seven",
-"title": "ميلان يتعثر أمام كومو للمرة الثانية على التوالي ويبتعد 7 نقاط عن لاتسيو المتصدر",
-"h1": "ميلان يتعثر<br>أمام كومو",
-"sub": "لاتسيو يبتعد بالصدارة بفارق 7 نقاط",
-"big": "1-1",
-"tag": "الدوري الإيطالي",
-"clubs": [
-"ac-milan",
-"como"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-21T13:56:37+02:00"
-},
-{
-"id": "bundesliga-bayern-beat-bremen-100-goals-dortmund-fall-leipzig",
-"title": "بايرن يصل إلى مئة هدف في 2026 بفوز على بريمن.. ودورتموند يرفض خطف الصدارة أمام لايبزيج",
-"h1": "بايرن يبلغ<br>المئة هدف في 2026",
-"sub": "ودورتموند يسقط أمام لايبزيج",
-"big": "2-0",
-"tag": "الدوري الألماني",
-"clubs": [
-"bayern",
-"bremen"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-21T13:56:37+02:00"
-},
-{
-"id": "salah-anfield-szoboszlai-funny-story-liverpool-tottenham",
-"title": "صلاح يداعب سوبوسلاي من أنفيلد.. صورة طريفة تعيد اسم الملك إلى جماهير ليفربول",
-"h1": "صلاح يداعب<br>سوبوسلاي من أنفيلد",
-"sub": "صورة طريفة تعيد الملك لجماهير ليفربول",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"liverpool",
-"trabzonspor"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-21T13:56:37+02:00"
-},
-{
-"id": "league-table-before-round12-pyramids-33-ahly-26-zamalek-23",
-"title": "قبل الجولة 12: بيراميدز يحلق بـ33 نقطة.. والأربعاء يمنح الزمالك فرصة اللحاق بالأهلي",
-"h1": "قبل الجولة 12<br>بيراميدز يحلق بـ33",
-"sub": "الأهلي 26 • الزمالك 23",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"pyramids"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-21T13:56:37+02:00"
-},
-{
-"id": "ahly-hani-renewal-three-years-ads-exception",
-"title": "محمد هاني يجدد مع الأهلي ثلاث سنوات.. واستثناء الإعلانات يفتح باب السؤال عن سقف الرواتب",
-"h1": "هاني يجدد<br>ثلاث سنوات",
-"sub": "واستثناء إعلاني يثير الأسئلة",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-21T10:49:42+02:00"
-},
-{
-"id": "zamalek-abdel-nasser-discipline-hearing-monday",
-"title": "اليوم يوم الحسم لعبد الناصر محمد.. جلسة الانضباط تضع الزمالك واتحاد الكرة أمام سؤال العدالة",
-"h1": "جلسة الحسم<br>أمام الانضباط",
-"sub": "عبد الناصر محمد أمام لجنة الاتحاد",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-21T08:50:40+02:00"
-},
-{
-"id": "zamalek-talaea-wednesday-fatouh-test-third-place",
-"title": "اختبار طبي يحسم فتوح قبل الطلائع.. والزمالك يبحث عن عودة الانتصارات المحلية",
-"h1": "اختبار فتوح<br>قبل الطلائع",
-"sub": "الزمالك يعود للدوري الأربعاء",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"talaea-elgaish"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-21T08:50:40+02:00"
 }
 ]
