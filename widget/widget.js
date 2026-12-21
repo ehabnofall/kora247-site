@@ -65,7 +65,7 @@ const card = (m, ctx, h, size, big, font, gap) => { const x = middle(m, ctx), li
 const footer = (ctx, h, font) => {
   const all = ctx.state.matches || [], on = all.filter(m => stateOf(m, ctx.now) === "live"), next = all.filter(m => stateOf(m, ctx.now) === "next" && m.ts).sort((a, b) => a.ts - b.ts)[0], a = ahlyOf(ctx);
   const top = o => t(o, (font > 17 ? 17 : 15), "semibold", { minScale: 0.8 }), line = m => t(m.h + " - " + m.a, font, "bold", { minScale: 0.7 });
-  const body = next && !on.length ? [HStack({ spacing: 5 }, Text({ date: next.ts, style: "timer", font: (font > 17 ? 17 : 15), weight: "bold", monospacedDigit: true, color: INK, fixedSize: true }), top(all.some(m => stateOf(m, ctx.now) === "done") ? ": المباراة القادمة بعد" : ": أول مباراة بعد")), line(next)]
+  const body = next && !on.length ? [HStack({ spacing: 5 }, Text({ date: next.ts, style: "timer", font: (font > 17 ? 17 : 15), weight: "bold", monospacedDigit: true, color: INK, fixedSize: true }), top(all.some(m => stateOf(m, ctx.now) === "done") ? "المباراة القادمة بعد" : "أول مباراة بعد")), line(next)]
     : on.length ? [top(on.length > 1 ? "مباشر الآن : " + on.length + " مباريات" : "مباشر الآن"), line(on[0])]
     : [top("انتهت مباريات اليوم"), t(a && a.kind === "next" ? "الأهلي القادمة : " + a.when : "مباريات جديدة غدًا", font, "bold", { minScale: 0.7 })];
   return VStack({ spacing: 4, height: h, maxWidth: "infinity", background: "#8A1F1F", cornerRadius: 16, border: { color: "#C2413F", width: 1 }, padding: { horizontal: 12 } }, body);
@@ -73,7 +73,7 @@ const footer = (ctx, h, font) => {
 
 const header = (ctx, h, logo, pages) => HStack({ spacing: 0, height: h, maxWidth: "infinity" },
   Image(LOGO, { mode: "fit", media: true, width: Math.round(logo * 2.6), height: logo, label: "Kora247" }), Spacer({ minLength: 4 }),
-  t(dayText(ctx.now, ctx, "us"), 15, "semibold", { color: GRAY, fixedSize: true }),
+  t(dayText(ctx.state.day || ctx.now, ctx, "us"), 15, "semibold", { color: GRAY, fixedSize: true }),
   pages > 1 ? Button({ action: "more" }, Icon("caret-right", { label: "More matches", font: 17, weight: "semibold", color: INK, width: 32, height: 32 })) : null,
   Button({ action: "refresh" }, Icon("arrow-clockwise", { label: "Refresh", font: 17, color: GRAY, width: 32, height: 32, frameAlign: "trailing" })));
 
@@ -86,7 +86,7 @@ const empty = ctx => { const a = ahlyOf(ctx), soon = a && a.kind === "next", big
 widget = {
   layout: 2,
   refreshMinutes: 10,
-  initialState: { matches: [], next: null, ahly: null, loaded: 0, page: 0 },
+  initialState: { matches: [], next: null, ahly: null, day: 0, loaded: 0, page: 0 },
   async load(ctx) {
     const [live, site] = await Promise.all([getJson(LIVE, "live scores").catch(e => ({ failed: e })), getJson(SITE, "site data").catch(e => ({ failed: e }))]);
     // The live function can stand still on an older copy: take it only if it is as new as the site's own file.
@@ -98,6 +98,8 @@ widget = {
     const m = rows.find(r => r.hn === AHLY || r.an === AHLY), home = m?.hn === AHLY, n = site?.next;
     ctx.state.ahly = m ? { ts: m.ts, st: m.st, el: m.el, home, opp: short(home ? m.an : m.hn), us: home ? m.gh : m.ga, them: home ? m.ga : m.gh } : null;
     if (n && typeof n.ts === "number") ctx.state.next = { ts: n.ts * 1000, st: String(n.status || "NS"), el: 0, home: !!n.is_home, opp: short(n.opponent), us: 0, them: 0 };
+    // The date over the matches is the day of the matches in Cairo, not the day of the phone.
+    ctx.state.day = cairoMs(date, "14:00") || 0;
     ctx.state.loaded = ctx.now;
   },
   // A new picture at each kick-off, so that the countdown moves on to the next match.
