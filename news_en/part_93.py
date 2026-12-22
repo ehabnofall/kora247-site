@@ -1,0 +1,51 @@
+EN = {
+"messi-likely-stay-miami-after-retirement-barcelona-return-fades": dict(
+ t="“A Big Chance”.. Messi Hints at Staying in Miami and Steps Back From the Barcelona Dream",
+ f=[("Player","Lionel Messi, Inter Miami"),("Question","Where will he live after retiring?"),("Answer","A big chance of staying in Miami"),("Reason","His family and children are settled")],
+ b=["Lionel Messi has revealed there is a big chance he will settle in Miami after his career ends. He was talking to compatriot Carlos Tevez around the latter's farewell match, and sounded less keen on a return to Barcelona than in earlier interviews.",
+    "The Inter Miami captain explained that his children are doing very well in their daily lives in the United States, which may settle the family's decision. A year ago Messi said going back to the Catalan city was a matter of time, and called it home.",
+    "Messi has every right to choose the place where his children are happy, but the words hurt Barcelona more than the club will admit. The player who left in tears in 2021, with no farewell in front of the stands, owes nobody anything, and a club that has used his name in every election has so far offered him only talk. The goodbye he deserves at Camp Nou is long overdue."],
+ l=["Tevez's farewell night"], c=dict(h1="Messi: a big chance<br>I stay in Miami",sub="He steps back from a return to Barcelona",tag="World football")),
+"de-bruyne-napoli-january-exit-psv-eindhoven-two-million-offer": dict(
+ t="Left Out of the Squad as Napoli Open the Door.. De Bruyne on the Verge of PSV",
+ f=[("Player","Kevin De Bruyne"),("Destination","PSV Eindhoven"),("First offer","About €2 million"),("Napoli's price","€5 million")],
+ b=["Belgium's Kevin De Bruyne is close to leaving Napoli in January after being left out of the squad. Sporting director Giovanni Manna said the team need players fully focused on the sporting side, a message everybody understood.",
+    "PSV Eindhoven lead the race with a first offer of about €2 million, while Napoli want five. Coach Peter Bosz has spoken to the player about the move, which would bring him closer to his family in Belgium. His contract in Italy runs until summer 2027.",
+    "It is not an ending worthy of one of the greatest playmakers of his generation, but Napoli carry their share of the blame. They signed a star in his mid-thirties to build a project around him, then found the project did not suit his feet. Three million euros is all that separates the two sides, and dragging out the crisis for it will cost the dressing room far more."],
+ l=["Napoli's offer for Balde"], c=dict(h1="De Bruyne close to<br>leaving Napoli",sub="PSV move in with €3 million between the sides",tag="Serie A")),
+"trabzonspor-sebatspor-turkish-cup-thursday-salah-after-kocaelispor": dict(
+ t="After the Kocaelispor Shock.. Will Trabzonspor Rest Mohamed Salah Against a Third-Tier Team?",
+ f=[("Match","Trabzonspor v Sebatspor"),("Competition","Turkish Cup, fifth round"),("Date","Thursday 24 December, 6 pm Cairo time"),("Format","Single match")],
+ b=["Trabzonspor return to action on Thursday against third-tier Sebatspor in the fifth round of the Turkish Cup, the trophy they hold, looking to make it up to their fans after the league defeat to Kocaelispor.",
+    "The match is at their own ground at 6 pm Cairo time, with the winner going straight into the round of 16. Mohamed Salah returned against Kocaelispor after missing time with a strain in his left thigh, and the team have Fenerbahce waiting in the Turkish Super Cup on 5 January.",
+    "This is the match the substitutes' bench was made for. Risking Salah against a third-tier side, days after his return from injury and less than two weeks before the Super Cup, would be unforgivable if the worst happened. If Trabzonspor cannot get past Sebatspor without their biggest star, the problem is larger than the Kocaelispor result."],
+ l=["Trabzonspor lose to Kocaelispor","Richarlison, Salah's new partner"], c=dict(h1="Trabzonspor in the cup<br>and Salah needs rest",sub="Third-tier Sebatspor, Thursday 6 pm",tag="Mohamed Salah")),
+"konyaspor-beat-umraniyespor-2-1-turkish-cup-mostafa-mohamed-starts": dict(
+ t="Mostafa Mohamed Starts and Goes Off in the 57th Minute.. Konyaspor Squeeze Through in the Turkish Cup",
+ f=[("Result","Konyaspor 2, Umraniyespor 1"),("Goals","Da Mata 26, Turuc 71 from a penalty"),("Mostafa Mohamed","Started, off after 57 minutes"),("Next","Round of 16")],
+ b=["Konyaspor reached the round of 16 of the Turkish Cup after a hard 2-1 win over Umraniyespor on Tuesday, with Egyptian striker Mostafa Mohamed in the starting line-up.",
+    "The visitors went ahead early through Melih Bostan in the sixth minute, and Da Mata equalised in the 26th from Enis Bardhi's pass. Deniz Turuc scored the winner from a penalty in the 71st, after Mostafa Mohamed had gone off in the 57th minute for Enis Destan.",
+    "It was a perfect chance for Mostafa Mohamed: a beatable opponent and a place in the eleven. Yet he left without a mark before the hour, at a time when he needs goals rather than minutes. The striker who rescued Konyaspor with a last-gasp goal against Alanyaspor can do more, and with January near and talk of offers, every quiet match lowers his price and narrows his options."],
+ l=["Offers for Mostafa Mohamed"], c=dict(h1="Konyaspor go through<br>with Mostafa Mohamed",sub="A 2-1 win over Umraniyespor in the cup",tag="Egyptians abroad")),
+"pyramids-boost-benbouali-zalaka-awad-return-smouha-six-absentees": dict(
+ t="Three Back and Six Out.. Pyramids Regain Their Algerian Striker Before Smouha",
+ f=[("Returning","Nadhir Benbouali, Zalaka and Khaled Awad"),("Suspended","Mahmoud Marei and Ahmed Samy"),("Injured","Lasheen, Fakhouri and Osama Galal"),("Match","Smouha v Pyramids, Wednesday 8 pm")],
+ b=["Pyramids have three players back for tomorrow's match against Smouha at Borg El Arab: Algerian striker Nadhir Benbouali, recovered from a hamstring tear, winger Mahmoud Zalaka and full-back Khaled Awad.",
+    "On the other side, the leaders are without six: Mahmoud Marei and Ahmed Samy, suspended after a third booking, Mohanad Lasheen with back pain, Odeh Fakhouri with an ankle problem, Osama Galal, who is recovering from a broken leg, and Mohamed Hamdy, back in training after a cruciate injury but not in the squad.",
+    "Eleven straight wins do not come from a fixed line-up but from a bench that can fill the gaps, and that is what Pyramids have and their rivals do not. Still, losing both centre-backs against a team that beat Zamalek last round is no small detail, and if the run is to end before Sunday's big match, no night suits it better than tomorrow."],
+ l=["Pyramids' squad for Smouha"], c=dict(h1="Benbouali is back<br>and six are out",sub="Zalaka and Awad also return for Pyramids",tag="Egyptian League")),
+"egypt-winter-transfer-window-january-1-february-18-dates-zamalek-ban": dict(
+ t="49 Days That Change the League.. Winter Window Dates as Zamalek Wait Behind the Door",
+ f=[("Opens","Friday 1 January 2027"),("Closes","Thursday 18 February 2027, midnight"),("Enquiry deadline","6 pm on 18 February"),("Amateur clubs","Until 30 December")],
+ b=["The winter registration window in Egyptian football opens on Friday 1 January 2027 and runs until midnight on Thursday 18 February, on the dates set by the Egyptian FA for professional clubs at all age levels, as well as women's football and futsal.",
+    "Clubs must complete the electronic enquiry for their signings before 6 pm on the final day. Amateur clubs have their own window, which began on 1 December and ends on the 30th.",
+    "Forty-nine days is a long time, and many clubs will still leave their deals to the last night as usual. Ahly go in with a list of defenders and open renewal files, Pyramids with a team that needs only details, while Zamalek stand behind the door because of their registration ban. Every day that passes without settling the international cases is a day lost from a window nobody will extend for them."],
+ l=["Four defenders on Ahly's table"], c=dict(h1="Winter window:<br>1 January to 18 February",sub="49 days for the clubs while Zamalek wait",tag="Egyptian League")),
+"zamalek-pay-adam-kaied-two-months-end-crisis-new-payment-squad": dict(
+ t="Two Months' Pay Puts Out the Fire.. Zamalek Close the Adam Kaied Crisis and Prepare a Payment for the Squad",
+ f=[("Player","Adam Kaied"),("Solution","Two months of dues paid"),("How it began","A formal notice from the player"),("Next step","A new payment for the rest of the squad")],
+ b=["Zamalek have ended the Adam Kaied crisis by paying the player two months of his dues, after he sent the club a formal notice over late payments. The board avoided an escalation that could have gone much further.",
+    "Officials are now working to raise the cash for a new payment of overdue wages to the rest of the first team, to keep things stable before important matches, starting with Talaea El Gaish tomorrow and then Pyramids on Sunday.",
+    "Zamalek solved the crisis but taught the other players a dangerous lesson: whoever sends a notice gets paid first. Kaied's team-mates, who waited in silence and took the team to the top of their African group, deserve the same treatment without lawyers or letters. A board that puts out one fire after another will always be running. What is needed is a published payment schedule that tells every player when he gets what he is owed."],
+ l=["Adam Kaied's formal notice","Zamalek deny the 50 million loan"], c=dict(h1="Zamalek end the<br>Adam Kaied crisis",sub="Two months paid and a new payment coming",tag="Zamalek")),
+}
