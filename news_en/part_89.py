@@ -1,0 +1,51 @@
+EN = {
+"klopp-musiala-one-of-best-talents-health-problem-germany-bayern": dict(
+ t="'There Is Certainly a Solution'.. Klopp Reassures Germany About Jamal Musiala",
+ f=[("Speaker","Jurgen Klopp, Germany coach"),("Player","Jamal Musiala, Bayern Munich"),("The issue","Fainting episodes the player has had"),("This season","6 matches, 2 goals and an assist")],
+ b=["Germany coach Jurgen Klopp spoke about the health problem of Bayern Munich star Jamal Musiala, saying the fainting episodes he had were a shock for a player of his young age.",
+    "Klopp explained that Musiala is in positive spirits and in constant contact with leading doctors, and that he trusts a solution exists. He called him one of the best talents in football and hoped he overcomes the problem and shows his best.",
+    "Musiala has played only six matches for Bayern this season, with two goals and an assist. The player's health comes before any return date."],
+ l=[], c=dict(h1="Klopp on Musiala<br>'There is a solution'",sub="Germany's coach hopes the Bayern star recovers",tag="Germany")),
+"lautaro-martinez-one-goal-from-italian-super-cup-record-dybala-lazio": dict(
+ t="One Goal Between Lautaro and History.. Tonight's Italian Super Cup Final Is a Chance to Pass Dybala",
+ f=[("Match","Inter v Lazio, Italian Super Cup final"),("Time","Tonight, 10 pm Cairo"),("Lautaro's tally","4 goals, level with Dybala"),("Inter's titles","8, Juventus have 9")],
+ b=["Lautaro Martinez goes into tonight's Italian Super Cup final between Inter and Lazio one goal away from becoming the competition's outright all-time top scorer. He is level with his countryman Paulo Dybala on four.",
+    "The match is at the Giuseppe Meazza at 10 pm Cairo time. Inter have eight titles, level with Milan, and need a win to catch Juventus, who hold the record with nine.",
+    "Lautaro's numbers in big domestic matches are beyond debate, but a great striker is measured by the nights when he turns a game, not by the third goal. Lazio know how to close the centre, and if the Inter captain only waits in the box, he may wait another year for the record."],
+ l=["All about Inter v Lazio"], c=dict(h1="Lautaro one goal<br>from history",sub="Inter v Lazio tonight, 10 pm Cairo time",tag="Italian Super Cup")),
+"manchester-city-appeal-hearing-ends-115-charges-verdict-january": dict(
+ t="The Hearings Are Over, the Wait Begins.. Manchester City's Fate Will Be Decided in January",
+ f=[("The case","Guilty of 114 of 115 charges"),("The appeal","Hearings ended after 6 days in London"),("Ruling","Within 30 days, expected in January"),("Punishment","Not decided yet")],
+ b=["The hearings in Manchester City's appeal against being found guilty of 114 of 115 charges of breaking Premier League financial rules have ended in London, after six days before a three-member panel. It has 30 days to rule, and the decision is expected in January.",
+    "An independent commission had found that sham contracts inflated the club's income by about 920 million pounds between 2009 and 2018. City reject all the charges and say they have strong evidence. If the appeal fails, the case goes back to the first commission to set the punishment.",
+    "Whatever the ruling, the wait has been longer than a league that sells itself as the fairest can afford. Whole seasons were played and trophies lifted with the file open, and City themselves compete today without knowing if their points will stand. Slow justice is unfair to the innocent and to rivals alike, and the Premier League owes both a clear answer."],
+ l=["The Premier League table"], c=dict(h1="Manchester City's fate<br>decided in January",sub="Appeal hearings end in the 115 charges case",tag="Premier League")),
+"ahmed-samy-pyramids-defender-34-back-egypt-plans-march-angola": dict(
+ t="At 34, the Door Opens Again.. Ahmed Samy on Egypt's Radar",
+ f=[("Player","Ahmed Samy, Pyramids defender, 34"),("This season","8 full league matches"),("The two matches","Angola 26 March, South Sudan 30 March"),("Egypt's place","Second on 8 points, Angola have 10")],
+ b=["Egypt's coaching staff led by Aly Maher have put defender Ahmed Samy among the names they follow before the March camp. He could make the preliminary list if he keeps his level with Pyramids, who lead the league with a perfect record.",
+    "Samy has played eight league matches this season, 720 minutes in all, and misses the Smouha match on Wednesday evening through suspension. He was in the squad for the 2023 Africa Cup of Nations. Egypt visit Angola in Luanda on 26 March and host South Sudan in Cairo on 30 March.",
+    "Calling up a defender of this age is no fault if he is the best, and a man who plays 90 minutes every week in the strongest local defence deserves a look. But Luanda may decide first place in the group, and the real question is for the clubs: where are the defenders in their mid-twenties who should have closed this file?"],
+ l=["Samy in the African team of the round"], c=dict(h1="Ahmed Samy back<br>in Egypt's plans",sub="The Pyramids defender is watched before the March camp",tag="Egypt")),
+"why-ahmed-safwat-not-playing-zamalek-source-moetamad-gamal-2009": dict(
+ t="He Trains, He Travels, He Does Not Play.. A Zamalek Source Explains Ahmed Safwat's Absence",
+ f=[("Player","Ahmed Safwat, born 2009"),("The reason","Moetamad Gamal's technical view"),("Second factor","A crowded schedule"),("Contract","Until summer 2028")],
+ b=["A source at Zamalek explained that Ahmed Safwat's absence from first-team matches comes down to coach Moetamad Gamal's technical view, although the player is in training and in the camps. The busy schedule also pushes the staff to choose those who are most ready.",
+    "The staff believe that working with experienced players is an important step in preparing Safwat for the future. Moetamad Gamal has said before that he is young and relies on skill, and that match conditions and pitches do not help. Safwat's contract with Zamalek runs until summer 2028.",
+    "Protecting a talent makes sense, but talent does not grow by watching. Zamalek cannot register players, so they have no January signings, and their cheapest one is sitting on the bench. Fifteen minutes against a beatable opponent teach more than ten camps, and stop a European club from seeing him before his own fans do."],
+ l=["Ziad Medhat in Zamalek training","Ahmed Rabie returns against Talaea"], c=dict(h1="Why is Ahmed Safwat<br>not playing?",sub="A Zamalek source explains Moetamad Gamal's view",tag="Zamalek")),
+"omar-saaey-replaces-emam-ashour-ahly-ceramica-bencharki-wing": dict(
+ t="Emam Ashour to the Bench? El Saaey Takes His Place in Ahly's Plans Against Ceramica",
+ f=[("Match","Ceramica v Ahly, Thursday 8 pm"),("Midfield","Omar El Saaey for Emam Ashour"),("Wing","Hussein El Shahat for Taher Mohamed Taher"),("Attack","Benjdida leads, Ben Sharki back on the wing")],
+ b=["Sami Qamsan is leaning towards starting Omar El Saaey in Ahly's midfield instead of Emam Ashour against Ceramica Cleopatra on Thursday evening, after his strong display as a substitute in the 3-1 win over Raja.",
+    "The expected changes also include Hussein El Shahat for Taher Mohamed Taher and the Moroccan Soufiane Benjdida leading the attack, with Achraf Ben Sharki back on the wing. The staff want to give more players a chance and add attacking options.",
+    "It is the right message at the right time: the man who changes a match starts the next one. Emam Ashour, whose name is on the market for millions of dollars, needs a reminder that the shirt is not reserved by name. The only danger is changing four players at once against a side that punishes confusion."],
+ l=["Four changes at Ahly","Emam Ashour's January price"], c=dict(h1="El Saaey threatens<br>Emam Ashour's place",sub="Ahly changes expected against Ceramica on Thursday",tag="Ahly")),
+"qamsan-four-defenders-list-ahly-january-shakoush-omar-fayed-moghrabi": dict(
+ t="Four Names on Ahly's Table.. Qamsan Sets His List of Defenders and Only One Will Be Picked",
+ f=[("Al Mokawloon","Hassan Shakoush, contract until summer 2028"),("Frosinone, Italy","Omar Fayed"),("Al Ittihad","Mostafa Ibrahim"),("Ceramica","Mohamed Moghrabi, a former Ahly youth player")],
+ b=["Sami Qamsan has given Ahly's football management a list of four defenders, one of whom is to be signed in January: Hassan Shakoush of Al Mokawloon Al Arab, Omar Fayed of Italy's Frosinone, Mostafa Ibrahim of Al Ittihad and Mohamed Moghrabi of Ceramica Cleopatra.",
+    "A source at Ahly said the coach rates all four at the same level, and asked for contact with their clubs to learn the financial demands before the choice is made. Ahly are also looking for a defensive midfielder and a left winger in the same window.",
+    "When a coach says four defenders are equal, the price will choose, not the pitch. Mohamed Moghrabi is the most logical because he knows the league and the club, while Omar Fayed is an attractive name who has not played regularly in Italy. Ahly need a defender who is ready from the first week, because the trip to Casablanca on 9 January will not wait for anyone to settle."],
+ l=["Qamsan welcomes Ahmed Eid's exit","Ahly open talks for Qalawa"], c=dict(h1="Ahly choose<br>between 4 defenders",sub="Shakoush, Omar Fayed, Mostafa Ibrahim and Moghrabi",tag="Transfers")),
+}
