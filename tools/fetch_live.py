@@ -94,6 +94,36 @@ try:
 except Exception as e:
     print("next match failed:", type(e).__name__); out["errors"]["next"] = type(e).__name__
 if nxt: out["next"] = nxt
+# 3b) The Egyptian league's current round (league page + home sidebar): every match of the round with time, live score and state.
+#     Asked every 30 minutes, or every 3 minutes while one of its matches is on; the last good one is kept.
+rnd = prev.get("egypt_round") or None
+try:
+    ts = int(now.timestamp())
+    live_now = any(f.get("league_id") == 233 and f.get("status") in ("1H", "2H", "HT", "ET", "BT", "P", "LIVE", "INT") for f in out["fixtures"])
+    if not rnd or ts - rnd.get("checked", 0) >= (180 if live_now else 1800):
+        d = get(f"fixtures?league=233&season={season}&from={now - datetime.timedelta(days=10):%Y-%m-%d}&to={now + datetime.timedelta(days=21):%Y-%m-%d}&timezone=Africa/Cairo")
+        fx = [{"id": f["fixture"]["id"], "ts": f["fixture"]["timestamp"], "date": f["fixture"]["date"][:10], "time": f["fixture"]["date"][11:16],
+               "status": f["fixture"]["status"]["short"], "elapsed": f["fixture"]["status"]["elapsed"], "round": f["league"].get("round") or "",
+               "home": f["teams"]["home"]["name"], "away": f["teams"]["away"]["name"], "gh": f["goals"]["home"], "ga": f["goals"]["away"]}
+              for f in d.get("response") or []]
+        if fx:
+            done = ("FT", "AET", "PEN", "CANC", "ABD", "AWD", "WO")
+            # current round = the round of the earliest match not finished; when all are finished, the latest round
+            todo = sorted((f for f in fx if f["status"] not in done), key=lambda f: f["ts"])
+            cur = todo[0]["round"] if todo else max(fx, key=lambda f: f["ts"])["round"]
+            rows = sorted((f for f in fx if f["round"] == cur), key=lambda f: (f["ts"], f["id"]))
+            for f in rows:
+                for t in (f["home"], f["away"]):
+                    if t not in out.setdefault("names", {}):
+                        a = _ar(t) if "_ar" in dir() else None
+                        out["names"][t] = a or t
+            num = "".join(ch for ch in cur if ch.isdigit())
+            rnd = {"round": cur, "num": int(num) if num else None, "matches": rows, "checked": ts}
+        else:
+            out["errors"]["round"] = d.get("errors")
+except Exception as e:
+    print("round failed:", type(e).__name__); out["errors"]["round"] = type(e).__name__
+if rnd: out["egypt_round"] = rnd
 # 4) Crest file (assets/clubs/<slug>.png) of each team in the big leagues today, for the iPhone widget. The map is the one of live.html.
 try:
     import re
@@ -131,7 +161,8 @@ except Exception as e:
 # Write only when scores/status/table changed (at most every 5 minutes), or every 15 minutes, so a 5-minute schedule does not flood GitHub Pages with builds
 def sig(o):
     return json.dumps([[(f["id"], f["status"], f["gh"], f["ga"]) for f in o.get("fixtures", [])],
-                       [(r["team"], r["p"], r["pts"]) for r in o.get("egypt_table", [])], o.get("errors"), [(o.get("next") or {}).get(k) for k in ("id", "ts", "status")]], sort_keys=True)
+                       [(r["team"], r["p"], r["pts"]) for r in o.get("egypt_table", [])], o.get("errors"), [(o.get("next") or {}).get(k) for k in ("id", "ts", "status")],
+                       [(f["id"], f["status"], f["gh"], f["ga"], f["ts"]) for f in (o.get("egypt_round") or {}).get("matches", [])]], sort_keys=True)
 try:
     age = (now - datetime.datetime.strptime(prev["updated"], "%Y-%m-%d %H:%M").replace(tzinfo=CAIRO)).total_seconds()
 except Exception:
