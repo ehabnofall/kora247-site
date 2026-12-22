@@ -47,6 +47,17 @@ def upload(path, title, description, tags):
     return video["id"]
 
 
+def set_thumbnail(video_id, jpg):
+    """Custom cover (1280x720 JPEG, under 2 MB). Needs a channel with custom thumbnails allowed (phone-verified)."""
+    tok = access_token()
+    data = open(jpg, "rb").read()
+    req = urllib.request.Request("https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=" + video_id,
+                                 data=data, method="POST", headers={"Authorization": "Bearer " + tok, "Content-Type": "image/jpeg"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        r.read()
+    print("thumbnail set for", video_id)
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 4:
         sys.exit(__doc__)
