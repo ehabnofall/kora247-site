@@ -1,5 +1,112 @@
 [
 {
+"id": "klopp-musiala-one-of-best-talents-health-problem-germany-bayern",
+"title": "«هناك حل بالتأكيد».. كلوب يطمئن جماهير ألمانيا على جمال موسيالا",
+"h1": "كلوب عن موسيالا<br>«هناك حل بالتأكيد»",
+"sub": "مدرب ألمانيا يتمنى تجاوز نجم بايرن أزمته الصحية",
+"big": "",
+"tag": "منتخب ألمانيا",
+"clubs": [
+"bayern"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-22T15:56:11+02:00"
+},
+{
+"id": "lautaro-martinez-one-goal-from-italian-super-cup-record-dybala-lazio",
+"title": "هدف واحد يفصل لاوتارو عن التاريخ.. نهائي السوبر الإيطالي الليلة فرصة لإزاحة ديبالا",
+"h1": "لاوتارو على بعد هدف<br>من رقم تاريخي",
+"sub": "إنتر أمام لاتسيو الليلة 10 مساءً بتوقيت القاهرة",
+"big": "",
+"tag": "السوبر الإيطالي",
+"clubs": [
+"inter",
+"lazio"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-22T15:56:11+02:00"
+},
+{
+"id": "manchester-city-appeal-hearing-ends-115-charges-verdict-january",
+"title": "انتهت المرافعات وبدأ الانتظار.. مصير مانشستر سيتي يُحسم في يناير",
+"h1": "مصير مانشستر سيتي<br>يُحسم في يناير",
+"sub": "انتهاء جلسات الاستئناف في قضية الـ115 تهمة",
+"big": "",
+"tag": "الدوري الإنجليزي",
+"clubs": [
+"man-city"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-22T15:56:11+02:00"
+},
+{
+"id": "ahmed-samy-pyramids-defender-34-back-egypt-plans-march-angola",
+"title": "في الرابعة والثلاثين والباب يُفتح من جديد.. أحمد سامي على رادار منتخب مصر",
+"h1": "أحمد سامي يعود<br>إلى حسابات المنتخب",
+"sub": "مدافع بيراميدز تحت المتابعة قبل معسكر مارس",
+"big": "",
+"tag": "منتخب مصر",
+"clubs": [
+"pyramids"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T15:56:11+02:00"
+},
+{
+"id": "why-ahmed-safwat-not-playing-zamalek-source-moetamad-gamal-2009",
+"title": "يتدرب ويسافر ولا يلعب.. مصدر في الزمالك يفسر غياب أحمد صفوت",
+"h1": "لماذا لا يلعب<br>أحمد صفوت؟",
+"sub": "مصدر في الزمالك يكشف رؤية معتمد جمال",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T15:56:11+02:00"
+},
+{
+"id": "omar-saaey-replaces-emam-ashour-ahly-ceramica-bencharki-wing",
+"title": "إمام عاشور إلى الدكة؟ الساعي يخطف مكانه في حسابات الأهلي أمام سيراميكا",
+"h1": "الساعي يهدد مكان<br>إمام عاشور",
+"sub": "تعديلات منتظرة في الأهلي أمام سيراميكا الخميس",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ceramica"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T15:56:11+02:00"
+},
+{
+"id": "qamsan-four-defenders-list-ahly-january-shakoush-omar-fayed-moghrabi",
+"title": "أربعة أسماء على طاولة الأهلي.. قمصان يحدد قائمة المدافعين والاختيار لواحد فقط",
+"h1": "الأهلي يفاضل<br>بين 4 مدافعين",
+"sub": "شاكوش وعمر فايد ومصطفى إبراهيم ومحمد مغربي",
+"big": "",
+"tag": "الانتقالات",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-22T15:56:11+02:00"
+},
+{
 "id": "mbappe-real-madrid-renewal-talks-2027-extension-2031",
 "title": "عقده حتى 2029 ولا يكفي بيريز.. ريال مدريد يريد مبابي حتى 2031",
 "h1": "ريال مدريد يريد<br>مبابي حتى 2031",
@@ -101,7 +208,7 @@
 "zamalek"
 ],
 "club": "zamalek",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-22T14:57:59+02:00"
 },
@@ -500,112 +607,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-22T10:54:49+02:00"
-},
-{
-"id": "young-africans-zamalek-january-9-dar-es-salaam-senegalese-referee",
-"title": "كاف ينقل مباراة الزمالك من زنجبار إلى دار السلام.. وصافرة سنغالية في 9 يناير",
-"h1": "الزمالك في دار السلام<br>السبت 9 يناير",
-"sub": "الثالثة عصرًا على ملعب أوهورو بصافرة سنغالية",
-"big": "",
-"tag": "دوري أبطال أفريقيا",
-"clubs": [
-"young-africans",
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T10:54:49+02:00"
-},
-{
-"id": "zamalek-climbs-14th-africa-ranking-club-world-cup-2029-ahly-fifth",
-"title": "الزمالك يقفز ثلاثة مراكز في سباق مونديال الأندية 2029.. والأهلي خامس القارة",
-"h1": "قفزة للزمالك<br>في سباق مونديال 2029",
-"sub": "الرابع عشر أفريقيًا بـ12 نقطة والأهلي خامسًا بـ43",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T10:54:49+02:00"
-},
-{
-"id": "zamalek-volleyball-dola-complaint-nine-months-dues-treatment",
-"title": "«عالجت نفسي بنفسي».. لاعب طائرة الزمالك السابق يشكو ناديه ويطلب مستحقات 9 أشهر",
-"h1": "لاعب الطائرة السابق<br>يشكو الزمالك",
-"sub": "دولا: مستحقات 9 أشهر وعلاج على حسابي",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T09:55:02+02:00"
-},
-{
-"id": "zamalek-ziad-medhat-2007-midfielder-promoted-training-talaea",
-"title": "وجه جديد في مران الزمالك.. معتمد جمال يصعّد زياد مدحت قبل مباراة الطلائع",
-"h1": "زياد مدحت<br>في مران الزمالك",
-"sub": "تصعيد لاعب وسط مواليد 2007 قبل مباراة الطلائع",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T09:55:02+02:00"
-},
-{
-"id": "hossam-ghaly-advises-abdallah-elsaid-retire-now-phenomenon",
-"title": "حسام غالي لعبد الله السعيد: أنت ظاهرة.. وأنصحك بالاعتزال الآن",
-"h1": "غالي لعبد الله السعيد<br>أنصحك بالاعتزال",
-"sub": "«أنت ظاهرة» والأفضل الخروج والجماهير تقدّرك",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T09:55:02+02:00"
-},
-{
-"id": "hossam-abdelmaguid-agent-ahly-no-contact-january-ludogorets",
-"title": "وكيل حسام عبد المجيد ينهي الجدل: الأهلي لم يتواصل معنا بأي شكل",
-"h1": "حسام عبد المجيد<br>لا تواصل من الأهلي",
-"sub": "وكيل اللاعب يحسم الجدل قبل يناير",
-"big": "",
-"tag": "الانتقالات",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T09:55:02+02:00"
-},
-{
-"id": "inter-lazio-italian-super-cup-san-siro-10pm-tonight",
-"title": "متصدر الكالتشيو ضد وصيفه.. إنتر ولاتسيو على السوبر الإيطالي الليلة",
-"h1": "إنتر ولاتسيو<br>الليلة 10 مساءً",
-"sub": "السوبر الإيطالي يعود إلى سان سيرو بمباراة واحدة",
-"big": "",
-"tag": "السوبر الإيطالي",
-"clubs": [
-"inter",
-"lazio"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-22T09:55:02+02:00"
 }
 ]
