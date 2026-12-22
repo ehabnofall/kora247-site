@@ -173,3 +173,4 @@ Indexing task (00:15) stays too.
   gen/navbtn/<name>-red.webp = normal (red, gold frame), <name>-black.webp = pressed / the page you are on.
   build.py copies them to assets/navbtn; CSS block "HIS OWN button images" in index_base.html. Do not change without BOBOS.
 - 22 Dec 18:10 (BACKUP): publish.sh now retries the push to main up to 3 times (pull --rebase, our built pages win) when the live job or the other account pushed meanwhile; look for "PUSH FAILED" in the log. club_logos/flag-syria.png is WRONG (2 stars, must be 3): use clubs=[] for Syria until BOBOS sends a correct one. TikTok uploads = tiktok-latest.mp4 only.
+- 22 Dec (BOBOS): Christmas snow (canvas #k-snow, inline script right after </header> in index_base.html) falls around the logo on every page. Remove it after the holidays only when BOBOS says.
