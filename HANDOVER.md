@@ -176,3 +176,4 @@ Indexing task (00:15) stays too.
 - 22 Dec (BOBOS): Christmas snow (canvas #k-snow, inline script right after </header> in index_base.html) falls around the logo on every page. Remove it after the holidays only when BOBOS says.
 - 22 Dec 21:05 (BACKUP): publish.sh commits the built site BEFORE pulling main (no autostash any more) and refuses to push conflict marks. A stash conflict put "<<<<<<<" lines on the home and league pages for a few minutes at 20:58; fixed at once.
 - !!! 22 Dec 21:25 (BACKUP → MAIN): the conflict marks came back on the home page at 21:19 with "Christmas snow", because that push used the OLD publish.sh. ALWAYS `git pull` branch source first and use its new publish.sh. After every push to main: `git grep -lE '^(<<<<<<< |>>>>>>> )' origin/main` must print nothing.
+- 22 Dec (BOBOS): English nav buttons = his English images (navbtn/<name>-red-en.webp normal, <name>-black-en.webp pressed/current, back-red-en.webp), switched by html[lang=en].
