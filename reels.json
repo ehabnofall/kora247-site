@@ -1,5 +1,83 @@
 [
 {
+"id": "lazio-gattuso-unbeaten-16-rounds-42-points-inter-super-cup-history",
+"title": "الوحيد الذي لم يخسر في الدوريات الكبرى.. لاتسيو جاتوزو يذهب إلى إنتر بلا خوف",
+"h1": "لاتسيو جاتوزو<br>لا يعرف الهزيمة",
+"sub": "42 نقطة من 16 مباراة قبل نهائي السوبر أمام إنتر",
+"big": "",
+"tag": "الدوري الإيطالي",
+"clubs": [
+"lazio",
+"inter"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-22T16:57:39+02:00"
+},
+{
+"id": "aly-maher-league-meeting-schedule-changes-luanda-pitch-private-plane",
+"title": "ملعب لواندا تحت المجهر وطائرة خاصة.. علي ماهر يطلب تعديل جدول الدوري",
+"h1": "علي ماهر يطلب<br>تعديل جدول الدوري",
+"sub": "تقرير عن ملعب لواندا وطائرة خاصة لمباراة أنجولا",
+"big": "",
+"tag": "منتخب مصر",
+"clubs": [
+"flag-egypt",
+"flag-angola"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T16:57:39+02:00"
+},
+{
+"id": "pyramids-squad-smouha-mokwena-24-players-marei-samy-lasheen-out",
+"title": "بيراميدز بلا قلبي دفاعه في برج العرب.. موكوينا يعلن قائمة سموحة",
+"h1": "بيراميدز أمام سموحة<br>بلا قلبي دفاعه",
+"sub": "24 لاعبًا في قائمة موكوينا وغياب مرعي وسامي",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"smouha",
+"pyramids"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T16:57:39+02:00"
+},
+{
+"id": "zamalek-women-volleyball-temporary-card-december-31-debts-ban",
+"title": "تسعة أيام قبل الإيقاف.. بطاقة مؤقتة تنقذ سيدات طائرة الزمالك حتى نهاية ديسمبر",
+"h1": "سيدات طائرة الزمالك<br>ببطاقة مؤقتة",
+"sub": "مهلة حتى 31 ديسمبر لسداد المديونيات",
+"big": "",
+"tag": "الكرة الطائرة",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T16:57:39+02:00"
+},
+{
+"id": "bencharki-free-to-sign-january-first-ahly-ten-days-three-reasons",
+"title": "عشرة أيام ويصبح حرًا في التوقيع.. ساعة بن شرقي تدق داخل الأهلي",
+"h1": "10 أيام ويصبح<br>بن شرقي حرًا",
+"sub": "من 1 يناير يحق له التوقيع لأي نادٍ والتجديد معلق",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-22T16:57:39+02:00"
+},
+{
 "id": "klopp-musiala-one-of-best-talents-health-problem-germany-bayern",
 "title": "«هناك حل بالتأكيد».. كلوب يطمئن جماهير ألمانيا على جمال موسيالا",
 "h1": "كلوب عن موسيالا<br>«هناك حل بالتأكيد»",
@@ -102,7 +180,7 @@
 "ahly"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-22T15:56:11+02:00"
 },
@@ -532,80 +610,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-22T11:57:22+02:00"
-},
-{
-"id": "premier-league-table-after-round16-arsenal-37-six-clear-united-last",
-"title": "أرسنال يقضي الكريسماس في القمة.. ست نقاط أمام السيتي ويونايتد في القاع",
-"h1": "أرسنال في القمة<br>بفارق 6 نقاط",
-"sub": "السيتي 31 • برايتون 30 • يونايتد الأخير بـ11 نقطة",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"arsenal"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-22T10:54:49+02:00"
-},
-{
-"id": "ahly-women-basketball-africa-champions-ferroviario-111-82-second-title",
-"title": "بلا هزيمة وللعام الثاني.. سيدات سلة الأهلي يحتفظن بتاج أفريقيا",
-"h1": "سيدات سلة الأهلي<br>بطلات أفريقيا",
-"sub": "111-82 في النهائي • اللقب الثاني على التوالي بلا هزيمة",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T10:54:49+02:00"
-},
-{
-"id": "ahly-goalkeeping-coach-essam-mahmoud-praise-shobeir-shenawy",
-"title": "الجندي المجهول خلف تألق شوبير.. من هو عصام محمود مدرب حراس الأهلي؟",
-"h1": "عصام محمود<br>سر تألق حراس الأهلي",
-"sub": "إشادة من جهاز قمصان بعد تألق شوبير والشناوي",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T10:54:49+02:00"
-},
-{
-"id": "mohamed-abdelgalil-rejects-wessam-abou-ali-return-ahly-ashour-loan",
-"title": "محمد عبد الجليل يغلق الباب أمام وسام أبو علي: المبادئ لا تتجزأ.. ويقترح إعارة إمام عاشور",
-"h1": "عبد الجليل يرفض عودة<br>وسام أبو علي",
-"sub": "«المبادئ لا تتجزأ» ويقترح إعارة إمام عاشور",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T10:54:49+02:00"
-},
-{
-"id": "chico-banza-best-rating-champions-league-round3-team-zamalek",
-"title": "9.2 من 10.. شيكو بانزا يقود تشكيل الجولة في دوري أبطال أفريقيا",
-"h1": "شيكو بانزا<br>9.2 من 10",
-"sub": "جناح الزمالك في تشكيل الجولة بدوري الأبطال",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T10:54:49+02:00"
 }
 ]
