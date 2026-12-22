@@ -304,6 +304,7 @@ account; switch account to the Kora247 channel @kora247online before uploading �
 Manual YouTube upload: file_upload limit 3.8 MB → re-encode to 720x1280 ~900k video first; title + #Shorts, "not made for kids", Public.
 Ready reels to Facebook + Instagram: put mp4 + mp4.json (caption) on branch reels, then dispatch workflow post_reel.yml (input file).
 
+## (22 Dec: YouTube upload is now AUTOMATIC for reels, Short + 16:9 video — see HANDOVER; the manual steps below are only for hand-made videos)
 ## YOUTUBE = EVERY VIDEO (BOBOS 20 Dec 2026: «عاوزين اي حد بيفر في اليوتيوب يلاقينا في وشه»)
 Goal now is reach, not profit: EVERY reel we make (morning, noon, evening «حصيلة اليوم», match-day, match summaries) goes to the
 Kora247 YouTube channel as a Short. Until the YouTube API audit is approved, upload it by hand in Browser 3 (see BROWSERS above):
