@@ -169,7 +169,7 @@ Indexing task (00:15) stays too.
   from egypt_table) and the home sidebar (top 4 + the round list); assets/egypt-live.js redraws all of it every minute from
   /live/data.json. The old hand-typed R11 list and the table image on those pages are gone: never hand-type fixtures again.
   Home strip under the menu = today's top matches (build.py _pick_live), live the same way.
-- 22 Dec (BOBOS asked): NEW NAV BUTTON LOOK from his design sheet: glossy black buttons, red glowing frame, 3D icons
-  (gen/navicons/*.webp cut from his image, copied to assets/navicons by build.py); current page + «مباريات اليوم» = red.
-  CSS block "BOBOS 22 Dec: glossy black buttons" at the end of index_base.html <style>. Do not change it without BOBOS.
+- 22 Dec (BOBOS, corrected the same evening): NAV BUTTONS = HIS OWN BUTTON IMAGES, used as they are, never redrawn.
+  gen/navbtn/<name>-red.webp = normal (red, gold frame), <name>-black.webp = pressed / the page you are on.
+  build.py copies them to assets/navbtn; CSS block "HIS OWN button images" in index_base.html. Do not change without BOBOS.
 - 22 Dec 18:10 (BACKUP): publish.sh now retries the push to main up to 3 times (pull --rebase, our built pages win) when the live job or the other account pushed meanwhile; look for "PUSH FAILED" in the log. club_logos/flag-syria.png is WRONG (2 stars, must be 3): use clubs=[] for Syria until BOBOS sends a correct one. TikTok uploads = tiktok-latest.mp4 only.

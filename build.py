@@ -60,7 +60,7 @@ if _intl_a in HEAD and 'href="tables.html"' not in HEAD:
     HEAD = HEAD.replace(_intl_a, _intl_a + _intl_a.replace('intl.html', 'tables.html').replace('البطولات الدولية', 'جداول الدوريات الكبرى'), 1)
 
 import shutil as _sh
-_sh.copytree('/home/claude/gen/navicons', f'{SITE}/assets/navicons', dirs_exist_ok=True)
+_sh.copytree('/home/claude/gen/navbtn', f'{SITE}/assets/navbtn', dirs_exist_ok=True)
 from clubs import tl, CLUB_AR, has as _club_has
 import os as _os2
 from PIL import Image as _CImg
