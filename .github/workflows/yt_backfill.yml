@@ -1,0 +1,27 @@
+name: YouTube backfill (normal videos)
+on: { workflow_dispatch: {} }
+jobs:
+  bf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q playwright
+          python3 -m playwright install --with-deps chromium >/dev/null
+      - name: Get the videos
+        run: |
+          mkdir -p /tmp/bf/videos /tmp/bf/reels
+          git fetch -q --depth 1 origin videos reels
+          for b in videos reels; do
+            for p in $(python3 -c "import json;print(' '.join(e['path'] for e in json.load(open('tools/reel/backfill.json')) if e['branch']=='$b'))"); do
+              mkdir -p "/tmp/bf/$b/$(dirname $p)"; git show "origin/$b:$p" > "/tmp/bf/$b/$p"; done; done
+          ls -laR /tmp/bf | head -40
+      - name: Upload
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 tools/reel/yt_backfill.py
