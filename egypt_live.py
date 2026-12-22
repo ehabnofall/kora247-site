@@ -39,14 +39,16 @@ CSS = '''<style>
 .egst{font-size:12px;font-weight:800}
 .egdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22e55c;margin-left:5px;vertical-align:middle;animation:egp 1.4s infinite}
 @keyframes egp{0%{box-shadow:0 0 0 0 rgba(34,229,92,.7)}70%{box-shadow:0 0 0 8px rgba(34,229,92,0)}100%{box-shadow:0 0 0 0 rgba(34,229,92,0)}}
-.egtb{width:100%;border-collapse:collapse;font-size:15px}
-.egtb th{color:#b5b5b5;font-weight:700;padding:8px 4px;white-space:nowrap}
-.egtb td{padding:8px 4px;border-top:1px solid #26262b;text-align:center}
-.egtb td.n{text-align:right;font-weight:800}
-.egtb td.n img{width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-left:6px}
+.egtb{width:auto;min-width:min(100%,520px);max-width:100%;border-collapse:collapse;font-size:15px}
+#eg-table{width:fit-content;max-width:100%}
+.egtb tbody tr:nth-child(even){background:rgba(255,255,255,.045)}.egtb tbody tr:hover{background:rgba(217,15,15,.18)}
+.egtb th{color:#b5b5b5;font-weight:700;padding:8px 10px;white-space:nowrap}.egtb th:nth-child(2){text-align:start!important}
+.egtb td{padding:8px 10px;border-top:1px solid #26262b;text-align:center;white-space:nowrap}
+.egtb td.n{text-align:start;font-weight:800;padding-inline-end:22px}
+.egtb td.n img{width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-inline-end:8px}
 #eg-top4 .egtb th:nth-child(n+5):nth-child(-n+8),#eg-top4 .egtb td:nth-child(n+5):nth-child(-n+8){display:none}
 #eg-top4 .egtb{font-size:14px}#eg-top4 .egtb th,#eg-top4 .egtb td{padding:7px 3px}#eg-top4 .egtb td.n{white-space:nowrap}
-@media(max-width:600px){.egt{font-size:13.5px}.egm{grid-template-columns:1fr 78px 1fr}.egtb{font-size:12.5px}.egtb th,.egtb td{padding:7px 2px}.egtb .xs-h{display:none}}
+@media(max-width:600px){.egtb{width:100%;min-width:0}.egtb td.n{white-space:normal;padding-inline-end:6px}.egt{font-size:13.5px}.egm{grid-template-columns:1fr 78px 1fr}.egtb{font-size:12.5px}.egtb th,.egtb td{padding:7px 2px}.egtb .xs-h{display:none}}
 </style>'''
 
 
@@ -110,11 +112,11 @@ def table_html(rows=None, limit=None):
     rows = (rows if rows is not None else LD.get('egypt_table') or [])[:limit]
     if not rows:
         return '<div style="color:#b5b5b5">الجدول يظهر هنا</div>'
-    h = ('<tr><th>#</th><th style="text-align:right">الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th>'
+    h = ('<tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th>'
          '<th class="xs-h">له</th><th class="xs-h">عليه</th><th>الفارق</th><th>نقاط</th></tr>')
     r = ''.join(f'<tr><td>{x["rank"]}</td><td class="n">{crest(ar(x["team"]))}{E(ar(x["team"]))}</td><td>{x["p"]}</td><td>{x["w"]}</td>'
                 f'<td>{x["d"]}</td><td>{x["l"]}</td><td class="xs-h">{x["gf"]}</td><td class="xs-h">{x["ga"]}</td>'
-                f'<td dir="ltr">{"+" if x["gd"] > 0 else ""}{x["gd"]}</td><td style="font-weight:900;color:#ff7a7a">{x["pts"]}</td></tr>' for x in rows)
+                f'<td><bdi dir="ltr">{"+" if x["gd"] > 0 else ""}{x["gd"]}</bdi></td><td style="font-weight:900;color:#ff7a7a">{x["pts"]}</td></tr>' for x in rows)
     return f'<table class="egtb"><thead>{h}</thead><tbody>{r}</tbody></table>'
 
 
@@ -154,8 +156,8 @@ function row(f){var a=ar(f.home),b=ar(f.away),st=f.status,mid;
  else mid='<span class="egk">'+t12(f.time)+'</span>';
  return '<div class="egm"><span class="egt h">'+cr(a)+'<span>'+e(a)+'</span></span><span class="egc">'+mid+'</span><span class="egt a"><span>'+e(b)+'</span>'+cr(b)+'</span></div>';}
 function live(f,d){var x=(d.fixtures||[]).filter(function(g){return g.id===f.id;})[0];if(x){f.status=x.status;f.elapsed=x.elapsed;f.gh=x.gh;f.ga=x.ga;}return f;}
-function tbl(rows){var h='<tr><th>#</th><th style="text-align:right">الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th class="xs-h">له</th><th class="xs-h">عليه</th><th>الفارق</th><th>نقاط</th></tr>';
- return '<table class="egtb"><thead>'+h+'</thead><tbody>'+rows.map(function(x){var n=ar(x.team);return '<tr><td>'+x.rank+'</td><td class="n">'+cr(n)+e(n)+'</td><td>'+x.p+'</td><td>'+x.w+'</td><td>'+x.d+'</td><td>'+x.l+'</td><td class="xs-h">'+x.gf+'</td><td class="xs-h">'+x.ga+'</td><td dir="ltr">'+(x.gd>0?'+':'')+x.gd+'</td><td style="font-weight:900;color:#ff7a7a">'+x.pts+'</td></tr>';}).join('')+'</tbody></table>';}
+function tbl(rows){var h='<tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th class="xs-h">له</th><th class="xs-h">عليه</th><th>الفارق</th><th>نقاط</th></tr>';
+ return '<table class="egtb"><thead>'+h+'</thead><tbody>'+rows.map(function(x){var n=ar(x.team);return '<tr><td>'+x.rank+'</td><td class="n">'+cr(n)+e(n)+'</td><td>'+x.p+'</td><td>'+x.w+'</td><td>'+x.d+'</td><td>'+x.l+'</td><td class="xs-h">'+x.gf+'</td><td class="xs-h">'+x.ga+'</td><td><bdi dir="ltr">'+(x.gd>0?'+':'')+x.gd+'</bdi></td><td style="font-weight:900;color:#ff7a7a">'+x.pts+'</td></tr>';}).join('')+'</tbody></table>';}
 function draw(d){NM=d.names||{};var r=d.egypt_round||{},ms=(r.matches||[]).map(function(f){return live(f,d);}),el;
  if(ms.length){var o=[],last=null;ms.forEach(function(f){if(f.date!==last){o.push('<div class="egd">'+day(f.date)+'</div>');last=f.date;}o.push(row(f));});
   if(el=document.getElementById('eg-round'))el.innerHTML='<div class="egr">'+o.join('')+'</div>';
