@@ -35,7 +35,7 @@ TD = 'padding: 10px 8px; border-top: 1px solid #2a2a2e'
 def table(head, rows, wide=False):
     h = ''.join(f'<th style="{TH}">{E(x)}</th>' for x in head)
     r = ''.join('<tr>' + ''.join(f'<td style="{TD}">{x}</td>' for x in row) + '</tr>' for row in rows)
-    return f'<div style="background: #18181b; border-radius: 14px; padding: 6px 10px; overflow-x: auto"><table style="width: 100%; border-collapse: collapse; font-size: 15px{"; min-width: 520px" if wide else ""}"><thead><tr>{h}</tr></thead><tbody>{r}</tbody></table></div>'
+    return f'<div style="background: #18181b; border-radius: 14px; padding: 6px 10px; overflow-x: auto"><table style="width: 100%; border-collapse: collapse; font-size: 15px"><thead><tr>{h}</tr></thead><tbody>{r}</tbody></table></div>'
 
 def page_shell(active, title, desc, h1, inner):
     body = f'''<main style="max-width: 1000px; margin: 0 auto; padding: 28px 18px; display: flex; flex-direction: column; gap: 30px">

@@ -75,11 +75,74 @@ def match_card(comp, when, a, ga, gb, b):
 <div style="font-size: 12px; color: #ff5c5c; font-weight: 700">انتهت</div>
 </div>'''
 
+# BOBOS 22 Dec: the strip under the menu = TODAY's most important matches, live (time → minute + score + green light → «انتهت»),
+# changing by itself every day. First picture built from live/data.json, then refreshed in the page every 60 s.
+import json as _lj
+from clubs import slug_of as _slug_of, NAT as _NAT
+_LORDER = [233, 714, 895, 12, 20, 6, 29, 1, 2, 3, 848, 39, 48, 45, 140, 143, 135, 137, 78, 81, 61, 66, 307, 203, 10]
+_WATCH = ["Al Ahly", "Zamalek SC", "Zamalek", "Egypt", "Pyramids FC", "Liverpool", "Tottenham", "Trabzonspor"]
+_LCOMP = {233: "الدوري المصري", 714: "كأس مصر", 895: "كأس الرابطة", 12: "دوري أبطال أفريقيا", 20: "الكونفدرالية", 6: "كأس أمم أفريقيا",
+          29: "تصفيات المونديال", 1: "كأس العالم", 2: "دوري أبطال أوروبا", 3: "الدوري الأوروبي", 848: "دوري المؤتمر", 39: "الدوري الإنجليزي",
+          48: "كأس الرابطة الإنجليزية", 45: "كأس إنجلترا", 140: "الدوري الإسباني", 143: "كأس ملك إسبانيا", 135: "الدوري الإيطالي",
+          137: "كأس إيطاليا", 78: "الدوري الألماني", 81: "كأس ألمانيا", 61: "الدوري الفرنسي", 66: "كأس فرنسا", 307: "الدوري السعودي",
+          203: "الدوري التركي", 10: "مباراة ودية"}
+try:
+    _LD = _lj.load(open(f'{SITE}/live/data.json', encoding='utf-8'))
+except Exception:
+    _LD = {"fixtures": [], "names": {}}
+import ar_names as _anm
+_NAMES = dict(_LD.get("names", {})); _NAMES.update(_anm.ALL)
+def _arn(x): return _NAMES.get(x, x)
+_CRESTS = {}
+for _n in set(_NAMES.values()):
+    _sl = _slug_of(_n)
+    if _sl: _CRESTS[_n] = _sl
+def _pick_live(fx):
+    def rank(f):
+        w = [x for x in (f.get("home"), f.get("away")) if x in _WATCH]
+        return (-100 + _WATCH.index(w[0])) if w else _LORDER.index(f["league_id"])
+    sel = [f for f in fx if f.get("home") and (f.get("league_id") in _LORDER or f.get("home") in _WATCH or f.get("away") in _WATCH)]
+    return sorted(sel, key=lambda f: (rank(f), f.get("time", "")))[:10]
+def _mcard(f):
+    a, b = _arn(f["home"]), _arn(f["away"])
+    st = f.get("status", "NS"); live = st in ("1H", "2H", "ET", "BT", "P", "LIVE", "INT", "HT"); done = st in ("FT", "AET", "PEN")
+    ga = f.get("gh") if (live or done) and f.get("gh") is not None else ""; gb = f.get("ga") if (live or done) and f.get("ga") is not None else ""
+    state = ('<span class="k247-dot"></span>' + ("استراحة" if st == "HT" else f"{f.get('elapsed') or ''}′")) if live else ("انتهت" if done else ("مؤجلة" if st in ("PST", "CANC", "ABD") else f"تبدأ {f.get('time','')}"))
+    color = "#22e55c" if live else ("#ff5c5c" if done else "#b5b5b5")
+    comp = _LCOMP.get(f.get("league_id"), f.get("league", ""))
+    return f'''<div style="flex: 0 0 250px; background: #222226; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 12px; color: #b5b5b5; font-weight: 700">{E(comp)} • اليوم {E(f.get("time",""))}</div>
+<div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 16px"><span>{tl(a, 22, E)}</span><span>{ga}</span></div>
+<div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 16px"><span>{tl(b, 22, E)}</span><span>{gb}</span></div>
+<div style="font-size: 12px; color: {color}; font-weight: 700">{state}</div>
+</div>'''
+_LP = _pick_live(_LD.get("fixtures", []))
+_LIVE_JS = ("<script>(function(){var AN=" + _lj.dumps(_anm.ALL, ensure_ascii=False) + ",CR=" + _lj.dumps(_CRESTS, ensure_ascii=False) + ",LO=" + _lj.dumps(_LORDER) + ",W=" + _lj.dumps(_WATCH)
+ + ",LC=" + _lj.dumps({str(k): v for k, v in _LCOMP.items()}, ensure_ascii=False) + r""";
+var box=document.getElementById('live-strip');if(!box)return;
+function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function tl(n){var s=CR[n];return (s?'<img src="/assets/clubs/'+s+'.png" alt="" width="22" height="22" style="width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-left:6px">':'')+e(n);}
+function rank(f){var w=[f.home,f.away].filter(function(x){return W.indexOf(x)>=0;});return w.length?-100+W.indexOf(w[0]):LO.indexOf(f.league_id);}
+function draw(d){var nm=Object.assign({},d.names||{},AN),fx=(d.fixtures||[]).filter(function(f){return f.home&&(LO.indexOf(f.league_id)>=0||W.indexOf(f.home)>=0||W.indexOf(f.away)>=0);});
+ fx.sort(function(a,b){return rank(a)-rank(b)||String(a.time).localeCompare(String(b.time));});fx=fx.slice(0,10);
+ var LV=['1H','2H','ET','BT','P','LIVE','INT','HT'],DN=['FT','AET','PEN'];
+ if(!fx.length){box.innerHTML='<div style="color:#b5b5b5;font-weight:700;padding:8px 4px">لا توجد مباريات مهمة اليوم</div>';return;}
+ box.innerHTML=fx.map(function(f){var st=f.status||'NS',lv=LV.indexOf(st)>=0,dn=DN.indexOf(st)>=0,sc=lv||dn;
+  var stt=lv?'<span class="k247-dot"></span>'+(st==='HT'?'استراحة':(f.elapsed||'')+'′'):(dn?'انتهت':(['PST','CANC','ABD'].indexOf(st)>=0?'مؤجلة':'تبدأ '+e(f.time)));
+  var col=lv?'#22e55c':(dn?'#ff5c5c':'#b5b5b5');
+  return '<div style="flex:0 0 250px;background:#222226;border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;color:#b5b5b5;font-weight:700">'+e(LC[f.league_id]||f.league)+' • اليوم '+e(f.time)+'</div>'
+  +'<div style="display:flex;justify-content:space-between;font-weight:800;font-size:16px"><span>'+tl(nm[f.home]||f.home)+'</span><span>'+(sc&&f.gh!=null?f.gh:'')+'</span></div>'
+  +'<div style="display:flex;justify-content:space-between;font-weight:800;font-size:16px"><span>'+tl(nm[f.away]||f.away)+'</span><span>'+(sc&&f.ga!=null?f.ga:'')+'</span></div>'
+  +'<div style="font-size:12px;color:'+col+';font-weight:700">'+stt+'</div></div>';}).join('');}
+function load(){fetch('https://jhgowslwawyoiqevhivz.supabase.co/functions/v1/kora-live',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;})
+ .then(function(j){if(j&&j.fixtures&&j.fixtures.length){draw(j);return;}throw 0;})
+ .catch(function(){fetch('/live/data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(draw).catch(function(){});});}
+var st=document.createElement('style');st.textContent='.k247-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22e55c;margin-left:6px;vertical-align:middle;animation:k247p 1.4s infinite}@keyframes k247p{0%{box-shadow:0 0 0 0 rgba(34,229,92,.7)}70%{box-shadow:0 0 0 8px rgba(34,229,92,0)}100%{box-shadow:0 0 0 0 rgba(34,229,92,0)}}';document.head.appendChild(st);
+load();setInterval(load,60000);})();</script>""")
 LIVE = ('<section id="live" style="background: #1a1a1d; border-bottom: 1px solid #2a2a2e">\n'
-        '<div style="max-width: 1280px; margin: 0 auto; padding: 16px 24px; display: flex; gap: 12px; overflow-x: auto">\n'
-        + '\n'.join(match_card('الدوري المصري • الجولة 11', 'الثلاثاء 15 ديسمبر', *m) for m in TODAY)
-        + '\n'.join(match_card('الدوري المصري • الجولة 11', 'الاثنين 14 ديسمبر', *m) for m in YESTERDAY)
-        + '\n</div>\n</section>\n')
+        '<div id="live-strip" style="max-width: 1280px; margin: 0 auto; padding: 16px 24px; display: flex; gap: 12px; overflow-x: auto">\n'
+        + ('\n'.join(_mcard(f) for f in _LP) if _LP else '<div style="color:#b5b5b5;font-weight:700;padding:8px 4px">لا توجد مباريات مهمة اليوم</div>')
+        + '\n</div>\n</section>\n' + _LIVE_JS)
 
 def h2(t): return f'<h2 style="margin: 0; font-size: 24px; font-weight: 900; border-right: 6px solid #d90f0f; padding-right: 12px">{E(t)}</h2>'
 
@@ -237,7 +300,7 @@ open(f'{SITE}/akhbar.html', 'w', encoding='utf-8').write('''<!doctype html><html
 # ---------- full table page ----------
 TABLEPAGE = f'''<main style="max-width: 800px; margin: 0 auto; padding: 32px 20px; display: flex; flex-direction: column; gap: 20px">
 <h1 style="margin: 0; font-size: 30px; font-weight: 900; border-right: 6px solid #d90f0f; padding-right: 12px">ترتيب الدوري المصري الممتاز</h1>
-<div style="color: #9a9a9a; font-size: 14px">موسم 2026 / 2027 • بعد نتائج الاثنين 14 ديسمبر (الجولة 11) • آخر تحديث {E(DATE_AR)}</div>
+<div style="color: #9a9a9a; font-size: 14px">موسم 2026 / 2027 • بعد الجولة {_ROUND} • الجدول الرسمي يتحدث تلقائيًا بعد كل مباراة</div>
 <img src="assets/news/table-{D}.jpg" alt="ترتيب الدوري المصري بعد الجولة {_ROUND}: {E("، ".join(f"{i}- {t} {p} نقطة" for i,(t,p) in enumerate(TABLE,1)))}" style="width: 100%; max-width: 720px; height: auto; border-radius: 16px; align-self: center; box-shadow: 0 8px 22px rgba(0,0,0,.6)">
 </main>
 '''
