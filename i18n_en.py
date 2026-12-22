@@ -6,7 +6,7 @@ STR = {
  # navigation / footer
  "الرئيسية": "Home", "الدوري المصري": "Egyptian League", "كأس مصر": "Egypt Cup", "كأس الرابطة": "League Cup", "المحترفين": "Egyptians Abroad",
  "المنتخبات": "National Teams", "أفريقيا والعالم": "Africa & World", "البطولات الدولية": "International Competitions",
- "جداول الدوريات الكبرى": "Major League Tables", "مقالات": "Articles", "فيديوهات": "Videos", "فيديوهات Kora247": "Kora247 Videos", "فيديوهات أخرى": "More videos", "كل الفيديوهات": "All videos", "أخبار هذا الفيديو": "Stories in this video", "صفحة الفيديو": "Video page", "⚽ مباريات اليوم": "⚽ Today's Matches", "🔔 اشترك": "🔔 Subscribe",
+ "جداول الدوريات الكبرى": "Major League Tables", "مقالات": "Articles", "فيديوهات": "Videos", "فيديوهات Kora247": "Kora247 Videos", "فيديوهات أخرى": "More videos", "كل الفيديوهات": "All videos", "أخبار هذا الفيديو": "Stories in this video", "صفحة الفيديو": "Video page", "⚽ مباريات اليوم": "⚽ Today's Matches", "مباريات اليوم": "Today's Matches", "🔔 اشترك": "🔔 Subscribe",
  "للإشعارات": " for alerts", "دوري المحترفين": "Professional League", "استاد المقاولون العرب": "Arab Contractors Stadium", "استاد السلام": "El Salam Stadium", "استاد السويس الجديد": "New Suez Stadium", "منتخب السويس بتروجت": "Suez FC (Petrojet)", "ليفربول": "Liverpool", "📲 حمّل التطبيق": "📲 Get the app", "من نحن": "About Us", "اتصل بنا": "Contact Us", "سياسة الخصوصية": "Privacy Policy",
  "شروط الاستخدام": "Terms of Use", "حقوق الملكية الفكرية": "Copyright", "بحث": "Search", "ابحث عن لاعب أو فريق…": "Search…",
  "أخبار الكرة المصرية على مدار الساعة": "Egyptian football news around the clock", "أخبار الكرة المصرية": "Egyptian Football News",

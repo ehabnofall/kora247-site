@@ -169,3 +169,6 @@ Indexing task (00:15) stays too.
   from egypt_table) and the home sidebar (top 4 + the round list); assets/egypt-live.js redraws all of it every minute from
   /live/data.json. The old hand-typed R11 list and the table image on those pages are gone: never hand-type fixtures again.
   Home strip under the menu = today's top matches (build.py _pick_live), live the same way.
+- 22 Dec (BOBOS asked): NEW NAV BUTTON LOOK from his design sheet: glossy black buttons, red glowing frame, 3D icons
+  (gen/navicons/*.webp cut from his image, copied to assets/navicons by build.py); current page + «مباريات اليوم» = red.
+  CSS block "BOBOS 22 Dec: glossy black buttons" at the end of index_base.html <style>. Do not change it without BOBOS.
