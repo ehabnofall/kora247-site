@@ -210,6 +210,16 @@
 "jpg": "https://cdn.jsdelivr.net/gh/ehabnofall/kora247-site@48e03ddfcd1dc3680c004de18588d7b9d772787d/v/2026-12-20-noon.jpg"
 },
 {
+"id": "2026-12-20-morning",
+"title": "أخبار الصباح | الأهلي والرجاء الليلة",
+"caption": "أخبار الصباح من Kora247: الأهلي يواجه الرجاء الليلة في السادسة مساءً، وأبرز أخبار الكرة المصرية والعالمية.",
+"items": [],
+"made": "2026-12-20T11:00:00+02:00",
+"dur": 18.7,
+"mp4": "https://cdn.jsdelivr.net/gh/ehabnofall/kora247-site@3242ff7ac34bc4c3cdfdf8f964a3979619bcbd62/v/2026-12-20-morning.mp4",
+"jpg": "https://cdn.jsdelivr.net/gh/ehabnofall/kora247-site@3242ff7ac34bc4c3cdfdf8f964a3979619bcbd62/v/2026-12-20-morning.jpg"
+},
+{
 "id": "2026-12-20-matchday-ahly",
 "title": "الأهلي ضد الرجاء المغربي.. يوم المباراة في كأس الكونفدرالية",
 "caption": "يوم مباراة الأهلي والرجاء المغربي في الجولة الثالثة من دور المجموعات بكأس الكونفدرالية الأفريقية: موقف الفريقين، وأهمية المواجهة، وموعد صافرة البداية.",
@@ -223,5 +233,15 @@
 "dur": 21.1,
 "mp4": "https://cdn.jsdelivr.net/gh/ehabnofall/kora247-site@75ab3a9c0cb1cf7603b5334b9a125e8294263b45/v/2026-12-20-matchday-ahly.mp4",
 "jpg": "https://cdn.jsdelivr.net/gh/ehabnofall/kora247-site@75ab3a9c0cb1cf7603b5334b9a125e8294263b45/v/2026-12-20-matchday-ahly.jpg"
+},
+{
+"id": "2026-12-19-evening",
+"title": "أخبار الكورة المصرية في المساء.. السبت 19 ديسمبر",
+"caption": "أهم أخبار الكورة المصرية في مساء السبت 19 ديسمبر 2026 في أقل من دقيقة.",
+"items": [],
+"made": "2026-12-19T23:30:00+02:00",
+"dur": 18.7,
+"mp4": "https://cdn.jsdelivr.net/gh/ehabnofall/kora247-site@f1104d85ae8cc94b902ccc0c566ad2ded7da2387/v/2026-12-19-evening.mp4",
+"jpg": "https://cdn.jsdelivr.net/gh/ehabnofall/kora247-site@f1104d85ae8cc94b902ccc0c566ad2ded7da2387/v/2026-12-19-evening.jpg"
 }
 ]
