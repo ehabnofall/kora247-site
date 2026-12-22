@@ -24,6 +24,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 #l{top:1588px;left:50%;width:600px;margin-left:-300px;height:9px;border-radius:6px;background:linear-gradient(90deg,#fff,#ff2b2b)}
 #e3{top:1608px;font-size:56px;font-weight:900;line-height:1.4}
 #stage{position:absolute;inset:0;overflow:hidden}
+
+/* BOBOS 23 Dec: red pills = his pill image (short or wide by the text) */
+#d{background:none!important;box-shadow:none!important;border-radius:0!important;border:solid transparent;border-image:url(pill-wide.png) 0 76 fill/0 1.05em/0 stretch;border-width:0 1.05em;padding:.3em .5em!important;text-shadow:0 3px 6px rgba(0,0,0,.45)}
+#d.pshort{border-image-source:url(pill-short.png);border-image-slice:0 92 fill}
 </style></head><body><div id="stage">
 <div id="bg" class="abs"></div><div id="rays" class="abs"></div><div id="stripes" class="abs"></div><div id="grain" class="abs"></div><div id="vig" class="abs"></div>
 <img id="logo" class="abs" src="../../assets/logo-original.png">
@@ -33,4 +37,4 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 <div id="e3" class="abs c">تابعنا للمزيد من الأخبار</div>
 </div><script>
 function set(a,b,d){[['a',a],['b',b]].forEach(([i,s])=>{const e=document.getElementById(i);e.innerHTML='<span></span>';const p=e.firstChild;p.textContent=s;let f=parseInt(getComputedStyle(e).fontSize);while(p.getBoundingClientRect().width>980&&f>80){f-=4;e.style.fontSize=f+'px'}});document.getElementById('d').textContent=d}
-</script></body></html>
+</script><script>setInterval(function(){document.querySelectorAll('.pill,#d').forEach(function(e){e.classList.toggle('pshort',(e.textContent||'').trim().length<=8)})},50)</script></body></html>

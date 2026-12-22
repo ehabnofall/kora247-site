@@ -56,6 +56,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 #e3{top:1470px;font-size:72px;font-weight:900;opacity:1}
 #flash{inset:0;background:#fff;opacity:0}
 #wipeP{top:-400px;height:2800px;width:900px;left:0;background:linear-gradient(90deg,#c40d12,#ff3b3b);opacity:0}
+
+/* BOBOS 23 Dec: red pills = his pill image (short or wide by the text) */
+.pill{background:none!important;box-shadow:none!important;border-radius:0!important;border:solid transparent;border-image:url(pill-wide.png) 0 76 fill/0 1.05em/0 stretch;border-width:0 1.05em;padding:.3em .5em!important;text-shadow:0 3px 6px rgba(0,0,0,.45)}
+.pill.pshort{border-image-source:url(pill-short.png);border-image-slice:0 92 fill}
 </style></head><body><div id="stage">
 <div id="bg" class="abs"></div><div id="rays" class="abs"></div><div id="stripes" class="abs"></div><div id="beam" class="abs"></div>
 <img id="mark" class="abs" src="../../assets/logo-original.png">
@@ -173,4 +177,4 @@ function render(t){
  const hideC=t>TOTAL-END; $('url').style.opacity=hideC?0:.75; $('brand').style.opacity=hideC?0:1;
 }
 window.render=render;
-</script></body></html>
+</script><script>setInterval(function(){document.querySelectorAll('.pill,#d').forEach(function(e){e.classList.toggle('pshort',(e.textContent||'').trim().length<=8)})},50)</script></body></html>
