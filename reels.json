@@ -1,5 +1,68 @@
 [
 {
+"id": "evra-wants-manchester-united-relegated-two-reasons-owners-sale",
+"title": "«أتمنى أن يهبط».. إيفرا يفجرها في وجه مانشستر يونايتد ويكشف سببين",
+"h1": "إيفرا: أتمنى هبوط<br>مانشستر يونايتد",
+"sub": "سببان وراء أمنية المدافع السابق الصادمة",
+"big": "",
+"tag": "الدوري الإنجليزي",
+"clubs": [
+"man-united"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-22T22:20:57+02:00"
+},
+{
+"id": "ghazl-mahalla-mokawloon-1-1-shousha-cancels-own-goal",
+"title": "هدف ذاتي ثم رد من شوشة.. غزل المحلة ينقذ نقطة أمام المقاولون العرب",
+"h1": "المحلة والمقاولون<br>تعادل 1-1",
+"sub": "شوشة يرد على هدف نشاط في مرماه",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"ghazl-mahalla",
+"mokawloon"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T22:20:57+02:00"
+},
+{
+"id": "nbe-canal-2-2-rudolf-mensah-double-stoppage-time-rayan",
+"title": "دخل في الدقيقة 83 وقلب المباراة.. مينساه يخطف للقناة تعادلًا مجنونًا أمام البنك الأهلي",
+"h1": "القناة يخطف التعادل<br>من البنك الأهلي",
+"sub": "مينساه يسجل هدفين بعد دخوله في الدقيقة 83",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"nbe",
+"canal"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T22:20:57+02:00"
+},
+{
+"id": "zamalek-nine-of-nine-africa-one-of-six-league-gamal-demands-win-talaea",
+"title": "9 من 9 في أفريقيا ونقطة من 6 في الدوري.. معتمد جمال يطالب لاعبي الزمالك بالفوز على الطلائع",
+"h1": "9 من 9 في أفريقيا<br>ونقطة من 6 في الدوري",
+"sub": "معتمد جمال يطلب الفوز على الطلائع غدًا",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"talaea-elgaish"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-22T22:20:57+02:00"
+},
+{
 "id": "ghazl-mahalla-stadium-screens-tribute-mohamed-mounir-mokawloon",
 "title": "صورة الملك على شاشات الملعب.. غزل المحلة يودع محمد منير قبل مواجهة المقاولون",
 "h1": "غزل المحلة يحيي<br>ذكرى محمد منير",
@@ -86,7 +149,7 @@
 "ahly"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-22T20:58:41+02:00"
 },
@@ -545,66 +608,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-22T15:56:11+02:00"
-},
-{
-"id": "why-ahmed-safwat-not-playing-zamalek-source-moetamad-gamal-2009",
-"title": "يتدرب ويسافر ولا يلعب.. مصدر في الزمالك يفسر غياب أحمد صفوت",
-"h1": "لماذا لا يلعب<br>أحمد صفوت؟",
-"sub": "مصدر في الزمالك يكشف رؤية معتمد جمال",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T15:56:11+02:00"
-},
-{
-"id": "omar-saaey-replaces-emam-ashour-ahly-ceramica-bencharki-wing",
-"title": "إمام عاشور إلى الدكة؟ الساعي يخطف مكانه في حسابات الأهلي أمام سيراميكا",
-"h1": "الساعي يهدد مكان<br>إمام عاشور",
-"sub": "تعديلات منتظرة في الأهلي أمام سيراميكا الخميس",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ceramica"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T15:56:11+02:00"
-},
-{
-"id": "qamsan-four-defenders-list-ahly-january-shakoush-omar-fayed-moghrabi",
-"title": "أربعة أسماء على طاولة الأهلي.. قمصان يحدد قائمة المدافعين والاختيار لواحد فقط",
-"h1": "الأهلي يفاضل<br>بين 4 مدافعين",
-"sub": "شاكوش وعمر فايد ومصطفى إبراهيم ومحمد مغربي",
-"big": "",
-"tag": "الانتقالات",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T15:56:11+02:00"
-},
-{
-"id": "mbappe-real-madrid-renewal-talks-2027-extension-2031",
-"title": "عقده حتى 2029 ولا يكفي بيريز.. ريال مدريد يريد مبابي حتى 2031",
-"h1": "ريال مدريد يريد<br>مبابي حتى 2031",
-"sub": "25 هدفًا في 24 مباراة وعقد حالي حتى 2029",
-"big": "",
-"tag": "الدوري الإسباني",
-"clubs": [
-"real-madrid"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-22T14:57:59+02:00"
 }
 ]
