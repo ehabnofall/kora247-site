@@ -101,6 +101,7 @@ reel stories EVERY DAY, Fri–Sun included. Keep them running. The MAIN account 
 Indexing task (00:15) stays too.
 
 ## 5. Changes log (add yours below, dated)
+- 22 Dec: YouTube API audit form SUBMITTED (project kora247-youtube 16141779882, videos.insert only, default quota). Wait for Google's email to ehabelmetwaly@gmail.com. After approval: create the OAuth client + consent screen, then secrets YT_CLIENT_ID/SECRET/REFRESH_TOKEN for tools/reel/yt_upload.py.
 - 21 Dec: menu tab «فيديوهات» → videos.html (index_base.html nav + icon). Story field video="<archive id>" shows an archived video inside a story (build.py). Posters now from second 8.
 - 21 Dec: VIDEO ARCHIVE (BOBOS: keep every video on the site for Google). Every reel is kept for good on branch `videos` (append-only,
   never force-push it) and gets its own page videos/<id>.html (+ videos.html, sitemap, VideoObject). reels.yml does it automatically via
