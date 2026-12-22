@@ -1,0 +1,51 @@
+EN = {
+"gouna-eleven-rounds-without-win-four-points-masry-wednesday": dict(
+ t="Eleven Rounds Without a Single Win.. El Gouna Look for Their First Smile Against Al Masry",
+ f=[("Points","4 from 11 matches"),("Record","4 draws and 7 defeats"),("Goals","7 scored, 17 conceded"),("Match","Al Masry v El Gouna, Wednesday 5 pm")],
+ b=["El Gouna go into tomorrow's match against Al Masry at the New Suez Stadium as the only team in the league yet to win after 11 rounds. They have just 4 points from four draws and seven defeats and sit 20th and last.",
+    "A first win was close last round against Abu Qir Fertilizers, when Nour El Sayed's penalty put them ahead before the lead slipped away. Coach Alaa Abdel Aal has not won a league match since taking over. On the other side, Abdel Rahim Daghmoum is suspended for Al Masry.",
+    "El Gouna are not losing because of bad luck: a team with seven goals in 11 matches asks the impossible of its defence every week. Changing the coach did not change the picture because the problem is in the final third. There is still a long way to go, but January is the last chance to buy a striker before the number zero becomes a headline for relegation."],
+ l=["Daghmoum suspended for Al Masry"], c=dict(h1="El Gouna: 11 rounds<br>without a win",sub="Just 4 points before facing Al Masry",tag="Egyptian League")),
+"ceramica-three-rounds-without-win-before-ahly-moamen-soliman": dict(
+ t="Three Rounds Without a Win.. Are Ceramica Meeting Ahly at the Worst Time?",
+ f=[("Last 3 matches","One defeat and two draws"),("Goals","One in 3 rounds"),("Position","Fourth with 20 points"),("Match","Ceramica v Ahly, Thursday 8 pm")],
+ b=["Ceramica Cleopatra host Ahly on Thursday evening in round 12 in the hardest spell of their season, having failed to win any of their last three league matches under coach Moamen Soliman.",
+    "The slide began with a 1-0 defeat to Enppi in round nine, followed by a goalless draw with Al Mokawloon and a 1-1 draw with Wadi Degla. Even so, the team are still fourth with 20 points, six behind second-placed Ahly.",
+    "One goal in 270 minutes shows Ceramica's problem is in front of goal, not in midfield, and that is exactly what an Ahly defence looking for a centre-back in January would wish for. But wounded teams play the match of their season against Ahly, and Samy Komsan should not read the numbers alone. Slips in matches like this are what stretch the gap to Pyramids, not the big clashes."],
+ l=["When Ahly play Ceramica","Four changes on Komsan's mind"], c=dict(h1="Ceramica without a win<br>before facing Ahly",sub="One goal in their last 3 league rounds",tag="Egyptian League")),
+"abu-qir-wadi-degla-goalless-no-shot-on-target": dict(
+ t="594 Passes and Not One Shot on Target.. Degla Leave Abu Qir With a Point",
+ f=[("Result","Abu Qir Fertilizers 0, Wadi Degla 0"),("Possession","71% for Wadi Degla"),("Shots","10 for Abu Qir, 4 for Degla"),("Stadium","Borg El Arab")],
+ b=["Abu Qir Fertilizers and Wadi Degla drew without goals this evening at Borg El Arab in the opening matches of round 12 of the Egyptian league. Degla move to 11 points and Abu Qir to 10.",
+    "Degla had 71% of the ball and made about 590 passes, yet they managed only four shots and none on target. Abu Qir were the more dangerous side with just 29% possession: they had ten attempts, and Omar Adly cleared Ali Hussein's effort off the line in the 16th minute.",
+    "This is Degla's eighth draw in 12 matches, a number that explains the whole team: they know how to keep the ball and do not know what to do with it. Possession that never ends in a shot is just a rest for the opponent. Abu Qir played with a clearer idea but let a possible win go, and teams near the bottom rarely meet such a generous opponent twice."],
+ l=["Enppi beat Petrol Asyut"], c=dict(h1="Abu Qir 0 - 0 Wadi Degla",sub="Degla have 71% and no shot on target",tag="Egyptian League")),
+"enppi-beat-petrol-asyut-2-1-mohamed-hamdi-87-backheel-goal": dict(
+ t="A Backheel Goal and a Late Winner in the 87th Minute.. Enppi Escape Petrol Asyut's Trap",
+ f=[("Result","Petrol Asyut 1, Enppi 2"),("Enppi goals","Hossam Ghanem 57, Mohamed Hamdi 87"),("Shots","17 for Enppi, 8 for Petrol Asyut"),("Best player","Mohamed Hamdi, rated 8.2")],
+ b=["Enppi snatched a precious 2-1 win over Petrol Asyut this evening at the Military College Stadium in round 12 of the Egyptian league. They move to 17 points, while Petrol Asyut stay on 6 in 19th place.",
+    "Hossam Ghanem, known as Evouna, opened the scoring in the 57th minute with a superb backheel into the far corner. Petrol Asyut equalised in the 78th after a scramble in the box, before Mohamed Hamdi scored the winner in the 87th from Hamed Abdallah's pass. Goalkeeper Amgad Youssef kept the home side alive with six saves.",
+    "Enppi deserved it on the numbers, with around twice as many shots, but they almost paid for an old habit of relaxing after taking the lead. Petrol Asyut's problem is bigger than one match: one win in 12 rounds and a fourth straight league defeat under Reda Shehata. A goalkeeper alone does not keep a team in the top flight, and January is coming."],
+ l=["Abu Qir draw with Wadi Degla"], c=dict(h1="Enppi 2 - 1 Petrol Asyut",sub="Evouna's backheel and Hamdi's 87th-minute winner",tag="Egyptian League")),
+"mohamed-hany-first-words-after-renewal-story-of-a-lifetime": dict(
+ t="“The Story of a Lifetime Goes On”.. Mohamed Hany's First Words After His New Ahly Contract",
+ f=[("Speaker","Mohamed Hany, Ahly right-back"),("Occasion","Renewal until 2030"),("Message","“A responsibility bigger than any dream”")],
+ b=["Mohamed Hany commented on his Ahly renewal until 2030 in a video released by the club this evening, saying his story with Ahly is not just years that have passed but “the story of a lifetime” that is still going on.",
+    "The right-back added that he walked into this place carrying a dream, and today carries a responsibility bigger than any dream, after growing up at the club, learning there what responsibility means and living moments he will never forget.",
+    "Fine words, and finer still because they come from a player with something to back them up: from the academy to 410 matches, Hany has never worn another shirt. But the responsibility he spoke of has a practical meaning this season: leading a shaky defence and a dressing room busy with renewals and departures. The fans have heard the promise and will look for it on the pitch from Thursday against Ceramica."],
+ l=["Official: Hany at Ahly until 2030"], c=dict(h1="Hany: my story with Ahly<br>is a lifetime",sub="First words after renewing until 2030",tag="Ahly")),
+"zamalek-attack-trio-sherif-dabbagh-banza-expected-talaea": dict(
+ t="No Change in Attack.. Sherif, Dabbagh and Banza Expected to Lead Zamalek Against Talaea",
+ f=[("The trio","Ahmed Sherif, Oday Dabbagh and Chico Banza"),("Why","Understanding and swapping positions"),("Played together","Against Smouha, then Young Africans"),("Match","Wednesday 8 pm in Ismailia")],
+ b=["Zamalek coach Moetamad Gamal is leaning towards Ahmed Sherif, Oday Dabbagh and Chico Banza in attack against Talaea El Gaish tomorrow, which would mean the same front line for a third match in a row.",
+    "The trio started together against Smouha in the league and then against Young Africans in the Champions League, and the staff believe their understanding, movement and swapping of positions have made the difference lately. The team finished training today with a light session before travelling to Ismailia.",
+    "The same trio lost to Smouha without scoring, then scored three in Africa a few days later, which means the problem was not the names but the space. Talaea will not give Zamalek what Young Africans gave them: they will close their half and play for time. Tomorrow's real test is how Zamalek open up a defence that does not want to play."],
+ l=["Ahmed Rabie back from suspension","Mohamed El Sayed to start against Talaea"], c=dict(h1="Sherif, Dabbagh and Banza<br>lead Zamalek",sub="Same trio for a third match in a row",tag="Zamalek")),
+"zamalek-talaea-head-to-head-40-matches-23-wins-one-goalless-draw": dict(
+ t="40 Matches and One Goalless Draw.. History Promises Zamalek Fans a Night of Goals Against Talaea",
+ f=[("Meetings","40 league matches since 2004"),("Record","23 Zamalek wins, 9 for Talaea, 8 draws"),("Goals","78 for Zamalek, 42 for Talaea"),("Biggest win","Zamalek 6, Talaea 1 in September 2014")],
+ b=["When Zamalek meet Talaea El Gaish the evening rarely ends without goals. Their 40 league meetings since 2004 have produced 120 goals, three per match, and only one goalless draw, back in June 2011. They meet again tomorrow, Wednesday, at 8 pm at the Suez Canal Authority Stadium in Ismailia.",
+    "Zamalek lead with 23 wins to Talaea's 9, and have won seven of the last ten meetings with 21 goals. The most recent, in November 2025, ended 3-1 to the Whites. But Talaea have scored three against Zamalek three times and won every time, most recently in August 2024.",
+    "The numbers are reassuring, but numbers do not play. Zamalek lost their last league match to Smouha and stand ten points behind Pyramids, and another slip would leave Sunday's match against the leaders worthless in the title race. Talaea, 15th with ten points, scare nobody on paper, and these are exactly the matches that have cost Zamalek titles. What is needed tomorrow is an early goal and the mentality of a team that knows the league is not won in Africa."],
+ l=["Zamalek in camp in Ismailia","Moetamad Gamal closes the Africa file"], c=dict(h1="40 matches and just<br>one goalless draw",sub="Zamalek v Talaea history promises goals",tag="Zamalek")),
+}
