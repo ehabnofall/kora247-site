@@ -1,5 +1,115 @@
 [
 {
+"id": "gouna-eleven-rounds-without-win-four-points-masry-wednesday",
+"title": "11 جولة بلا فوز واحد.. الجونة يبحث أمام المصري عن أول ابتسامة في الموسم",
+"h1": "الجونة.. 11 جولة<br>بلا أي فوز",
+"sub": "4 نقاط فقط قبل مواجهة المصري غدًا",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"gouna",
+"masry"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T19:14:16+02:00"
+},
+{
+"id": "ceramica-three-rounds-without-win-before-ahly-moamen-soliman",
+"title": "ثلاث جولات بلا فوز.. هل يستقبل سيراميكا الأهلي في أسوأ توقيت؟",
+"h1": "سيراميكا بلا فوز<br>قبل صدام الأهلي",
+"sub": "هدف واحد في آخر 3 جولات بالدوري",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"ceramica",
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T19:14:16+02:00"
+},
+{
+"id": "abu-qir-wadi-degla-goalless-no-shot-on-target",
+"title": "594 تمريرة بلا تسديدة واحدة على المرمى.. دجلة يخرج بنقطة من أبو قير",
+"h1": "أبو قير 0 - 0 وادي دجلة",
+"sub": "دجلة يستحوذ 71% ولا يسدد على المرمى",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"abuqir",
+"wadi-degla"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T19:14:16+02:00"
+},
+{
+"id": "enppi-beat-petrol-asyut-2-1-mohamed-hamdi-87-backheel-goal",
+"title": "هدف بالكعب وآخر قاتل في الدقيقة 87.. إنبي يفلت من كمين بترول أسيوط",
+"h1": "إنبي 2 - 1 بترول أسيوط",
+"sub": "كعب إيفونا وهدف محمد حمدي في الدقيقة 87",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"enppi",
+"petrol-asyut"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T19:14:16+02:00"
+},
+{
+"id": "mohamed-hany-first-words-after-renewal-story-of-a-lifetime",
+"title": "«حكاية عمر ما زالت مستمرة».. أول كلمات محمد هاني بعد عقده الجديد مع الأهلي",
+"h1": "هاني: حكايتي مع<br>الأهلي حكاية عمر",
+"sub": "أول تعليق بعد تجديد العقد حتى 2030",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T19:14:16+02:00"
+},
+{
+"id": "zamalek-attack-trio-sherif-dabbagh-banza-expected-talaea",
+"title": "لا تغيير في الهجوم.. شريف والدباغ وبانزا سلاح الزمالك المنتظر أمام الطلائع",
+"h1": "شريف والدباغ وبانزا<br>سلاح الزمالك",
+"sub": "الثلاثي نفسه للمباراة الثالثة على التوالي",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T19:14:16+02:00"
+},
+{
+"id": "zamalek-talaea-head-to-head-40-matches-23-wins-one-goalless-draw",
+"title": "40 مباراة وتعادل سلبي وحيد.. التاريخ يعد جماهير الزمالك بليلة أهداف أمام الطلائع",
+"h1": "40 مباراة وتعادل<br>سلبي وحيد",
+"sub": "تاريخ الزمالك والطلائع يعد بالأهداف غدًا",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"talaea-elgaish"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-22T19:14:16+02:00"
+},
+{
 "id": "syria-part-ways-jose-lana-mutual-consent-contract-2027",
 "title": "قبل ستة أشهر من نهاية عقده.. منتخب سوريا ينفصل عن الإسباني خوسيه لانا",
 "h1": "سوريا تنفصل<br>عن خوسيه لانا",
@@ -98,7 +208,7 @@
 "ahly"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-22T17:57:25+02:00"
 },
@@ -499,114 +609,6 @@
 "club": "",
 "hero": false,
 "section": "world",
-"time": "2026-12-22T12:56:24+02:00"
-},
-{
-"id": "salah-trabzonspor-title-chances-fall-7-5-percent-winter-break",
-"title": "7.5% فقط.. خسارة كوجالي تهبط بحلم صلاح في لقب الدوري التركي",
-"h1": "حلم صلاح باللقب<br>يهبط إلى 7.5%",
-"sub": "طرابزون ثالثًا بعد السقوط أمام كوجالي سبور",
-"big": "",
-"tag": "محترفون",
-"clubs": [
-"trabzonspor"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-22T12:56:24+02:00"
-},
-{
-"id": "egyptian-super-cup-semifinals-january-27-doha-prize-1-2-million",
-"title": "نصف نهائي السوبر المصري في 27 يناير بالدوحة.. والاتحاد يسعى لجوائز بـ1.2 مليون دولار",
-"h1": "السوبر المصري<br>27 يناير في الدوحة",
-"sub": "الاتحاد يسعى لرفع الجوائز إلى 1.2 مليون دولار",
-"big": "",
-"tag": "السوبر المصري",
-"clubs": [
-"zamalek",
-"pyramids"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T12:56:24+02:00"
-},
-{
-"id": "abdallah-elsaid-zamalek-no-contact-retirement-champions-league-dream",
-"title": "لم يتصل به أحد.. عبد الله السعيد يتمسك بالاعتزال وحلم أخير في أفريقيا",
-"h1": "عبد الله السعيد<br>يتمسك بالاعتزال",
-"sub": "بلا اتصال من الزمالك وحلم أخير في دوري الأبطال",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T12:56:24+02:00"
-},
-{
-"id": "zamalek-final-training-ismailia-camp-talaea-el-gaish-wednesday",
-"title": "المران الأخير ثم الإسماعيلية.. الزمالك يدخل معسكره المغلق قبل الطلائع",
-"h1": "الزمالك في الإسماعيلية<br>قبل الطلائع",
-"sub": "معسكر مغلق والمباراة الأربعاء في الثامنة مساءً",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T12:56:24+02:00"
-},
-{
-"id": "afsha-welcomes-ahly-renewal-no-financial-conditions-contract-ends-summer",
-"title": "«بلا شروط».. أفشة يفتح ذراعيه للتجديد ويترك الأرقام للأهلي",
-"h1": "أفشة يرحب بالتجديد<br>دون شروط",
-"sub": "عقده مع الأهلي ينتهي الصيف المقبل ولا عروض رسمية",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T12:56:24+02:00"
-},
-{
-"id": "qamsan-considers-four-changes-ceramica-shahat-benjdida-saaey-akram",
-"title": "أربعة تغييرات على الطاولة.. قمصان يكافئ أبطال الشوط الثاني قبل سيراميكا",
-"h1": "4 تغييرات في الأهلي<br>أمام سيراميكا",
-"sub": "الشحات وبنجديدة والساعي وأكرم توفيق مرشحون للبدء",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ceramica"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T12:56:24+02:00"
-},
-{
-"id": "ahly-final-no-ahmed-fotouh-sixty-million-zamalek-contract-pyramids",
-"title": "حتى لو كان مجانيًا.. الأهلي يقول «لا» لأحمد فتوح و60 مليونًا تعطل بقاءه في الزمالك",
-"h1": "الأهلي يرفض فتوح<br>حتى لو كان مجانيًا",
-"sub": "60 مليون جنيه في الموسم تعطل تجديده مع الزمالك",
-"big": "",
-"tag": "الانتقالات",
-"clubs": [
-"ahly",
-"zamalek"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
 "time": "2026-12-22T12:56:24+02:00"
 }
 ]
