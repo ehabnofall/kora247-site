@@ -1,0 +1,51 @@
+EN = {
+"syria-part-ways-jose-lana-mutual-consent-contract-2027": dict(
+ t="Six Months Before His Contract Ends.. Syria Part Ways With Spain's Jose Lana",
+ f=[("Decision","Contract ended by mutual consent"),("Coach","Jose Lana of Spain"),("Contract end","Mid-2027"),("Successor","Being studied")],
+ b=["The Syrian Football Association have ended their contract with Spaniard Jose Lana, coach of the senior national team, by mutual consent after a drop in recent results, although his deal ran until the middle of 2027.",
+    "Lana took over in 2024 from Argentina's Hector Cuper, the former Egypt coach. Results were not the only reason: he did not live in Syria and followed the team only through camps abroad and official matches. The association are now studying the candidates to replace him.",
+    "A national coach working from a distance is an idea that only survives while results are good, and once they fall it is the first thing he is judged on. But the association that accepted the arrangement when it signed him share the responsibility. The next coach should come with one clear condition: watching the local league from the stands, not on a screen."],
+ l=["Aly Maher asks for league schedule changes"], c=dict(h1="Syria part ways<br>with Jose Lana",sub="Contract ended by mutual consent",tag="Arab national teams")),
+"man-united-january-plan-three-signings-martinez-amad-zirkzee-exit": dict(
+ t="50 Million to Save the Season.. Manchester United Want Three In and Offer Three Out",
+ f=[("Wanted","Centre-back, left-back and striker"),("Budget","About £50 million"),("May leave","Martinez, Amad and Zirkzee"),("Position","Bottom with 11 points")],
+ b=["Manchester United are preparing wide changes in January. Coach Mauricio Pochettino wants a centre-back, a left-back and a striker, while the winter budget is only about £50 million after close to £150 million went on midfield in the summer.",
+    "To raise cash the club are considering selling three players: Lisandro Martinez, who has six months left on his contract and interests Barcelona; Amad Diallo, followed by Atletico Madrid and without a goal for more than a year; and Joshua Zirkzee, with 11 goals in two and a half seasons. The team are bottom with two wins, five draws and nine defeats.",
+    "Spending 150 million on one line in summer, then looking for three positions in winter with a third of the money, sums up a board that only learns what it needs once it is drowning. Teams that escape the bottom buy ready players, not projects, and United can no longer afford to wait. Three signings may save the season, but they will not fix the way decisions are made."],
+ l=["United at the bottom","Premier League table"], c=dict(h1="3 in and 3 out<br>at United",sub="A January plan on a £50 million budget",tag="Premier League")),
+"ribeiro-leaves-aik-linked-far-rabat-former-ahly-coach": dict(
+ t="One Win in Seven With Ahly.. Ribeiro on the Radar of Morocco's AS FAR",
+ f=[("Coach","Jose Riveiro of Spain"),("Last job","AIK of Sweden, until last Sunday"),("Linked with","AS FAR of Morocco"),("With Ahly","7 matches: 1 win, 4 draws, 2 defeats")],
+ b=["Spaniard Jose Riveiro, the former Ahly coach, has come onto the radar of Morocco's AS FAR to lead the team in the coming period, only two days after leaving Sweden's AIK.",
+    "The Swedish club announced on Sunday that his spell was over at the coach's own request. Riveiro led Ahly for just three months, from May to August 2025, in seven matches with a single win, four draws and two defeats.",
+    "His numbers in Cairo do not help him, but they are not the whole story: he took the team days before the Club World Cup and left before completing a month of the league. AS FAR are not a patient club either, so if the move happens he will start from the point where he finished with Ahly: quick results or the exit door."],
+ l=["Komsan after the win over Raja"], c=dict(h1="Riveiro closer to<br>the Moroccan league",sub="Former Ahly coach on AS FAR's radar",tag="Moroccan League")),
+"fatouh-rehab-program-zamalek-group-training-before-talaea": dict(
+ t="24 Hours Before Talaea.. Fatouh on a Rehab Programme as Zamalek Refuse to Rush Him",
+ f=[("Player","Ahmed Fatouh, left-back"),("Problem","Adductor muscle pain"),("Match","Zamalek v Talaea El Gaish, Wednesday 8 pm"),("Stadium","Suez Canal Authority Stadium, Ismailia")],
+ b=["Ahmed Fatouh, Zamalek's left-back, is following a rehab programme alongside group training before tomorrow's match against Talaea El Gaish in round 12 of the Egyptian league.",
+    "Fatouh felt adductor pain during the 3-1 win over Tanzania's Young Africans, which took Zamalek to the top of their Champions League group with 9 points. The team go into the match third in the league with 23 points, after losing their last domestic game to Smouha.",
+    "The adductor does not forgive those who rush it, and a match against Talaea is not worth risking a player who could then miss weeks, especially with Pyramids waiting on Sunday. Moetamad Gamal also has a chance to test his left side without Fatouh. The player is free to sign for any club from January, and Zamalek need an answer for the position before the question is forced on them."],
+ l=["Ahmed Rabie back from suspension","Zamalek v Talaea El Gaish"], c=dict(h1="Fatouh races time<br>before Talaea",sub="Rehab programme for adductor pain",tag="Zamalek")),
+"egypt-consul-hamburg-visits-mahmoud-el-khatib-heidelberg-hospital": dict(
+ t="Egypt's Consul in Hamburg Visits Mahmoud El Khatib in Heidelberg",
+ f=[("Visitor","Mohamed Haidar, Consul General in Hamburg"),("Place","Heidelberg University Hospital"),("With El Khatib","His family and Osama Hosny")],
+ b=["Mohamed Haidar, Egypt's Consul General in Hamburg, visited Ahly president Mahmoud El Khatib at the university hospital in Heidelberg, Germany, to check on his health and follow his medical progress.",
+    "The consul passed on the greetings of the Foreign Ministry and its interest in his condition, and confirmed that the consulate is ready to offer every support during his treatment in Germany.",
+    "Haidar met the members of El Khatib's family who are with him, led by Osama Hosny, and wished the Ahly president a full recovery and a safe return to Egypt."],
+ l=["The latest on El Khatib's health"], c=dict(h1="Egypt's consul visits<br>Mahmoud El Khatib",sub="At the university hospital in Heidelberg",tag="Ahly")),
+"ahly-delegation-visits-57357-children-cancer-hospital-komsan-gomaa": dict(
+ t="Flowers, Drawings and Prayers for El Khatib.. Ahly's Stars With the Children of 57357",
+ f=[("Place","Children's Cancer Hospital 57357"),("Led by","Wael Gomaa and Samy Komsan"),("Players","Zizo, Ashour, Ben Sharki, Afsha and Shobeir"),("Gift","The club's shield and flag")],
+ b=["An Ahly delegation visited the Children's Cancer Hospital 57357 on Tuesday, led by football director Wael Gomaa and coach Samy Komsan, with Yasser Ibrahim, Marwan Attia, Zizo, Afsha, Hamza Alaa, Mostafa Shobeir, Achraf Ben Sharki, Ahmed Nabil Koka and Emam Ashour.",
+    "The children met the players with flowers and sent messages and prayers for the recovery of club president Mahmoud El Khatib. The visitors toured the departments, gave out presents, joined in drawing and games and took photos with the children and their families. Dr Sherif Abul Naga, the hospital's founder and general director, received the club's shield and flag from Gomaa.",
+    "Two days before a league match the team found time for something more important than the match. A child playing with his favourite player will not ask about his contract or his salary, and amid all the news of renewals and departures a visit like this gives the shirt back its first meaning."],
+ l=["The latest on El Khatib's health"], c=dict(h1="Ahly's stars with<br>the children of 57357",sub="A visit led by Gomaa and Komsan",tag="Ahly")),
+"ahly-official-mohamed-hany-renewal-2030-410-matches-24-titles": dict(
+ t="Official: Mohamed Hany Stays at Ahly Until 2030.. 410 Matches and 24 Titles in One Shirt",
+ f=[("New contract","3 years, until 2030"),("Matches","410 in all competitions"),("Goals and assists","9 goals and 39 assists"),("Titles","24, including 8 leagues and 4 Champions Leagues")],
+ b=["Ahly announced in an official statement on Tuesday evening that Mohamed Hany has renewed for three years, keeping the right-back at the club until 2030. Essam Serag El Din, head of contracts, completed the paperwork in coordination with football director Wael Gomaa.",
+    "Hany has played 410 matches for Ahly in all competitions, with 9 goals and 39 assists. He has won 24 titles: 8 leagues, 4 Egypt Cups, 6 Egyptian Super Cups, 4 CAF Champions Leagues and 2 CAF Super Cups. He came through the academy and has never played for another club.",
+    "Hany was never the star on the cover, and he took harsh criticism in many seasons, but nobody reaches 410 matches as a favour. The board deserve credit because the signature came before January, not after it. Still, a contract until 2030 does not close the position: Ahly need a young right-back who learns from him today and pushes him tomorrow. And one question now asks itself: if Hany's file was closed on time, why is Ben Sharki's still open?"],
+ l=["Details of Mohamed Hany's contract","Ben Sharki free in 10 days"], c=dict(h1="Official: Hany at Ahly<br>until 2030",sub="410 matches and 24 titles in one shirt",tag="Ahly")),
+}

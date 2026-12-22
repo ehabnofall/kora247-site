@@ -32,7 +32,12 @@ git pull -q --rebase --autostash origin main || true
 git add -A
 if ! git diff --cached --quiet; then
   git -c user.name="Kora247" -c user.email="noreply@kora247.online" commit -qm "$MSG"
-  git -c push.negotiate=true push -q origin main
+  # the other account / live job may have pushed meanwhile: replay our commit on top (our freshly built pages win), then push (22 Dec)
+  for try in 1 2 3; do
+    git -c push.negotiate=true push -q origin main && break
+    [ $try = 3 ] && { echo 'PUSH FAILED: main rejected 3 times'; exit 1; }
+    git -c user.name=Kora247 -c user.email=noreply@kora247.online pull -q --rebase --autostash -X theirs origin main || { git rebase --abort; echo 'PUSH FAILED: conflict'; exit 1; }
+  done
 fi
 cd "$GEN"
 git add -A

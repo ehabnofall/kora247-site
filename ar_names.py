@@ -88,7 +88,7 @@ CLUBS = {
  "Bodo/Glimt": "بودو جليمت", "Pafos": "بافوس", "Kairat Almaty": "كايرات ألماتي",
  # Turkey
  "Galatasaray": "جالاتا سراي", "Fenerbahçe": "فنربخشة", "Fenerbahce": "فنربخشة", "Besiktas": "بشيكتاش", "Beşiktaş": "بشيكتاش",
- "Trabzonspor": "طرابزون سبور", "Istanbul Basaksehir": "باشاك شهير", "Samsunspor": "سامسون سبور", "Konyaspor": "قونيا سبور",
+ "Trabzonspor": "طرابزون سبور", "Kocaelispor": "كوجالي سبور", "Al Shabab": "الشباب", "Istanbul Basaksehir": "باشاك شهير", "Samsunspor": "سامسون سبور", "Konyaspor": "قونيا سبور",
  # Saudi / Gulf
  "Al-Hilal Saudi FC": "الهلال", "Al-Hilal": "الهلال", "Al-Nassr": "النصر", "Al-Ittihad FC": "الاتحاد", "Al-Ittihad": "الاتحاد",
  "Al-Ahli Jeddah": "الأهلي السعودي", "Al-Ahli Saudi FC": "الأهلي السعودي", "Al-Ahli": "الأهلي السعودي", "Al-Shabab": "الشباب", "Al-Ettifaq": "الاتفاق", "Al-Taawoun": "التعاون",
