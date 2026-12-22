@@ -13,6 +13,14 @@ does NOT undo or change anything added on Fri–Sun, and follows every new rule.
 unless marked "tech". When this file and an older line in CLAUDE.md disagree, THIS FILE WINS (newer). Never remove a rule
 here; add your own dated section at the bottom when you change something, so the main account can follow on Friday.
 
+## !!! YOUTUBE: THE COVER GOES ON DURING THE UPLOAD (BOBOS 22 Dec 2026, both accounts, MAIN and BACKUP) !!!
+Never publish a reel first and put its cover on later. Order for EVERY Short:
+1. Make the cover BEFORE you open YouTube: `python3 tools/reel/cover.py morning|noon|evening|matchday YYYY-MM-DD out.jpg` (kora247-site), look at it.
+2. Upload the video. In the SAME upload window, step "Details": title, description, then Thumbnail > file input > the cover. Check that it shows.
+3. Only then Next > Next > Next > Public > Publish.
+4. Keep the daily cover allowance (about 10 in 24 hours) for the NEW reels: old videos get covers only after the evening reel is done, and never more than 5 a day.
+5. If YouTube still refuses the cover ("One-time verification needed"): publish the reel on time, tell BOBOS at once in one line, and put the cover on as soon as YouTube takes it. The verification is his alone: never do it.
+
 ## 1. Do not touch (tech — built 18–20 Dec, all working)
 - Site look: unchanged rule from 18 Dec still applies (no redesign, no restyle).
 - `tools/push_live.py` `pname()` — player names in goal / man-of-the-match / line-up posts come out in ARABIC
@@ -114,7 +122,7 @@ Indexing task (00:15) stays too.
   Then add lockScreen (rectangular, circular, inline) for Al Ahly in English: "Al Ahly SC" / plane or house icon + opponent / "Thu 24 Dec, 6:00 PM" in the phone's own time zone; score + minute when live; FT after.
   Data: tools/fetch_live.py now writes "next" into live/data.json: {id, ts (unix seconds), date, time, status, league, venue, home, away, opponent, is_home, checked}. Today's match with its score is in "fixtures" ("Al Ahly"), "next" is only the coming one. If "next" is missing, read errors.next / errors.next_by_date.
 - 22 Dec (backup): the note above to MAIN on the iPhone widget is DONE, nothing to repair: BOBOS had a NEW widget made on the BACKUP account (artifact GQ3QRBAAL1Ntb9eXvodwXK, copy of the code in gen/widget/). It has the Home Screen sizes, a "no matches" state and the Al Ahly Lock Screen sizes. live/data.json now also has "crests" {API team name: slug}. The kora-live function seemed to stand still on an old copy ("updated" 21 Dec 23:10, source "site"): the widget takes the newer of the two files. Worth a look by MAIN (live.html uses it too).
-- 22 Dec: YOUTUBE COVERS (approved by BOBOS, channel phone-verified): EVERY new Short gets its cover right after the upload, also on MAIN days: `python3 tools/reel/cover.py morning|noon|evening|matchday YYYY-MM-DD out.jpg` in kora247-site (other videos: "line 1/line 2" and a date), then YouTube Studio > the Short > Details > file input under Thumbnail > wait 5 s > Save ("Changes saved").
+- 22 Dec: YOUTUBE COVERS (approved by BOBOS, channel phone-verified): EVERY new Short gets its cover DURING the upload (rule at the top of this file), also on MAIN days: `python3 tools/reel/cover.py morning|noon|evening|matchday YYYY-MM-DD out.jpg` in kora247-site (other videos: "line 1/line 2" and a date), then YouTube Studio > the Short > Details > file input under Thumbnail > wait 5 s > Save ("Changes saved").
   - LIMIT: YouTube took 10 covers in one day, then asked for "One-time verification" (advanced features; only BOBOS can do that). New reels come first.
   - Done 22 Dec 00:50 Cairo: all 10 news and match Shorts of 19-21 Dec. The "21 December 2026" Short (Mounir) keeps its own picture.
   - STILL TO DO when the limit is back (23 Dec 01:00 Cairo on), keeping 4 a day for new reels: 1) the ad au4v5VjwaPE: "كل الكورة/24 على 7" "كل الأخبار وكل النتائج"; 2) redo the 10 with the newer layout (the "follow us" line is cut off in the channel grid): Z9yE1SWYwHc evening 21, YUpKc954HPY noon 21, G9ls3qK7c-w morning 21, WKhWI0M9aEw evening 20, VCn-ruimkv8 noon 20, gYaJkAzmwAs morning 20, MVvsxUeV29M matchday 20, -KvhTRg9WCY "أهداف/المباراة" 20, LnUa_R7N1xI "ملخص/المباراة" 20, 20PEEhnROgQ "أخبار/المساء" 19.
