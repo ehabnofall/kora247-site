@@ -49,7 +49,7 @@ var EN=false;try{EN=localStorage.getItem('k247lang')==='en'||/[?&]lang=en/.test(
 function crest(a){var s=CL[a];return s?'<img src="/assets/clubs/'+s+'.png" alt="" width="22" height="22" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-left:6px">':'';}
 function render(){
  var L=LG.filter(function(l){return l[0]===cur;})[0]||LG[0];cur=L[0];
- var tabs='<div style="display:flex;flex-wrap:wrap;gap:8px">'+LG.map(function(l){var on=l[0]===cur;return '<a href="#'+l[0]+'" data-k="'+l[0]+'" style="padding:9px 16px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;'+(on?'background:#d90f0f;color:#fff':'background:#1f1f23;color:#e6e6e6;border:1px solid #2a2a2e')+'">'+l[2]+'</a>';}).join('')+'</div>';
+ var tabs='<div class="lgbox" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px">'+LG.map(function(l){var on=l[0]===cur;return '<a href="#'+l[0]+'" data-k="'+l[0]+'" class="lgb'+(on?' lgb-on':'')+'" style="background-image:url(/assets/navbtn/lg-'+l[0]+'-'+(EN?'en':'ar')+'.webp)" aria-label="'+l[2]+'">'+l[2]+'</a>';}).join('')+'</div>';
  var rows=[];
  if(L[0]==='egypt'){rows=(DATA&&DATA.egypt_table&&DATA.egypt_table.length)?DATA.egypt_table:OWN;}
  else{rows=(TABS&&TABS[L[1]]&&TABS[L[1]].rows)||[];}

@@ -110,6 +110,12 @@ main div:has(> table),section div:has(> table){width:fit-content!important;max-w
  main table th,main table td,section table th,section table td{padding:7px 3px!important}
  main table td:nth-child(2),section table td:nth-child(2){white-space:normal;padding-inline-end:6px!important}
  main div:has(> table),section div:has(> table){width:auto!important}}
+/* BOBOS 23 Dec: league tab buttons on tables.html = his images; the open league = dark (pressed) + gold glow */
+.lgb{display:block;aspect-ratio:420/85;background:transparent no-repeat center/contain;font-size:0;color:transparent;text-decoration:none;transition:transform .08s,filter .12s}
+.lgb:active{transform:scale(.96)}
+.lgb.lgb-on{filter:brightness(.42) saturate(.35);transform:scale(.97)}
+html[lang="en"] .lgbox{direction:ltr}
+@media(max-width:600px){.lgbox{grid-template-columns:1fr 1fr!important;gap:8px!important}}
 /* BOBOS 22 Dec: his own images for the language and back buttons */
 nav #k247-lang,nav #k247-back,#k247-lang,#k247-back{background:transparent no-repeat center/contain!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:transparent!important;text-shadow:none!important;font-size:0!important;padding:0!important;height:auto!important;min-height:0!important;width:100%!important;max-width:240px;justify-self:center;aspect-ratio:400/112;transition:transform .08s,filter .08s}
 nav #k247-lang,#k247-lang{background-image:url("/assets/navbtn/english-red.webp")!important}
