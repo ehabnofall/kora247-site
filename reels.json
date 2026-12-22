@@ -1,5 +1,128 @@
 [
 {
+"id": "neymar-renews-santos-until-december-2027-official",
+"title": "رسميًا.. نيمار يختار القلب مرة أخرى ويمدد عقده مع سانتوس حتى نهاية 2027",
+"h1": "نيمار باقٍ في سانتوس<br>حتى نهاية 2027",
+"sub": "تجديد رسمي بعد 22 مساهمة تهديفية في 33 مباراة",
+"big": "",
+"tag": "كرة عالمية",
+"clubs": [
+"santos"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-22T12:56:24+02:00"
+},
+{
+"id": "salah-trabzonspor-title-chances-fall-7-5-percent-winter-break",
+"title": "7.5% فقط.. خسارة كوجالي تهبط بحلم صلاح في لقب الدوري التركي",
+"h1": "حلم صلاح باللقب<br>يهبط إلى 7.5%",
+"sub": "طرابزون ثالثًا بعد السقوط أمام كوجالي سبور",
+"big": "",
+"tag": "محترفون",
+"clubs": [
+"trabzonspor"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-22T12:56:24+02:00"
+},
+{
+"id": "egyptian-super-cup-semifinals-january-27-doha-prize-1-2-million",
+"title": "نصف نهائي السوبر المصري في 27 يناير بالدوحة.. والاتحاد يسعى لجوائز بـ1.2 مليون دولار",
+"h1": "السوبر المصري<br>27 يناير في الدوحة",
+"sub": "الاتحاد يسعى لرفع الجوائز إلى 1.2 مليون دولار",
+"big": "",
+"tag": "السوبر المصري",
+"clubs": [
+"zamalek",
+"pyramids"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T12:56:24+02:00"
+},
+{
+"id": "abdallah-elsaid-zamalek-no-contact-retirement-champions-league-dream",
+"title": "لم يتصل به أحد.. عبد الله السعيد يتمسك بالاعتزال وحلم أخير في أفريقيا",
+"h1": "عبد الله السعيد<br>يتمسك بالاعتزال",
+"sub": "بلا اتصال من الزمالك وحلم أخير في دوري الأبطال",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T12:56:24+02:00"
+},
+{
+"id": "zamalek-final-training-ismailia-camp-talaea-el-gaish-wednesday",
+"title": "المران الأخير ثم الإسماعيلية.. الزمالك يدخل معسكره المغلق قبل الطلائع",
+"h1": "الزمالك في الإسماعيلية<br>قبل الطلائع",
+"sub": "معسكر مغلق والمباراة الأربعاء في الثامنة مساءً",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T12:56:24+02:00"
+},
+{
+"id": "afsha-welcomes-ahly-renewal-no-financial-conditions-contract-ends-summer",
+"title": "«بلا شروط».. أفشة يفتح ذراعيه للتجديد ويترك الأرقام للأهلي",
+"h1": "أفشة يرحب بالتجديد<br>دون شروط",
+"sub": "عقده مع الأهلي ينتهي الصيف المقبل ولا عروض رسمية",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T12:56:24+02:00"
+},
+{
+"id": "qamsan-considers-four-changes-ceramica-shahat-benjdida-saaey-akram",
+"title": "أربعة تغييرات على الطاولة.. قمصان يكافئ أبطال الشوط الثاني قبل سيراميكا",
+"h1": "4 تغييرات في الأهلي<br>أمام سيراميكا",
+"sub": "الشحات وبنجديدة والساعي وأكرم توفيق مرشحون للبدء",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ceramica"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T12:56:24+02:00"
+},
+{
+"id": "ahly-final-no-ahmed-fotouh-sixty-million-zamalek-contract-pyramids",
+"title": "حتى لو كان مجانيًا.. الأهلي يقول «لا» لأحمد فتوح و60 مليونًا تعطل بقاءه في الزمالك",
+"h1": "الأهلي يرفض فتوح<br>حتى لو كان مجانيًا",
+"sub": "60 مليون جنيه في الموسم تعطل تجديده مع الزمالك",
+"big": "",
+"tag": "الانتقالات",
+"clubs": [
+"ahly",
+"zamalek"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-22T12:56:24+02:00"
+},
+{
 "id": "raja-eight-players-exit-list-january-after-ahly-defeat",
 "title": "الرجاء يفتح باب الخروج لثمانية لاعبين.. منافس الأهلي يعيد بناء فريقه قبل لقاء الدار البيضاء",
 "h1": "الرجاء يستغني<br>عن 8 لاعبين",
@@ -100,7 +223,7 @@
 "ahly"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-22T11:57:22+02:00"
 },
@@ -489,124 +612,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-22T01:19:45+02:00"
-},
-{
-"id": "fayek-hamza-abdelkarim-barcelona-prefers-loan-ajax-roma-no-offer",
-"title": "فايق عن حمزة عبد الكريم: برشلونة يفضل إعارته.. وأياكس الأقرب وروما لم يتقدم بعرض",
-"h1": "حمزة عبد الكريم<br>برشلونة يفضل الإعارة",
-"sub": "فايق: أياكس الأقرب ولا عرض من روما",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"barcelona",
-"ajax"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-22T01:19:45+02:00"
-},
-{
-"id": "fayek-marmoush-hires-finishing-coach-tottenham",
-"title": "مرموش يستعين بمدرب متخصص في إنهاء الهجمات.. وفايق يذكّره بطريق محمد صلاح",
-"h1": "مرموش يستعين<br>بمدرب لإنهاء الهجمات",
-"sub": "فايق: حصص إضافية لتحسين اللمسة الأخيرة",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"tottenham"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-22T01:19:45+02:00"
-},
-{
-"id": "fayek-ahly-not-interested-tarek-alaa-mamdouh-shika-bobo-clause",
-"title": "ثلاثة أسماء خارج حسابات الأهلي.. وفايق يكشف بند الـ30 مليون في عقد بوبو",
-"h1": "ثلاثة لاعبين<br>خارج حسابات الأهلي",
-"sub": "فايق: لا اهتمام بطارق علاء ومحمود ممدوح وشيكا",
-"big": "",
-"tag": "الانتقالات",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T01:19:45+02:00"
-},
-{
-"id": "fayek-ahly-january-transfer-map-two-centre-backs-number-six-winger",
-"title": "خريطة الأهلي في يناير بالأسماء.. قمصان يطلب مدافعين ولاعب ارتكاز وفايق يكشف التفاصيل",
-"h1": "خريطة الأهلي<br>في يناير بالأسماء",
-"sub": "فايق: قلبا دفاع ولاعب ارتكاز بطلب قمصان",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T01:19:45+02:00"
-},
-{
-"id": "ahly-mahmoud-salah-not-for-sale-january-no-official-offers",
-"title": "الأهلي يغلق باب يناير أمام محمود صلاح.. موهبة المحلة باقية بلا دقائق كافية",
-"h1": "محمود صلاح<br>ليس للبيع",
-"sub": "الأهلي: الرحيل في يناير غير مطروح",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T00:15:53+02:00"
-},
-{
-"id": "league-round12-starts-tuesday-four-matches-times",
-"title": "أربع مباريات تفتتح الجولة الثانية عشرة من الدوري المصري اليوم.. المواعيد كاملة",
-"h1": "الجولة 12<br>تنطلق اليوم",
-"sub": "أربع مباريات في الخامسة والثامنة مساءً",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T00:15:53+02:00"
-},
-{
-"id": "yasser-ibrahim-shabab-offer-rejected-numbers-renewal-crisis-ahly",
-"title": "بالأرقام.. عرض الشباب السعودي الذي رفضه الأهلي وأشعل أزمة تجديد ياسر إبراهيم",
-"h1": "العرض الذي<br>رفضه الأهلي",
-"sub": "ياسر إبراهيم والشباب السعودي بالأرقام",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-21T23:09:22+02:00"
-},
-{
-"id": "abdelnasser-statement-words-aimed-at-mechanisms-not-people-zamalek-fans",
-"title": "عبد الناصر محمد بعد جلسة الانضباط: عباراتي لآليات العمل لا للأشخاص.. وجماهير الزمالك الحصن الحصين",
-"h1": "كلامي للمنظومة<br>لا للأشخاص",
-"sub": "عبد الناصر محمد يوضح بعد جلسة الانضباط",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-21T22:51:27+02:00"
 }
 ]
