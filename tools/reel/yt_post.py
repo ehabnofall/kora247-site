@@ -2,7 +2,7 @@
   python3 yt_post.py SHA remote1 local1 [remote2 local2 ...]
 Title and description come from <local>.mp4.json (make_reel.meta). Needs secrets YT_CLIENT_ID,
 YT_CLIENT_SECRET, YT_REFRESH_TOKEN; without them it prints "skipped". Never fails the workflow."""
-import json, os, subprocess, sys
+import datetime, json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
 if not all(os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")):
     print("yt_post skipped: no YouTube secrets"); sys.exit(0)
@@ -16,8 +16,24 @@ for local in files[1::2]:
     title = (meta.get("title") or "أخبار الكرة المصرية | Kora247").replace(" | Kora247", "")[:85] + " | Kora247 #Shorts"
     desc = (meta.get("caption") or "") + "\n\nالتفاصيل كاملة على https://kora247.online\n#Kora247 #الكرة_المصرية #Shorts"
     tags = ["Kora247", "الكرة المصرية", "الأهلي", "الزمالك"]
+    # The cover BOBOS made the look of: «أخبار الصباح» / «أخبار الظهيرة» / «حصيلة اليوم» / «يوم المباراة» + the day (cover.py).
+    name = os.path.basename(local)
+    slot = "matchday" if "matchday" in name else next((k for k in ("morning", "noon", "evening") if k in name), None)
+    day = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2))).date().isoformat()
+    tall = local[:-4] + "-cover.jpg"; wide_jpg = local[:-4] + "-cover-wide.jpg"
     try:
-        yt_upload.upload(local, title, desc, tags + ["Shorts"])
+        subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "cover.py"), slot or "أخبار/Kora247", day, tall], check=True)
+        # 16:9 for the normal video: the tall cover in the middle of a blurred copy of itself, 1280x720.
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tall, "-filter_complex",
+                        "[0:v]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,boxblur=24:5,eq=brightness=-0.15[bg];"
+                        "[0:v]scale=-2:720[fg];[bg][fg]overlay=(W-w)/2:0", "-frames:v", "1", "-q:v", "3", wide_jpg], check=True)
+    except Exception as e:
+        print("yt_post cover make failed:", e); tall = wide_jpg = None
+    try:
+        sid = yt_upload.upload(local, title, desc, tags + ["Shorts"])
+        if tall:
+            try: yt_upload.set_thumbnail(sid, tall)
+            except Exception as e: print("yt_post short cover failed:", e)
     except Exception as e:
         print("yt_post short failed for", local, e)
     # BOBOS 22 Dec: also as a normal (long-form) video, so both kinds count towards monetisation.
@@ -30,12 +46,8 @@ for local in files[1::2]:
                         "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
                         "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", wide], check=True)
         vid = yt_upload.upload(wide, title.replace(" #Shorts", ""), desc.replace(" #Shorts", ""), tags)
-        # The cover: the first story of the reel (second 8), 1280x720.
-        jpg = wide[:-4] + ".jpg"
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "8", "-i", wide, "-frames:v", "1",
-                        "-vf", "scale=1280:720", "-q:v", "3", jpg], check=True)
         try:
-            yt_upload.set_thumbnail(vid, jpg)
+            yt_upload.set_thumbnail(vid, wide_jpg)
         except Exception as e:
             print("yt_post cover failed (custom thumbnails need a verified channel):", e)
     except Exception as e:
