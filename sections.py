@@ -34,10 +34,10 @@ TH = 'padding: 10px 8px; text-align: right; color: #b5b5b5; font-weight: 700; wh
 TD = 'padding: 10px 8px; border-top: 1px solid #2a2a2e'
 def vs(h, a):
     # BOBOS 22 Dec: × in the exact centre, the same empty space on both sides, then each team's name
-    return (f'<span style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 12px; width: 100%; min-width: 230px">'
-            f'<strong style="justify-self: end; text-align: end; white-space: nowrap">{tl(h, 20, E)}</strong>'
+    return (f'<span class="vsx" style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 12px; width: 100%">'
+            f'<strong style="justify-self: end; white-space: nowrap; display: inline-flex; flex-direction: row-reverse; align-items: center; gap: 6px">{tl(h, 20, E)}</strong>'
             f'<span style="color: #ff7a7a; font-weight: 900">×</span>'
-            f'<strong style="justify-self: start; text-align: start; white-space: nowrap">{tl(a, 20, E)}</strong></span>')
+            f'<strong style="justify-self: start; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px">{tl(a, 20, E)}</strong></span>')
 
 def table(head, rows, wide=False):
     h = ''.join(f'<th style="{TH}{"; text-align: center" if x == "المباراة" else ""}">{E(x)}</th>' for x in head)

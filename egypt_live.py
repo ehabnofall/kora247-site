@@ -86,8 +86,8 @@ def match_row(f):
         mid = '<span class="egst" style="color:#b5b5b5">مؤجلة</span>'
     else:
         mid = f'<span class="egk">{t12(f["time"])}</span>'
-    return (f'<div class="egm"><span class="egt h">{crest(a)}<span>{E(a)}</span></span><span class="egc">{mid}</span>'
-            f'<span class="egt a"><span>{E(b)}</span>{crest(b)}</span></div>')
+    return (f'<div class="egm"><span class="egt h"><span>{E(a)}</span>{crest(a)}</span><span class="egc">{mid}</span>'
+            f'<span class="egt a">{crest(b)}<span>{E(b)}</span></span></div>')
 
 
 def round_html(rnd=None):
@@ -154,7 +154,7 @@ function row(f){var a=ar(f.home),b=ar(f.away),st=f.status,mid;
  else if(DN.indexOf(st)>=0)mid='<span class="egs">'+f.gh+' - '+f.ga+'</span><span class="egst" style="color:#ff5c5c">انتهت</span>';
  else if(PS.indexOf(st)>=0)mid='<span class="egst" style="color:#b5b5b5">مؤجلة</span>';
  else mid='<span class="egk">'+t12(f.time)+'</span>';
- return '<div class="egm"><span class="egt h">'+cr(a)+'<span>'+e(a)+'</span></span><span class="egc">'+mid+'</span><span class="egt a"><span>'+e(b)+'</span>'+cr(b)+'</span></div>';}
+ return '<div class="egm"><span class="egt h"><span>'+e(a)+'</span>'+cr(a)+'</span><span class="egc">'+mid+'</span><span class="egt a">'+cr(b)+'<span>'+e(b)+'</span></span></div>';}
 function live(f,d){var x=(d.fixtures||[]).filter(function(g){return g.id===f.id;})[0];if(x){f.status=x.status;f.elapsed=x.elapsed;f.gh=x.gh;f.ga=x.ga;}return f;}
 function tbl(rows){var h='<tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th class="xs-h">له</th><th class="xs-h">عليه</th><th>الفارق</th><th>نقاط</th></tr>';
  return '<table class="egtb"><thead>'+h+'</thead><tbody>'+rows.map(function(x){var n=ar(x.team);return '<tr><td>'+x.rank+'</td><td class="n">'+cr(n)+e(n)+'</td><td>'+x.p+'</td><td>'+x.w+'</td><td>'+x.d+'</td><td>'+x.l+'</td><td class="xs-h">'+x.gf+'</td><td class="xs-h">'+x.ga+'</td><td><bdi dir="ltr">'+(x.gd>0?'+':'')+x.gd+'</bdi></td><td style="font-weight:900;color:#ff7a7a">'+x.pts+'</td></tr>';}).join('')+'</tbody></table>';}
