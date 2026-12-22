@@ -1,5 +1,96 @@
 [
 {
+"id": "zamalek-youth-defender-mohamed-sabry-jaw-surgery-successful",
+"title": "جراحة ناجحة لمدافع الزمالك الناشئ محمد صبري بعد كسر في الفك",
+"h1": "جراحة ناجحة<br>لمدافع ناشئي الزمالك",
+"sub": "محمد صبري تعرض لكسر جزئي في الفك",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T22:58:26+02:00"
+},
+{
+"id": "ittihad-mekky-beat-zed-fourth-place-title-group-target",
+"title": "المركز الرابع على بُعد مباراة.. مكي يكشف هدف الاتحاد السكندري أمام زد",
+"h1": "الاتحاد السكندري<br>وعينه على المركز الرابع",
+"sub": "مواجهة زد الخميس والهدف مجموعة التتويج",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"ittihad",
+"zed"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T22:58:26+02:00"
+},
+{
+"id": "ahmed-yasser-rayan-17-penalties-from-17-egyptian-league-record",
+"title": "17 من 17.. أحمد ياسر ريان لا يعرف إهدار ركلات الجزاء في الدوري المصري",
+"h1": "17 ركلة جزاء<br>و17 هدفًا لريان",
+"sub": "مهاجم البنك الأهلي لم يهدر أي ركلة في الدوري",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"nbe"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T22:58:26+02:00"
+},
+{
+"id": "salah-124-caps-fifa-list-70-goals-above-hossam-hassan-69",
+"title": "124 مباراة في قائمة فيفا.. محمد صلاح يغلق جدل الهداف التاريخي لمنتخب مصر",
+"h1": "صلاح: 124 مباراة<br>و70 هدفًا مع مصر",
+"sub": "قائمة فيفا تدعم صدارته أمام حسام حسن",
+"big": "",
+"tag": "منتخب مصر",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "national",
+"time": "2026-12-22T22:58:26+02:00"
+},
+{
+"id": "qalawy-referee-smouha-pyramids-ibrahim-mohamed-masry-gouna",
+"title": "القلاوي لسموحة وبيراميدز وإبراهيم محمد للمصري والجونة.. حكام مباريات الأربعاء",
+"h1": "القلاوي حكمًا<br>لسموحة وبيراميدز",
+"sub": "وإبراهيم محمد للمصري والجونة غدًا",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"smouha",
+"pyramids"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T22:58:26+02:00"
+},
+{
+"id": "mohamed-el-ghazy-referee-zamalek-talaea-elgaish-round12",
+"title": "رسميًا.. محمد الغازي حكمًا لمباراة الزمالك وطلائع الجيش ومحمد الشناوي على الفيديو",
+"h1": "محمد الغازي حكمًا<br>للزمالك والطلائع",
+"sub": "الشناوي على الفيديو، غدًا 8 مساءً",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"talaea-elgaish"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-22T22:58:26+02:00"
+},
+{
 "id": "evra-wants-manchester-united-relegated-two-reasons-owners-sale",
 "title": "«أتمنى أن يهبط».. إيفرا يفجرها في وجه مانشستر يونايتد ويكشف سببين",
 "h1": "إيفرا: أتمنى هبوط<br>مانشستر يونايتد",
@@ -58,7 +149,7 @@
 "talaea-elgaish"
 ],
 "club": "zamalek",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-22T22:20:57+02:00"
 },
@@ -517,96 +608,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-22T16:57:39+02:00"
-},
-{
-"id": "zamalek-women-volleyball-temporary-card-december-31-debts-ban",
-"title": "تسعة أيام قبل الإيقاف.. بطاقة مؤقتة تنقذ سيدات طائرة الزمالك حتى نهاية ديسمبر",
-"h1": "سيدات طائرة الزمالك<br>ببطاقة مؤقتة",
-"sub": "مهلة حتى 31 ديسمبر لسداد المديونيات",
-"big": "",
-"tag": "الكرة الطائرة",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T16:57:39+02:00"
-},
-{
-"id": "bencharki-free-to-sign-january-first-ahly-ten-days-three-reasons",
-"title": "عشرة أيام ويصبح حرًا في التوقيع.. ساعة بن شرقي تدق داخل الأهلي",
-"h1": "10 أيام ويصبح<br>بن شرقي حرًا",
-"sub": "من 1 يناير يحق له التوقيع لأي نادٍ والتجديد معلق",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T16:57:39+02:00"
-},
-{
-"id": "klopp-musiala-one-of-best-talents-health-problem-germany-bayern",
-"title": "«هناك حل بالتأكيد».. كلوب يطمئن جماهير ألمانيا على جمال موسيالا",
-"h1": "كلوب عن موسيالا<br>«هناك حل بالتأكيد»",
-"sub": "مدرب ألمانيا يتمنى تجاوز نجم بايرن أزمته الصحية",
-"big": "",
-"tag": "منتخب ألمانيا",
-"clubs": [
-"bayern"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-22T15:56:11+02:00"
-},
-{
-"id": "lautaro-martinez-one-goal-from-italian-super-cup-record-dybala-lazio",
-"title": "هدف واحد يفصل لاوتارو عن التاريخ.. نهائي السوبر الإيطالي الليلة فرصة لإزاحة ديبالا",
-"h1": "لاوتارو على بعد هدف<br>من رقم تاريخي",
-"sub": "إنتر أمام لاتسيو الليلة 10 مساءً بتوقيت القاهرة",
-"big": "",
-"tag": "السوبر الإيطالي",
-"clubs": [
-"inter",
-"lazio"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-22T15:56:11+02:00"
-},
-{
-"id": "manchester-city-appeal-hearing-ends-115-charges-verdict-january",
-"title": "انتهت المرافعات وبدأ الانتظار.. مصير مانشستر سيتي يُحسم في يناير",
-"h1": "مصير مانشستر سيتي<br>يُحسم في يناير",
-"sub": "انتهاء جلسات الاستئناف في قضية الـ115 تهمة",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"man-city"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-22T15:56:11+02:00"
-},
-{
-"id": "ahmed-samy-pyramids-defender-34-back-egypt-plans-march-angola",
-"title": "في الرابعة والثلاثين والباب يُفتح من جديد.. أحمد سامي على رادار منتخب مصر",
-"h1": "أحمد سامي يعود<br>إلى حسابات المنتخب",
-"sub": "مدافع بيراميدز تحت المتابعة قبل معسكر مارس",
-"big": "",
-"tag": "منتخب مصر",
-"clubs": [
-"pyramids"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T15:56:11+02:00"
 }
 ]
