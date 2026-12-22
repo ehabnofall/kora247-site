@@ -1,5 +1,109 @@
 [
 {
+"id": "messi-likely-stay-miami-after-retirement-barcelona-return-fades",
+"title": "«احتمال كبير».. ميسي يلمح إلى البقاء في ميامي ويبتعد خطوة عن حلم برشلونة",
+"h1": "ميسي: احتمال كبير<br>أن أبقى في ميامي",
+"sub": "النجم الأرجنتيني يبتعد عن حلم العودة إلى برشلونة",
+"big": "",
+"tag": "كرة عالمية",
+"clubs": [
+"barcelona"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-22T19:58:21+02:00"
+},
+{
+"id": "de-bruyne-napoli-january-exit-psv-eindhoven-two-million-offer",
+"title": "استُبعد من القائمة ونابولي يفتح الباب.. دي بروين على أعتاب آيندهوفن",
+"h1": "دي بروين يقترب<br>من مغادرة نابولي",
+"sub": "آيندهوفن يتحرك والفارق 3 ملايين يورو",
+"big": "",
+"tag": "الدوري الإيطالي",
+"clubs": [
+"napoli"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-22T19:58:21+02:00"
+},
+{
+"id": "trabzonspor-sebatspor-turkish-cup-thursday-salah-after-kocaelispor",
+"title": "بعد صدمة كوجالي.. هل يريح طرابزون محمد صلاح أمام فريق الدرجة الثالثة؟",
+"h1": "طرابزون في الكأس<br>وراحة صلاح مطلوبة",
+"sub": "سباتسبور من الدرجة الثالثة الخميس 6 مساءً",
+"big": "",
+"tag": "محمد صلاح",
+"clubs": [
+"trabzonspor"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-22T19:58:21+02:00"
+},
+{
+"id": "konyaspor-beat-umraniyespor-2-1-turkish-cup-mostafa-mohamed-starts",
+"title": "مصطفى محمد أساسي وخروج في الدقيقة 57.. كونيا سبور يعبر في كأس تركيا بشق الأنفس",
+"h1": "كونيا سبور يتأهل<br>ومصطفى محمد أساسي",
+"sub": "الفوز على عمرانية سبور بهدفين مقابل هدف",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"konyaspor"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-22T19:58:21+02:00"
+},
+{
+"id": "pyramids-boost-benbouali-zalaka-awad-return-smouha-six-absentees",
+"title": "ثلاثة يعودون وستة يغيبون.. بيراميدز يستعيد مهاجمه الجزائري قبل سموحة",
+"h1": "بو علي يعود<br>وستة غائبين في بيراميدز",
+"sub": "زلاكة وعوض يعودان أيضًا قبل مواجهة سموحة",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"pyramids",
+"smouha"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T19:58:21+02:00"
+},
+{
+"id": "egypt-winter-transfer-window-january-1-february-18-dates-zamalek-ban",
+"title": "49 يومًا تغيّر شكل الدوري.. مواعيد القيد الشتوي والزمالك يقف خلف الباب",
+"h1": "القيد الشتوي<br>من 1 يناير إلى 18 فبراير",
+"sub": "49 يومًا للأندية والزمالك ينتظر رفع الإيقاف",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T19:58:21+02:00"
+},
+{
+"id": "zamalek-pay-adam-kaied-two-months-end-crisis-new-payment-squad",
+"title": "راتب شهرين يطفئ الحريق.. الزمالك يغلق أزمة آدم كايد ويجهز دفعة لباقي اللاعبين",
+"h1": "الزمالك ينهي<br>أزمة آدم كايد",
+"sub": "صرف مستحقات شهرين ودفعة جديدة للاعبين",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-22T19:58:21+02:00"
+},
+{
 "id": "gouna-eleven-rounds-without-win-four-points-masry-wednesday",
 "title": "11 جولة بلا فوز واحد.. الجونة يبحث أمام المصري عن أول ابتسامة في الموسم",
 "h1": "الجونة.. 11 جولة<br>بلا أي فوز",
@@ -105,7 +209,7 @@
 "talaea-elgaish"
 ],
 "club": "zamalek",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-22T19:14:16+02:00"
 },
@@ -502,113 +606,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-22T14:57:59+02:00"
-},
-{
-"id": "arsenal-eight-matches-without-clean-sheet-defence-leaders",
-"title": "المتصدر الذي يُسجَّل في مرماه دائمًا.. ثماني مباريات وأرسنال بلا شباك نظيفة",
-"h1": "أرسنال المتصدر<br>بلا شباك نظيفة",
-"sub": "8 مباريات متتالية يستقبل فيها الأهداف",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"arsenal"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-22T13:56:05+02:00"
-},
-{
-"id": "egyptian-league-top-scorers-before-round12-mahmoud-mamdouh-nine",
-"title": "محمود ممدوح وحده في القمة.. هداف الدوري ليس من الأهلي ولا الزمالك ولا بيراميدز",
-"h1": "محمود ممدوح<br>هداف الدوري بـ9 أهداف",
-"sub": "صلاح محسن ثانيًا وزيزو وزيكو بأربعة أهداف",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"modern-sport"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T13:56:05+02:00"
-},
-{
-"id": "egyptian-league-table-before-round12-pyramids-33-four-matches-tonight",
-"title": "بيراميدز يحلق بـ33 من 33.. ترتيب الدوري قبل أربع مباريات تفتتح الجولة 12 اليوم",
-"h1": "ترتيب الدوري<br>قبل الجولة 12",
-"sub": "بيراميدز 33 • الأهلي 26 • الزمالك 23 • سيراميكا 20",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"pyramids",
-"ahly"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T13:56:05+02:00"
-},
-{
-"id": "roma-sporting-director-damico-no-interest-hamza-abdelkarim",
-"title": "«لا يوجد اهتمام».. مدير روما يغلق الباب أمام حمزة عبد الكريم",
-"h1": "روما ينفي اهتمامه<br>بحمزة عبد الكريم",
-"sub": "المدير الرياضي: لا يوجد اهتمام بالتعاقد معه",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"roma",
-"barcelona"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-22T13:56:05+02:00"
-},
-{
-"id": "ahly-source-bencharki-renewal-numbers-1-9-million-one-season-deal",
-"title": "1.9 مليون دولار ضد سقف الرواتب.. الأهلي يجهز حيلة الإعلانات للإبقاء على بن شرقي",
-"h1": "بن شرقي يطلب<br>1.9 مليون دولار",
-"sub": "والأهلي يبحث عن حل إعلاني لتجاوز سقف الرواتب",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T13:56:05+02:00"
-},
-{
-"id": "ahly-opens-talks-ceramica-amr-qalawa-ten-million-pounds-loan-player",
-"title": "قبل 48 ساعة من المواجهة.. الأهلي يفاوض سيراميكا على قلاوة بـ10 ملايين جنيه ولاعب شاب",
-"h1": "الأهلي يفاوض سيراميكا<br>على عمرو قلاوة",
-"sub": "10 ملايين جنيه وإعارة لاعب شاب قبل مواجهة الخميس",
-"big": "",
-"tag": "الانتقالات",
-"clubs": [
-"ahly",
-"ceramica"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T13:56:05+02:00"
-},
-{
-"id": "neymar-renews-santos-until-december-2027-official",
-"title": "رسميًا.. نيمار يختار القلب مرة أخرى ويمدد عقده مع سانتوس حتى نهاية 2027",
-"h1": "نيمار باقٍ في سانتوس<br>حتى نهاية 2027",
-"sub": "تجديد رسمي بعد 22 مساهمة تهديفية في 33 مباراة",
-"big": "",
-"tag": "كرة عالمية",
-"clubs": [
-"santos"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-22T12:56:24+02:00"
 }
 ]
