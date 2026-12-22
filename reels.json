@@ -1,5 +1,110 @@
 [
 {
+"id": "raja-eight-players-exit-list-january-after-ahly-defeat",
+"title": "الرجاء يفتح باب الخروج لثمانية لاعبين.. منافس الأهلي يعيد بناء فريقه قبل لقاء الدار البيضاء",
+"h1": "الرجاء يستغني<br>عن 8 لاعبين",
+"sub": "منافس الأهلي يعيد بناء فريقه قبل لقاء 9 يناير",
+"big": "",
+"tag": "الكونفدرالية",
+"clubs": [
+"raja"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T11:57:22+02:00"
+},
+{
+"id": "michel-yankon-farewell-ahly-goalkeeping-coach-ordabasy-kazakhstan",
+"title": "«هفضل أشجعكم من أي مكان».. يانكون يودع الأهلي قبل رحلته إلى كازاخستان",
+"h1": "يانكون يودع الأهلي<br>برسالة مؤثرة",
+"sub": "مدرب الحراس السابق إلى أورداباسي الكازاخستاني",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T11:57:22+02:00"
+},
+{
+"id": "zamalek-market-sobhi-seif-gaafar-zanary-january-contracts",
+"title": "صبحي وسيف جعفر والزناري.. الزمالك يعرض ثلاثة لاعبين قبل أن يخسرهم مجانًا",
+"h1": "الزمالك يعرض<br>ثلاثة لاعبين للبيع",
+"sub": "محمد صبحي وسيف جعفر ومصطفى الزناري في يناير",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T11:57:22+02:00"
+},
+{
+"id": "zamalek-ahmed-rabie-returns-suspension-talaea-el-gaish",
+"title": "انتهى الإيقاف.. أحمد ربيع يعيد التوازن إلى وسط الزمالك قبل الطلائع",
+"h1": "أحمد ربيع يعود<br>أمام الطلائع",
+"sub": "انتهاء الإيقاف وخيار جديد في وسط الزمالك",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T11:57:22+02:00"
+},
+{
+"id": "qamsan-delays-mohamed-abdallah-omar-moawad-future-ahly-january",
+"title": "فرصة أخيرة لمحمد عبد الله وعمر معوض.. قمصان يؤجل القرار ويرحب برحيل كباكا ورضا سليم",
+"h1": "قمصان يؤجل مصير<br>عبد الله ومعوض",
+"sub": "وضوء أخضر لرحيل كباكا ورضا سليم في يناير",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T11:57:22+02:00"
+},
+{
+"id": "shobeir-ahly-bencharki-renewal-sounding-salary-cap-foreigners-zizo-denial",
+"title": "شوبير: الأهلي بدأ جس نبض بن شرقي.. ولا مفاوضات على زيزو مع السويحلي",
+"h1": "الأهلي يجس نبض<br>بن شرقي",
+"sub": "شوبير: لا مفاوضات على زيزو مع السويحلي",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T11:57:22+02:00"
+},
+{
+"id": "ahly-price-emam-ashour-seven-million-zizo-five-million-january",
+"title": "من «الباب مغلق» إلى 7 ملايين دولار.. الأهلي يحدد ثمن رحيل عاشور وزيزو",
+"h1": "7 ملايين دولار<br>لرحيل إمام عاشور",
+"sub": "والأهلي يطلب حتى 5 ملايين في زيزو",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-22T11:57:22+02:00"
+},
+{
 "id": "premier-league-table-after-round16-arsenal-37-six-clear-united-last",
 "title": "أرسنال يقضي الكريسماس في القمة.. ست نقاط أمام السيتي ويونايتد في القاع",
 "h1": "أرسنال في القمة<br>بفارق 6 نقاط",
@@ -101,7 +206,7 @@
 "zamalek"
 ],
 "club": "zamalek",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-22T10:54:49+02:00"
 },
@@ -503,112 +608,5 @@
 "hero": true,
 "section": "league",
 "time": "2026-12-21T22:51:27+02:00"
-},
-{
-"id": "ceramica-no-ahly-offer-amr-qalawa-contract-ends-season-january",
-"title": "سيراميكا يحسم الجدل قبل مواجهة الخميس: لا عرض من الأهلي لضم عمرو قلاوة",
-"h1": "قلاوة والأهلي<br>لا عرض رسمي",
-"sub": "عقده ينتهي بنهاية الموسم وسيراميكا يسعى للتجديد",
-"big": "",
-"tag": "الانتقالات",
-"clubs": [
-"ceramica",
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-21T22:51:27+02:00"
-},
-{
-"id": "zamalek-players-wait-late-dues-before-end-december-board-promise",
-"title": "عشرة أيام على وعد الإدارة.. لاعبو الزمالك ينتظرون مستحقاتهم المتأخرة قبل نهاية ديسمبر",
-"h1": "مستحقات الزمالك<br>العد التنازلي",
-"sub": "وعد بالصرف قبل نهاية ديسمبر",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-21T22:51:27+02:00"
-},
-{
-"id": "zamalek-women-volleyball-temporary-card-until-december-31-debts",
-"title": "مهلة حتى 31 ديسمبر.. بطاقة مؤقتة تنقذ سيدات طائرة الزمالك من الإيقاف",
-"h1": "بطاقة مؤقتة<br>لطائرة الزمالك",
-"sub": "مهلة السداد تنتهي 31 ديسمبر",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-21T22:51:27+02:00"
-},
-{
-"id": "trabzonspor-lose-kocaelispor-1-0-last-gasp-salah-misses",
-"title": "هدف قاتل في الوقت بدل الضائع يُسقط طرابزون سبور أمام كوجالي سبور 1-0 وصلاح يهدر الأول",
-"h1": "هدف قاتل<br>يسقط طرابزون",
-"sub": "غوليكسن يخطف الفوز لكوجالي في 90+5",
-"big": "0-1",
-"tag": "المحترفون",
-"clubs": [
-"trabzonspor"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-21T21:50:19+02:00"
-},
-{
-"id": "rabita-diab-answers-zamalek-anger-fan-ban-heavy-on-organizer",
-"title": "رئيس الرابطة يرد على غضب الزمالك: «عقوبة الجماهير ثقيلة علينا» واللائحة واضحة وطرق التظلم موجودة",
-"h1": "دياب يرد على<br>غضب الزمالك",
-"sub": "عقوبة الجماهير ثقيلة علينا",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-21T20:51:14+02:00"
-},
-{
-"id": "liverpool-want-araujo-permanent-30m-instead-of-55m-clause-barcelona-flexible",
-"title": "ليفربول يفاوض برشلونة لضم أراوخو نهائيًا مقابل 30 مليون يورو بدل بند الـ55",
-"h1": "أراوخو<br>بنصف السعر",
-"sub": "ليفربول يفاوض برشلونة على 30 مليونًا",
-"big": "",
-"tag": "الانتقالات",
-"clubs": [
-"liverpool",
-"barcelona"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-21T20:51:14+02:00"
-},
-{
-"id": "zamalek-enppi-egypt-cup-moved-3pm-dec31-extra-time-penalties",
-"title": "رسميًا: تقديم مباراة الزمالك وإنبي في كأس مصر إلى الثالثة عصرًا.. والحسم بالأشواط الإضافية والترجيح",
-"h1": "الزمالك وإنبي<br>3 عصرًا",
-"sub": "تقديم الموعد والحسم بالترجيح",
-"big": "",
-"tag": "كأس مصر",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-21T19:50:29+02:00"
 }
 ]
