@@ -48,6 +48,13 @@ def nav_active(h, label):
     return h.replace(f'class="n3d" style="padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 16px">{label}</a>',
                      f'class="b3d" style="padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 16px">{label}</a>')
 
+def nav_href(h, href):
+    # the nav button whose link is `href` becomes the active one (BLACK image); every other nav button normal (RED)
+    def fix(m):
+        cls = 'b3d' if m.group(1) in (href, href.replace('.html', '')) else 'n3d'
+        return f'<a href="{m.group(1)}" class="{cls}" style="padding: 10px 18px; border-radius: 10px; font-weight: '
+    return re.sub(r'<a href="([^"#]+?)" class="(?:b3d|n3d)" style="padding: 10px 18px; border-radius: 10px; font-weight: ', fix, h)
+
 # nav links
 for label, href in [('الرئيسية', 'index.html'), ('الدوري المصري', 'league.html'), ('كأس مصر', 'cup.html'), ('كأس الرابطة', 'league-cup.html'), ('المحترفين', 'pros.html'), ('المنتخبات', 'national.html'), ('أفريقيا والعالم', 'world.html'), ('البطولات الدولية', 'intl.html'), ('مقالات', 'maqalat.html'), ('فيديوهات', 'videos.html')]:
     HEAD = HEAD.replace(f'<a href="#" class="b3d" style="padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 16px">{label}</a>',

@@ -52,7 +52,7 @@ for _i, v in enumerate(VIDEOS):
 </main>
 <script type="application/ld+json">{_vj.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
 '''
-    hd = set_title(AHEAD, v['title'] + ' | فيديو Kora247', desc[:155]).replace(
+    hd = set_title(nav_href(AHEAD, 'videos.html'), v['title'] + ' | فيديو Kora247', desc[:155]).replace(
         '<meta property="og:image" content="https://kora247.online/assets/logo.png">',
         f'<meta property="og:image" content="{v["jpg"]}">\n<meta property="og:url" content="{URL}">\n<meta property="og:type" content="video.other">\n'
         f'<meta property="og:video" content="{v["mp4"]}">\n<meta property="og:video:secure_url" content="{v["mp4"]}">\n<meta property="og:video:type" content="video/mp4">\n'
@@ -66,5 +66,5 @@ if VIDEOS:
 {_vgrid(VIDEOS)}
 </main>
 '''
-    open(f'{SITE}/videos.html', 'w', encoding='utf-8').write(set_title(HEAD, 'فيديوهات Kora247 | أخبار الكرة المصرية بالفيديو', 'كل فيديوهات Kora247: حصيلة أخبار الكرة المصرية يوميًا بالفيديو.') + _vpage + FOOT)
+    open(f'{SITE}/videos.html', 'w', encoding='utf-8').write(set_title(nav_href(HEAD, 'videos.html'), 'فيديوهات Kora247 | أخبار الكرة المصرية بالفيديو', 'كل فيديوهات Kora247: حصيلة أخبار الكرة المصرية يوميًا بالفيديو.') + _vpage + FOOT)
 print('videos:', len(VIDEOS))

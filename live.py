@@ -68,7 +68,7 @@ _inner = ('<div style="display: flex; flex-direction: column; gap: 22px">'
           '<div id="live-box" style="display: flex; flex-direction: column; gap: 16px"></div>'
           '<h2 id="live-th" style="margin: 10px 0 0; font-size: 24px; font-weight: 900; border-right: 6px solid #d90f0f; padding-right: 10px">جدول الدوري المصري الممتاز</h2>'
           '<div id="live-table"></div></div>' + LIVE_JS)
-open(f'{SITE}/live.html', 'w', encoding='utf-8').write(page_shell('__none__', 'مباريات اليوم والنتائج المباشرة | Kora247', 'نتائج مباريات اليوم لحظة بلحظة في الدوري المصري والبطولات العالمية، وجدول ترتيب الدوري المصري.', 'مباريات اليوم والنتائج المباشرة', _inner))
+open(f'{SITE}/live.html', 'w', encoding='utf-8').write(nav_href(page_shell('__none__', 'مباريات اليوم والنتائج المباشرة | Kora247', 'نتائج مباريات اليوم لحظة بلحظة في الدوري المصري والبطولات العالمية، وجدول ترتيب الدوري المصري.', 'مباريات اليوم والنتائج المباشرة', _inner), 'live.html'))
 print('live page built')
 
 # ---- pulsing green dot next to teams that are playing now, in the home-page league table ----
