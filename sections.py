@@ -32,8 +32,15 @@ def box(title, inner):
 
 TH = 'padding: 10px 8px; text-align: right; color: #b5b5b5; font-weight: 700; white-space: nowrap'
 TD = 'padding: 10px 8px; border-top: 1px solid #2a2a2e'
+def vs(h, a):
+    # BOBOS 22 Dec: × in the exact centre, the same empty space on both sides, then each team's name
+    return (f'<span style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 12px; width: 100%; min-width: 230px">'
+            f'<strong style="justify-self: end; text-align: end; white-space: nowrap">{tl(h, 20, E)}</strong>'
+            f'<span style="color: #ff7a7a; font-weight: 900">×</span>'
+            f'<strong style="justify-self: start; text-align: start; white-space: nowrap">{tl(a, 20, E)}</strong></span>')
+
 def table(head, rows, wide=False):
-    h = ''.join(f'<th style="{TH}">{E(x)}</th>' for x in head)
+    h = ''.join(f'<th style="{TH}{"; text-align: center" if x == "المباراة" else ""}">{E(x)}</th>' for x in head)
     r = ''.join('<tr>' + ''.join(f'<td style="{TD}">{x}</td>' for x in row) + '</tr>' for row in rows)
     return f'<div style="background: #18181b; border-radius: 14px; padding: 6px 10px; overflow-x: auto"><table style="width: 100%; border-collapse: collapse; font-size: 15px"><thead><tr>{h}</tr></thead><tbody>{r}</tbody></table></div>'
 
@@ -161,7 +168,7 @@ qf = ''.join(tie(a, '—', b, '') for a, b in CUP_QF)
 sf = tie('الفائز من المواجهة الأولى', '—', 'الفائز من المواجهة الثانية', 'مواجهة محتملة بين الأهلي والزمالك') + tie('الفائز من المواجهة الثالثة', '—', 'الفائز من المواجهة الرابعة', 'يتحدد لاحقًا')
 final = tie('يتحدد لاحقًا', '—', 'يتحدد لاحقًا', '')
 bracket = f'<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch">{col("دور الـ16", r16)}{col("ربع النهائي", qf)}{col("نصف النهائي", sf)}{col("النهائي", final)}</div>'
-r32 = table(["المباراة", "النتيجة", "ملاحظة"], [[f'<strong>{tl(h, 20, E)} × {tl(a, 20, E)}</strong>', sc(s), E(n)] for h, s, a, n in CUP_R32])
+r32 = table(["المباراة", "النتيجة", "ملاحظة"], [[vs(h, a), sc(s), E(n)] for h, s, a, n in CUP_R32])
 cup_inner = (box('أخبار الكأس', strip(sec_ids("cup", ["egypt-cup-status"]))) + box('خريطة الأدوار الإقصائية', bracket)
              + box('من نتائج دور الـ32', r32))
 open(f'{SITE}/cup.html', 'w', encoding='utf-8').write(page_shell('كأس مصر', 'كأس مصر 2026-2027 | Kora247', 'أخبار كأس مصر ونتائج دور الـ16 وخريطة الأدوار الإقصائية.', 'كأس مصر', cup_inner))
@@ -178,8 +185,8 @@ open(f'{SITE}/pros.html', 'w', encoding='utf-8').write(page_shell('المحتر�
 
 # ---------------- National teams ----------------
 ntt = table(["#", "المنتخب", "لعب", "النقاط"], [[str(i), f'<strong>{E(t)}</strong>', str(p), f'<strong>{pt}</strong>'] for i, (t, p, pt) in enumerate(NT_TABLE, 1)])
-ntr = table(["الجولة", "المباراة", "النتيجة", "المكان"], [[E(r), f'<strong>{tl(h, 20, E)} × {tl(a, 20, E)}</strong>', sc(s), E(pl)] for r, h, s, a, pl in NT_RESULTS], wide=True)
-ntn = table(["الجولة", "المباراة", "الموعد"], [[E(r), f'<strong>{tl(h, 20, E)} × {tl(a, 20, E)}</strong>', E(d)] for r, h, a, d in NT_NEXT])
+ntr = table(["الجولة", "المباراة", "النتيجة", "المكان"], [[E(r), vs(h, a), sc(s), E(pl)] for r, h, s, a, pl in NT_RESULTS], wide=True)
+ntn = table(["الجولة", "المباراة", "الموعد"], [[E(r), vs(h, a), E(d)] for r, h, a, d in NT_NEXT])
 nt_inner = (box('المنتخب الأول – تصفيات كأس الأمم الأفريقية 2027', '<div style="color: #b5b5b5">المجموعة الثانية • المدير الفني: علي ماهر • يتأهل أول منتخبين</div>' + ntt)
             + box('المباريات المقبلة', ntn) + box('نتائج المنتخب في التصفيات', ntr) + box('أخبار المنتخب', strip(sec_ids("national", ["egypt-afcon-qual"]))))
 open(f'{SITE}/national.html', 'w', encoding='utf-8').write(page_shell('المنتخبات', 'منتخبات مصر | Kora247', 'منتخب مصر في تصفيات كأس الأمم الأفريقية 2027: الترتيب والنتائج والمباريات المقبلة.', 'منتخبات مصر', nt_inner))
