@@ -1,5 +1,131 @@
 [
 {
+"id": "fotouh-zed-denies-signing-salary-too-high-contract-ends-season",
+"title": "راتب فتوح يُبعد زد عن الصفقة.. ولاعب الزمالك حر في التوقيع من يناير",
+"h1": "أحمد فتوح<br>زد ينفي التوقيع",
+"sub": "المطالب المالية تبعد الصفقة وعقده ينتهي بنهاية الموسم",
+"big": "",
+"tag": "الانتقالات",
+"clubs": [
+"zamalek",
+"zed"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T08:54:43+02:00"
+},
+{
+"id": "mohamed-sobhi-zamalek-goalkeeper-waits-offers-january-exit",
+"title": "محمد صبحي يفتح باب الرحيل عن الزمالك.. الحارس الثالث ينتظر عرضًا رسميًا في يناير",
+"h1": "محمد صبحي<br>ينتظر عرض الرحيل",
+"sub": "الحارس يبحث عن دقائق لعب بعيدًا عن الزمالك في يناير",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T08:54:43+02:00"
+},
+{
+"id": "mahmoud-nagy-closest-referee-zamalek-pyramids-no-foreign-crew",
+"title": "لا حكم أجنبي لقمة الزمالك وبيراميدز.. المهلة انتهت ومحمود ناجي الأقرب للصافرة",
+"h1": "الزمالك وبيراميدز<br>بصافرة مصرية",
+"sub": "انتهت مهلة الحكم الأجنبي ومحمود ناجي الأقرب",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"zamalek",
+"pyramids"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T08:54:43+02:00"
+},
+{
+"id": "qamsan-moetamad-gamal-pro-licence-final-course-league-week",
+"title": "قمصان ومعتمد جمال في قاعة واحدة.. مدربا الأهلي والزمالك على بعد أيام من رخصة PRO",
+"h1": "قمصان ومعتمد جمال<br>في قاعة واحدة",
+"sub": "المرحلة الأخيرة من رخصة PRO تجمع مدربي القطبين",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"ahly",
+"zamalek"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T08:54:43+02:00"
+},
+{
+"id": "khatib-health-improves-talks-family-germany-hospital",
+"title": "أخبار مطمئنة من ألمانيا.. الخطيب يتحدث مع أسرته وحالته تتحسن بعد الجراحة",
+"h1": "تحسن حالة الخطيب<br>بعد جراحة ألمانيا",
+"sub": "رئيس الأهلي يتحدث مع أسرته ويبقى تحت الملاحظة",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T08:54:43+02:00"
+},
+{
+"id": "aston-villa-ten-men-beat-chelsea-2-0-alysson-double-stamford",
+"title": "فيلا بعشرة لاعبين يُسقط تشيلسي في ملعبه.. ثنائية أليسون تكفي",
+"h1": "تشيلسي 0 - 2 أستون فيلا",
+"sub": "ثنائية أليسون وفيلا يكمل بعشرة لاعبين",
+"big": "",
+"tag": "الدوري الإنجليزي",
+"clubs": [
+"chelsea",
+"aston-villa"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-22T08:54:43+02:00"
+},
+{
+"id": "athletic-bilbao-beat-betis-2-1-climb-sixth-laliga",
+"title": "أتلتيك بلباو يوقف بيتيس ويقفز إلى المركز السادس",
+"h1": "بلباو 2 - 1 بيتيس",
+"sub": "أتلتيك يصعد إلى المركز السادس بـ27 نقطة",
+"big": "",
+"tag": "الدوري الإسباني",
+"clubs": [
+"athletic",
+"betis"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-22T08:54:43+02:00"
+},
+{
+"id": "raja-ahly-january-9-tunisian-referee-one-point-qualification",
+"title": "نقطة في الدار البيضاء قد تكفي.. موعد الرجاء والأهلي وحسابات العبور إلى ربع النهائي",
+"h1": "الرجاء والأهلي<br>السبت 9 يناير",
+"sub": "نقطة قد تكفي الأهلي للعبور إلى ربع النهائي",
+"big": "",
+"tag": "الكونفدرالية",
+"clubs": [
+"raja",
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-22T08:54:43+02:00"
+},
+{
 "id": "fayek-bencharki-renewal-not-opened-salary-two-million-euro-ahly",
 "title": "إبراهيم فايق: الأهلي لم يفتح ملف تجديد بن شرقي.. وراتبه الحالي لن يتكرر",
 "h1": "تجديد بن شرقي<br>الملف لم يُفتح",
@@ -102,7 +228,7 @@
 "ahly"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-22T01:19:45+02:00"
 },
@@ -483,125 +609,5 @@
 "hero": false,
 "section": "world",
 "time": "2026-12-21T14:58:39+02:00"
-},
-{
-"id": "man-united-last-at-christmas-pochettino-five-losses-six",
-"title": "يونايتد في القاع: 5 هزائم في 6 مباريات وبوكيتينو أمام اختبار نوتنجهام فورست",
-"h1": "يونايتد<br>في القاع",
-"sub": "5 هزائم في 6 مباريات • 11 نقطة فقط",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"man-united"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-21T14:58:39+02:00"
-},
-{
-"id": "mohamed-mounir-king-dies-72-farewell",
-"title": "رحل الكينج وبقي صوته.. وداعًا محمد منير",
-"h1": "رحل الكينج<br>وبقي صوته",
-"sub": "محمد منير 1954 – 2026",
-"big": "",
-"tag": "وداع الكينج",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-21T14:21:07+02:00"
-},
-{
-"id": "ahly-komsan-scolds-ali-mahmoud-halftime-raja",
-"title": "غضب قمصان خلف الانتصار.. لماذا عنّف علي محمود بين شوطي مباراة الرجاء؟",
-"h1": "غضب قمصان<br>بين الشوطين",
-"sub": "علي محمود تحت المجهر بعد الرجاء",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "world",
-"time": "2026-12-21T13:56:37+02:00"
-},
-{
-"id": "ahly-ghaly-komsan-stays-centre-back-six-ashour-sale",
-"title": "حسام غالي: بقاء قمصان قرار صائب.. والأهلي يحتاج قلب دفاع ولاعب ارتكاز ولا مانع من رحيل إمام عاشور",
-"h1": "غالي: قمصان باقٍ<br>والأهلي يحتاج مدافعًا",
-"sub": "ولا مانع من رحيل إمام عاشور",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-21T13:56:37+02:00"
-},
-{
-"id": "ahly-supercup-three-conditions-500k-no-golden-card",
-"title": "ثلاثة شروط للأهلي قبل السوبر المصري.. مستحقات قديمة و500 ألف دولار ورفض «الكارت الذهبي»",
-"h1": "ثلاثة شروط للأهلي<br>قبل السوبر",
-"sub": "500 ألف دولار ورفض الكارت الذهبي",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-21T13:56:37+02:00"
-},
-{
-"id": "zamalek-mohamed-elsayed-starts-talaea",
-"title": "محمد السيد يعود أساسيًا أمام الطلائع.. معتمد جمال يراهن على الخبرة بعد التعافي",
-"h1": "محمد السيد<br>أساسيًا أمام الطلائع",
-"sub": "معتمد جمال يراهن على الخبرة",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"talaea-elgaish"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-21T13:56:37+02:00"
-},
-{
-"id": "zamalek-zamora-pitch-training-return-cut-costs",
-"title": "الزمالك يجهز ملعب حلمي زامورا لعودة الفريق الأول ويراهن على توفير النفقات",
-"h1": "الزمالك يجهز<br>ملعب زامورا",
-"sub": "عودة التدريبات وتوفير النفقات",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-21T13:56:37+02:00"
-},
-{
-"id": "laliga-table-round17-barcelona-51-real-43-atletico-38",
-"title": "الليجا بعد 17 جولة: برشلونة يتصدر بـ51 نقطة وريال مدريد يحكم قبضته على الوصافة",
-"h1": "الليجا بعد 17 جولة<br>برشلونة في الصدارة",
-"sub": "ريال مدريد وصيفًا بفارق 8 نقاط",
-"big": "",
-"tag": "الدوري الإسباني",
-"clubs": [
-"barcelona",
-"real-madrid"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-21T13:56:37+02:00"
 }
 ]
