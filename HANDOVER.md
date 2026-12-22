@@ -6,6 +6,10 @@ no news sites or papers (يلا كورة، في الجول، مصراوي، ال
 Allowed: «مصدر في الأهلي/الزمالك/الاتحاد»، «مصدر مطلع»، or a named person's own statement (coach, player, official, club channel).
 qa.py now BLOCKS publishing if a story dated 21 Dec 2026 or later names a source. Fix the text, never bypass the gate.
 ################################################################################
+## YOUTUBE = FULLY AUTOMATIC, HANDS OFF (BOBOS 22 Dec 23:44 Cairo: «انا قولتلك اليوتيوب اوتوماتيك ما تنزلش حاجه بأيدك»)
+News reels: nothing by hand in YouTube Studio any more, no video and no cover. This REPLACES the older "set the Shorts cover by hand"
+notes below and in the run text. Only read the reels run log ("uploaded", "thumbnail set") and report a failure in one line.
+Note: the log said "thumbnail set" for the 22 Dec evening Short, but Studio still showed a video frame; the automatic cover needs a check in code.
 # HANDOVER — read this FIRST, every session (written Sun 20 Dec 2026, 23:00 Cairo)
 
 From the main account to the BACKUP account (Mon–Thu runs). BOBOS (site owner) asked for this file so the backup account
