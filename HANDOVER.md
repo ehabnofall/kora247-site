@@ -101,6 +101,13 @@ reel stories EVERY DAY, Fri–Sun included. Keep them running. The MAIN account 
 Indexing task (00:15) stays too.
 
 ## 5. Changes log (add yours below, dated)
+- 22 Dec (BOBOS): SHORTS COVER = A BROWSER STEP AFTER EVERY REEL. YouTube's API accepts a Shorts thumbnail but does NOT show it
+  (it only works on the 16:9 video). So whoever posts the reel stories (the BACKUP's story tasks, every day) ALSO sets the Short's
+  cover right after: git fetch origin reels && git show origin/reels:cover-latest.jpg > /home/claude/cover-latest.jpg (made by
+  reels.yml with tools/reel/cover.py: «أخبار الصباح/الظهيرة/حصيلة اليوم/يوم المباراة» + the day) → Chrome (signed in to YouTube,
+  Kora247 channel) → studio.youtube.com/channel/UCsv1RhnAf-cs-GUhIXGAWvQ/videos/short → open the newest Short → Thumbnail: put
+  the jpg into the hidden file input (file_upload) → wait ~5 s → Save. Check the Shorts list: every Short shows its cover.
+  Done by hand once on 22 Dec for the noon Short (sDfGxQ0Wrj0).
 - 22 Dec (BOBOS): YOUTUBE IS NOW AUTOMATIC. Secrets YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN are set and tested
   (workflow yt_check.yml → "YT_OK"). reels.yml → tools/reel/yt_post.py uploads EVERY reel TWICE: as a Short (vertical, #Shorts)
   AND as a normal 16:9 video (the vertical one centered on a blurred copy), so both Shorts and long-form count towards monetisation.
