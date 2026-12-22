@@ -106,7 +106,7 @@ Indexing task (00:15) stays too.
   AND as a normal 16:9 video (the vertical one centered on a blurred copy), so both Shorts and long-form count towards monetisation.
   From now on: DO NOT upload reels to YouTube by hand and DO NOT use Metricool for YouTube (double posts). Hand-made videos
   (summaries, cartoons, tributes) are NOT automatic: upload them by hand as BOTH a Short and a 16:9 video.
-  The 16:9 video also gets an automatic cover (frame at second 8, thumbnails.set). Shorts covers can't be set by API.
+  Covers are automatic too: tools/reel/cover.py («أخبار الصباح» + the day, BOBOS look) on the Short and, centred on a blur, on the 16:9 video.
   First automatic run: the noon reel of 22 Dec. If a video lands on the BOBOS channel instead of Kora247, the refresh token was
   made with the wrong account: tell BOBOS to make a new one (OAuth Playground, choose the Kora247 channel).
 - 22 Dec: Google said no audit is needed for public uploads (100/day free) → request withdrawn. OAuth app «Kora247 Shorts Uploader» created and set In production (project kora247-youtube). reels.yml now uploads every reel to YouTube by itself (tools/reel/yt_post.py) once BOBOS adds secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN. When a reels run log shows "uploaded: https://youtube.com/shorts/...", STOP uploading reels to YouTube by hand (would double-post).
