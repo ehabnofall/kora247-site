@@ -1,5 +1,108 @@
 [
 {
+"id": "syria-part-ways-jose-lana-mutual-consent-contract-2027",
+"title": "قبل ستة أشهر من نهاية عقده.. منتخب سوريا ينفصل عن الإسباني خوسيه لانا",
+"h1": "سوريا تنفصل<br>عن خوسيه لانا",
+"sub": "إنهاء العقد بالتراضي بعد تراجع النتائج",
+"big": "",
+"tag": "منتخبات عربية",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-22T17:57:25+02:00"
+},
+{
+"id": "man-united-january-plan-three-signings-martinez-amad-zirkzee-exit",
+"title": "50 مليونًا لإنقاذ الموسم.. مانشستر يونايتد يطلب ثلاثة لاعبين ويعرض ثلاثة",
+"h1": "3 يدخلون و3 يخرجون<br>في يونايتد",
+"sub": "خطة يناير بميزانية 50 مليون إسترليني",
+"big": "",
+"tag": "الدوري الإنجليزي",
+"clubs": [
+"man-united"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-22T17:57:25+02:00"
+},
+{
+"id": "ribeiro-leaves-aik-linked-far-rabat-former-ahly-coach",
+"title": "فوز واحد في سبع مباريات مع الأهلي.. ريبيرو على رادار الجيش الملكي المغربي",
+"h1": "ريبيرو أقرب<br>إلى الدوري المغربي",
+"sub": "مدرب الأهلي السابق على رادار الجيش الملكي",
+"big": "",
+"tag": "الدوري المغربي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "world",
+"time": "2026-12-22T17:57:25+02:00"
+},
+{
+"id": "fatouh-rehab-program-zamalek-group-training-before-talaea",
+"title": "قبل 24 ساعة من الطلائع.. فتوح في برنامج تأهيلي والزمالك لا يستعجل عودته",
+"h1": "فتوح يسابق الوقت<br>قبل الطلائع",
+"sub": "برنامج تأهيلي بسبب آلام العضلة الضامة",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T17:57:25+02:00"
+},
+{
+"id": "egypt-consul-hamburg-visits-mahmoud-el-khatib-heidelberg-hospital",
+"title": "قنصل مصر في هامبورج يزور محمود الخطيب في هايدلبرج للاطمئنان على صحته",
+"h1": "قنصل مصر يزور<br>محمود الخطيب",
+"sub": "زيارة في المستشفى الجامعي بهايدلبرج",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T17:57:25+02:00"
+},
+{
+"id": "ahly-delegation-visits-57357-children-cancer-hospital-komsan-gomaa",
+"title": "ورود ورسوم ودعوات للخطيب.. نجوم الأهلي في ضيافة أطفال مستشفى 57357",
+"h1": "نجوم الأهلي<br>مع أطفال 57357",
+"sub": "زيارة يقودها وائل جمعة وسامي قمصان",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T17:57:25+02:00"
+},
+{
+"id": "ahly-official-mohamed-hany-renewal-2030-410-matches-24-titles",
+"title": "رسميًا.. محمد هاني في الأهلي حتى 2030: 410 مباريات و24 لقبًا بقميص واحد",
+"h1": "رسميًا.. محمد هاني<br>في الأهلي حتى 2030",
+"sub": "410 مباريات و24 لقبًا بقميص واحد",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-22T17:57:25+02:00"
+},
+{
 "id": "lazio-gattuso-unbeaten-16-rounds-42-points-inter-super-cup-history",
 "title": "الوحيد الذي لم يخسر في الدوريات الكبرى.. لاتسيو جاتوزو يذهب إلى إنتر بلا خوف",
 "h1": "لاتسيو جاتوزو<br>لا يعرف الهزيمة",
@@ -73,7 +176,7 @@
 "ahly"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-22T16:57:39+02:00"
 },
@@ -505,110 +608,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-22T12:56:24+02:00"
-},
-{
-"id": "raja-eight-players-exit-list-january-after-ahly-defeat",
-"title": "الرجاء يفتح باب الخروج لثمانية لاعبين.. منافس الأهلي يعيد بناء فريقه قبل لقاء الدار البيضاء",
-"h1": "الرجاء يستغني<br>عن 8 لاعبين",
-"sub": "منافس الأهلي يعيد بناء فريقه قبل لقاء 9 يناير",
-"big": "",
-"tag": "الكونفدرالية",
-"clubs": [
-"raja"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T11:57:22+02:00"
-},
-{
-"id": "michel-yankon-farewell-ahly-goalkeeping-coach-ordabasy-kazakhstan",
-"title": "«هفضل أشجعكم من أي مكان».. يانكون يودع الأهلي قبل رحلته إلى كازاخستان",
-"h1": "يانكون يودع الأهلي<br>برسالة مؤثرة",
-"sub": "مدرب الحراس السابق إلى أورداباسي الكازاخستاني",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T11:57:22+02:00"
-},
-{
-"id": "zamalek-market-sobhi-seif-gaafar-zanary-january-contracts",
-"title": "صبحي وسيف جعفر والزناري.. الزمالك يعرض ثلاثة لاعبين قبل أن يخسرهم مجانًا",
-"h1": "الزمالك يعرض<br>ثلاثة لاعبين للبيع",
-"sub": "محمد صبحي وسيف جعفر ومصطفى الزناري في يناير",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T11:57:22+02:00"
-},
-{
-"id": "zamalek-ahmed-rabie-returns-suspension-talaea-el-gaish",
-"title": "انتهى الإيقاف.. أحمد ربيع يعيد التوازن إلى وسط الزمالك قبل الطلائع",
-"h1": "أحمد ربيع يعود<br>أمام الطلائع",
-"sub": "انتهاء الإيقاف وخيار جديد في وسط الزمالك",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T11:57:22+02:00"
-},
-{
-"id": "qamsan-delays-mohamed-abdallah-omar-moawad-future-ahly-january",
-"title": "فرصة أخيرة لمحمد عبد الله وعمر معوض.. قمصان يؤجل القرار ويرحب برحيل كباكا ورضا سليم",
-"h1": "قمصان يؤجل مصير<br>عبد الله ومعوض",
-"sub": "وضوء أخضر لرحيل كباكا ورضا سليم في يناير",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T11:57:22+02:00"
-},
-{
-"id": "shobeir-ahly-bencharki-renewal-sounding-salary-cap-foreigners-zizo-denial",
-"title": "شوبير: الأهلي بدأ جس نبض بن شرقي.. ولا مفاوضات على زيزو مع السويحلي",
-"h1": "الأهلي يجس نبض<br>بن شرقي",
-"sub": "شوبير: لا مفاوضات على زيزو مع السويحلي",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T11:57:22+02:00"
-},
-{
-"id": "ahly-price-emam-ashour-seven-million-zizo-five-million-january",
-"title": "من «الباب مغلق» إلى 7 ملايين دولار.. الأهلي يحدد ثمن رحيل عاشور وزيزو",
-"h1": "7 ملايين دولار<br>لرحيل إمام عاشور",
-"sub": "والأهلي يطلب حتى 5 ملايين في زيزو",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T11:57:22+02:00"
 }
 ]
