@@ -28,15 +28,18 @@ python3 build.py
 python3 qa.py site || { echo 'QA FAILED on the built site: nothing was published'; exit 1; }
 MSG="${1:-Kora247 news update}"
 cd "$SITE"
-git pull -q --rebase --autostash origin main || true
+# commit FIRST, then replay on top of what others pushed: a stash here left conflict marks on the live home page (22 Dec 20:58)
 git add -A
 if ! git diff --cached --quiet; then
   git -c user.name="Kora247" -c user.email="noreply@kora247.online" commit -qm "$MSG"
   # the other account / live job may have pushed meanwhile: replay our commit on top (our freshly built pages win), then push (22 Dec)
+  git -c user.name=Kora247 -c user.email=noreply@kora247.online pull -q --rebase -X theirs origin main || { git rebase --abort; echo 'PUSH FAILED: conflict'; exit 1; }
   for try in 1 2 3; do
+    # never publish conflict marks
+    if git grep -qE '^(<<<<<<< |>>>>>>> )' -- '*.html' '*.js' '*.json' '*.xml' '*.css'; then echo 'PUSH FAILED: conflict marks in pages'; exit 1; fi
     git -c push.negotiate=true push -q origin main && break
     [ $try = 3 ] && { echo 'PUSH FAILED: main rejected 3 times'; exit 1; }
-    git -c user.name=Kora247 -c user.email=noreply@kora247.online pull -q --rebase --autostash -X theirs origin main || { git rebase --abort; echo 'PUSH FAILED: conflict'; exit 1; }
+    git -c user.name=Kora247 -c user.email=noreply@kora247.online pull -q --rebase -X theirs origin main || { git rebase --abort; echo 'PUSH FAILED: conflict'; exit 1; }
   done
 fi
 cd "$GEN"
