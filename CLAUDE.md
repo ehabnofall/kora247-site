@@ -1,5 +1,8 @@
 ################################################################################
 ## !!! NO SOURCES — EVER (BOBOS 21 Dec 2026: «عدم ذكر اي مصادر نهائيا») !!!
+
+## COVERS (22 Dec, BOBOS)
+Every reel carries our cover everywhere, automatically: Facebook and Instagram by the workflow; YouTube 16:9 automatic, Shorts by the browser step; TikTok = upload tiktok-latest.mp4 (branch reels, cover as first half-second) and choose the first frame as cover. Details: HANDOVER.md "COVERS ON EVERY PLATFORM".
 Never name ANY source anywhere on the site — Arabic or English, title, banner (cardspec h1/sub), facts, body, links:
 no news sites or papers (يلا كورة، في الجول، مصراوي، اليوم السابع، الأهرام، كووورة، foreign sites/papers/TV), and no
 «مصدر لـ...» / «بحسب موقع...» / «وفق ما نشره...» / «نقل موقع...» / "told Yalla Kora" / "according to the website".

@@ -106,6 +106,17 @@ reel stories EVERY DAY, Fri–Sun included. Keep them running. The MAIN account 
 Indexing task (00:15) stays too.
 
 ## 5. Changes log (add yours below, dated)
+- 22 Dec (BOBOS): COVERS ON EVERY PLATFORM, AUTOMATIC FROM NOW ON («خليها اوتوماتيك لبعد كده»). The cover is the one in BOBOS's look
+  (tools/reel/cover.py: أخبار الصباح / أخبار الظهيرة / حصيلة اليوم + date; matchday has its own).
+  * Facebook: automatic. make_reel.py / matchday.py make the cover and, after the reel is published, set it with
+    POST /{video_id}/thumbnails (is_preferred). Look in the reels run log for "facebook cover set". If it shows only
+    "facebook cover try ... error" lines, Facebook refused it for reels: tell BOBOS, then set it by hand on the reel (Edit > Thumbnail).
+  * Instagram: automatic. ig_post.py sends cover_url = cover-latest.jpg of the same commit on branch reels (log: "ig_post ... cover").
+  * YouTube: 16:9 video automatic (thumbnails.set). Shorts: still the browser step in "SHORTS COVER" above.
+  * TikTok: TikTok takes no cover image, only a frame of the video. So reels.yml also makes a TikTok copy that starts with the cover
+    for half a second: branch reels, file tiktok-latest.mp4 (match days: tiktok-matchday-<club>.mp4).
+    Whoever posts TikTok (backup, through Metricool in Chrome) uploads THAT file, NOT reel-latest.mp4, and picks the cover frame at 0 s
+    (the very first frame). Never post reel-latest.mp4 to TikTok again.
 - 22 Dec (BOBOS): SHORTS COVER = A BROWSER STEP AFTER EVERY REEL. YouTube's API accepts a Shorts thumbnail but does NOT show it
   (it only works on the 16:9 video). So whoever posts the reel stories (the BACKUP's story tasks, every day) ALSO sets the Short's
   cover right after: git fetch origin reels && git show origin/reels:cover-latest.jpg > /home/claude/cover-latest.jpg (made by
