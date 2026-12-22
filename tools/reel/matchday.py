@@ -116,7 +116,7 @@ def main(args):
                + f'{tags} {comp_tag} #Kora247')
         M.meta(out, cap, f'{m["home"]} ضد {m["away"]} {data["kicker"]} | Kora247')
         if '--post' in args and os.environ.get('FACEBOOK_PAGE_TOKEN'):
-            vid, fin = M.fb_reel(os.environ['FACEBOOK_PAGE_TOKEN'], out, cap)
+            vid, fin = M.fb_reel(os.environ['FACEBOOK_PAGE_TOKEN'], out, cap, M.make_cover('matchday', today.strftime('%Y-%m-%d') if hasattr(today, 'strftime') else str(today)[:10], out + '.cover.jpg'))
             print('facebook matchday reel', vid, fin)
             done.append(m['club'])
     if done:

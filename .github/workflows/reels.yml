@@ -68,6 +68,11 @@ jobs:
           ffmpeg -y -loglevel error -ss 4.6 -i $NEW -frames:v 1 -vf scale=720:1280 -q:v 4 /tmp/r/reel-poster.jpg
           # Short cover for YouTube Studio (the API cannot set a Shorts cover): cover-latest.jpg on branch reels
           python3 tools/reel/cover.py "$S" "$D" /tmp/r/cover-latest.jpg || true
+          # TikTok copy: the same reel with our cover as its first half-second (TikTok's cover is a frame, not an image)
+          if [ -f /tmp/r/cover-latest.jpg ]; then
+            if [ "$S" = "matchday" ]; then for f in reel-matchday-*.mp4; do c=${f#reel-matchday-}; c=${c%.mp4}; bash tools/reel/tiktok_copy.sh "$f" /tmp/r/cover-latest.jpg /tmp/r/tiktok-matchday-$c.mp4 || true; done
+            else bash tools/reel/tiktok_copy.sh "$NEW" /tmp/r/cover-latest.jpg /tmp/r/tiktok-latest.mp4 || true; fi
+          fi
           ( cd /tmp/r && git init -q -b reels && git config user.name Kora247 && git config user.email noreply@kora247.online \
             && git add . && git commit -q -m "reels $D $S" \
             && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reels )

@@ -22,8 +22,11 @@ def call(path, params, post=False):
         raise SystemExit(f'ig_post: {path} -> {e.code} {e.read().decode()[:300]}')
 
 
-def reel(token, ig, url, caption):
-    c = call(f'{ig}/media', dict(media_type='REELS', video_url=url, caption=caption[:2200], share_to_feed='true', access_token=token), post=True)['id']
+def reel(token, ig, url, caption, cover=None):
+    p = dict(media_type='REELS', video_url=url, caption=caption[:2200], share_to_feed='true', access_token=token)
+    if cover:
+        p['cover_url'] = cover  # our cover in BOBOS's look (cover-latest.jpg on branch reels)
+    c = call(f'{ig}/media', p, post=True)['id']
     for _ in range(60):  # up to ~10 minutes for Instagram to fetch and process the video
         st = call(c, dict(fields='status_code,status', access_token=token))
         if st.get('status_code') == 'FINISHED':
@@ -49,7 +52,12 @@ def main():
         except Exception:
             print('ig_post: no caption for', local); continue
         url = f'https://raw.githubusercontent.com/{REPO}/{sha}/{remote}'
-        print('ig_post', remote, reel(token, ig, url, m['caption']))
+        cover = f'https://raw.githubusercontent.com/{REPO}/{sha}/cover-latest.jpg'
+        try:
+            urllib.request.urlopen(urllib.request.Request(cover, method='HEAD'), timeout=30)
+        except Exception:
+            cover = None
+        print('ig_post', remote, 'cover' if cover else 'no cover', reel(token, ig, url, m['caption'], cover))
 
 
 if __name__ == '__main__':

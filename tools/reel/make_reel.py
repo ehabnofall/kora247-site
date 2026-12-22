@@ -172,7 +172,39 @@ def _post(url, fields, headers=None, data=None):
         return json.loads(r.read().decode() or '{}')
 
 
-def fb_reel(token, mp4, caption):
+def make_cover(slot, day, out_jpg):
+    """the cover in BOBOS's look (tools/reel/cover.py) for this reel: أخبار الصباح / أخبار الظهيرة / حصيلة اليوم + date"""
+    import subprocess
+    try:
+        subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cover.py'), slot, day, out_jpg],
+                       check=True, timeout=180)
+        return out_jpg if os.path.exists(out_jpg) else None
+    except Exception as e:
+        print('cover failed', e); return None
+
+
+def fb_cover(token, vid, jpg):
+    """set the reel's cover on Facebook (POST /{video}/thumbnails, is_preferred). Never fails the post."""
+    import time, uuid
+    for i in range(6):  # Facebook needs the video processed first
+        time.sleep(20)
+        try:
+            b = uuid.uuid4().hex
+            body = (f'--{b}\r\nContent-Disposition: form-data; name="is_preferred"\r\n\r\ntrue\r\n'
+                    f'--{b}\r\nContent-Disposition: form-data; name="access_token"\r\n\r\n{token}\r\n'
+                    f'--{b}\r\nContent-Disposition: form-data; name="source"; filename="cover.jpg"\r\nContent-Type: image/jpeg\r\n\r\n').encode() \
+                + open(jpg, 'rb').read() + f'\r\n--{b}--\r\n'.encode()
+            r = _post(f'https://graph.facebook.com/v21.0/{vid}/thumbnails', None,
+                      headers={'Content-Type': 'multipart/form-data; boundary=' + b}, data=body)
+            print('facebook cover set', vid, r); return True
+        except urllib.error.HTTPError as e:
+            print('facebook cover try', i + 1, e.code, e.read().decode()[:200])
+        except Exception as e:
+            print('facebook cover try', i + 1, e)
+    return False
+
+
+def fb_reel(token, mp4, caption, cover=None):
     st = _post(f'https://graph.facebook.com/v21.0/{PAGE}/video_reels', {'upload_phase': 'start', 'access_token': token})
     vid = st['video_id']
     blob = open(mp4, 'rb').read()
@@ -180,6 +212,8 @@ def fb_reel(token, mp4, caption):
           headers={'Authorization': 'OAuth ' + token, 'offset': '0', 'file_size': str(len(blob)), 'Content-Type': 'application/octet-stream'}, data=blob)
     fin = _post(f'https://graph.facebook.com/v21.0/{PAGE}/video_reels',
                 {'upload_phase': 'finish', 'video_id': vid, 'video_state': 'PUBLISHED', 'description': caption, 'access_token': token})
+    if cover:
+        fb_cover(token, vid, cover)
     return vid, fin
 
 
@@ -205,7 +239,7 @@ def main():
     if '--post' in args:
         token = os.environ.get('FACEBOOK_PAGE_TOKEN')
         if not token: print('no FACEBOOK_PAGE_TOKEN'); return
-        vid, fin = fb_reel(token, out, cap)
+        vid, fin = fb_reel(token, out, cap, make_cover(slot, d.strftime('%Y-%m-%d'), out + '.cover.jpg'))
         print('facebook reel', vid, fin)
         st_path = os.path.join(ROOT, 'live', 'reels.json')
         try: st = json.load(open(st_path))
