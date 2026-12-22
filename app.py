@@ -247,7 +247,7 @@ VID_JS = ("<script>(function(){var v=document.querySelector('#k247-tabvid video'
           "if(document.readyState==='complete')setTimeout(go,800);else addEventListener('load',function(){setTimeout(go,800)});})();</script>")
 REEL_JS = ("<script>(function(){var b=document.getElementById('k247-reel');if(!b)return;var v=b.querySelector('video'),btn=b.querySelector('button');"
   "var en=false;try{en=localStorage.getItem('k247lang')==='en'}catch(e){}"
-  "function lbl(){btn.textContent=v.muted?(en?'\\ud83d\\udd0a Play with sound':'\\ud83d\\udd0a شغّل بالصوت'):(en?'\\ud83d\\udd07 Mute':'\\ud83d\\udd07 كتم الصوت')}"
+  "function lbl(){btn.classList.add('kx');btn.classList.toggle('kx-mute',!v.muted);btn.classList.toggle('kx-sound',v.muted);btn.textContent=v.muted?(en?'\\ud83d\\udd0a Play with sound':'\\ud83d\\udd0a شغّل بالصوت'):(en?'\\ud83d\\udd07 Mute':'\\ud83d\\udd07 كتم الصوت')}"
   "btn.onclick=function(){if(v.muted){v.muted=false;v.currentTime=0;}else{v.muted=true;}var p=v.play();if(p&&p.catch)p.catch(function(){});lbl();};"
   "function go(){fetch('/assets/reel.json?t='+Date.now()).then(function(r){return r.json()}).then(function(j){if(!j||!j.sha)return;"
   "var u='https://cdn.jsdelivr.net/gh/ehabnofall/kora247-site@'+j.sha+'/';v.poster=u+'reel-poster.jpg';v.src=u+'reel-web.mp4';b.style.display='block';lbl();"
@@ -346,7 +346,7 @@ def inject_app():
         i = s.index('id="k247-visitor"'); j = s.index('</div>', i) + 6
         s = s[:j] + '\n' + SOCIALBAR + s[j:]
     _base = os.path.basename(f)[:-5]
-    if os.path.dirname(f) == SITE and _base in TABVID and 'k247-tabvid' not in s and 'k247-reel' not in s and 'id="k247-visitor"' in s:
+    if os.path.dirname(f) == SITE and _base in TABVID and 'id="k247-tabvid"' not in s and 'id="k247-reel"' not in s and 'id="k247-visitor"' in s:
         i = s.index('id="k247-social"') if 'id="k247-social"' in s else s.index('id="k247-visitor"')
         j = s.index('</span></div>', i) + 13 if 'id="k247-social"' in s else s.index('</div>', i) + 6
         s = s[:j] + '\n' + _tabvid(_base) + s[j:]

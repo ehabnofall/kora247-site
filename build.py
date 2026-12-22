@@ -207,7 +207,7 @@ MAIN = f'''<main style="max-width: 1280px; margin: 0 auto; padding: 32px 24px; d
 <h2 style="margin: 0; font-size: 20px; font-weight: 900">ترتيب الدوري المصري</h2>
 <div style="color: #9a9a9a; font-size: 13px">بعد الجولة {_ROUND} • أول 4 فرق</div>
 <div style="overflow-x: auto"><table style="width: 100%; border-collapse: collapse; font-size: 15px">{THEAD}<tbody>{table_rows(TABLE[:4])}</tbody></table></div>
-<a href="table.html" class="b3d" style="align-self: flex-start; padding: 8px 16px; border-radius: 10px; font-weight: 800; font-size: 14px">الجدول كامل ←</a>
+<a href="table.html" class="b3d kx kx-table" style="align-self: flex-start; padding: 8px 16px; border-radius: 10px; font-weight: 800; font-size: 14px">الجدول كامل ←</a>
 </section>
 <section style="background: #d90f0f; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 20px; font-weight: 900; color: #fff">المنتخبات المصرية</h2>

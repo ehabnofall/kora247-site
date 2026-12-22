@@ -78,7 +78,7 @@ HOME_MAIN = f'''<main style="max-width: 1280px; margin: 0 auto; padding: 32px 24
 <h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">أخبار الكرة المصرية</h1>
 <a href="news/{hero["id"]}.html" class="card-a" title="{E(hero["title"])}" style="border-radius: 16px; overflow: hidden; display: block; box-shadow: 0 8px 22px rgba(0,0,0,.6)">
 <img src="assets/news/{hero["card"]}-{D}.jpg" alt="{E(hero["title"])}" style="width: 100%; height: auto; display: block"></a>
-{box('آخر الأخبار', strip(HOME_IDS[:9]) + '<a href="akhbar.html" class="b3d" style="align-self: center; padding: 12px 32px; border-radius: 999px; font-weight: 900; font-size: 17px; margin-top: 6px">المزيد من الأخبار ←</a>')}
+{box('آخر الأخبار', strip(HOME_IDS[:9]) + '<a href="akhbar.html" class="b3d kx kx-more" style="align-self: center; padding: 12px 32px; border-radius: 999px; font-weight: 900; font-size: 17px; margin-top: 6px">المزيد من الأخبار ←</a>')}
 {box('المحترفون المصريون', '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px">' + ''.join(pro_card2(*p) for p in pros_cards) + '</div>')}
 </div>
 <aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
@@ -86,12 +86,12 @@ HOME_MAIN = f'''<main style="max-width: 1280px; margin: 0 auto; padding: 32px 24
 <h2 style="margin: 0; font-size: 20px; font-weight: 900">ترتيب الدوري المصري</h2>
 <div class="eg-ttitle" data-pre="بعد الجولة " style="color: #9a9a9a; font-size: 13px">بعد الجولة __EGP__</div>
 <div id="eg-top4">__EGTOP4__</div>
-<a href="table.html" class="b3d" style="align-self: flex-start; padding: 8px 16px; border-radius: 10px; font-weight: 800; font-size: 14px">الجدول كاملًا ←</a>
+<a href="table.html" class="b3d kx kx-table" style="align-self: flex-start; padding: 8px 16px; border-radius: 10px; font-weight: 800; font-size: 14px">الجدول كاملًا ←</a>
 </section>
 <section style="background: #d90f0f; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 20px; font-weight: 900; color: #fff">منتخب مصر</h2>
 <p style="margin: 0; color: #fff; font-size: 14px; line-height: 1.8">{E(NATIONAL["text"])}</p>
-<a href="national.html" class="s3d" style="align-self: flex-start; padding: 8px 16px; border-radius: 10px; font-weight: 800; font-size: 14px">صفحة المنتخبات ←</a>
+<a href="national.html" class="s3d kx kx-national" style="align-self: flex-start; padding: 8px 16px; border-radius: 10px; font-weight: 800; font-size: 14px">صفحة المنتخبات ←</a>
 </section>
 <section style="background: #18181b; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 20px; font-weight: 900">مباريات الجولة المقبلة</h2>
@@ -119,7 +119,7 @@ home_html = home_html.replace('__EGP__', str(EL.table_round())).replace('__EGTOP
 home_html = home_html.replace('<h2 style="margin: 0; font-size: 20px; font-weight: 900">مباريات الجولة المقبلة</h2>', '<h2 class="eg-rtitle" style="margin: 0; font-size: 20px; font-weight: 900">' + EL.round_title() + '</h2>', 1)
 home_html = home_html.replace('</body>', EL.CSS + EL.SCRIPT + '</body>', 1)
 home_html = home_html.replace('<h2 class="eg-rtitle" style="margin: 0; font-size: 20px; font-weight: 900">' + EL.round_title() + '</h2>\n',
-    '<h2 class="eg-rtitle" style="margin: 0; font-size: 20px; font-weight: 900">' + EL.round_title() + '</h2>\n' + r11_side + '\n<a href="league.html#fixtures" class="b3d" style="align-self: flex-start; padding: 8px 16px; border-radius: 10px; font-weight: 800; font-size: 14px">كل المواعيد والنتائج ←</a>\n', 1)
+    '<h2 class="eg-rtitle" style="margin: 0; font-size: 20px; font-weight: 900">' + EL.round_title() + '</h2>\n' + r11_side + '\n<a href="league.html#fixtures" class="b3d kx kx-fixtures" style="align-self: flex-start; padding: 8px 16px; border-radius: 10px; font-weight: 800; font-size: 14px">كل المواعيد والنتائج ←</a>\n', 1)
 open(f'{SITE}/index.html', 'w', encoding='utf-8').write(home_html)
 
 # ---- full news archive (button "المزيد من الأخبار"): every story, newest day first; old akhbar.html#id links still redirect ----
@@ -137,7 +137,7 @@ league_inner = (EL.CSS + box('أخبار الدوري', strip(sec_ids("league", 
     + f'<div id="eg-round">{EL.round_html()}</div></section></div>'
     + f'<section style="display: flex; flex-direction: column; gap: 14px"><h2 class="eg-ttitle" data-pre="جدول الترتيب بعد الجولة " style="margin: 0; font-size: 24px; font-weight: 900; border-right: 6px solid #d90f0f; padding-right: 12px">جدول الترتيب بعد الجولة {_tp}</h2>'
     + f'<div id="eg-table" style="background: #18181b; border-radius: 14px; padding: 6px 10px">{EL.table_html()}</div>'
-    + '<a href="table.html" class="b3d" style="align-self: flex-start; padding: 8px 16px; border-radius: 10px; font-weight: 800; font-size: 14px">صفحة الترتيب ←</a></section>'
+    + '<a href="table.html" class="b3d kx kx-table" style="align-self: flex-start; padding: 8px 16px; border-radius: 10px; font-weight: 800; font-size: 14px">الجدول كاملًا ←</a></section>'
     + EL.SCRIPT)
 open(f'{SITE}/league.html', 'w', encoding='utf-8').write(page_shell('الدوري المصري', 'الدوري المصري الممتاز | Kora247', 'أخبار الدوري المصري الممتاز ومواعيد مباريات الجولة المقبلة وجدول الترتيب.', 'الدوري المصري الممتاز', league_inner))
 
