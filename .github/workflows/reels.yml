@@ -66,6 +66,8 @@ jobs:
           fi
           ffmpeg -y -loglevel error -i $NEW -vf scale=720:1280 -c:v libx264 -preset veryfast -crf 27 -c:a aac -b:a 128k -movflags +faststart /tmp/r/reel-web.mp4
           ffmpeg -y -loglevel error -ss 4.6 -i $NEW -frames:v 1 -vf scale=720:1280 -q:v 4 /tmp/r/reel-poster.jpg
+          # Short cover for YouTube Studio (the API cannot set a Shorts cover): cover-latest.jpg on branch reels
+          python3 tools/reel/cover.py "$S" "$D" /tmp/r/cover-latest.jpg || true
           ( cd /tmp/r && git init -q -b reels && git config user.name Kora247 && git config user.email noreply@kora247.online \
             && git add . && git commit -q -m "reels $D $S" \
             && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reels )
