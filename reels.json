@@ -1,5 +1,111 @@
 [
 {
+"id": "mbappe-real-madrid-renewal-talks-2027-extension-2031",
+"title": "عقده حتى 2029 ولا يكفي بيريز.. ريال مدريد يريد مبابي حتى 2031",
+"h1": "ريال مدريد يريد<br>مبابي حتى 2031",
+"sub": "25 هدفًا في 24 مباراة وعقد حالي حتى 2029",
+"big": "",
+"tag": "الدوري الإسباني",
+"clubs": [
+"real-madrid"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-22T14:57:59+02:00"
+},
+{
+"id": "saudi-super-cup-final-ahli-nassr-kuwait-wednesday-6pm-preview",
+"title": "ثأر هونج كونج في الكويت.. رونالدو أمام الأهلي السعودي وفرصة جديدة للقب الهارب",
+"h1": "الأهلي السعودي والنصر<br>نهائي بطعم الثأر",
+"sub": "الأربعاء 6 مساءً بتوقيت القاهرة في الكويت",
+"big": "",
+"tag": "كأس السوبر السعودي",
+"clubs": [
+"ahli-saudi",
+"nassr"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-22T14:57:59+02:00"
+},
+{
+"id": "top-ten-egyptian-scorers-2026-salah-21-ibrahim-adel-13-marmoush-out",
+"title": "صلاح أول ومرموش خارج القائمة.. أفضل 10 هدافين مصريين في 2026",
+"h1": "هدافو مصر في 2026<br>صلاح أولًا بـ21 هدفًا",
+"sub": "إبراهيم عادل ثانيًا ومرموش خارج العشرة",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"trabzonspor",
+"nordsjaelland"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-22T14:57:59+02:00"
+},
+{
+"id": "mohamed-salah-mourns-mohamed-mounir-broken-heart-photo",
+"title": "صورة وقلب مكسور.. محمد صلاح يودع محمد منير دون كلمات",
+"h1": "محمد صلاح<br>يودع الكينج",
+"sub": "صورة لمحمد منير ورمز القلب المكسور",
+"big": "",
+"tag": "وداعًا محمد منير",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-22T14:57:59+02:00"
+},
+{
+"id": "richarlison-arrives-trabzon-tonight-medical-salah-partner-12-million",
+"title": "شريك جديد لصلاح.. ريتشارليسون يصل طرابزون الليلة للكشف الطبي",
+"h1": "ريتشارليسون يصل<br>إلى طرابزون الليلة",
+"sub": "شريك جديد لمحمد صلاح مقابل 12 مليون يورو",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"trabzonspor",
+"tottenham"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-22T14:57:59+02:00"
+},
+{
+"id": "qamsan-welcomes-ahmed-eid-exit-ahly-open-local-offers-january",
+"title": "كان في قائمة الرجاء ثم فُتح له الباب.. قمصان يرحب برحيل أحمد عيد في يناير",
+"h1": "قمصان يرحب<br>برحيل أحمد عيد",
+"sub": "الأهلي ينتظر عروضًا محلية للإعارة أو البيع في يناير",
+"big": "",
+"tag": "الانتقالات",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T14:57:59+02:00"
+},
+{
+"id": "zamalek-source-denies-fifty-million-loan-board-member-player-dues",
+"title": "50 مليون جنيه لم تصل أبدًا.. الزمالك ينفي قرض عضو المجلس ويجهز دفعة جديدة للاعبين",
+"h1": "الزمالك ينفي<br>قرض الـ50 مليون",
+"sub": "ودفعة جديدة من مستحقات اللاعبين قيد التجهيز",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-22T14:57:59+02:00"
+},
+{
 "id": "arsenal-eight-matches-without-clean-sheet-defence-leaders",
 "title": "المتصدر الذي يُسجَّل في مرماه دائمًا.. ثماني مباريات وأرسنال بلا شباك نظيفة",
 "h1": "أرسنال المتصدر<br>بلا شباك نظيفة",
@@ -88,7 +194,7 @@
 "ceramica"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-22T13:56:05+02:00"
 },
@@ -501,115 +607,5 @@
 "hero": false,
 "section": "world",
 "time": "2026-12-22T09:55:02+02:00"
-},
-{
-"id": "qamsan-studies-ceramica-last-five-matches-video-eslam-issa",
-"title": "خمس مباريات على الشاشة.. قمصان يفتش عن ثغرات سيراميكا قبل صدام الخميس",
-"h1": "قمصان يدرس سيراميكا<br>بالفيديو",
-"sub": "تحليل آخر 5 مباريات قبل مواجهة الخميس",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ceramica",
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T09:55:02+02:00"
-},
-{
-"id": "ahly-real-madrid-globe-soccer-historic-club-award-dubai-december-28",
-"title": "الأهلي في مواجهة ريال مدريد على لقب «النادي التاريخي».. والحسم في دبي الاثنين",
-"h1": "الأهلي وريال مدريد<br>على لقب تاريخي",
-"sub": "جائزة النادي التاريخي بتصويت الجماهير • دبي 28 ديسمبر",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"real-madrid"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T09:55:02+02:00"
-},
-{
-"id": "fotouh-zed-denies-signing-salary-too-high-contract-ends-season",
-"title": "راتب فتوح يُبعد زد عن الصفقة.. ولاعب الزمالك حر في التوقيع من يناير",
-"h1": "أحمد فتوح<br>زد ينفي التوقيع",
-"sub": "المطالب المالية تبعد الصفقة وعقده ينتهي بنهاية الموسم",
-"big": "",
-"tag": "الانتقالات",
-"clubs": [
-"zamalek",
-"zed"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T08:54:43+02:00"
-},
-{
-"id": "mohamed-sobhi-zamalek-goalkeeper-waits-offers-january-exit",
-"title": "محمد صبحي يفتح باب الرحيل عن الزمالك.. الحارس الثالث ينتظر عرضًا رسميًا في يناير",
-"h1": "محمد صبحي<br>ينتظر عرض الرحيل",
-"sub": "الحارس يبحث عن دقائق لعب بعيدًا عن الزمالك في يناير",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T08:54:43+02:00"
-},
-{
-"id": "mahmoud-nagy-closest-referee-zamalek-pyramids-no-foreign-crew",
-"title": "لا حكم أجنبي لقمة الزمالك وبيراميدز.. المهلة انتهت ومحمود ناجي الأقرب للصافرة",
-"h1": "الزمالك وبيراميدز<br>بصافرة مصرية",
-"sub": "انتهت مهلة الحكم الأجنبي ومحمود ناجي الأقرب",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"zamalek",
-"pyramids"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T08:54:43+02:00"
-},
-{
-"id": "qamsan-moetamad-gamal-pro-licence-final-course-league-week",
-"title": "قمصان ومعتمد جمال في قاعة واحدة.. مدربا الأهلي والزمالك على بعد أيام من رخصة PRO",
-"h1": "قمصان ومعتمد جمال<br>في قاعة واحدة",
-"sub": "المرحلة الأخيرة من رخصة PRO تجمع مدربي القطبين",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"ahly",
-"zamalek"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T08:54:43+02:00"
-},
-{
-"id": "khatib-health-improves-talks-family-germany-hospital",
-"title": "أخبار مطمئنة من ألمانيا.. الخطيب يتحدث مع أسرته وحالته تتحسن بعد الجراحة",
-"h1": "تحسن حالة الخطيب<br>بعد جراحة ألمانيا",
-"sub": "رئيس الأهلي يتحدث مع أسرته ويبقى تحت الملاحظة",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T08:54:43+02:00"
 }
 ]
