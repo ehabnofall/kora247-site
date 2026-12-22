@@ -172,3 +172,4 @@ Indexing task (00:15) stays too.
 - 22 Dec (BOBOS asked): NEW NAV BUTTON LOOK from his design sheet: glossy black buttons, red glowing frame, 3D icons
   (gen/navicons/*.webp cut from his image, copied to assets/navicons by build.py); current page + «مباريات اليوم» = red.
   CSS block "BOBOS 22 Dec: glossy black buttons" at the end of index_base.html <style>. Do not change it without BOBOS.
+- 22 Dec 18:10 (BACKUP): publish.sh now retries the push to main up to 3 times (pull --rebase, our built pages win) when the live job or the other account pushed meanwhile; look for "PUSH FAILED" in the log. club_logos/flag-syria.png is WRONG (2 stars, must be 3): use clubs=[] for Syria until BOBOS sends a correct one. TikTok uploads = tiktok-latest.mp4 only.
