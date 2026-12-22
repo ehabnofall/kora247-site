@@ -82,6 +82,14 @@ article.news img{width:100%;height:auto;display:block}
 @media (max-width:700px){.kb{animation-name:flym}}
 
 @media (max-width:420px){.stage{zoom:.85}}
+
+/* BOBOS 22 Dec: every table fits a phone screen, no sideways scrolling */
+@media (max-width: 600px){
+ main table, section table{font-size:12.5px !important;min-width:0 !important;table-layout:auto}
+ main table th, main table td, section table th, section table td{padding:7px 3px !important;white-space:normal}
+ main table img, section table img{width:18px !important;height:18px !important}
+ .xs-h{display:none !important}
+}
 </style>
 <script>addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-GM6FDXBQYL';document.head.appendChild(s);},1200);});</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GM6FDXBQYL');</script>
@@ -194,8 +202,8 @@ function load(){fetch('/live/data.json?t='+Date.now()).then(function(r){return r
  box.innerHTML=h||'<p style="color:#bdbdbd;font-size:17px">لا توجد مباريات للبطولات الكبرى اليوم.</p>';
  PL={};(d.fixtures||[]).forEach(function(f){if(f.league_id===233&&LIVE[f.status]){PL[n(f.home)]=1;PL[n(f.away)]=1;}});
  var t=(d.egypt_table&&d.egypt_table.length)?d.egypt_table:OWN;
- if(t.length){tb.innerHTML='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px;min-width:560px"><thead><tr style="color:#b5b5b5"><th style="padding:8px">#</th><th style="padding:8px;text-align:right">الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>له</th><th>عليه</th><th>الفارق</th><th>نقاط</th></tr></thead><tbody>'+
-  t.map(function(r){return '<tr style="border-top:1px solid #26262b;text-align:center"><td style="padding:8px">'+r.rank+'</td><td style="padding:8px;text-align:right;font-weight:800">'+(PL[n(r.team)]?'<span class="k247-dot" title="تلعب الآن"></span>':'')+tle(r.team)+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td>'+r.gf+'</td><td>'+r.ga+'</td><td dir="ltr">'+r.gd+'</td><td style="font-weight:900;color:#ff7a7a">'+r.pts+'</td></tr>';}).join('')+'</tbody></table></div>';}
+ if(t.length){tb.innerHTML='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px"><thead><tr style="color:#b5b5b5"><th style="padding:8px">#</th><th style="padding:8px;text-align:right">الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th class="xs-h">له</th><th class="xs-h">عليه</th><th>الفارق</th><th>نقاط</th></tr></thead><tbody>'+
+  t.map(function(r){return '<tr style="border-top:1px solid #26262b;text-align:center"><td style="padding:8px">'+r.rank+'</td><td style="padding:8px;text-align:right;font-weight:800">'+(PL[n(r.team)]?'<span class="k247-dot" title="تلعب الآن"></span>':'')+tle(r.team)+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td class="xs-h">'+r.gf+'</td><td class="xs-h">'+r.ga+'</td><td dir="ltr">'+r.gd+'</td><td style="font-weight:900;color:#ff7a7a">'+r.pts+'</td></tr>';}).join('')+'</tbody></table></div>';}
  else{var hh=document.getElementById('live-th');if(hh)hh.style.display='none';}
 }).catch(function(){});}
 sbtn();load();setInterval(load,60000);

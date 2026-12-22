@@ -84,6 +84,14 @@ article.news img{width:100%;height:auto;display:block}
 @media (max-width:700px){.kb{animation-name:flym}}
 
 @media (max-width:420px){.stage{zoom:.85}}
+
+/* BOBOS 22 Dec: every table fits a phone screen, no sideways scrolling */
+@media (max-width: 600px){
+ main table, section table{font-size:12.5px !important;min-width:0 !important;table-layout:auto}
+ main table th, main table td, section table th, section table td{padding:7px 3px !important;white-space:normal}
+ main table img, section table img{width:18px !important;height:18px !important}
+ .xs-h{display:none !important}
+}
 </style>
 </head>
 <body>
