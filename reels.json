@@ -1,5 +1,96 @@
 [
 {
+"id": "ghazl-mahalla-stadium-screens-tribute-mohamed-mounir-mokawloon",
+"title": "صورة الملك على شاشات الملعب.. غزل المحلة يودع محمد منير قبل مواجهة المقاولون",
+"h1": "غزل المحلة يحيي<br>ذكرى محمد منير",
+"sub": "صور الملك على شاشات الملعب قبل المباراة",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"ghazl-mahalla"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T20:58:41+02:00"
+},
+{
+"id": "stankovic-pisa-candidate-serie-b-after-ahly-link-komsan-stays",
+"title": "بعد أن فضّل الأهلي قمصان.. ستانكوفيتش على قائمة بيزا في الدرجة الثانية الإيطالية",
+"h1": "ستانكوفيتش مرشح<br>لتدريب بيزا الإيطالي",
+"sub": "الأهلي اختار الاستمرار مع سامي قمصان",
+"big": "",
+"tag": "كرة عالمية",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "world",
+"time": "2026-12-22T20:58:41+02:00"
+},
+{
+"id": "haaland-summer-exit-manchester-city-relegation-fear-barcelona-2034",
+"title": "عقده حتى 2034 وعينه على الباب.. هل تدفع قضية السيتي هالاند إلى برشلونة؟",
+"h1": "هالاند يدرس<br>الرحيل عن السيتي",
+"sub": "عقد حتى 2034 وبرشلونة في الصدارة",
+"big": "",
+"tag": "الدوري الإنجليزي",
+"clubs": [
+"man-city",
+"barcelona"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-22T20:58:41+02:00"
+},
+{
+"id": "raphinha-43-goals-2026-breaks-neymar-barcelona-record-104",
+"title": "كسر رقم نيمار ويقف على بُعد هدف منه.. رافينيا يكتب عامًا للتاريخ مع برشلونة",
+"h1": "رافينيا يكسر<br>رقم نيمار التاريخي",
+"sub": "43 هدفًا مع برشلونة في عام 2026",
+"big": "",
+"tag": "الدوري الإسباني",
+"clubs": [
+"barcelona"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-22T20:58:41+02:00"
+},
+{
+"id": "mohamed-hany-europe-offers-unfulfilled-dream-praises-komsan",
+"title": "«اقتربنا ثم لم يكتمل الأمر».. محمد هاني يكشف حلم الاحتراف الضائع ويمتدح قمصان",
+"h1": "هاني: الاحتراف<br>حلم لم يتحقق",
+"sub": "وقمصان خلق منافسة في كل المراكز",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T20:58:41+02:00"
+},
+{
+"id": "ahly-official-part-ways-linos-gavriel-basketball-after-zamalek-super-cup",
+"title": "رسميًا.. خسارة السوبر أمام الزمالك تطيح بمدرب سلة الأهلي لينوس جافريال",
+"h1": "الأهلي ينهي<br>مهمة مدرب السلة",
+"sub": "رحيل جافريال بعد خسارة السوبر أمام الزمالك",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-22T20:58:41+02:00"
+},
+{
 "id": "messi-likely-stay-miami-after-retirement-barcelona-return-fades",
 "title": "«احتمال كبير».. ميسي يلمح إلى البقاء في ميامي ويبتعد خطوة عن حلم برشلونة",
 "h1": "ميسي: احتمال كبير<br>أن أبقى في ميامي",
@@ -99,7 +190,7 @@
 "zamalek"
 ],
 "club": "zamalek",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-22T19:58:21+02:00"
 },
@@ -514,97 +605,6 @@
 "club": "",
 "hero": false,
 "section": "world",
-"time": "2026-12-22T14:57:59+02:00"
-},
-{
-"id": "saudi-super-cup-final-ahli-nassr-kuwait-wednesday-6pm-preview",
-"title": "ثأر هونج كونج في الكويت.. رونالدو أمام الأهلي السعودي وفرصة جديدة للقب الهارب",
-"h1": "الأهلي السعودي والنصر<br>نهائي بطعم الثأر",
-"sub": "الأربعاء 6 مساءً بتوقيت القاهرة في الكويت",
-"big": "",
-"tag": "كأس السوبر السعودي",
-"clubs": [
-"ahli-saudi",
-"nassr"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-22T14:57:59+02:00"
-},
-{
-"id": "top-ten-egyptian-scorers-2026-salah-21-ibrahim-adel-13-marmoush-out",
-"title": "صلاح أول ومرموش خارج القائمة.. أفضل 10 هدافين مصريين في 2026",
-"h1": "هدافو مصر في 2026<br>صلاح أولًا بـ21 هدفًا",
-"sub": "إبراهيم عادل ثانيًا ومرموش خارج العشرة",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"trabzonspor",
-"nordsjaelland"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-22T14:57:59+02:00"
-},
-{
-"id": "mohamed-salah-mourns-mohamed-mounir-broken-heart-photo",
-"title": "صورة وقلب مكسور.. محمد صلاح يودع محمد منير دون كلمات",
-"h1": "محمد صلاح<br>يودع الكينج",
-"sub": "صورة لمحمد منير ورمز القلب المكسور",
-"big": "",
-"tag": "وداعًا محمد منير",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-22T14:57:59+02:00"
-},
-{
-"id": "richarlison-arrives-trabzon-tonight-medical-salah-partner-12-million",
-"title": "شريك جديد لصلاح.. ريتشارليسون يصل طرابزون الليلة للكشف الطبي",
-"h1": "ريتشارليسون يصل<br>إلى طرابزون الليلة",
-"sub": "شريك جديد لمحمد صلاح مقابل 12 مليون يورو",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"trabzonspor",
-"tottenham"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-22T14:57:59+02:00"
-},
-{
-"id": "qamsan-welcomes-ahmed-eid-exit-ahly-open-local-offers-january",
-"title": "كان في قائمة الرجاء ثم فُتح له الباب.. قمصان يرحب برحيل أحمد عيد في يناير",
-"h1": "قمصان يرحب<br>برحيل أحمد عيد",
-"sub": "الأهلي ينتظر عروضًا محلية للإعارة أو البيع في يناير",
-"big": "",
-"tag": "الانتقالات",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T14:57:59+02:00"
-},
-{
-"id": "zamalek-source-denies-fifty-million-loan-board-member-player-dues",
-"title": "50 مليون جنيه لم تصل أبدًا.. الزمالك ينفي قرض عضو المجلس ويجهز دفعة جديدة للاعبين",
-"h1": "الزمالك ينفي<br>قرض الـ50 مليون",
-"sub": "ودفعة جديدة من مستحقات اللاعبين قيد التجهيز",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
 "time": "2026-12-22T14:57:59+02:00"
 }
 ]
