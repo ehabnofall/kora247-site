@@ -1,5 +1,113 @@
 [
 {
+"id": "zamalek-volleyball-dola-complaint-nine-months-dues-treatment",
+"title": "«عالجت نفسي بنفسي».. لاعب طائرة الزمالك السابق يشكو ناديه ويطلب مستحقات 9 أشهر",
+"h1": "لاعب الطائرة السابق<br>يشكو الزمالك",
+"sub": "دولا: مستحقات 9 أشهر وعلاج على حسابي",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T09:55:02+02:00"
+},
+{
+"id": "zamalek-ziad-medhat-2007-midfielder-promoted-training-talaea",
+"title": "وجه جديد في مران الزمالك.. معتمد جمال يصعّد زياد مدحت قبل مباراة الطلائع",
+"h1": "زياد مدحت<br>في مران الزمالك",
+"sub": "تصعيد لاعب وسط مواليد 2007 قبل مباراة الطلائع",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T09:55:02+02:00"
+},
+{
+"id": "hossam-ghaly-advises-abdallah-elsaid-retire-now-phenomenon",
+"title": "حسام غالي لعبد الله السعيد: أنت ظاهرة.. وأنصحك بالاعتزال الآن",
+"h1": "غالي لعبد الله السعيد<br>أنصحك بالاعتزال",
+"sub": "«أنت ظاهرة» والأفضل الخروج والجماهير تقدّرك",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T09:55:02+02:00"
+},
+{
+"id": "hossam-abdelmaguid-agent-ahly-no-contact-january-ludogorets",
+"title": "وكيل حسام عبد المجيد ينهي الجدل: الأهلي لم يتواصل معنا بأي شكل",
+"h1": "حسام عبد المجيد<br>لا تواصل من الأهلي",
+"sub": "وكيل اللاعب يحسم الجدل قبل يناير",
+"big": "",
+"tag": "الانتقالات",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T09:55:02+02:00"
+},
+{
+"id": "inter-lazio-italian-super-cup-san-siro-10pm-tonight",
+"title": "متصدر الكالتشيو ضد وصيفه.. إنتر ولاتسيو على السوبر الإيطالي الليلة",
+"h1": "إنتر ولاتسيو<br>الليلة 10 مساءً",
+"sub": "السوبر الإيطالي يعود إلى سان سيرو بمباراة واحدة",
+"big": "",
+"tag": "السوبر الإيطالي",
+"clubs": [
+"inter",
+"lazio"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-22T09:55:02+02:00"
+},
+{
+"id": "qamsan-studies-ceramica-last-five-matches-video-eslam-issa",
+"title": "خمس مباريات على الشاشة.. قمصان يفتش عن ثغرات سيراميكا قبل صدام الخميس",
+"h1": "قمصان يدرس سيراميكا<br>بالفيديو",
+"sub": "تحليل آخر 5 مباريات قبل مواجهة الخميس",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ceramica",
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T09:55:02+02:00"
+},
+{
+"id": "ahly-real-madrid-globe-soccer-historic-club-award-dubai-december-28",
+"title": "الأهلي في مواجهة ريال مدريد على لقب «النادي التاريخي».. والحسم في دبي الاثنين",
+"h1": "الأهلي وريال مدريد<br>على لقب تاريخي",
+"sub": "جائزة النادي التاريخي بتصويت الجماهير • دبي 28 ديسمبر",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"real-madrid"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-22T09:55:02+02:00"
+},
+{
 "id": "fotouh-zed-denies-signing-salary-too-high-contract-ends-season",
 "title": "راتب فتوح يُبعد زد عن الصفقة.. ولاعب الزمالك حر في التوقيع من يناير",
 "h1": "أحمد فتوح<br>زد ينفي التوقيع",
@@ -121,7 +229,7 @@
 "ahly"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-22T08:54:43+02:00"
 },
@@ -505,109 +613,5 @@
 "hero": false,
 "section": "world",
 "time": "2026-12-21T17:50:46+02:00"
-},
-{
-"id": "tevez-farewell-la-bombonera-messi-hat-trick-four-goals",
-"title": "ليلة وداع الأباتشي: هاتريك ميسي ورباعية تيفيز في مباراة اعتزال كارلوس تيفيز",
-"h1": "وداع<br>الأباتشي",
-"sub": "هاتريك ميسي ورباعية تيفيز في لا بومبونيرا",
-"big": "",
-"tag": "الكرة العالمية",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-21T17:50:46+02:00"
-},
-{
-"id": "ahly-bekrar-returns-squad-ceramica-staff-rejects-january-exit",
-"title": "الأهلي يدرس إعادة منصف بقرار أمام سيراميكا.. والجهاز الفني يرفض رحيله في يناير",
-"h1": "بقرار يعود<br>أمام سيراميكا؟",
-"sub": "الجهاز الفني يرفض رحيله في يناير",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ceramica"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-21T16:50:26+02:00"
-},
-{
-"id": "ahly-cairo-stadium-closed-35-days-nine-matches-salam-alternative",
-"title": "إغلاق ستاد القاهرة 35 يومًا.. أين يلعب الأهلي مبارياته التسع في أربع بطولات؟",
-"h1": "ستاد القاهرة<br>يغلق 35 يومًا",
-"sub": "الأهلي يلعب 9 مباريات خارجه",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-21T16:50:26+02:00"
-},
-{
-"id": "napoli-offer-balde-18m-barcelona-wants-35m-flick",
-"title": "نابولي يدخل سباق بالدي بعرض 18 مليون يورو.. وبرشلونة يطلب 35 مليونًا",
-"h1": "نابولي يطارد<br>بالدي",
-"sub": "18 مليونًا مقابل 35 يطلبها برشلونة",
-"big": "",
-"tag": "الانتقالات",
-"clubs": [
-"barcelona"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-21T16:50:26+02:00"
-},
-{
-"id": "trabzonspor-kocaelispor-salah-round16-tonight-8pm",
-"title": "صلاح وطرابزون سبور يبحثان عن الانتصار.. كوجالي سبور في اختبار «بابارا بارك» الليلة",
-"h1": "صلاح الليلة<br>أمام كوجالي",
-"sub": "الدوري التركي • 8 مساءً بتوقيت القاهرة",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"trabzonspor"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-21T15:50:38+02:00"
-},
-{
-"id": "chelsea-aston-villa-stamford-bridge-round16-10pm-tonight",
-"title": "تشيلسي يستضيف أستون فيلا في ختام الجولة 16.. هل يواصل الصحوة بعد الثلاثية في ليفربول؟",
-"h1": "تشيلسي في<br>مواجهة فيلا",
-"sub": "ستامفورد بريدج • 10 مساءً بتوقيت القاهرة",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"chelsea"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-21T15:50:38+02:00"
-},
-{
-"id": "hanafy-ahly-raja-first-half-attia-ashour-shobeir-saved",
-"title": "هشام حنفي: شوبير أنقذ الأهلي من هدفين.. وعطية وعاشور دون المنتظر أمام الرجاء",
-"h1": "شوبير أنقذ<br>الأهلي",
-"sub": "هشام حنفي ينتقد عطية وعاشور بعد الرجاء",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "world",
-"time": "2026-12-21T14:58:39+02:00"
 }
 ]
