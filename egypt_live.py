@@ -44,6 +44,8 @@ CSS = '''<style>
 .egtb td{padding:8px 4px;border-top:1px solid #26262b;text-align:center}
 .egtb td.n{text-align:right;font-weight:800}
 .egtb td.n img{width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-left:6px}
+#eg-top4 .egtb th:nth-child(n+5):nth-child(-n+8),#eg-top4 .egtb td:nth-child(n+5):nth-child(-n+8){display:none}
+#eg-top4 .egtb{font-size:14px}#eg-top4 .egtb th,#eg-top4 .egtb td{padding:7px 3px}#eg-top4 .egtb td.n{white-space:nowrap}
 @media(max-width:600px){.egt{font-size:13.5px}.egm{grid-template-columns:1fr 78px 1fr}.egtb{font-size:12.5px}.egtb th,.egtb td{padding:7px 2px}.egtb .xs-h{display:none}}
 </style>'''
 
@@ -118,7 +120,10 @@ def table_html(rows=None, limit=None):
 
 def table_round():
     rows = LD.get('egypt_table') or []
-    return max((x['p'] for x in rows), default=0)
+    if not rows: return 0
+    from collections import Counter
+    c = Counter(x['p'] for x in rows)  # the round most teams have finished (not one early match of the next round)
+    return max(c.items(), key=lambda kv: (kv[1], kv[0]))[0]
 
 
 def next_html(rnd=None):
@@ -158,7 +163,7 @@ function draw(d){NM=d.names||{};var r=d.egypt_round||{},ms=(r.matches||[]).map(f
    return '<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #2a2a2e;font-size:14px"><span style="font-weight:700">'+e(ar(f.home))+' × '+e(ar(f.away))+'</span>'+rt+'</div>';}).join('');
   if(r.num)[].forEach.call(document.querySelectorAll('.eg-rtitle'),function(h){h.textContent='مباريات الجولة '+r.num;});}
  var t=d.egypt_table||[];if(t.length){if(el=document.getElementById('eg-table'))el.innerHTML=tbl(t);if(el=document.getElementById('eg-top4'))el.innerHTML=tbl(t.slice(0,4));
-  var p=Math.max.apply(null,t.map(function(x){return x.p;}));[].forEach.call(document.querySelectorAll('.eg-ttitle'),function(h){h.textContent=h.getAttribute('data-pre')+p;});}}
+  var C={},p=0,b=0;t.forEach(function(x){C[x.p]=(C[x.p]||0)+1;});for(var k in C){if(C[k]>b||(C[k]===b&&+k>p)){b=C[k];p=+k;}}[].forEach.call(document.querySelectorAll('.eg-ttitle'),function(h){h.textContent=h.getAttribute('data-pre')+p;});}}
 function load(){fetch('/live/data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(draw).catch(function(){});}
 load();setInterval(load,60000);})();'''
 
