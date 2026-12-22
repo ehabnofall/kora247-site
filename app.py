@@ -260,7 +260,7 @@ def _reelbox():
   # BOBOS 22 Dec: the share buttons stand OUTSIDE the video, never on its text: beside it on wide screens, in a row under it on phones
   css = ('<style>#k247-reel .sharebar{position:relative;display:flex;justify-content:center;gap:9px;margin:12px 0 6px}'
          '@media (min-width:480px){#k247-reel .sharebar{position:absolute;left:calc(100% + 14px);top:50%;transform:translateY(-50%);flex-direction:column;margin:0}}</style>')
-  return (css + '<div id="k247-reel" style="display:none;background:#050506;padding:14px 12px 6px;text-align:center">'
+  return (css + '<div id="k247-reel" style="display:none;background:radial-gradient(ellipse 60% 75% at 50% 50%,rgba(210,25,35,.55) 0%,rgba(150,15,25,.38) 30%,rgba(70,8,14,.22) 58%,#050506 100%);padding:14px 12px 6px;text-align:center">'
           '<div style="position:relative;max-width:340px;margin:0 auto">'
           '<div style="position:relative"><video autoplay muted loop playsinline preload="none" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;display:block;box-shadow:0 8px 30px rgba(200,15,25,.3)"></video>'
           '<button type="button" style="position:absolute;bottom:14px;left:50%;transform:translateX(-50%);border:0;border-radius:999px;padding:10px 22px;'
@@ -286,7 +286,7 @@ def _tabvid(k):
   if k == 'index' and os.path.exists(f'{SITE}/assets/reel.json'):
     return _reelbox()
   # the poster shows at once; the 0.7-1.2 MB video only loads after the page finished and only on a good connection
-  return (f'<div id="k247-tabvid" style="background:#050506;padding:14px 12px 4px;text-align:center">'
+  return (f'<div id="k247-tabvid" style="background:radial-gradient(ellipse 60% 75% at 50% 50%,rgba(210,25,35,.55) 0%,rgba(150,15,25,.38) 30%,rgba(70,8,14,.22) 58%,#050506 100%);padding:14px 12px 4px;text-align:center">'
           f'<video data-src="/assets/tabs/{k}.mp4?v={_vv(k)}" poster="/assets/tabs/{k}.jpg?v={_vv(k)}" autoplay muted loop playsinline preload="none" '
           f'style="width:100%;max-width:640px;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block;margin:0 auto;box-shadow:0 8px 30px rgba(200,15,25,.25)"></video></div>' + VID_JS)
 
