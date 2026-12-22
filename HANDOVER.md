@@ -163,3 +163,9 @@ Indexing task (00:15) stays too.
 - 22 Dec (BOBOS): write «صرّح الإعلامي فلان بأن», never «قال الإعلامي» (qa.py blocks it). When BOBOS sends a video and says who speaks, name that person, still without the channel or programme.
 - 22 Dec (BOBOS): share buttons on the home-page video stand OUTSIDE the video frame (beside it from 480px, in a row under it on phones), never on its text. app.py _reelbox.
 - 22 Dec (backup): morning Short PbrH-a3hBRc is on YouTube + TikTok, WITHOUT its cover (daily cover limit). Do it first after 23 Dec 01:00: cover.py morning 2026-12-22. **DONE 22 Dec 14:55 Cairo: BOBOS verified the channel (advanced features approved) and the cover is on PbrH-a3hBRc.**
+- 22 Dec (BOBOS): LEAGUE PAGE IS LIVE NOW. tools/fetch_live.py writes live/data.json "egypt_round" (current round of league 233: every
+  match with date/time/status/minute/score; every 30 min, every 3 min while one is on). gen/egypt_live.py draws it on league.html
+  (مباريات الجولة N, grouped by day: time → green light + minute + score → «انتهت»), the full table (league.html + table.html,
+  from egypt_table) and the home sidebar (top 4 + the round list); assets/egypt-live.js redraws all of it every minute from
+  /live/data.json. The old hand-typed R11 list and the table image on those pages are gone: never hand-type fixtures again.
+  Home strip under the menu = today's top matches (build.py _pick_live), live the same way.

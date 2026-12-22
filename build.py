@@ -300,11 +300,11 @@ open(f'{SITE}/akhbar.html', 'w', encoding='utf-8').write('''<!doctype html><html
 # ---------- full table page ----------
 TABLEPAGE = f'''<main style="max-width: 800px; margin: 0 auto; padding: 32px 20px; display: flex; flex-direction: column; gap: 20px">
 <h1 style="margin: 0; font-size: 30px; font-weight: 900; border-right: 6px solid #d90f0f; padding-right: 12px">ترتيب الدوري المصري الممتاز</h1>
-<div style="color: #9a9a9a; font-size: 14px">موسم 2026 / 2027 • بعد الجولة {_ROUND} • الجدول الرسمي يتحدث تلقائيًا بعد كل مباراة</div>
-<img src="assets/news/table-{D}.jpg" alt="ترتيب الدوري المصري بعد الجولة {_ROUND}: {E("، ".join(f"{i}- {t} {p} نقطة" for i,(t,p) in enumerate(TABLE,1)))}" style="width: 100%; max-width: 720px; height: auto; border-radius: 16px; align-self: center; box-shadow: 0 8px 22px rgba(0,0,0,.6)">
+<div style="color: #9a9a9a; font-size: 14px">موسم 2026 / 2027 • <span class="eg-ttitle" data-pre="بعد الجولة ">بعد الجولة {_ROUND}</span> • يتحدث تلقائيًا بعد كل مباراة</div>
+<div id="eg-table" style="background: #18181b; border-radius: 14px; padding: 6px 10px">__EGTABLE__</div>
 </main>
 '''
-open(f'{SITE}/table.html', 'w', encoding='utf-8').write(set_title(nav_active(HEAD, 'الدوري المصري'), 'ترتيب الدوري المصري الممتاز | Kora247', 'جدول ترتيب الدوري المصري الممتاز كامل بعد الجولة العاشرة.') + TABLEPAGE + FOOT)
+open(f'{SITE}/table.html', 'w', encoding='utf-8').write(set_title(nav_active(HEAD, 'الدوري المصري'), 'ترتيب الدوري المصري الممتاز | Kora247', 'جدول ترتيب الدوري المصري الممتاز كامل ويتحدث بعد كل مباراة.') + TABLEPAGE.replace('__EGTABLE__', __import__('egypt_live').table_html()) + __import__('egypt_live').CSS + __import__('egypt_live').SCRIPT + FOOT)
 print('built')
 
 exec(open('/home/claude/gen/videos.py', encoding='utf-8').read())

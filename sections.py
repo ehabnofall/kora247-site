@@ -84,8 +84,8 @@ HOME_MAIN = f'''<main style="max-width: 1280px; margin: 0 auto; padding: 32px 24
 <aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
 <section style="background: #18181b; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-size: 20px; font-weight: 900">ترتيب الدوري المصري</h2>
-<div style="color: #9a9a9a; font-size: 13px">بعد نتائج الجولة 11 حتى الآن • أول 4 فرق</div>
-<div style="overflow-x: auto"><table style="width: 100%; border-collapse: collapse; font-size: 15px">{THEAD}<tbody>{table_rows(TABLE[:4])}</tbody></table></div>
+<div class="eg-ttitle" data-pre="بعد الجولة " style="color: #9a9a9a; font-size: 13px">بعد الجولة __EGP__</div>
+<div id="eg-top4">__EGTOP4__</div>
 <a href="table.html" class="b3d" style="align-self: flex-start; padding: 8px 16px; border-radius: 10px; font-weight: 800; font-size: 14px">الجدول كاملًا ←</a>
 </section>
 <section style="background: #d90f0f; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
@@ -113,9 +113,13 @@ HOME_MAIN = HOME_MAIN.replace('<h2 style="margin: 0; font-size: 20px; font-weigh
 home_html = set_title(HEAD, 'Kora247 | أخبار الكرة المصرية', 'أخبار الكرة المصرية لحظة بلحظة: نتائج الدوري المصري، وجدول الترتيب، وأخبار اللاعبين المحترفين.') + LIVE + HOME_MAIN.replace('{', '{').replace(
     "{''.join(f'", "") + FOOT
 # (the R11 block above was built with an empty list at f-string time; rebuild it here)
-r11_side = ''.join(f'<div style="display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #2a2a2e; font-size: 14px"><span style="font-weight: 700">{tl(h, 20, E)} × {tl(a, 20, E)}</span><span style="color: #b5b5b5; white-space: nowrap">{E(d.split()[0])} {E(t)}</span></div>' for d, t, h, a, s in R11)
-home_html = home_html.replace('<h2 style="margin: 0; font-size: 20px; font-weight: 900">مباريات الجولة المقبلة</h2>\n',
-    '<h2 style="margin: 0; font-size: 20px; font-weight: 900">مباريات الجولة المقبلة</h2>\n' + r11_side + '\n<a href="league.html#fixtures" class="b3d" style="align-self: flex-start; padding: 8px 16px; border-radius: 10px; font-weight: 800; font-size: 14px">كل المواعيد والملاعب ←</a>\n', 1)
+import egypt_live as EL
+r11_side = '<div id="eg-next">' + EL.next_html() + '</div>'
+home_html = home_html.replace('__EGP__', str(EL.table_round())).replace('__EGTOP4__', EL.table_html(limit=4))
+home_html = home_html.replace('<h2 style="margin: 0; font-size: 20px; font-weight: 900">مباريات الجولة المقبلة</h2>', '<h2 class="eg-rtitle" style="margin: 0; font-size: 20px; font-weight: 900">' + EL.round_title() + '</h2>', 1)
+home_html = home_html.replace('</body>', EL.CSS + EL.SCRIPT + '</body>', 1)
+home_html = home_html.replace('<h2 class="eg-rtitle" style="margin: 0; font-size: 20px; font-weight: 900">' + EL.round_title() + '</h2>\n',
+    '<h2 class="eg-rtitle" style="margin: 0; font-size: 20px; font-weight: 900">' + EL.round_title() + '</h2>\n' + r11_side + '\n<a href="league.html#fixtures" class="b3d" style="align-self: flex-start; padding: 8px 16px; border-radius: 10px; font-weight: 800; font-size: 14px">كل المواعيد والنتائج ←</a>\n', 1)
 open(f'{SITE}/index.html', 'w', encoding='utf-8').write(home_html)
 
 # ---- full news archive (button "المزيد من الأخبار"): every story, newest day first; old akhbar.html#id links still redirect ----
@@ -124,10 +128,17 @@ _old_js = '<script>var m=' + json.dumps(OLD) + ';var h=(location.hash||"").slice
 open(f'{SITE}/akhbar.html', 'w', encoding='utf-8').write(page_shell('الرئيسية', 'كل الأخبار | Kora247', 'أرشيف كامل لأخبار الكرة المصرية على Kora247، الأحدث أولًا.', 'كل الأخبار', _old_js + strip(_all_ids)))
 
 # ---------------- league ----------------
-fx = table(["اليوم", "الساعة", "المباراة", "الملعب"], [[E(d), E(t), f'<strong>{tl(h, 20, E)} × {tl(a, 20, E)}</strong>', E(s)] for d, t, h, a, s in R11], wide=True)
-league_inner = (box('أخبار الدوري', strip(sec_ids("league", ["pyramids-petrojet", "ghazl-ahly", "zamalek-masry", "zed-asyut", "abuqir-smouha", "results"])))
-    + f'<div id="fixtures" style="scroll-margin-top: 16px">{box("مباريات الجولة الثانية عشرة", fx)}</div>'
-    + box('جدول الترتيب بعد نتائج الجولة 11', f'<a href="table.html" title="جدول الترتيب كاملًا"><img src="assets/news/table-{D}.jpg" alt="ترتيب الدوري المصري بعد الجولة 11" loading="lazy" style="width: 100%; max-width: 640px; height: auto; border-radius: 16px; display: block; margin: 0 auto"></a>'))
+import egypt_live as EL
+EL.write_js()
+_tp = EL.table_round()
+league_inner = (EL.CSS + box('أخبار الدوري', strip(sec_ids("league", ["pyramids-petrojet", "ghazl-ahly", "zamalek-masry", "zed-asyut", "abuqir-smouha", "results"])))
+    + f'<div id="fixtures" style="scroll-margin-top: 16px"><section style="display: flex; flex-direction: column; gap: 14px">'
+    + f'<h2 class="eg-rtitle" style="margin: 0; font-size: 24px; font-weight: 900; border-right: 6px solid #d90f0f; padding-right: 12px">{EL.round_title()}</h2>'
+    + f'<div id="eg-round">{EL.round_html()}</div></section></div>'
+    + f'<section style="display: flex; flex-direction: column; gap: 14px"><h2 class="eg-ttitle" data-pre="جدول الترتيب بعد الجولة " style="margin: 0; font-size: 24px; font-weight: 900; border-right: 6px solid #d90f0f; padding-right: 12px">جدول الترتيب بعد الجولة {_tp}</h2>'
+    + f'<div id="eg-table" style="background: #18181b; border-radius: 14px; padding: 6px 10px">{EL.table_html()}</div>'
+    + '<a href="table.html" class="b3d" style="align-self: flex-start; padding: 8px 16px; border-radius: 10px; font-weight: 800; font-size: 14px">صفحة الترتيب ←</a></section>'
+    + EL.SCRIPT)
 open(f'{SITE}/league.html', 'w', encoding='utf-8').write(page_shell('الدوري المصري', 'الدوري المصري الممتاز | Kora247', 'أخبار الدوري المصري الممتاز ومواعيد مباريات الجولة المقبلة وجدول الترتيب.', 'الدوري المصري الممتاز', league_inner))
 
 # ---------------- Egypt Cup ----------------
