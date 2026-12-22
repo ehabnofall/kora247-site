@@ -34,7 +34,7 @@ CSS = '''<style>
 .egt.h{justify-content:flex-end;text-align:end}.egt.a{justify-content:flex-start;text-align:start}
 .egt img{width:24px;height:24px;object-fit:contain;flex:0 0 24px}
 .egc{text-align:center;display:flex;flex-direction:column;gap:2px;align-items:center}
-.egs{font-size:20px;font-weight:900;direction:rtl;unicode-bidi:isolate;letter-spacing:1px}
+.egs{font-size:20px;font-weight:900;unicode-bidi:isolate;letter-spacing:1px}
 .egk{font-size:15px;font-weight:800;color:#e6e6e6}
 .egst{font-size:12px;font-weight:800}
 .egdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22e55c;margin-left:5px;vertical-align:middle;animation:egp 1.4s infinite}
@@ -133,8 +133,8 @@ def next_html(rnd=None):
     out = []
     for f in rnd.get('matches') or []:
         a, b = ar(f['home']), ar(f['away']); st = f.get('status')
-        right = (f'<span style="color:#22e55c;font-weight:800;direction:rtl;unicode-bidi:isolate"><span class="egdot"></span>{f.get("gh") or 0} - {f.get("ga") or 0}</span>' if st in LIVE
-                 else f'<span style="font-weight:800;direction:rtl;unicode-bidi:isolate">{f.get("gh")} - {f.get("ga")}</span>' if st in DONE
+        right = (f'<span style="color:#22e55c;font-weight:800;unicode-bidi:isolate"><span class="egdot"></span>{f.get("gh") or 0} - {f.get("ga") or 0}</span>' if st in LIVE
+                 else f'<span style="font-weight:800;unicode-bidi:isolate">{f.get("gh")} - {f.get("ga")}</span>' if st in DONE
                  else f'<span style="color:#b5b5b5;white-space:nowrap">{day_label(f["date"]).split()[0]} {t12(f["time"])}</span>')
         out.append(f'<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #2a2a2e;font-size:14px">'
                    f'<span style="font-weight:700">{E(a)} × {E(b)}</span>{right}</div>')
@@ -145,27 +145,29 @@ JS = r'''(function(){var AN=__AN__,CR=__CR__;
 var D=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 var LV=['1H','2H','HT','ET','BT','P','LIVE','INT'],DN=['FT','AET','PEN','AWD','WO'],PS=['PST','CANC','ABD','SUSP'];
 function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-var NM={};function ar(t){return AN[t]||NM[t]||t;}
-function cr(n){var s=CR[n];return s?'<img src="/assets/clubs/'+s+'.png" alt="">':'';}
-function day(iso){var p=iso.split('-'),d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));return D[d.getUTCDay()]+' '+d.getUTCDate()+' '+M[d.getUTCMonth()];}
-function t12(hm){var p=hm.split(':'),h=+p[0];return ((h%12)||12)+':'+p[1]+' '+(h>=12?'م':'ص');}
+var EN=false;try{EN=localStorage.getItem('k247lang')==='en'||/[?&]lang=en/.test(location.search);}catch(e){}
+var NM={};function ar(t){return EN?t:(AN[t]||NM[t]||t);}
+var DE=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ME=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function cr(n){var s=CR[n]||CR[AN[n]]||CR[NM[n]];return s?'<img src="/assets/clubs/'+s+'.png" alt="">':'';}
+function day(iso){var p=iso.split('-'),d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));return EN?DE[d.getUTCDay()]+' '+d.getUTCDate()+' '+ME[d.getUTCMonth()]:D[d.getUTCDay()]+' '+d.getUTCDate()+' '+M[d.getUTCMonth()];}
+function t12(hm){var p=hm.split(':'),h=+p[0];return ((h%12)||12)+':'+p[1]+' '+(EN?(h>=12?'PM':'AM'):(h>=12?'م':'ص'));}
 function row(f){var a=ar(f.home),b=ar(f.away),st=f.status,mid;
- if(LV.indexOf(st)>=0)mid='<span class="egs">'+(f.gh||0)+' - '+(f.ga||0)+'</span><span class="egst" style="color:#22e55c"><span class="egdot"></span>'+(st==='HT'?'استراحة':(f.elapsed||'')+'′')+'</span>';
- else if(DN.indexOf(st)>=0)mid='<span class="egs">'+f.gh+' - '+f.ga+'</span><span class="egst" style="color:#ff5c5c">انتهت</span>';
- else if(PS.indexOf(st)>=0)mid='<span class="egst" style="color:#b5b5b5">مؤجلة</span>';
+ if(LV.indexOf(st)>=0)mid='<span class="egs">'+(f.gh||0)+' - '+(f.ga||0)+'</span><span class="egst" style="color:#22e55c"><span class="egdot"></span>'+(st==='HT'?(EN?'HT':'استراحة'):(f.elapsed||'')+'′')+'</span>';
+ else if(DN.indexOf(st)>=0)mid='<span class="egs">'+f.gh+' - '+f.ga+'</span><span class="egst" style="color:#ff5c5c">'+(EN?'FT':'انتهت')+'</span>';
+ else if(PS.indexOf(st)>=0)mid='<span class="egst" style="color:#b5b5b5">'+(EN?'Postponed':'مؤجلة')+'</span>';
  else mid='<span class="egk">'+t12(f.time)+'</span>';
  return '<div class="egm"><span class="egt h"><span>'+e(a)+'</span>'+cr(a)+'</span><span class="egc">'+mid+'</span><span class="egt a">'+cr(b)+'<span>'+e(b)+'</span></span></div>';}
 function live(f,d){var x=(d.fixtures||[]).filter(function(g){return g.id===f.id;})[0];if(x){f.status=x.status;f.elapsed=x.elapsed;f.gh=x.gh;f.ga=x.ga;}return f;}
-function tbl(rows){var h='<tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th class="xs-h">له</th><th class="xs-h">عليه</th><th>الفارق</th><th>نقاط</th></tr>';
+function tbl(rows){var h=EN?'<tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th class="xs-h">GF</th><th class="xs-h">GA</th><th>GD</th><th>Pts</th></tr>':'<tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th class="xs-h">له</th><th class="xs-h">عليه</th><th>الفارق</th><th>نقاط</th></tr>';
  return '<table class="egtb"><thead>'+h+'</thead><tbody>'+rows.map(function(x){var n=ar(x.team);return '<tr><td>'+x.rank+'</td><td class="n">'+cr(n)+e(n)+'</td><td>'+x.p+'</td><td>'+x.w+'</td><td>'+x.d+'</td><td>'+x.l+'</td><td class="xs-h">'+x.gf+'</td><td class="xs-h">'+x.ga+'</td><td><bdi dir="ltr">'+(x.gd>0?'+':'')+x.gd+'</bdi></td><td style="font-weight:900;color:#ff7a7a">'+x.pts+'</td></tr>';}).join('')+'</tbody></table>';}
 function draw(d){NM=d.names||{};var r=d.egypt_round||{},ms=(r.matches||[]).map(function(f){return live(f,d);}),el;
  if(ms.length){var o=[],last=null;ms.forEach(function(f){if(f.date!==last){o.push('<div class="egd">'+day(f.date)+'</div>');last=f.date;}o.push(row(f));});
   if(el=document.getElementById('eg-round'))el.innerHTML='<div class="egr">'+o.join('')+'</div>';
-  if(el=document.getElementById('eg-next'))el.innerHTML=ms.map(function(f){var st=f.status,rt=LV.indexOf(st)>=0?'<span style="color:#22e55c;font-weight:800;direction:rtl;unicode-bidi:isolate"><span class="egdot"></span>'+(f.gh||0)+' - '+(f.ga||0)+'</span>':(DN.indexOf(st)>=0?'<span style="font-weight:800;direction:rtl;unicode-bidi:isolate">'+f.gh+' - '+f.ga+'</span>':'<span style="color:#b5b5b5;white-space:nowrap">'+day(f.date).split(' ')[0]+' '+t12(f.time)+'</span>');
+  if(el=document.getElementById('eg-next'))el.innerHTML=ms.map(function(f){var st=f.status,rt=LV.indexOf(st)>=0?'<span style="color:#22e55c;font-weight:800;unicode-bidi:isolate"><span class="egdot"></span>'+(f.gh||0)+' - '+(f.ga||0)+'</span>':(DN.indexOf(st)>=0?'<span style="font-weight:800;unicode-bidi:isolate">'+f.gh+' - '+f.ga+'</span>':'<span style="color:#b5b5b5;white-space:nowrap">'+day(f.date).split(' ')[0]+' '+t12(f.time)+'</span>');
    return '<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #2a2a2e;font-size:14px"><span style="font-weight:700">'+e(ar(f.home))+' × '+e(ar(f.away))+'</span>'+rt+'</div>';}).join('');
-  if(r.num)[].forEach.call(document.querySelectorAll('.eg-rtitle'),function(h){h.textContent='مباريات الجولة '+r.num;});}
+  if(r.num)[].forEach.call(document.querySelectorAll('.eg-rtitle'),function(h){h.textContent=EN?'Round '+r.num+' Fixtures':'مباريات الجولة '+r.num;});}
  var t=d.egypt_table||[];if(t.length){if(el=document.getElementById('eg-table'))el.innerHTML=tbl(t);if(el=document.getElementById('eg-top4'))el.innerHTML=tbl(t.slice(0,4));
-  var C={},p=0,b=0;t.forEach(function(x){C[x.p]=(C[x.p]||0)+1;});for(var k in C){if(C[k]>b||(C[k]===b&&+k>p)){b=C[k];p=+k;}}[].forEach.call(document.querySelectorAll('.eg-ttitle'),function(h){h.textContent=h.getAttribute('data-pre')+p;});}}
+  var C={},p=0,b=0;t.forEach(function(x){C[x.p]=(C[x.p]||0)+1;});for(var k in C){if(C[k]>b||(C[k]===b&&+k>p)){b=C[k];p=+k;}}[].forEach.call(document.querySelectorAll('.eg-ttitle'),function(h){h.textContent=EN?((/جدول/.test(h.getAttribute('data-pre'))?'Table after round ':'After round ')+p):h.getAttribute('data-pre')+p;});}}
 function load(){fetch('/live/data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(draw).catch(function(){});}
 load();setInterval(load,60000);})();'''
 

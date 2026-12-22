@@ -185,3 +185,10 @@ Indexing task (00:15) stays too.
 - 23 Dec (BOBOS): ONE look for every table site-wide (global CSS block 'ONE look for EVERY table' in index_base.html): compact, name next to rank, striped rows + red hover, sign-safe numbers. Never give a table its own different style.
 - 23 Dec (BOBOS): league tabs on tables.html = his images (navbtn/lg-<key>-<ar|en>.webp, class lgb); open league shown dark (no black version supplied).
 - 23 Dec (BOBOS): red pills = his pill image (gen/pill-wide.png, pill-short.png; short when the text is short): news banner tag (cards.py .tag / .tag.short, cards_en follows) and video pills (tools/reel reel.html/matchday.html .pill, cover.html #d).
+- 23 Dec (BOBOS, "one template, symmetry, English = mirror of Arabic"):
+  * Every table box: same fixed width min(100%,720px), centred; standings tables (header has نقاط/Pts) get class "std" from a small
+    script in index_base and use fixed columns (# 44px, numbers 50px, team = the rest) -> switching league changes only the data.
+  * English mode: lang.js now flips every [dir="rtl"] (the whole page wrapper was stuck in rtl) -> news cards, strips, grids mirror.
+    CSS swaps heading bars/padding and crest margins to the other side in English. Scores follow the page direction (home goals next
+    to the home team in both languages). egypt-live.js + the home live strip speak English in English mode.
+  * League tab buttons in 4 columns (4+4).

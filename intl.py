@@ -31,10 +31,11 @@ def match_row(date_ar, home, score, away, note=''):
     g = _goals(score) if score not in ('v', '') else None
     if g:
         hw, aw = int(g[0]) > int(g[1]), int(g[1]) > int(g[0])
-        mid = (f'<span style="display: inline-flex; gap: 6px; align-items: center; font-weight: 900; font-size: 18px; direction: ltr">'
-               f'<span style="background: #2a2a2e; border-radius: 6px; padding: 2px 9px">{g[1]}</span>'
+        # home goals sit next to the home team in both languages (the row follows the page direction)
+        mid = (f'<span style="display: inline-flex; gap: 6px; align-items: center; font-weight: 900; font-size: 18px">'
+               f'<span style="background: #2a2a2e; border-radius: 6px; padding: 2px 9px">{g[0]}</span>'
                f'<span style="color: #777">-</span>'
-               f'<span style="background: #2a2a2e; border-radius: 6px; padding: 2px 9px">{g[0]}</span></span>')
+               f'<span style="background: #2a2a2e; border-radius: 6px; padding: 2px 9px">{g[1]}</span></span>')
     else:
         hw = aw = False
         mid = '<span style="color: #ff7a7a; font-weight: 900; font-size: 15px">ضد</span>'

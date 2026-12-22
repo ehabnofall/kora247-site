@@ -127,19 +127,19 @@ def _mcard(f):
 </div>'''
 _LP = _pick_live(_LD.get("fixtures", []))
 _LIVE_JS = ("<script>(function(){var AN=" + _lj.dumps(_anm.ALL, ensure_ascii=False) + ",CR=" + _lj.dumps(_CRESTS, ensure_ascii=False) + ",LO=" + _lj.dumps(_LORDER) + ",W=" + _lj.dumps(_WATCH)
- + ",LC=" + _lj.dumps({str(k): v for k, v in _LCOMP.items()}, ensure_ascii=False) + r""";
-var box=document.getElementById('live-strip');if(!box)return;
+ + ",LC=" + _lj.dumps({str(k): v for k, v in _LCOMP.items()}, ensure_ascii=False) + ",LCE=" + _lj.dumps({str(k): v for k, v in {233: 'Egyptian League', 714: 'Egypt Cup', 895: 'League Cup', 12: 'CAF Champions League', 20: 'CAF Confederation Cup', 6: 'AFCON', 29: 'WC Qualifiers', 1: 'World Cup', 2: 'Champions League', 3: 'Europa League', 848: 'Conference League', 39: 'Premier League', 48: 'EFL Cup', 45: 'FA Cup', 140: 'La Liga', 143: 'Copa del Rey', 135: 'Serie A', 137: 'Coppa Italia', 78: 'Bundesliga', 81: 'DFB-Pokal', 61: 'Ligue 1', 66: 'Coupe de France', 307: 'Saudi Pro League', 203: 'Süper Lig', 10: 'Friendly'}.items()}, ensure_ascii=False) + r""";
+var box=document.getElementById('live-strip');if(!box)return;var EN=false;try{EN=localStorage.getItem('k247lang')==='en'||/[?&]lang=en/.test(location.search);}catch(e){}
 function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function tl(n){var s=CR[n];return (s?'<img src="/assets/clubs/'+s+'.png" alt="" width="22" height="22" style="width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-left:6px">':'')+e(n);}
+function tl(n){var s=CR[n]||CR[AN[n]];return (s?'<img src="/assets/clubs/'+s+'.png" alt="" width="22" height="22" style="width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-left:6px">':'')+e(n);}
 function rank(f){var w=[f.home,f.away].filter(function(x){return W.indexOf(x)>=0;});return w.length?-100+W.indexOf(w[0]):LO.indexOf(f.league_id);}
-function draw(d){var nm=Object.assign({},d.names||{},AN),fx=(d.fixtures||[]).filter(function(f){return f.home&&(LO.indexOf(f.league_id)>=0||W.indexOf(f.home)>=0||W.indexOf(f.away)>=0);});
+function draw(d){var nm=EN?{}:Object.assign({},d.names||{},AN),fx=(d.fixtures||[]).filter(function(f){return f.home&&(LO.indexOf(f.league_id)>=0||W.indexOf(f.home)>=0||W.indexOf(f.away)>=0);});
  fx.sort(function(a,b){return rank(a)-rank(b)||String(a.time).localeCompare(String(b.time));});fx=fx.slice(0,10);
  var LV=['1H','2H','ET','BT','P','LIVE','INT','HT'],DN=['FT','AET','PEN'];
- if(!fx.length){box.innerHTML='<div style="color:#b5b5b5;font-weight:700;padding:8px 4px">لا توجد مباريات مهمة اليوم</div>';return;}
+ if(!fx.length){box.innerHTML='<div style="color:#b5b5b5;font-weight:700;padding:8px 4px">'+(EN?'No big matches today':'لا توجد مباريات مهمة اليوم')+'</div>';return;}
  box.innerHTML=fx.map(function(f){var st=f.status||'NS',lv=LV.indexOf(st)>=0,dn=DN.indexOf(st)>=0,sc=lv||dn;
-  var stt=lv?'<span class="k247-dot"></span>'+(st==='HT'?'استراحة':(f.elapsed||'')+'′'):(dn?'انتهت':(['PST','CANC','ABD'].indexOf(st)>=0?'مؤجلة':'تبدأ '+e(f.time)));
+  var stt=lv?'<span class="k247-dot"></span>'+(st==='HT'?(EN?'HT':'استراحة'):(f.elapsed||'')+'′'):(dn?(EN?'FT':'انتهت'):(['PST','CANC','ABD'].indexOf(st)>=0?(EN?'Postponed':'مؤجلة'):(EN?'Starts ':'تبدأ ')+e(f.time)));
   var col=lv?'#22e55c':(dn?'#ff5c5c':'#b5b5b5');
-  return '<div style="flex:0 0 250px;background:#222226;border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;color:#b5b5b5;font-weight:700">'+e(LC[f.league_id]||f.league)+' • اليوم '+e(f.time)+'</div>'
+  return '<div style="flex:0 0 250px;background:#222226;border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;color:#b5b5b5;font-weight:700">'+e(EN?(LCE[f.league_id]||f.league):(LC[f.league_id]||f.league))+(EN?' • Today ':' • اليوم ')+e(f.time)+'</div>'
   +'<div style="display:flex;justify-content:space-between;font-weight:800;font-size:16px"><span>'+tl(nm[f.home]||f.home)+'</span><span>'+(sc&&f.gh!=null?f.gh:'')+'</span></div>'
   +'<div style="display:flex;justify-content:space-between;font-weight:800;font-size:16px"><span>'+tl(nm[f.away]||f.away)+'</span><span>'+(sc&&f.ga!=null?f.ga:'')+'</span></div>'
   +'<div style="font-size:12px;color:'+col+';font-weight:700">'+stt+'</div></div>';}).join('');}
@@ -149,7 +149,7 @@ function load(){fetch('https://jhgowslwawyoiqevhivz.supabase.co/functions/v1/kor
 var st=document.createElement('style');st.textContent='.k247-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22e55c;margin-left:6px;vertical-align:middle;animation:k247p 1.4s infinite}@keyframes k247p{0%{box-shadow:0 0 0 0 rgba(34,229,92,.7)}70%{box-shadow:0 0 0 8px rgba(34,229,92,0)}100%{box-shadow:0 0 0 0 rgba(34,229,92,0)}}';document.head.appendChild(st);
 load();setInterval(load,60000);})();</script>""")
 LIVE = ('<section id="live" style="background: #1a1a1d; border-bottom: 1px solid #2a2a2e">\n'
-        '<div id="live-strip" style="max-width: 1280px; margin: 0 auto; padding: 16px 24px; display: flex; gap: 12px; overflow-x: auto">\n'
+        '<div id="live-strip" style="max-width: 1280px; margin: 0 auto; padding: 16px 24px; display: flex; gap: 12px; overflow-x: auto; justify-content: safe center">\n'
         + ('\n'.join(_mcard(f) for f in _LP) if _LP else '<div style="color:#b5b5b5;font-weight:700;padding:8px 4px">لا توجد مباريات مهمة اليوم</div>')
         + '\n</div>\n</section>\n' + _LIVE_JS)
 
