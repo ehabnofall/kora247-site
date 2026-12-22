@@ -13,6 +13,11 @@ does NOT undo or change anything added on Fri–Sun, and follows every new rule.
 unless marked "tech". When this file and an older line in CLAUDE.md disagree, THIS FILE WINS (newer). Never remove a rule
 here; add your own dated section at the bottom when you change something, so the main account can follow on Friday.
 
+## !!! YOUTUBE SINCE 22 Dec 16:00: VIDEO UPLOAD IS AUTOMATIC, THE SHORT'S COVER IS SET BY HAND (BOBOS) !!!
+reels.yml uploads every news reel by itself (Short + 16:9). NEVER upload a news reel by hand. After every reel, and after the stories, set the Short's
+cover in YouTube Studio on the Kora247 channel with cover-latest.jpg from branch reels (steps: "SHORTS COVER" note below). BACKUP news runs check it too.
+If cover-latest.jpg is missing or shows another slot/day: tools/reel/cover.py. The old order below is ONLY for hand-made videos.
+
 ## !!! YOUTUBE: THE COVER GOES ON DURING THE UPLOAD (BOBOS 22 Dec 2026, both accounts, MAIN and BACKUP) !!!
 Never publish a reel first and put its cover on later. Order for EVERY Short:
 1. Make the cover BEFORE you open YouTube: `python3 tools/reel/cover.py morning|noon|evening|matchday YYYY-MM-DD out.jpg` (kora247-site), look at it.

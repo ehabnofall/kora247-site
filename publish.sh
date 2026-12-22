@@ -38,6 +38,7 @@ cd "$GEN"
 git add -A
 if ! git diff --cached --quiet; then
   git -c user.name="Kora247" -c user.email="noreply@kora247.online" commit -qm "$MSG"
+  git pull -q --rebase --autostash origin source || true   # the other account may have pushed meanwhile (22 Dec)
   git -c push.negotiate=true push -q origin source
 fi
 # QA GATE 3 (after publishing): wait for the GitHub Pages deploy of our commit and report its result
