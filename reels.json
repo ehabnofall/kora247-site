@@ -1,5 +1,111 @@
 [
 {
+"id": "premier-league-table-after-round16-arsenal-37-six-clear-united-last",
+"title": "أرسنال يقضي الكريسماس في القمة.. ست نقاط أمام السيتي ويونايتد في القاع",
+"h1": "أرسنال في القمة<br>بفارق 6 نقاط",
+"sub": "السيتي 31 • برايتون 30 • يونايتد الأخير بـ11 نقطة",
+"big": "",
+"tag": "الدوري الإنجليزي",
+"clubs": [
+"arsenal"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-22T10:54:49+02:00"
+},
+{
+"id": "ahly-women-basketball-africa-champions-ferroviario-111-82-second-title",
+"title": "بلا هزيمة وللعام الثاني.. سيدات سلة الأهلي يحتفظن بتاج أفريقيا",
+"h1": "سيدات سلة الأهلي<br>بطلات أفريقيا",
+"sub": "111-82 في النهائي • اللقب الثاني على التوالي بلا هزيمة",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T10:54:49+02:00"
+},
+{
+"id": "ahly-goalkeeping-coach-essam-mahmoud-praise-shobeir-shenawy",
+"title": "الجندي المجهول خلف تألق شوبير.. من هو عصام محمود مدرب حراس الأهلي؟",
+"h1": "عصام محمود<br>سر تألق حراس الأهلي",
+"sub": "إشادة من جهاز قمصان بعد تألق شوبير والشناوي",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T10:54:49+02:00"
+},
+{
+"id": "mohamed-abdelgalil-rejects-wessam-abou-ali-return-ahly-ashour-loan",
+"title": "محمد عبد الجليل يغلق الباب أمام وسام أبو علي: المبادئ لا تتجزأ.. ويقترح إعارة إمام عاشور",
+"h1": "عبد الجليل يرفض عودة<br>وسام أبو علي",
+"sub": "«المبادئ لا تتجزأ» ويقترح إعارة إمام عاشور",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T10:54:49+02:00"
+},
+{
+"id": "chico-banza-best-rating-champions-league-round3-team-zamalek",
+"title": "9.2 من 10.. شيكو بانزا يقود تشكيل الجولة في دوري أبطال أفريقيا",
+"h1": "شيكو بانزا<br>9.2 من 10",
+"sub": "جناح الزمالك في تشكيل الجولة بدوري الأبطال",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T10:54:49+02:00"
+},
+{
+"id": "young-africans-zamalek-january-9-dar-es-salaam-senegalese-referee",
+"title": "كاف ينقل مباراة الزمالك من زنجبار إلى دار السلام.. وصافرة سنغالية في 9 يناير",
+"h1": "الزمالك في دار السلام<br>السبت 9 يناير",
+"sub": "الثالثة عصرًا على ملعب أوهورو بصافرة سنغالية",
+"big": "",
+"tag": "دوري أبطال أفريقيا",
+"clubs": [
+"young-africans",
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-22T10:54:49+02:00"
+},
+{
+"id": "zamalek-climbs-14th-africa-ranking-club-world-cup-2029-ahly-fifth",
+"title": "الزمالك يقفز ثلاثة مراكز في سباق مونديال الأندية 2029.. والأهلي خامس القارة",
+"h1": "قفزة للزمالك<br>في سباق مونديال 2029",
+"sub": "الرابع عشر أفريقيًا بـ12 نقطة والأهلي خامسًا بـ43",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-22T10:54:49+02:00"
+},
+{
 "id": "zamalek-volleyball-dola-complaint-nine-months-dues-treatment",
 "title": "«عالجت نفسي بنفسي».. لاعب طائرة الزمالك السابق يشكو ناديه ويطلب مستحقات 9 أشهر",
 "h1": "لاعب الطائرة السابق<br>يشكو الزمالك",
@@ -103,7 +209,7 @@
 "real-madrid"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-22T09:55:02+02:00"
 },
@@ -504,114 +610,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-21T19:50:29+02:00"
-},
-{
-"id": "egypt-cup-round16-dates-ahly-petrojet-jan1-pyramids-bank-ahly",
-"title": "خريطة دور الـ16 في كأس مصر: الأهلي مع بتروجت 1 يناير وبيراميدز أمام البنك الأهلي",
-"h1": "دور الـ16<br>في الكأس",
-"sub": "الأهلي وبتروجت 1 يناير",
-"big": "",
-"tag": "كأس مصر",
-"clubs": [
-"ahly",
-"pyramids"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-21T19:50:29+02:00"
-},
-{
-"id": "ahly-refuses-afsha-january-exit-local-offers-qamsan-keeps",
-"title": "الأهلي يغلق الباب أمام رحيل أفشة في يناير رغم العروض المحلية",
-"h1": "الأهلي يرفض<br>رحيل أفشة",
-"sub": "عروض محلية والإدارة تتمسك",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-21T18:50:09+02:00"
-},
-{
-"id": "moetamad-gamal-zamalek-close-africa-file-focus-league-talaea",
-"title": "معتمد جمال يطلب من لاعبي الزمالك إغلاق ملف أفريقيا والتركيز على الدوري قبل الطلائع",
-"h1": "أغلقوا ملف<br>أفريقيا",
-"sub": "معتمد جمال يوجه لاعبي الزمالك للدوري",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"talaea-elgaish"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-21T18:50:09+02:00"
-},
-{
-"id": "ahly-starts-ceramica-preparation-thursday-after-raja-win",
-"title": "الأهلي يبدأ الاستعداد لسيراميكا بعد ثلاثية الرجاء.. وصدارة الكونفدرالية بالعلامة الكاملة",
-"h1": "سيراميكا<br>في الطريق",
-"sub": "الأهلي يبدأ الاستعداد بعد ثلاثية الرجاء",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ceramica"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-21T18:50:09+02:00"
-},
-{
-"id": "abdelnasser-hearing-ends-alone-respects-referees-no-decision-yet",
-"title": "عبد الناصر محمد ينهي جلسة الانضباط وحيدًا: «أحترم منظومة التحكيم».. والقرار لم يصدر بعد",
-"h1": "انتهت جلسة<br>الانضباط",
-"sub": "عبد الناصر محمد بلا محامٍ والقرار لاحقًا",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-21T17:50:46+02:00"
-},
-{
-"id": "mourinho-real-madrid-referees-criticism-complaint-vinicius-fans",
-"title": "مورينيو في مواجهة لجنة الحكام: دراسة شكوى بعد انتقاداته.. ومنعه فينيسيوس من الاشتباك مع الجماهير",
-"h1": "مورينيو والحكام<br>جولة جديدة",
-"sub": "لجنة الحكام تدرس شكوى بعد ديبورتيفو",
-"big": "",
-"tag": "الدوري الإسباني",
-"clubs": [
-"real-madrid"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-21T17:50:46+02:00"
-},
-{
-"id": "liverpool-reject-ngumoha-bayern-january-no-contact",
-"title": "ليفربول يغلق الباب أمام بايرن: ريو نجوموها ليس للبيع في يناير",
-"h1": "ليفربول يرفض<br>بيع نجوموها",
-"sub": "بايرن مهتم ولا اتصال رسمي بعد",
-"big": "",
-"tag": "الانتقالات",
-"clubs": [
-"liverpool",
-"bayern"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-21T17:50:46+02:00"
 }
 ]
