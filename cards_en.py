@@ -34,8 +34,8 @@ for a in list(NEW) + list(articles.ARTICLES):
     if cs.get('photo'):
         src = C.cards[a['card']]
         src = src.replace('<html dir="rtl">', '<html dir="ltr">')
-        src = re.sub(r'<div class="tag">.*?</div><div class="date">.*?</div>\n<h1>.*?</h1><div class="sub">.*?</div>',
-                     f'<div class="tag">{E(tag)}</div><div class="date">{E(date)}</div>\n<h1>{h1}</h1><div class="sub">{E(sub)}</div>', src, flags=re.S)
+        src = re.sub(r'<div class="tag[^"]*">.*?</div><div class="date">.*?</div>\n<h1>.*?</h1><div class="sub">.*?</div>',
+                     f'<div class="tag{" short" if len(tag) <= 12 else ""}">{E(tag)}</div><div class="date">{E(date)}</div>\n<h1>{h1}</h1><div class="sub">{E(sub)}</div>', src, flags=re.S)
         src = src.replace('</style>', 'h1,.sub{direction:ltr;text-align:left}h1{font-size:46px;line-height:1.2}.tag,.date{font-family:CairoL,Cairo}</style>', 1)
     else:
         src = C.cards[a['card']]

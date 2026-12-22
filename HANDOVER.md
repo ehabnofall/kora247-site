@@ -184,3 +184,4 @@ Indexing task (00:15) stays too.
 - 22 Dec (BOBOS): other buttons = his images too (navbtn/x-<sound|mute|table|national|more|fixtures>-<ar|en>.webp, class kx kx-<name>). app.py now checks 'id="k247-reel"'/'id="k247-tabvid"' (a CSS mention of the id used to stop the video box from being added).
 - 23 Dec (BOBOS): ONE look for every table site-wide (global CSS block 'ONE look for EVERY table' in index_base.html): compact, name next to rank, striped rows + red hover, sign-safe numbers. Never give a table its own different style.
 - 23 Dec (BOBOS): league tabs on tables.html = his images (navbtn/lg-<key>-<ar|en>.webp, class lgb); open league shown dark (no black version supplied).
+- 23 Dec (BOBOS): red pills = his pill image (gen/pill-wide.png, pill-short.png; short when the text is short): news banner tag (cards.py .tag / .tag.short, cards_en follows) and video pills (tools/reel reel.html/matchday.html .pill, cover.html #d).
