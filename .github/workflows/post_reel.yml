@@ -5,6 +5,7 @@ on:
     inputs:
       file: { description: "mp4 file name on branch reels", required: true }
       story: { description: "also post it as a Story on both (yes/no)", required: false, default: "no" }
+      pages: { description: "all = main page + extra pages + Instagram; extra = only the extra Facebook pages (tools/fbpages.py)", required: false, default: "all" }
 permissions:
   contents: read
 jobs:
@@ -24,6 +25,7 @@ jobs:
       - run: pip install -q numpy
       - name: Facebook Reel
         env:
+          PAGES: ${{ github.event.inputs.pages }}
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
           FACEBOOK_PAGE_TOKEN_2: ${{ secrets.FACEBOOK_PAGE_TOKEN_2 }}
           FACEBOOK_PAGE_TOKEN_3: ${{ secrets.FACEBOOK_PAGE_TOKEN_3 }}
@@ -33,9 +35,16 @@ jobs:
           sys.path.insert(0, 'tools/reel')
           import make_reel as M
           f = os.environ['F']; cap = json.load(open(f + '.json', encoding='utf-8'))['caption']
-          print('facebook', M.fb_reel(os.environ['FACEBOOK_PAGE_TOKEN'], f, cap))
+          if os.environ.get('PAGES') == 'extra':
+              sys.path.insert(0, 'tools'); import fbpages
+              ex = fbpages.extra(); print('extra pages:', [p for p, _ in ex])
+              for pid, tk in ex:
+                  print('facebook extra', pid, M.fb_reel(tk, f, cap, page=pid))
+          else:
+              print('facebook', M.fb_reel(os.environ['FACEBOOK_PAGE_TOKEN'], f, cap))
           PY
       - name: Instagram Reel
+        if: ${{ github.event.inputs.pages != 'extra' }}
         continue-on-error: true
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
