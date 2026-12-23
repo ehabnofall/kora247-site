@@ -32,6 +32,7 @@ jobs:
         env:
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
           FACEBOOK_PAGE_TOKEN_2: ${{ secrets.FACEBOOK_PAGE_TOKEN_2 }}
+          FACEBOOK_PAGE_TOKEN_3: ${{ secrets.FACEBOOK_PAGE_TOKEN_3 }}
         run: |
           if [ "${{ github.event.inputs.post }}" = "yes" ]; then P=--post; else P=; fi
           python3 tools/reel/make_reel.py "${{ github.event.inputs.slot }}" $P --crests gen/club_logos
