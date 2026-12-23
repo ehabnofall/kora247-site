@@ -11,7 +11,7 @@ News reels: nothing by hand in YouTube Studio any more, no video and no cover. T
 notes below and in the run text. Only read the reels run log ("uploaded", "thumbnail set") and report a failure in one line.
 Note: the log said "thumbnail set" for the 22 Dec evening Short, but Studio still showed a video frame; the automatic cover needs a check in code.
 ################################################################################
-> **136K PAGE (facebook.com/Kora247.OnlineEGY) CLEAR-OUT, BOBOS order 23 Dec:** all old posts/reels before 23 Dec 2026 were moved to the page's Recycle bin (kept 30 days, restorable). Keep the profile picture, the cover and every Kora247 post from 23 Dec on. Left: 8 old "shared a Page" posts (June-July 2020) that Facebook can only delete for good (waiting for BOBOS's yes), and about 7 old photo posts that still show in the feed although they are gone from the activity log (re-check). Do not restore anything.
+> **136K PAGE (facebook.com/Kora247.OnlineEGY) CLEAR-OUT, BOBOS order 23 Dec:** all old posts/reels before 23 Dec 2026 were moved to the page's Recycle bin (kept 30 days, restorable). Keep the profile picture, the cover and every Kora247 post from 23 Dec on. DONE 23 Dec 20:05 Cairo: feed, photos, albums and reels show only Kora247 content. 8 "shared a Page" entries (June-July 2020) remain in the activity log only, do not show in the feed, and can only be deleted for good (needs BOBOS's yes). Do not restore anything.
 
 ## METRICOOL = TIKTOK ONLY, LAST VIDEO OF THE DAY ONLY (BOBOS 23 Dec 15:53 Cairo: «ما تستخدمش ميتريكول غير مع تيك توك في فيديو اخر اليوم فقط»)
 Use Metricool only for TikTok and only for the EVENING reel. Morning, noon and match-day reels are NOT posted through Metricool any more.
