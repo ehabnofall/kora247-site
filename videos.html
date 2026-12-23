@@ -125,9 +125,11 @@ html[lang="en"] .lgbox{direction:ltr}
 @media(max-width:600px){.lgbox{grid-template-columns:1fr 1fr!important;gap:8px!important}}
 /* BOBOS 23 Dec: ONE TEMPLATE. Every table box has the same fixed width, centred on the page, so switching league changes only the data.
    Standings tables (they have a points column) get the same fixed columns everywhere. */
-main div:has(> table),section div:has(> table),#eg-table,#tb-box>div:has(table){width:min(100%,720px)!important;max-width:720px!important;margin-inline:auto!important;box-sizing:border-box}
+main div:has(> table),section div:has(> table),#eg-table,#tb-box>div:has(table){width:fit-content!important;max-width:min(100%,720px)!important;margin-inline:auto!important;box-sizing:border-box}
+main div:has(> table.std),section div:has(> table.std),#eg-table{width:var(--stdw,720px)!important}
+main table:not(.std),section table:not(.std){width:auto!important}
 #eg-top4{width:100%!important}
-#eg-top4 table.std{table-layout:auto}#eg-top4 table.std th,#eg-top4 table.std td{width:auto!important}
+#eg-top4 table.std{table-layout:auto}#eg-top4 table.std th,#eg-top4 table.std td{width:auto!important}#eg-top4 table.std th:nth-child(n+3),#eg-top4 table.std td:nth-child(n+3){padding:8px 5px!important;text-align:center}#eg-top4 table.std td:nth-child(2){padding-inline-end:4px!important;white-space:normal}#eg-top4 table.std th:first-child,#eg-top4 table.std td:first-child{padding:8px 3px!important}#eg-top4{overflow:hidden}
 table.std{table-layout:fixed}
 table.std th,table.std td{box-sizing:border-box}
 table.std th:first-child,table.std td:first-child{width:44px;padding:8px 4px!important}
@@ -142,6 +144,7 @@ html[dir="ltr"] [style*="border-right: 4px solid"],html[dir="ltr"] [style*="bord
 html[dir="ltr"] [style*="text-align: right"],html[dir="ltr"] [style*="text-align:right"]{text-align:left!important}
 html[dir="ltr"] img[style*="margin-left: 6px"],html[dir="ltr"] img[style*="margin-left:6px"],html[dir="ltr"] img[style*="margin-left:8px"],html[dir="ltr"] img[style*="margin-left:5px"]{margin-left:0!important;margin-right:6px!important}
 html[dir="ltr"] .k247-dot{margin-left:0!important;margin-right:8px!important}
+@media(max-width:700px){.grid2{grid-template-columns:1fr!important}}
 /* BOBOS 22 Dec: his own images for the language and back buttons */
 nav #k247-lang,nav #k247-back,#k247-lang,#k247-back{background:transparent no-repeat center/contain!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:transparent!important;text-shadow:none!important;font-size:0!important;padding:0!important;height:auto!important;min-height:0!important;width:100%!important;max-width:240px;justify-self:center;aspect-ratio:400/112;transition:transform .08s,filter .08s}
 nav #k247-lang,#k247-lang{background-image:url("/assets/navbtn/english-red.webp")!important}
@@ -271,7 +274,7 @@ size();addEventListener('resize',size);setTimeout(size,800);requestAnimationFram
 })();
 </script>
 <script>document.addEventListener("touchstart",function(){},{passive:true});</script>
-<script>(function(){function mark(){[].forEach.call(document.querySelectorAll('table:not(.std)'),function(t){var h=t.querySelector('thead');if(h&&/نقاط|النقاط|Pts|Points/.test(h.textContent))t.classList.add('std');});}
+<script>(function(){function mark(){[].forEach.call(document.querySelectorAll('table:not(.std)'),function(t){var h=t.querySelector('thead');if(h&&/نقاط|النقاط|Pts|Points/.test(h.textContent)){t.classList.add('std');var n=0;[].forEach.call(h.querySelectorAll('th'),function(c){if(getComputedStyle(c).display!=='none')n++;});var b=t.parentElement;if(b)b.style.setProperty('--stdw',Math.min(720,44+230+50*Math.max(0,n-2)+20)+'px');}});}
 document.addEventListener('DOMContentLoaded',mark);try{new MutationObserver(mark).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}})();</script>
 </body>
 </html>
