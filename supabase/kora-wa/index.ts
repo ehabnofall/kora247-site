@@ -18,6 +18,8 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const env = (k: string) => Deno.env.get(k)?.trim() ?? "";
 const LIMIT = 6;
+// owner's own number (stored only as its hash): no daily limit
+const NO_LIMIT = new Set(["98135e63b573f2b15372aea2ece708f7a6ef7ed1d63db9fa7a1207bb1f46deae"]);
 const DATA = "https://kora247.online/live/wa.json";
 
 function secretKey(): string {
@@ -171,7 +173,8 @@ Deno.serve(async (req) => {
         const from = String(msg?.from ?? "");
         if (!from || !phoneId) continue;
         const hash = await hmacHex(env("KORA_WA_SALT") || "kora247", from);
-        const { data: n, error } = await admin.rpc("kora_wa_hit", { p_hash: hash, p_day: day, p_limit: LIMIT });
+        const free = NO_LIMIT.has(hash);
+        const { data: n, error } = free ? { data: 1, error: null } : await admin.rpc("kora_wa_hit", { p_hash: hash, p_day: day, p_limit: LIMIT });
         if (error) { console.error("kora_wa_hit", error.message); continue; }
         if (n === -1) continue;              // over today's limit: stay silent (costs nothing)
         const last = n === LIMIT;
