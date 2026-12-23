@@ -196,3 +196,5 @@ Indexing task (00:15) stays too.
 - 23 Dec: card grids use class cgc (fixed card width, rows centred); league-cup groups 2x2 (class grid2); boxes of standings tables follow their column count.
 - 23 Dec: English mode translations added for tags, notes, legal/app pages, video texts (i18n_en.py STR.update blocks at the end); video pages use the story's CURRENT title (an old title still named a source). Nav images versioned ?v=3 (bump it when an image changes).
 - 23 Dec: Shorts open on the cover for 0.5 s (yt_post.py uses tiktok_copy.sh). Shorts custom cover still needs the Studio step (API can't): BOBOS asked for it to be automatic; a scheduled task for it was blocked by auto mode pending his OK. Refresh button moved to bottom-left (was covering the top line). Mobile standings boxes full width.
+
+- 2026-12-23: mobile (<600px) standings tables all identical: table.std fixed layout, # 24px, numbers 31px, last two 36px, team = rest; EN headers Won/Draw/Lost -> W/D/L on mobile. Same x/width on every league tab, AR and EN.
