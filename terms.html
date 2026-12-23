@@ -138,7 +138,7 @@ table.std td:nth-child(2){overflow:hidden;text-overflow:ellipsis}
 .lgbox{width:min(100%,720px)!important;margin-inline:auto!important;grid-template-columns:repeat(4,1fr)!important}
 @media(max-width:700px){.lgbox{grid-template-columns:1fr 1fr!important}main div:has(> table.std),section div:has(> table.std),#eg-table,#tb-box>div:has(table){width:100%!important;max-width:100%!important}}
 #tb-box h2,#tb-box h3{width:min(100%,720px);margin-inline:auto!important;box-sizing:border-box}
-@media(max-width:600px){table.std{table-layout:auto}table.std th,table.std td{width:auto!important}table.std td:nth-child(2){white-space:normal}}
+@media(max-width:600px){table.std{table-layout:fixed}table.std th:first-child,table.std td:first-child{width:24px!important;padding:6px 2px!important}table.std th:nth-child(n+3),table.std td:nth-child(n+3){width:31px!important;padding:6px 1px!important;text-align:center}table.std th:last-child,table.std td:last-child,table.std th:nth-last-child(2),table.std td:nth-last-child(2){width:36px!important}table.std td:nth-child(2){white-space:normal;line-height:1.25;overflow:hidden}table.std td:nth-child(2) img{width:16px!important;height:16px!important}}
 /* BOBOS 23 Dec: the English site is the MIRROR of the Arabic one: what is on the right in Arabic is on the left in English */
 html[dir="ltr"] [style*="border-right: 6px solid"],html[dir="ltr"] [style*="border-right:6px solid"]{border-right:0!important;border-left:6px solid #d90f0f!important;padding-right:0!important;padding-left:12px!important}
 html[dir="ltr"] [style*="border-right: 4px solid"],html[dir="ltr"] [style*="border-right:4px solid"]{border-right:0!important;border-left:4px solid #d90f0f!important;padding-right:0!important;padding-left:10px!important}
@@ -277,7 +277,7 @@ size();addEventListener('resize',size);setTimeout(size,800);requestAnimationFram
 })();
 </script>
 <script>document.addEventListener("touchstart",function(){},{passive:true});</script>
-<script>(function(){function mark(){[].forEach.call(document.querySelectorAll('table:not(.std)'),function(t){var h=t.querySelector('thead');if(h&&/نقاط|النقاط|Pts|Points/.test(h.textContent)){t.classList.add('std');var n=0;[].forEach.call(h.querySelectorAll('th'),function(c){if(getComputedStyle(c).display!=='none')n++;});var b=t.parentElement;if(b)b.style.setProperty('--stdw',Math.min(720,44+230+50*Math.max(0,n-2)+20)+'px');}});}
+<script>(function(){function mark(){[].forEach.call(document.querySelectorAll('table:not(.std)'),function(t){var h=t.querySelector('thead');if(h&&/نقاط|النقاط|Pts|Points/.test(h.textContent)){t.classList.add('std');if(innerWidth<600){var SH={'Won':'W','Draw':'D','Lost':'L','Played':'P'},th=h.querySelectorAll('th'),fx=function(){[].forEach.call(th,function(c){var k=c.textContent.trim();if(SH[k]){c.title=k;c.textContent=SH[k];}});};fx();[600,1500,3000,6000].forEach(function(d){setTimeout(fx,d);});}var n=0;[].forEach.call(h.querySelectorAll('th'),function(c){if(getComputedStyle(c).display!=='none')n++;});var b=t.parentElement;if(b)b.style.setProperty('--stdw',Math.min(720,44+230+50*Math.max(0,n-2)+20)+'px');}});}
 document.addEventListener('DOMContentLoaded',mark);try{new MutationObserver(mark).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}})();</script>
 </body>
 </html>
