@@ -1,0 +1,51 @@
+EN = {
+"barcelona-tornike-kvaratskhelia-brother-dinamo-tbilisi-bayern-january": dict(
+ t="Another Kvaratskhelia on the Way.. Barcelona Watch the PSG Star's Younger Brother",
+ f=[("Player","Tornike Kvaratskhelia"),("Club","Dinamo Tbilisi"),("Born","2010"),("Rivals","Bayern Munich and English clubs")],
+ b=["Barcelona have put Georgia's Tornike Kvaratskhelia, the younger brother of PSG star Khvicha, on their list of talents to follow, and contacts are planned for January to discuss the next steps.",
+    "Tornike trains with Dinamo Tbilisi's first team and their under-19s, and has played three times for Georgia's under-21s. He cannot move abroad freely before he turns 18 in 2028, and Bayern Munich and several English clubs are interested too.",
+    "A big name opens doors and puts a weight on the shoulders that does not suit this age. Many players have lived in a brother's shadow and never stepped out of it. The best thing Barcelona can do is wait. He has two full years at home before any talk of a Camp Nou shirt means something."],
+ l=["Raphinha breaks Neymar's record"], c=dict(h1="Barcelona watch<br>Kvaratskhelia's brother",sub="A talent born in 2010",tag="La Liga")),
+"mendes-offers-balde-liverpool-january-barcelona-contract-2028-martin": dict(
+ t="Mendes Knocks on Liverpool's Door.. Balde Prefers England and Barcelona Hold the Decision",
+ f=[("Player","Alejandro Balde"),("Preferred move","Liverpool"),("Contract","Until June 2028"),("Others","United, Napoli, Juventus, Roma")],
+ b=["Jorge Mendes, agent of Barcelona left-back Alejandro Balde, has started to explore a January move to Liverpool after the player lost his place at times to Gerard Martin under Hansi Flick.",
+    "Balde prefers the Premier League but is not keen on Manchester United, who are interested, while Napoli, Juventus and Roma follow him as well. There is no agreement yet, and his Barcelona contract runs until June 2028.",
+    "Two seasons ago Balde was the fastest full-back in Spain, and today his agent is looking for a way out. Barcelona do not need to sell him halfway through a season they are leading, unless the figure is large. Liverpool would gain a player who stretches the pitch, but they would also take on defensive questions he has not answered yet."],
+ l=["Napoli's offer for Balde","Liverpool and Araujo"], c=dict(h1="Mendes offers Balde<br>to Liverpool",sub="Barcelona hold the decision until 2028",tag="Premier League")),
+"manzambi-aston-villa-bayern-barcelona-psg-scouts-stamford-bridge-eight-assists": dict(
+ t="Three Giants in One Stand.. Bayern, Barcelona and PSG Watch Aston Villa's Manzambi",
+ f=[("Player","Johan Manzambi, Switzerland"),("This season","4 goals, 8 assists"),("Against Chelsea","Set up both goals"),("Contract","Until 2031")],
+ b=["Bayern Munich, Barcelona and Paris Saint-Germain sent scouts to Stamford Bridge on Monday to watch Switzerland's Johan Manzambi, who set up both goals in Aston Villa's 2-0 win over Chelsea.",
+    "Manzambi has four goals and eight assists in 16 starts in the Premier League and Champions League. He is Villa's record signing at 50 million pounds, which could rise to 59 million, and his contract runs until 2031.",
+    "Unai Emery knows this story well: Villa buy a promising player, turn him into a star, and then the giants queue at the door. The difference this time is a long contract and a club that does not have to sell. A team that beats Chelsea away with ten men deserves to have its star in the spring, and not to see him in someone else's stand."],
+ l=["Villa's ten men beat Chelsea"], c=dict(h1="Three giants watch<br>Aston Villa's star",sub="Manzambi: 4 goals and 8 assists",tag="Premier League")),
+"lamine-yamal-return-december-29-open-training-espanyol-january-2": dict(
+ t="29 December Is the Date.. Lamine Yamal Close to Making the Espanyol Derby",
+ f=[("Injury","Right thigh, 2 December"),("Expected return","Open training, 29 December"),("Match","Espanyol, 2 January"),("Decision","With the medical staff")],
+ b=["Lamine Yamal is close to a return for Barcelona and is expected to appear in the training session open to fans on 29 December at the Johan Cruyff stadium, before the Espanyol derby on 2 January.",
+    "Yamal hurt his right thigh against Atletico Madrid on 2 December and went off in the 62nd minute. He is now doing individual rehabilitation work on the pitch. Training does not mean he will play, as the final decision depends on how he responds to the load and on the medical staff.",
+    "Barcelona lead by eight points, and that alone is reason enough not to hurry. The muscles of young players who play everything do not come back easily. The derby is tempting, but it is not worth another month out. Yamal matters more in March than in the first days of January."],
+ l=["Real Madrid and the best defence"], c=dict(h1="Lamine Yamal close<br>to a return",sub="Open training on 29 December",tag="La Liga")),
+"nabil-kouki-masry-top-six-cup-matches-eight-games-left-gouna-today": dict(
+ t="Every Match Is a Cup Tie.. Kouki Tells Al Masry to Stop Dropping Points, Starting With Gouna",
+ f=[("Coach","Nabil Kouki"),("Target","The top six"),("Left to play","Eight first-stage matches"),("Al Masry","14 points from 11 matches")],
+ b=["Al Masry coach Nabil Kouki has told his players to treat their coming league matches as cup ties in which no points can be lost, starting with El Gouna at 5 pm today.",
+    "The Port Said side want a place in the top six, who go through to the title group, and have eight first-stage matches left. They have 14 points from three wins, five draws and three defeats, with 13 goals scored and 13 conceded.",
+    "The sums are simple and hard: four points separate Al Masry from sixth, and today they face the easiest opponent on paper, a team without a single win. Whoever drops points against Gouna has no right to talk about the title group, and a side that concedes an added-time equaliser to Mahalla does not need speeches about cups but concentration until the whistle."],
+ l=["Al Masry v Gouna at 5 pm","Gouna without a win after 11 rounds"], c=dict(h1="Kouki to Al Masry:<br>every match is a cup tie",sub="The target is the top six",tag="Egyptian League")),
+"emam-ashour-numbers-481-minutes-one-goal-no-official-offer-wael-gomaa-taawoun": dict(
+ t="481 Minutes and One Goal.. Emam Ashour's Season in Numbers as Ahly Wait for an Offer That Has Not Come",
+ f=[("Ahly matches","9"),("Minutes","481"),("Goals","One in the league"),("Contract","Until summer 2030")],
+ b=["Emam Ashour has played nine matches for Ahly this season, 481 minutes in all, with one league goal against Petrol Asyut, while Wael Gomaa confirmed that the club have had no official offer for him in January.",
+    "The position of Saudi club Al Taawoun is still unclear. Their Serbian coach Vuk Rasovic held to his line that their interest in the player “says everything” and would not discuss talks, while a source at the Saudi club denied any negotiation. Rasovic is the coach who came close to taking over Zamalek last summer before the club changed their mind.",
+    "An average of 53 minutes a match is not the share of a star like Ashour, who scored for Egypt against Belgium and Australia at the World Cup. The real question is not who wants to buy him but when the player worth buying will return. Ahly, who extended his contract until 2030, will gain nothing from the noise around him, only from one full month at his level."],
+ l=["The price of Ashour and Zizo in January","Omar El Saaey in for Ashour"], c=dict(h1="481 minutes and one goal<br>for Emam Ashour",sub="And no official offer so far",tag="Ahly")),
+"zamalek-fourteen-goals-eleven-matches-attack-problem-talaea-tonight-second-best-defence": dict(
+ t="A Champion's Defence and a Mid-Table Attack.. The Numbers That Test Zamalek's Forwards Against Talaea Tonight",
+ f=[("Zamalek goals","14 in 11 matches"),("Teams with more","8"),("Conceded","Only 7"),("Talaea","7 scored, 14 conceded")],
+ b=["Zamalek go into tonight's 8 pm match with Talaea El Gaish having scored only 14 goals in 11 league matches, a total that eight teams have passed, among them Enppi, Zed, Arab Contractors and National Bank.",
+    "At the other end they have conceded only seven. Leaders Pyramids, with four, are the only side with a better defensive record, and Smouha are level. Ahly have scored 21 and Pyramids 25. Talaea have seven goals and have let in 14, and are 16th with ten points.",
+    "These numbers explain the whole season in one line: Zamalek are not losing the league in defence, they are letting it slip in front of the other goal. There is no excuse tonight, as the opponent concedes more than a goal a match and Moetamad Gamal has Sherif, Dabbagh and Banza. A one-goal win would bring three points, but it would not reassure anyone before the big match with Pyramids on Sunday."],
+ l=["Zamalek's attacking trio","What would a win mean for Zamalek?"], c=dict(h1="Only 14 goals: Zamalek's<br>attack is on trial",sub="The second-best defence meets Talaea at 8 pm",tag="Zamalek")),
+}
