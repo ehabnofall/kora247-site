@@ -1,7 +1,7 @@
 """Weekly comparison of the 3 Kora247 Facebook pages (owner 23 Dec 2026: the pages that bring engagement and earnings continue).
 Runs in .github/workflows/fb_weekly.yml every Monday. Writes live/fbweekly.json (last 12 weeks), no tokens in the file.
 Metrics are read one by one; a metric Facebook refuses is simply skipped."""
-import json, os, sys, time, datetime as dt, urllib.request, urllib.parse
+import json, os, sys, time, datetime as dt, urllib.request, urllib.parse, urllib.error
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fbpages
@@ -28,7 +28,9 @@ def page_stats(pid, token, since, until):
     for m in METRICS:
         try:
             d = get(pid + "/insights", metric=m, period="day", since=since, until=until, access_token=token).get("data", [])
-            vals = d[0]["values"] if d else []
+            if not d:
+                out.setdefault("missing", []).append(m); continue
+            vals = d[0]["values"]
             tot = 0
             for v in vals:
                 x = v.get("value")
@@ -36,8 +38,14 @@ def page_stats(pid, token, since, until):
                     x = (x.get("microAmount") or 0) / 1e6
                 tot += x or 0
             out[m] = round(tot, 2)
-        except Exception:
-            pass
+        except urllib.error.HTTPError as e:
+            try:
+                msg = json.load(e).get("error", {}).get("message", "")[:120]
+            except Exception:
+                msg = str(e)
+            out.setdefault("refused", {})[m] = msg
+        except Exception as e:
+            out.setdefault("refused", {})[m] = str(e)[:120]
     return out
 
 
