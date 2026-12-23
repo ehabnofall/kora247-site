@@ -83,15 +83,28 @@ function choice(msg: any): string | null {
   return null;   // anything else (ابدأ, hi, ...) -> menu
 }
 
+// one token per business portfolio: KORA_WA_TOKEN, KORA_WA_TOKEN_2 ... _9 (or KORA_WA_TOKEN_<phone id>).
+// The right one for each number is found by trying, then remembered.
+const tokenFor = new Map<string, string>();
 async function send(phoneId: string, body: unknown) {
-  const token = (env("KORA_WA_TOKEN_" + phoneId) || env("KORA_WA_TOKEN")).replace(/\s+/g, "");
-  if (!token) { console.error("no token"); return; }
-  const res = await fetch(`https://graph.facebook.com/v25.0/${phoneId}/messages`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  if (!res.ok) console.error("send", res.status, (await res.text()).slice(0, 300));
+  const all = [env("KORA_WA_TOKEN_" + phoneId), tokenFor.get(phoneId) ?? "", env("KORA_WA_TOKEN"),
+    ...[2, 3, 4, 5, 6, 7, 8, 9].map((n) => env("KORA_WA_TOKEN_" + n))]
+    .map((t) => t.replace(/\s+/g, "")).filter((t, i, a) => t && a.indexOf(t) === i);
+  if (!all.length) { console.error("no token"); return; }
+  for (const token of all) {
+    const res = await fetch(`https://graph.facebook.com/v25.0/${phoneId}/messages`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (res.ok) { tokenFor.set(phoneId, token); return; }
+    const err = (await res.text()).slice(0, 300);
+    // wrong token for this number -> try the next one; any other error -> stop
+    if (!/OAuth|permission|does not exist|Unsupported post request|\b(100|190|200|10)\b/.test(err)) {
+      console.error("send", res.status, err); return;
+    }
+  }
+  console.error("send: no token works for number", phoneId);
 }
 
 function menu(to: string, last: boolean) {
