@@ -8,40 +8,55 @@
      "id": "1467601473107029",
      "name": "Kora247.Online ",
      "followers": 30,
-     "page_media_view": 0,
-     "page_total_media_view_unique": 0,
-     "page_post_engagements": 0,
-     "page_daily_follows_unique": 0,
-     "page_daily_unfollows_unique": 0,
-     "page_video_views": 0,
-     "content_monetization_earnings": 0
+     "missing": [
+      "page_media_view",
+      "page_total_media_view_unique",
+      "page_post_engagements",
+      "page_daily_follows_unique",
+      "page_daily_unfollows_unique",
+      "page_video_views",
+      "content_monetization_earnings"
+     ],
+     "refused": {
+      "page_impressions_unique": "(#100) The value must be a valid insights metric"
+     }
     },
     {
      "id": "1533671636883651",
      "name": "Kora247 Online",
      "followers": 26284,
-     "page_media_view": 0,
-     "page_total_media_view_unique": 0,
-     "page_post_engagements": 0,
-     "page_daily_follows_unique": 0,
-     "page_daily_unfollows_unique": 0,
-     "page_video_views": 0,
-     "content_monetization_earnings": 0
+     "refused": {
+      "page_media_view": "<urlopen error [Errno 104] Connection reset by peer>",
+      "page_impressions_unique": "(#100) The value must be a valid insights metric"
+     },
+     "missing": [
+      "page_total_media_view_unique",
+      "page_post_engagements",
+      "page_daily_follows_unique",
+      "page_daily_unfollows_unique",
+      "page_video_views",
+      "content_monetization_earnings"
+     ]
     },
     {
      "id": "110776003991053",
      "name": "Kora247Online",
      "followers": 136894,
-     "page_media_view": 0,
-     "page_total_media_view_unique": 0,
-     "page_post_engagements": 0,
-     "page_daily_follows_unique": 0,
-     "page_daily_unfollows_unique": 0,
-     "page_video_views": 0,
-     "content_monetization_earnings": 0
+     "missing": [
+      "page_media_view",
+      "page_total_media_view_unique",
+      "page_post_engagements",
+      "page_daily_follows_unique",
+      "page_daily_unfollows_unique",
+      "page_video_views",
+      "content_monetization_earnings"
+     ],
+     "refused": {
+      "page_impressions_unique": "(#100) The value must be a valid insights metric"
+     }
     }
    ]
   }
  ],
- "updated": "2026-12-23 13:14 UTC"
+ "updated": "2026-12-23 13:15 UTC"
 }
