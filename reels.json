@@ -1,5 +1,89 @@
 [
 {
+"id": "ali-maher-dual-nationals-selim-talab-hertha-younes-ibrahim-brighton-march",
+"title": "عيون علي ماهر على برلين وبرايتون.. لاعبان مزدوجا الجنسية في حسابات منتخب مصر لمارس",
+"h1": "علي ماهر يبحث<br>عن وجوه من أوروبا",
+"sub": "سليم طلب ويونس إبراهيم في الحسابات",
+"big": "",
+"tag": "منتخب مصر",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "national",
+"time": "2026-12-23T11:58:22+02:00"
+},
+{
+"id": "talaat-moharam-mokawloon-deserved-win-mahalla-free-kick-not-foul",
+"title": "«ركلة حرة من لا شيء».. مدرب المقاولون غاضب بعد ضياع الفوز على غزل المحلة",
+"h1": "مدرب المقاولون<br>غاضب من التحكيم",
+"sub": "ركلة حرة أضاعت الفوز في المحلة",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T11:58:22+02:00"
+},
+{
+"id": "maradona-doctor-luque-ten-years-prison-six-convicted-appeal",
+"title": "بعد ست سنوات من الرحيل.. السجن عشر سنوات لطبيب مارادونا وإدانة خمسة آخرين",
+"h1": "السجن 10 سنوات<br>لطبيب مارادونا",
+"sub": "إدانة ستة من الفريق الطبي",
+"big": "",
+"tag": "كرة عالمية",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-23T11:58:22+02:00"
+},
+{
+"id": "zamalek-one-win-quarter-final-champions-league-scenarios-group-b",
+"title": "فوز واحد يكفي.. حسابات تأهل الزمالك إلى ربع نهائي دوري الأبطال وفرصة الحسم في تنزانيا",
+"h1": "فوز واحد يكفي الزمالك<br>لربع نهائي الأبطال",
+"sub": "فرصة الحسم في تنزانيا 9 يناير",
+"big": "",
+"tag": "دوري أبطال أفريقيا",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "cup",
+"time": "2026-12-23T11:58:22+02:00"
+},
+{
+"id": "zamalek-unbeaten-eight-matches-referee-mohamed-el-ghazy-one-penalty",
+"title": "ثماني مباريات بلا هزيمة.. ماذا يقول سجل الزمالك مع محمد الغازي قبل الطلائع الليلة؟",
+"h1": "8 مباريات بلا هزيمة<br>للزمالك مع الغازي",
+"sub": "سجل الأبيض مع حكم الليلة",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T11:58:22+02:00"
+},
+{
+"id": "zamalek-leaves-decision-abdallah-elsaid-continue-or-administrative-role",
+"title": "الملعب أو المكتب.. الزمالك يترك القرار لعبد الله السعيد ويجهز له منصبًا إداريًا",
+"h1": "الزمالك يترك القرار<br>لعبد الله السعيد",
+"sub": "موسم جديد أو منصب إداري",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-23T11:58:22+02:00"
+},
+{
 "id": "mohamed-sobhy-wants-to-stay-zamalek-despite-january-market-list",
 "title": "النادي يسوّقه وهو متمسك بالبقاء.. محمد صبحي لا يريد مغادرة الزمالك في يناير",
 "h1": "محمد صبحي<br>متمسك بالزمالك",
@@ -84,7 +168,7 @@
 "zamalek"
 ],
 "club": "",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-23T10:59:10+02:00"
 },
@@ -513,96 +597,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-22T20:58:41+02:00"
-},
-{
-"id": "stankovic-pisa-candidate-serie-b-after-ahly-link-komsan-stays",
-"title": "بعد أن فضّل الأهلي قمصان.. ستانكوفيتش على قائمة بيزا في الدرجة الثانية الإيطالية",
-"h1": "ستانكوفيتش مرشح<br>لتدريب بيزا الإيطالي",
-"sub": "الأهلي اختار الاستمرار مع سامي قمصان",
-"big": "",
-"tag": "كرة عالمية",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "world",
-"time": "2026-12-22T20:58:41+02:00"
-},
-{
-"id": "haaland-summer-exit-manchester-city-relegation-fear-barcelona-2034",
-"title": "عقده حتى 2034 وعينه على الباب.. هل تدفع قضية السيتي هالاند إلى برشلونة؟",
-"h1": "هالاند يدرس<br>الرحيل عن السيتي",
-"sub": "عقد حتى 2034 وبرشلونة في الصدارة",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"man-city",
-"barcelona"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-22T20:58:41+02:00"
-},
-{
-"id": "raphinha-43-goals-2026-breaks-neymar-barcelona-record-104",
-"title": "كسر رقم نيمار ويقف على بُعد هدف منه.. رافينيا يكتب عامًا للتاريخ مع برشلونة",
-"h1": "رافينيا يكسر<br>رقم نيمار التاريخي",
-"sub": "43 هدفًا مع برشلونة في عام 2026",
-"big": "",
-"tag": "الدوري الإسباني",
-"clubs": [
-"barcelona"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-22T20:58:41+02:00"
-},
-{
-"id": "mohamed-hany-europe-offers-unfulfilled-dream-praises-komsan",
-"title": "«اقتربنا ثم لم يكتمل الأمر».. محمد هاني يكشف حلم الاحتراف الضائع ويمتدح قمصان",
-"h1": "هاني: الاحتراف<br>حلم لم يتحقق",
-"sub": "وقمصان خلق منافسة في كل المراكز",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T20:58:41+02:00"
-},
-{
-"id": "ahly-official-part-ways-linos-gavriel-basketball-after-zamalek-super-cup",
-"title": "رسميًا.. خسارة السوبر أمام الزمالك تطيح بمدرب سلة الأهلي لينوس جافريال",
-"h1": "الأهلي ينهي<br>مهمة مدرب السلة",
-"sub": "رحيل جافريال بعد خسارة السوبر أمام الزمالك",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T20:58:41+02:00"
-},
-{
-"id": "messi-likely-stay-miami-after-retirement-barcelona-return-fades",
-"title": "«احتمال كبير».. ميسي يلمح إلى البقاء في ميامي ويبتعد خطوة عن حلم برشلونة",
-"h1": "ميسي: احتمال كبير<br>أن أبقى في ميامي",
-"sub": "النجم الأرجنتيني يبتعد عن حلم العودة إلى برشلونة",
-"big": "",
-"tag": "كرة عالمية",
-"clubs": [
-"barcelona"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-22T19:58:21+02:00"
 }
 ]
