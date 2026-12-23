@@ -11,7 +11,7 @@ EN = {
  f=[("Player","Alejandro Balde"),("Preferred move","Liverpool"),("Contract","Until June 2028"),("Others","United, Napoli, Juventus, Roma")],
  b=["Jorge Mendes, agent of Barcelona left-back Alejandro Balde, has started to explore a January move to Liverpool after the player lost his place at times to Gerard Martin under Hansi Flick.",
     "Balde prefers the Premier League but is not keen on Manchester United, who are interested, while Napoli, Juventus and Roma follow him as well. There is no agreement yet, and his Barcelona contract runs until June 2028.",
-    "Two seasons ago Balde was the fastest full-back in Spain, and today his agent is looking for a way out. Barcelona do not need to sell him halfway through a season they are leading, unless the figure is large. Liverpool would gain a player who stretches the pitch, but they would also take on defensive questions he has not answered yet."],
+    "Balde used to be the regular answer on the left, and today his agent is looking for a way out. Barcelona do not need to sell him halfway through a season they are leading, unless the figure is large. Liverpool would gain a player who stretches the pitch, but they would also take on defensive questions he has not answered yet."],
  l=["Napoli's offer for Balde","Liverpool and Araujo"], c=dict(h1="Mendes offers Balde<br>to Liverpool",sub="Barcelona hold the decision until 2028",tag="Premier League")),
 "manzambi-aston-villa-bayern-barcelona-psg-scouts-stamford-bridge-eight-assists": dict(
  t="Three Giants in One Stand.. Bayern, Barcelona and PSG Watch Aston Villa's Manzambi",
