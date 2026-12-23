@@ -306,14 +306,17 @@ GTAG_NEW = '<script>addEventListener("load",function(){setTimeout(function(){var
 ADSENSE = '<script>addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4447262074377071";document.head.appendChild(s);},1500);});</script>\n'
 open(f'{SITE}/ads.txt', 'w').write('google.com, pub-4447262074377071, DIRECT, f08c47fec0942fa0\n')
 
-WABTN = ('<a id="k247-wa" href="https://wa.me/447348548385?text=%D8%A7%D8%A8%D8%AF%D8%A3" target="_blank" rel="noopener" dir="rtl" '
-  'style="position: fixed; right: 12px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 9997; display: flex; font-family: inherit; align-items: center; gap: 7px; '
-  'background: #25d366; color: #0b2e17; font-weight: 900; font-size: 14px; text-decoration: none; padding: 9px 14px 9px 12px; border-radius: 24px; '
-  'box-shadow: 0 6px 18px rgba(0,0,0,.55)">'
-  '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0b2e17" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>'
-  '<span>Kora247 على واتس اب</span></a>\n'
-  '<script>(function(){var n=["447348548385","447348548384","447541303581"],a=document.getElementById("k247-wa");'
-  'if(a)a.href="https://wa.me/"+n[Math.floor(Math.random()*n.length)]+"?text=%D8%A7%D8%A8%D8%AF%D8%A3";})();</script>\n')
+import shutil as _sh
+for _n in ('wa-ar', 'wa-en'):
+    _sh.copy(f'{os.path.dirname(os.path.abspath(__file__))}/{_n}.png', f'{SITE}/assets/{_n}.png')
+WABTN = ('<a id="k247-wa" href="https://wa.me/447348548385?text=%D8%A7%D8%A8%D8%AF%D8%A3" target="_blank" rel="noopener" '
+  'style="position: fixed; right: 10px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 9997; display: block; line-height: 0; filter: drop-shadow(0 5px 12px rgba(0,0,0,.55))">'
+  '<img src="/assets/wa-ar.png?v=1" alt="Kora247 على واتس اب" width="200" height="43" style="width: clamp(165px, 44vw, 200px); height: auto; display: block"></a>\n'
+  '<script>(function(){var n=["447348548385","447348548384","447541303581"],a=document.getElementById("k247-wa");if(!a)return;'
+  'a.href="https://wa.me/"+n[Math.floor(Math.random()*n.length)]+"?text=%D8%A7%D8%A8%D8%AF%D8%A3";'
+  'var en=false;try{en=localStorage.getItem("k247lang")==="en"||/[?&]lang=en/.test(location.search);}catch(e){}'
+  'if(en){var i=a.querySelector("img");i.src="/assets/wa-en.png?v=1";i.alt="Kora247 on WhatsApp";a.style.right="auto";a.style.left="10px";'
+  'setTimeout(function(){if(document.getElementById("k247-refresh"))a.style.bottom="calc(74px + env(safe-area-inset-bottom))";},300);}})();</script>\n')
 
 def inject_app():
   for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html') + glob.glob(f'{SITE}/maqalat/*.html') + glob.glob(f'{SITE}/videos/*.html'):
@@ -361,7 +364,8 @@ def inject_app():
         s = s[:j] + '\n' + _tabvid(_base) + s[j:]
     if 'href="app.html"' not in s:
         s = s.replace('<a href="about.html" style="color: #cfcfcf">من نحن</a>', APPLINK + '<a href="about.html" style="color: #cfcfcf">من نحن</a>', 1)
-    if 'id="k247-wa"' not in s and '</body>' in s:
+    s = re.sub(r'<a id="k247-wa".*?</script>\n', '', s, flags=re.S)
+    if '</body>' in s:
         s = s.replace('</body>', WABTN + '</body>', 1)
     s = _defer_old_video(s)
     open(f, 'w', encoding='utf-8').write(s)
