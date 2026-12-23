@@ -1,5 +1,112 @@
 [
 {
+"id": "barcelona-tornike-kvaratskhelia-brother-dinamo-tbilisi-bayern-january",
+"title": "كفاراتسخيليا آخر في الطريق.. برشلونة يراقب الشقيق الأصغر لنجم باريس",
+"h1": "برشلونة يراقب<br>شقيق كفاراتسخيليا",
+"sub": "موهبة من مواليد 2010",
+"big": "",
+"tag": "الدوري الإسباني",
+"clubs": [
+"barcelona"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-23T13:59:31+02:00"
+},
+{
+"id": "mendes-offers-balde-liverpool-january-barcelona-contract-2028-martin",
+"title": "مينديز يطرق باب ليفربول.. بالدي يفضل إنجلترا وبرشلونة يملك القرار",
+"h1": "مينديز يعرض بالدي<br>على ليفربول",
+"sub": "برشلونة يملك القرار حتى 2028",
+"big": "",
+"tag": "الدوري الإنجليزي",
+"clubs": [
+"liverpool",
+"barcelona"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-23T13:59:31+02:00"
+},
+{
+"id": "manzambi-aston-villa-bayern-barcelona-psg-scouts-stamford-bridge-eight-assists",
+"title": "ثلاثة عمالقة في مدرج واحد.. بايرن وبرشلونة وباريس يراقبون مانزامبي نجم أستون فيلا",
+"h1": "3 عمالقة يراقبون<br>نجم أستون فيلا",
+"sub": "مانزامبي: 4 أهداف و8 تمريرات",
+"big": "",
+"tag": "الدوري الإنجليزي",
+"clubs": [
+"aston-villa"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-23T13:59:31+02:00"
+},
+{
+"id": "lamine-yamal-return-december-29-open-training-espanyol-january-2",
+"title": "29 ديسمبر موعد الظهور.. لامين يامال يقترب من اللحاق بديربي إسبانيول",
+"h1": "لامين يامال يقترب<br>من العودة",
+"sub": "مران مفتوح يوم 29 ديسمبر",
+"big": "",
+"tag": "الدوري الإسباني",
+"clubs": [
+"barcelona"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-23T13:59:31+02:00"
+},
+{
+"id": "nabil-kouki-masry-top-six-cup-matches-eight-games-left-gouna-today",
+"title": "«كل مباراة كأس».. الكوكي يطالب لاعبي المصري بإنهاء نزيف النقاط بداية من الجونة",
+"h1": "الكوكي للاعبي المصري:<br>كل مباراة كأس",
+"sub": "الهدف المراكز الستة الأولى",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"masry"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T13:59:31+02:00"
+},
+{
+"id": "emam-ashour-numbers-481-minutes-one-goal-no-official-offer-wael-gomaa-taawoun",
+"title": "481 دقيقة وهدف واحد.. أرقام إمام عاشور هذا الموسم والأهلي ينتظر عرضًا لم يصل",
+"h1": "481 دقيقة وهدف واحد<br>لإمام عاشور",
+"sub": "ولا عرض رسمي حتى الآن",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T13:59:31+02:00"
+},
+{
+"id": "zamalek-fourteen-goals-eleven-matches-attack-problem-talaea-tonight-second-best-defence",
+"title": "دفاع بطل وهجوم وسط الجدول.. أرقام تضع مهاجمي الزمالك تحت الاختبار أمام الطلائع الليلة",
+"h1": "14 هدفًا فقط.. هجوم<br>الزمالك تحت الاختبار",
+"sub": "ثاني أقوى دفاع يواجه الطلائع 8 مساءً",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"talaea-elgaish"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-23T13:59:31+02:00"
+},
+{
 "id": "real-madrid-best-defence-la-liga-2026-courtois-13-goals-17-matches",
 "title": "كورتوا يغلق الباب.. ريال مدريد ينهي 2026 بأقوى دفاع في الليجا",
 "h1": "أقوى دفاع في الليجا<br>بقفاز كورتوا",
@@ -91,7 +198,7 @@
 "nordsjaelland"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-23T12:59:19+02:00"
 },
@@ -476,112 +583,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-23T08:59:57+02:00"
-},
-{
-"id": "cairo-stadium-closed-zamalek-two-league-matches-ismailia-ahly-ittihad-salam",
-"title": "غلق استاد القاهرة يغيّر عناوين القطبين.. مباراتان للزمالك في الإسماعيلية والأهلي إلى السلام",
-"h1": "الزمالك في الإسماعيلية<br>والأهلي إلى السلام",
-"sub": "ثلاث مباريات تتأثر بغلق استاد القاهرة",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"ahly",
-"zamalek"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T00:13:30+02:00"
-},
-{
-"id": "lazio-beat-inter-italian-super-cup-isaksen-double-san-siro",
-"title": "عقدة مايو تُكسر في سان سيرو.. ثنائية إيساكسن تهدي لاتسيو السوبر الإيطالي على حساب إنتر",
-"h1": "لاتسيو بطل السوبر<br>من قلب سان سيرو",
-"sub": "ثنائية إيساكسن تسقط إنتر 2-1",
-"big": "1-2",
-"tag": "كرة عالمية",
-"clubs": [
-"inter",
-"lazio"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-23T00:13:30+02:00"
-},
-{
-"id": "zamalek-win-over-talaea-level-with-ahly-26-points-title-race",
-"title": "90 دقيقة تعيده إلى كتف الأهلي.. الزمالك أمام فرصة النقطة 26 ومعتمد جمال يحفز لاعبيه",
-"h1": "فوز واحد يعيد الزمالك<br>إلى كتف الأهلي",
-"sub": "النقطة 26 تنتظر أمام الطلائع غدًا",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"ahly"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T00:13:30+02:00"
-},
-{
-"id": "zamalek-youth-defender-mohamed-sabry-jaw-surgery-successful",
-"title": "جراحة ناجحة لمدافع الزمالك الناشئ محمد صبري بعد كسر في الفك",
-"h1": "جراحة ناجحة<br>لمدافع ناشئي الزمالك",
-"sub": "محمد صبري تعرض لكسر جزئي في الفك",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T22:58:26+02:00"
-},
-{
-"id": "ittihad-mekky-beat-zed-fourth-place-title-group-target",
-"title": "المركز الرابع على بُعد مباراة.. مكي يكشف هدف الاتحاد السكندري أمام زد",
-"h1": "الاتحاد السكندري<br>وعينه على المركز الرابع",
-"sub": "مواجهة زد الخميس والهدف مجموعة التتويج",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"ittihad",
-"zed"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T22:58:26+02:00"
-},
-{
-"id": "ahmed-yasser-rayan-17-penalties-from-17-egyptian-league-record",
-"title": "17 من 17.. أحمد ياسر ريان لا يعرف إهدار ركلات الجزاء في الدوري المصري",
-"h1": "17 ركلة جزاء<br>و17 هدفًا لريان",
-"sub": "مهاجم البنك الأهلي لم يهدر أي ركلة في الدوري",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"nbe"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T22:58:26+02:00"
-},
-{
-"id": "salah-124-caps-fifa-list-70-goals-above-hossam-hassan-69",
-"title": "124 مباراة في قائمة فيفا.. محمد صلاح يغلق جدل الهداف التاريخي لمنتخب مصر",
-"h1": "صلاح: 124 مباراة<br>و70 هدفًا مع مصر",
-"sub": "قائمة فيفا تدعم صدارته أمام حسام حسن",
-"big": "",
-"tag": "منتخب مصر",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "national",
-"time": "2026-12-22T22:58:26+02:00"
 }
 ]
