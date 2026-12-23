@@ -19,24 +19,32 @@
      ],
      "refused": {
       "page_impressions_unique": "(#100) The value must be a valid insights metric"
-     }
+     },
+     "posts": 312,
+     "reactions": 6,
+     "comments": 0,
+     "shares": 3
     },
     {
      "id": "1533671636883651",
      "name": "Kora247 Online",
      "followers": 26284,
-     "refused": {
-      "page_media_view": "<urlopen error [Errno 104] Connection reset by peer>",
-      "page_impressions_unique": "(#100) The value must be a valid insights metric"
-     },
      "missing": [
+      "page_media_view",
       "page_total_media_view_unique",
       "page_post_engagements",
       "page_daily_follows_unique",
       "page_daily_unfollows_unique",
       "page_video_views",
       "content_monetization_earnings"
-     ]
+     ],
+     "refused": {
+      "page_impressions_unique": "(#100) The value must be a valid insights metric"
+     },
+     "posts": 26,
+     "reactions": 0,
+     "comments": 0,
+     "shares": 0
     },
     {
      "id": "110776003991053",
@@ -53,10 +61,14 @@
      ],
      "refused": {
       "page_impressions_unique": "(#100) The value must be a valid insights metric"
-     }
+     },
+     "posts": 0,
+     "reactions": 0,
+     "comments": 0,
+     "shares": 0
     }
    ]
   }
  ],
- "updated": "2026-12-23 13:15 UTC"
+ "updated": "2026-12-23 13:17 UTC"
 }
