@@ -1,0 +1,173 @@
+// Kora247 WhatsApp bot (owner BOBOS, Dec 2026).
+// The user writes first (e.g. «ابدأ»); the bot answers from https://kora247.online/live/wa.json
+// (today's matches, 8 league tables, last 3 news — built by tools/wa_text.py in the live job).
+// Max 6 replies per sender per Cairo day (= 3 full requests); the last allowed reply says so.
+// Works for any number of business numbers: the reply goes out from the number that received the message.
+//
+// Meta setup (WhatsApp > Configuration > Webhook):
+//   Callback URL: https://jhgowslwawyoiqevhivz.supabase.co/functions/v1/kora-wa
+//   Verify token: the value of KORA_WA_VERIFY_TOKEN ; subscribe to "messages".
+// Secrets (the owner sets them in Supabase himself — never in code or chat):
+//   KORA_WA_VERIFY_TOKEN   any long random text, typed in Meta too
+//   KORA_WA_APP_SECRET     Meta app > App settings > Basic > App secret
+//   KORA_WA_TOKEN          permanent (system user) token that can send for the numbers
+//   KORA_WA_TOKEN_<id>     optional: a separate token for the number with Phone number ID <id>
+//   KORA_WA_SALT           optional: any random text, makes the stored sender hash unguessable
+
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const env = (k: string) => Deno.env.get(k)?.trim() ?? "";
+const LIMIT = 6;
+const DATA = "https://kora247.online/live/wa.json";
+
+function secretKey(): string {
+  const keys = Deno.env.get("SUPABASE_SECRET_KEYS");
+  if (keys) {
+    try { const k = JSON.parse(keys)["default"]; if (k) return k; } catch { /* fall through */ }
+  }
+  return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+}
+
+async function hmacHex(secret: string, data: string): Promise<string> {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(data));
+  return Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function validSignature(raw: string, header: string | null): Promise<boolean> {
+  const secret = env("KORA_WA_APP_SECRET");
+  if (!secret || !header?.startsWith("sha256=")) return false;
+  const hex = await hmacHex(secret, raw);
+  const given = header.slice(7);
+  if (given.length !== hex.length) return false;
+  let diff = 0;
+  for (let i = 0; i < hex.length; i++) diff |= hex.charCodeAt(i) ^ given.charCodeAt(i);
+  return diff === 0;
+}
+
+// Menu rows: id, title (≤24 chars), and the number a user can type instead
+const LEAGUES: [string, string][] = [
+  ["egypt", "جدول الدوري المصري"], ["pl", "جدول الدوري الإنجليزي"], ["laliga", "جدول الدوري الإسباني"],
+  ["seriea", "جدول الدوري الإيطالي"], ["bundes", "جدول الدوري الألماني"], ["ligue1", "جدول الدوري الفرنسي"],
+  ["saudi", "جدول الدوري السعودي"], ["turkey", "جدول الدوري التركي"],
+];
+const ROWS: [string, string][] = [["m", "⚽ مباريات النهارده"], ["n", "📰 آخر الأخبار"],
+  ...LEAGUES.map(([k, t]) => ["t_" + k, t] as [string, string])];
+
+const MENU_TEXT = "أهلاً بيك في Kora247 ⚽\nاختار من القائمة، أو ابعت رقم الاختيار:\n" +
+  ROWS.map(([, t], i) => `${i + 1}. ${t.replace(/^[⚽📰]\s/u, "")}`).join("\n");
+
+const LAST_NOTE = "\n\n👋 ده آخر رد النهارده، نكمّل بكرة إن شاء الله.\nكل الأخبار على مدار الساعة:\nhttps://kora247.online";
+
+function cairoDay(): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
+}
+
+function choice(msg: any): string | null {
+  if (msg?.type === "interactive") return msg?.interactive?.list_reply?.id ?? msg?.interactive?.button_reply?.id ?? null;
+  if (msg?.type !== "text") return null;
+  const t = String(msg?.text?.body ?? "").trim()
+    .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+  const n = parseInt(t, 10);
+  if (String(n) === t && n >= 1 && n <= ROWS.length) return ROWS[n - 1][0];
+  if (/مباري|ماتش|مواعيد/.test(t)) return "m";
+  if (/خبر|أخبار|اخبار/.test(t)) return "n";
+  return null;   // anything else (ابدأ, hi, ...) -> menu
+}
+
+async function send(phoneId: string, body: unknown) {
+  const token = (env("KORA_WA_TOKEN_" + phoneId) || env("KORA_WA_TOKEN")).replace(/\s+/g, "");
+  if (!token) { console.error("no token"); return; }
+  const res = await fetch(`https://graph.facebook.com/v25.0/${phoneId}/messages`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) console.error("send", res.status, (await res.text()).slice(0, 300));
+}
+
+function menu(to: string, last: boolean) {
+  return {
+    messaging_product: "whatsapp", to, type: "interactive",
+    interactive: {
+      type: "list",
+      body: { text: MENU_TEXT + (last ? LAST_NOTE : "") },
+      footer: { text: "kora247.online" },
+      action: {
+        button: "القائمة",
+        sections: [{ title: "Kora247", rows: ROWS.map(([id, title]) => ({ id, title })) }],
+      },
+    },
+  };
+}
+
+let cache: { at: number; data: any } | null = null;
+async function data(): Promise<any> {
+  if (cache && Date.now() - cache.at < 60_000) return cache.data;
+  const r = await fetch(DATA + "?t=" + Math.floor(Date.now() / 60_000), { cache: "no-store" });
+  if (!r.ok) throw new Error("wa.json " + r.status);
+  cache = { at: Date.now(), data: await r.json() };
+  return cache.data;
+}
+
+async function answer(id: string): Promise<string> {
+  const d = await data();
+  if (id === "m") return d.matches;
+  if (id === "n") return d.news;
+  if (id.startsWith("t_")) {
+    const t = d.tables?.[id.slice(2)];
+    return t ? t.text : "الجدول ده مش متاح دلوقتي.\nhttps://kora247.online/tables.html";
+  }
+  return "";
+}
+
+Deno.serve(async (req) => {
+  const url = new URL(req.url);
+  if (req.method === "GET") {
+    const token = env("KORA_WA_VERIFY_TOKEN");
+    if (token && url.searchParams.get("hub.mode") === "subscribe" && url.searchParams.get("hub.verify_token") === token) {
+      return new Response(url.searchParams.get("hub.challenge") ?? "", { status: 200 });
+    }
+    return new Response("forbidden", { status: 403 });
+  }
+  if (req.method !== "POST") return new Response("bad request", { status: 405 });
+
+  const raw = await req.text();
+  if (!(await validSignature(raw, req.headers.get("x-hub-signature-256")))) {
+    console.error("bad signature");
+    return new Response("forbidden", { status: 403 });
+  }
+  let body: any;
+  try { body = JSON.parse(raw); } catch { return new Response("ok"); }
+
+  const admin = createClient(env("SUPABASE_URL"), secretKey(), { auth: { persistSession: false } });
+  const day = cairoDay();
+
+  for (const entry of body?.entry ?? []) {
+    for (const change of entry?.changes ?? []) {
+      const phoneId = String(change?.value?.metadata?.phone_number_id ?? "");
+      for (const msg of change?.value?.messages ?? []) {
+        const from = String(msg?.from ?? "");
+        if (!from || !phoneId) continue;
+        const hash = await hmacHex(env("KORA_WA_SALT") || "kora247", from);
+        const { data: n, error } = await admin.rpc("kora_wa_hit", { p_hash: hash, p_day: day, p_limit: LIMIT });
+        if (error) { console.error("kora_wa_hit", error.message); continue; }
+        if (n === -1) continue;              // over today's limit: stay silent (costs nothing)
+        const last = n === LIMIT;
+        const id = choice(msg);
+        try {
+          if (!id) { await send(phoneId, menu(from, last)); continue; }
+          let text = await answer(id);
+          if (!text) { await send(phoneId, menu(from, last)); continue; }
+          if (last) text += LAST_NOTE;
+          await send(phoneId, { messaging_product: "whatsapp", to: from, type: "text",
+            text: { body: text.slice(0, 4000), preview_url: false } });
+        } catch (e) {
+          console.error("answer", String(e));
+        }
+      }
+    }
+  }
+  return new Response("ok");   // always 200 so Meta does not retry
+});
