@@ -36,14 +36,20 @@ async function hmacHex(secret: string, data: string): Promise<string> {
 }
 
 async function validSignature(raw: string, header: string | null): Promise<boolean> {
-  const secret = env("KORA_WA_APP_SECRET");
-  if (!secret || !header?.startsWith("sha256=")) return false;
-  const hex = await hmacHex(secret, raw);
+  // one app per business portfolio: KORA_WA_APP_SECRET, KORA_WA_APP_SECRET_2 ... _9
+  if (!header?.startsWith("sha256=")) return false;
   const given = header.slice(7);
-  if (given.length !== hex.length) return false;
-  let diff = 0;
-  for (let i = 0; i < hex.length; i++) diff |= hex.charCodeAt(i) ^ given.charCodeAt(i);
-  return diff === 0;
+  const names = ["KORA_WA_APP_SECRET", ...[2, 3, 4, 5, 6, 7, 8, 9].map((n) => "KORA_WA_APP_SECRET_" + n)];
+  for (const name of names) {
+    const secret = env(name);
+    if (!secret) continue;
+    const hex = await hmacHex(secret, raw);
+    if (given.length !== hex.length) continue;
+    let diff = 0;
+    for (let i = 0; i < hex.length; i++) diff |= hex.charCodeAt(i) ^ given.charCodeAt(i);
+    if (diff === 0) return true;
+  }
+  return false;
 }
 
 // Menu rows: id, title (≤24 chars), and the number a user can type instead
@@ -125,7 +131,7 @@ async function answer(id: string): Promise<string> {
 Deno.serve(async (req) => {
   const url = new URL(req.url);
   if (req.method === "GET") {
-    const token = env("KORA_WA_VERIFY_TOKEN");
+    const token = env("KORA_WA_VERIFY_TOKEN") || env("TOKEN_WA_VERIFY_TOKEN");
     if (token && url.searchParams.get("hub.mode") === "subscribe" && url.searchParams.get("hub.verify_token") === token) {
       return new Response(url.searchParams.get("hub.challenge") ?? "", { status: 200 });
     }
