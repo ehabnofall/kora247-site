@@ -1,5 +1,67 @@
 [
 {
+"id": "ahmed-sherif-red-card-talaea-misses-pyramids-sunday-dabbagh-penalty",
+"title": "دقيقتان بين الفرحة والصدمة.. الدباغ يسجل وطرد أحمد شريف يحرم الزمالك منه أمام بيراميدز",
+"h1": "طرد أحمد شريف<br>يحرم الزمالك منه أمام بيراميدز",
+"sub": "الدباغ يسجل من ركلة جزاء في مرمى الطلائع",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"talaea-elgaish"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-23T21:08:26+02:00"
+},
+{
+"id": "ahly-source-emam-ashour-technical-reasons-trained-today-ceramica",
+"title": "لا إصابة ولا عقوبة.. مصدر في الأهلي يكشف سبب استبعاد إمام عاشور أمام سيراميكا",
+"h1": "لماذا استُبعد إمام عاشور؟<br>مصدر في الأهلي يوضح",
+"sub": "قرار فني واللاعب شارك في المران",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T21:08:26+02:00"
+},
+{
+"id": "ahly-returns-tetch-pitch-ahmed-reda-back-group-training-after-ban",
+"title": "عودة إلى البيت.. الأهلي يختتم استعداداته لسيراميكا على ملعب التتش وأحمد رضا في الصورة",
+"h1": "الأهلي يعود<br>إلى ملعب التتش",
+"sub": "المران الأخير قبل سيراميكا وأحمد رضا يشارك",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ceramica"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T21:08:26+02:00"
+},
+{
+"id": "pochettino-rejects-osimhen-manchester-united-january-style-galatasaray",
+"title": "الأخير في الجدول ويرفض أوسيمين.. قرار مفاجئ من بوتشيتينو في مانشستر يونايتد",
+"h1": "بوتشيتينو يرفض أوسيمين<br>رغم أزمة يونايتد",
+"sub": "أسلوب المهاجم النيجيري لا يناسبه",
+"big": "",
+"tag": "الدوري الإنجليزي",
+"clubs": [
+"man-united"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-23T21:08:26+02:00"
+},
+{
 "id": "ahly-squad-ceramica-emam-ashour-out-first-time-under-qamsan-salah-returns",
 "title": "قرار صادم قبل سيراميكا.. قمصان يستبعد إمام عاشور لأول مرة منذ توليه الأهلي",
 "h1": "الأهلي يستبعد إمام عاشور<br>أمام سيراميكا",
@@ -11,7 +73,7 @@
 "ceramica"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-23T20:13:35+02:00"
 },
@@ -540,62 +602,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-23T12:59:19+02:00"
-},
-{
-"id": "nassr-no-final-win-over-ahli-since-1976-saudi-super-cup-tonight",
-"title": "خمسون عامًا من الانتظار.. النصر يبحث الليلة عن أول نهائي يكسبه أمام الأهلي السعودي منذ 1976",
-"h1": "50 عامًا والنصر<br>ينتظر هذا الفوز",
-"sub": "نهائي السوبر السعودي، 6 مساءً",
-"big": "",
-"tag": "السوبر السعودي",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-23T12:59:19+02:00"
-},
-{
-"id": "mohamed-hany-best-match-bayern-hardest-title-2020-zamalek-monterrey-goal",
-"title": "بايرن ميونخ ومونتيري ونهائي الزمالك.. محمد هاني يختار أجمل محطاته مع الأهلي",
-"h1": "محمد هاني يختار<br>أجمل محطاته",
-"sub": "بايرن ومونتيري ونهائي 2020",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T12:59:19+02:00"
-},
-{
-"id": "nordsjaelland-deny-mostafa-shobeir-interest-ibrahim-adel-not-leaving-ahly",
-"title": "نوردشيلاند يغلق البابين.. لا مفاوضات لضم مصطفى شوبير ولا رحيل لإبراهيم عادل إلى الأهلي",
-"h1": "نوردشيلاند يحسم موقف<br>شوبير وإبراهيم عادل",
-"sub": "لا صفقة هنا ولا رحيل هناك",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"nordsjaelland"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T12:59:19+02:00"
-},
-{
-"id": "ali-maher-dual-nationals-selim-talab-hertha-younes-ibrahim-brighton-march",
-"title": "عيون علي ماهر على برلين وبرايتون.. لاعبان مزدوجا الجنسية في حسابات منتخب مصر لمارس",
-"h1": "علي ماهر يبحث<br>عن وجوه من أوروبا",
-"sub": "سليم طلب ويونس إبراهيم في الحسابات",
-"big": "",
-"tag": "منتخب مصر",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "national",
-"time": "2026-12-23T11:58:22+02:00"
 }
 ]
