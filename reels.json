@@ -1,5 +1,67 @@
 [
 {
+"id": "zamalek-four-losses-pyramids-moetamad-gamal-red-card-banza-sherif-wensh",
+"title": "فوز بثمن باهظ.. الزمالك يخسر معتمد جمال وبانزا وشريف قبل قمة بيراميدز والونش في خطر",
+"h1": "4 ضربات للزمالك<br>قبل مواجهة بيراميدز",
+"sub": "معتمد جمال وبانزا وشريف موقوفون",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"pyramids"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-23T22:58:25+02:00"
+},
+{
+"id": "younes-ibrahim-brighton-new-contract-2029-egypt-national-team-wait",
+"title": "برايتون يحصّن الموهبة المصرية.. يونس إبراهيم يوقّع حتى 2029 ومصر ما زالت تنتظر رده",
+"h1": "يونس إبراهيم<br>مع برايتون حتى 2029",
+"sub": "الموهبة المصرية تجدد عقدها في إنجلترا",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"flag-egypt"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-23T22:58:25+02:00"
+},
+{
+"id": "pyramids-marei-ahmed-sami-back-from-suspension-zamalek-sunday-defence",
+"title": "خبر سار لموكوينا.. مرعي وسامي ينهيان الإيقاف ويعودان إلى دفاع بيراميدز أمام الزمالك",
+"h1": "بيراميدز يستعيد مرعي وسامي<br>أمام الزمالك",
+"sub": "قلبا الدفاع يعودان من الإيقاف",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"pyramids",
+"zamalek"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T22:58:25+02:00"
+},
+{
+"id": "talaea-ten-matches-without-win-21-shots-two-on-target-zamalek-relegation",
+"title": "21 تسديدة بلا هدف.. طلائع الجيش يضيع فرصة العمر أمام الزمالك ويصل إلى 10 مباريات بلا فوز",
+"h1": "طلائع الجيش<br>10 مباريات بلا فوز",
+"sub": "21 تسديدة أمام الزمالك بلا هدف",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"talaea-elgaish"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T22:58:25+02:00"
+},
+{
 "id": "zamalek-beat-talaea-1-0-ten-men-analysis-dabbagh-suffering-26-points",
 "title": "فوز لا يُطمئن أحدًا.. الزمالك يخطف الطلائع بعشرة لاعبين وينجو من 21 تسديدة",
 "h1": "الزمالك يفوز بعشرة لاعبين<br>وينجو من 21 تسديدة",
@@ -11,7 +73,7 @@
 "talaea-elgaish"
 ],
 "club": "zamalek",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-23T22:20:07+02:00"
 },
@@ -551,67 +613,6 @@
 "club": "",
 "hero": false,
 "section": "world",
-"time": "2026-12-23T13:59:31+02:00"
-},
-{
-"id": "lamine-yamal-return-december-29-open-training-espanyol-january-2",
-"title": "29 ديسمبر موعد الظهور.. لامين يامال يقترب من اللحاق بديربي إسبانيول",
-"h1": "لامين يامال يقترب<br>من العودة",
-"sub": "مران مفتوح يوم 29 ديسمبر",
-"big": "",
-"tag": "الدوري الإسباني",
-"clubs": [
-"barcelona"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-23T13:59:31+02:00"
-},
-{
-"id": "nabil-kouki-masry-top-six-cup-matches-eight-games-left-gouna-today",
-"title": "«كل مباراة كأس».. الكوكي يطالب لاعبي المصري بإنهاء نزيف النقاط بداية من الجونة",
-"h1": "الكوكي للاعبي المصري:<br>كل مباراة كأس",
-"sub": "الهدف المراكز الستة الأولى",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"masry"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T13:59:31+02:00"
-},
-{
-"id": "emam-ashour-numbers-481-minutes-one-goal-no-official-offer-wael-gomaa-taawoun",
-"title": "481 دقيقة وهدف واحد.. أرقام إمام عاشور هذا الموسم والأهلي ينتظر عرضًا لم يصل",
-"h1": "481 دقيقة وهدف واحد<br>لإمام عاشور",
-"sub": "ولا عرض رسمي حتى الآن",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T13:59:31+02:00"
-},
-{
-"id": "zamalek-fourteen-goals-eleven-matches-attack-problem-talaea-tonight-second-best-defence",
-"title": "دفاع بطل وهجوم وسط الجدول.. أرقام تضع مهاجمي الزمالك تحت الاختبار أمام الطلائع الليلة",
-"h1": "14 هدفًا فقط.. هجوم<br>الزمالك تحت الاختبار",
-"sub": "ثاني أقوى دفاع يواجه الطلائع 8 مساءً",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"talaea-elgaish"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
 "time": "2026-12-23T13:59:31+02:00"
 }
 ]
