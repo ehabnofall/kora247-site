@@ -86,7 +86,7 @@ HOME_MAIN = f'''<main style="max-width: 1280px; margin: 0 auto; padding: 32px 24
 <a href="news/{hero["id"]}.html" class="card-a" title="{E(hero["title"])}" style="border-radius: 16px; overflow: hidden; display: block; box-shadow: 0 8px 22px rgba(0,0,0,.6)">
 <img src="assets/news/{hero["card"]}-{D}.jpg" alt="{E(hero["title"])}" style="width: 100%; height: auto; display: block"></a>
 {box('آخر الأخبار', strip(HOME_IDS[:9]) + '<a href="akhbar.html" class="b3d kx kx-more" style="align-self: center; padding: 12px 32px; border-radius: 999px; font-weight: 900; font-size: 17px; margin-top: 6px">المزيد من الأخبار ←</a>')}
-{box('المحترفون المصريون', '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px">' + ''.join(pro_card2(*p) for p in pros_cards) + '</div>')}
+{box('المحترفون المصريون', '<div style="display: grid; grid-template-columns: repeat(auto-fit, 190px); justify-content: center; gap: 16px">' + ''.join(pro_card2(*p) for p in pros_cards) + '</div>')}
 </div>
 <aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
 <section style="background: #18181b; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
@@ -174,7 +174,7 @@ cup_inner = (box('أخبار الكأس', strip(sec_ids("cup", ["egypt-cup-statu
 open(f'{SITE}/cup.html', 'w', encoding='utf-8').write(page_shell('كأس مصر', 'كأس مصر 2026-2027 | Kora247', 'أخبار كأس مصر ونتائج دور الـ16 وخريطة الأدوار الإقصائية.', 'كأس مصر', cup_inner))
 
 # ---------------- League Cup ----------------
-groups = '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px">' + ''.join(
+groups = '<div class="grid2" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px">' + ''.join(
     f'<div style="display: flex; flex-direction: column; gap: 8px"><div style="font-weight: 900; font-size: 18px">{E(g)}</div>' + table(["#", "الفريق", "النقاط"], [[str(i), f'<strong>{E(t)}</strong>', f'<strong>{p}</strong>'] for i, (t, p) in enumerate(rows, 1)]) + '</div>'
     for g, rows in LC_GROUPS) + '</div>'
 lc_inner = box('أخبار البطولة', strip(sec_ids("leaguecup", ["league-cup-status"]))) + box('ترتيب المجموعات بعد الجولة الثالثة', groups + '<div style="color: #9a9a9a; font-size: 14px">يتأهل صاحبا المركزين الأول والثاني من كل مجموعة إلى ربع النهائي.</div>')
