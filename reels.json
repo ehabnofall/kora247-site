@@ -1,5 +1,97 @@
 [
 {
+"id": "marmoush-tottenham-christmas-fixtures-bournemouth-brighton-man-city-loan-rule",
+"title": "عيد بلا راحة لمرموش.. ثلاث مباريات في تسعة أيام والأخيرة أمام ناديه الأصلي مانشستر سيتي",
+"h1": "مرموش أمام مباراتين<br>لتغيير الصورة",
+"sub": "بورنموث وبرايتون ثم غياب أمام سيتي",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"tottenham"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-23T10:01:05+02:00"
+},
+{
+"id": "ibrahim-adel-africa-team-of-the-week-nordsjaelland-13-goals-10-assists",
+"title": "23 مساهمة في 30 مباراة.. إبراهيم عادل يقود هجوم تشكيل الأسبوع لنجوم أفريقيا",
+"h1": "إبراهيم عادل في تشكيل<br>أسبوع نجوم أفريقيا",
+"sub": "13 هدفًا و10 تمريرات حاسمة هذا الموسم",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"nordsjaelland"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-23T10:01:05+02:00"
+},
+{
+"id": "abdel-hafiz-return-germany-ahly-january-files-african-holding-midfielder",
+"title": "كل الملفات تنتظر طائرة ألمانيا.. عبد الحفيظ يعود لحسم صفقات الأهلي ووسط أفريقي على رأس الطلبات",
+"h1": "عبد الحفيظ يعود<br>لحسم صفقات الأهلي",
+"sub": "وسط مدافع أفريقي على رأس الطلبات",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T10:01:05+02:00"
+},
+{
+"id": "pyramids-perfect-eleven-wins-smouha-borg-el-arab-beat-zamalek-tonight",
+"title": "11 فوزًا من 11 أمام ملعب أسقط الزمالك.. بيراميدز يختبر العلامة الكاملة في برج العرب",
+"h1": "بيراميدز يبحث<br>عن الفوز رقم 12",
+"sub": "أمام سموحة الليلة في برج العرب",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"smouha",
+"pyramids"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T10:01:05+02:00"
+},
+{
+"id": "zamalek-gives-moetamad-gamal-full-powers-january-departures",
+"title": "القرار في يد المدرب.. الزمالك يمنح معتمد جمال صلاحيات كاملة لاختيار الراحلين في يناير",
+"h1": "الزمالك يترك القرار<br>لمعتمد جمال",
+"sub": "صلاحيات كاملة لاختيار الراحلين",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T10:01:05+02:00"
+},
+{
+"id": "zamalek-six-absentees-talaea-gafali-fatouh-kaied-hossam-ashraf-technical",
+"title": "ثلاثة في العيادة وثلاثة خارج الحسابات.. ستة غيابات للزمالك أمام الطلائع الليلة",
+"h1": "ستة غيابات<br>في الزمالك الليلة",
+"sub": "ثلاثة مصابين وثلاثة لأسباب فنية",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"talaea-elgaish"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-23T10:01:05+02:00"
+},
+{
 "id": "salah-64th-top-100-players-2026-drop-55-places",
 "title": "من التاسع إلى 64.. صلاح يتراجع 55 مركزًا في قائمة أفضل 100 لاعب ويبقى أمام بالمر ومودريتش",
 "h1": "صلاح في المركز 64<br>بين نجوم العالم",
@@ -112,7 +204,7 @@
 "talaea-elgaish"
 ],
 "club": "zamalek",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-23T08:59:57+02:00"
 },
@@ -512,99 +604,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-22T19:58:21+02:00"
-},
-{
-"id": "gouna-eleven-rounds-without-win-four-points-masry-wednesday",
-"title": "11 جولة بلا فوز واحد.. الجونة يبحث أمام المصري عن أول ابتسامة في الموسم",
-"h1": "الجونة.. 11 جولة<br>بلا أي فوز",
-"sub": "4 نقاط فقط قبل مواجهة المصري غدًا",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"gouna",
-"masry"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T19:14:16+02:00"
-},
-{
-"id": "ceramica-three-rounds-without-win-before-ahly-moamen-soliman",
-"title": "ثلاث جولات بلا فوز.. هل يستقبل سيراميكا الأهلي في أسوأ توقيت؟",
-"h1": "سيراميكا بلا فوز<br>قبل صدام الأهلي",
-"sub": "هدف واحد في آخر 3 جولات بالدوري",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"ceramica",
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T19:14:16+02:00"
-},
-{
-"id": "abu-qir-wadi-degla-goalless-no-shot-on-target",
-"title": "594 تمريرة بلا تسديدة واحدة على المرمى.. دجلة يخرج بنقطة من أبو قير",
-"h1": "أبو قير 0 - 0 وادي دجلة",
-"sub": "دجلة يستحوذ 71% ولا يسدد على المرمى",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"abuqir",
-"wadi-degla"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T19:14:16+02:00"
-},
-{
-"id": "enppi-beat-petrol-asyut-2-1-mohamed-hamdi-87-backheel-goal",
-"title": "هدف بالكعب وآخر قاتل في الدقيقة 87.. إنبي يفلت من كمين بترول أسيوط",
-"h1": "إنبي 2 - 1 بترول أسيوط",
-"sub": "كعب إيفونا وهدف محمد حمدي في الدقيقة 87",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"enppi",
-"petrol-asyut"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T19:14:16+02:00"
-},
-{
-"id": "mohamed-hany-first-words-after-renewal-story-of-a-lifetime",
-"title": "«حكاية عمر ما زالت مستمرة».. أول كلمات محمد هاني بعد عقده الجديد مع الأهلي",
-"h1": "هاني: حكايتي مع<br>الأهلي حكاية عمر",
-"sub": "أول تعليق بعد تجديد العقد حتى 2030",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T19:14:16+02:00"
-},
-{
-"id": "zamalek-attack-trio-sherif-dabbagh-banza-expected-talaea",
-"title": "لا تغيير في الهجوم.. شريف والدباغ وبانزا سلاح الزمالك المنتظر أمام الطلائع",
-"h1": "شريف والدباغ وبانزا<br>سلاح الزمالك",
-"sub": "الثلاثي نفسه للمباراة الثالثة على التوالي",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T19:14:16+02:00"
 }
 ]
