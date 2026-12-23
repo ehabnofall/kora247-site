@@ -17,7 +17,7 @@ EN = {
  t="Ten Players for Three Places.. A Hot Battle in Ahly's Line-Up Before Ceramica",
  f=[("Left side","Koka, Tawfik Mohamed, Karim El Debes"),("Wing","El Shahat, Zizo, Taher, Mohamed Abdallah"),("Playmaker","El Saaey, Ashour, Afsha"),("Match","Ceramica v Ahly, Thursday 8 pm")],
  b=["Ahly have strong competition for three positions before facing Ceramica Cleopatra at 8 pm tomorrow, Thursday. On the left, Ahmed Nabil Koka, who scored against Raja, competes with Tawfik Mohamed, back from injury, and Karim El Debes, who has rejoined group training.",
-    "On the wing it is Hussein El Shahat, Ahmed Sayed Zizo, Taher Mohamed Taher and Mohamed Abdallah, while the playmaker's role is between Omar El Saaey, Emam Ashour and Mohamed Magdy Afsha. Sami Qamsan will decide according to each player's fitness and the needs of the match.",
+    "On the wing it is Hussein El Shahat, Ahmed Sayed Zizo, Taher Mohamed Taher and Mohamed Abdallah, while the playmaker's role is between Omar El Saaey, Emam Ashour and Mohamed Magdy Afsha. Sami Qamsan later named his squad without Emam Ashour and Karim El Debes.",
     "Any coach would envy this wealth of choice, but it cuts both ways. A player like Ashour or Zizo does not accept the bench easily, and the fair decision is the one Qamsan builds on what he sees on the pitch, not on names and wages. Koka showed against Raja that he is a serious solution and not just an emergency stand-in, and dropping him now would look like a punishment for playing well."],
  l=["El Saaey in for Ashour","Ahly's record v Ceramica"], c=dict(h1="Battle for 3 places<br>in Ahly's line-up",sub="Before facing Ceramica on Thursday evening",tag="Ahly")),
 "egyptian-super-cup-talks-final-stage-abou-rida-mohamed-yehia-lotfy-meeting": dict(
