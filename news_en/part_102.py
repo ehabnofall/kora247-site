@@ -1,0 +1,51 @@
+EN = {
+"real-madrid-best-defence-la-liga-2026-courtois-13-goals-17-matches": dict(
+ t="Courtois Shuts the Door.. Real Madrid End 2026 With the Best Defence in La Liga",
+ f=[("Goals past Courtois","13 in 17 matches"),("Average","0.76 a match"),("Real Madrid","43 points, 2nd"),("Barcelona","51 points, top")],
+ b=["Real Madrid end 2026 with the fewest goals conceded in La Liga this season, thanks to Belgian goalkeeper Thibaut Courtois, who has let in 13 in 17 matches, an average of 0.76.",
+    "It is Courtois' third-best rate since he joined Real Madrid, after 0.59 in 2019-20, when he won the Zamora Trophy, and 0.74 the season after. His rival for the award is Barcelona's Joan Garcia, who concedes about one goal a match.",
+    "The irony is that the best defence in Spain stands eight points off the top. Barcelona have scored 71 goals to Real Madrid's 47, and that is the whole difference. Courtois prevents defeats, but he does not win titles alone, and Jose Mourinho has to find an answer for an attack that leans heavily on Mbappe."],
+ l=["Real Madrid's win over Deportivo"], c=dict(h1="La Liga's best defence<br>in Courtois' gloves",sub="13 goals in 17 matches",tag="La Liga")),
+"three-coaches-without-win-egyptian-league-shebita-shehata-moharam": dict(
+ t="16 Matches Without a Win.. Three Coaches Still Waiting for Their First Egyptian League Victory",
+ f=[("Mostafa Shebita","Wadi Degla: 6 draws, 2 defeats"),("Reda Shehata","Petrol Asyut: 1 draw, 4 defeats"),("Talaat Moharam","Mokawloon: 2 draws, 1 defeat"),("Together","16 matches, no win")],
+ b=["Three coaches are still waiting for their first Egyptian league win this season after Tuesday's round 12 matches: Mostafa Shebita of Wadi Degla, Reda Shehata of Petrol Asyut and Talaat Moharam of Arab Contractors.",
+    "Shebita has taken charge of eight matches since September, drawing six and losing two, and Degla are 14th with 11 points. Shehata has lost four of five and his team are second from bottom with six. Moharam, who replaced Sami Qamsan after he left for Ahly, has two draws and one defeat.",
+    "The numbers look alike and the excuses differ. Degla are not easy to beat but do not know how to win, and six draws in eight matches is not strength but fear of taking a risk. Petrol Asyut are the closest to danger, and another change of coach will not score goals. Whoever has not won before January will find his board looking for the easiest answer."],
+ l=["Enppi's win over Petrol Asyut","Degla's draw with Abu Qir"], c=dict(h1="Three coaches wait<br>for a first win",sub="16 matches without a victory",tag="Egyptian League")),
+"khaled-galal-mokawloon-came-for-draw-mahalla-seven-chances-wasted": dict(
+ t="Khaled Galal Answers: Mokawloon Came for a Draw and Mahalla Wasted Seven Chances",
+ f=[("Coach","Khaled Galal, Ghazl El Mahalla"),("Chances","Seven in the last half hour"),("His man of the match","Mahmoud Abu El Saoud"),("Mahalla","12 points, 13th")],
+ b=["Ghazl El Mahalla coach Khaled Galal says Arab Contractors came to play for a draw, and that his team wasted at least seven chances in the last half hour of Tuesday's 1-1 match.",
+    "Galal admitted that Mokawloon were better in the first half hour and that some of his players were below their level. He took Toure off at half-time after an early booking for fear of a red card. He named Mokawloon goalkeeper Mahmoud Abu El Saoud the star of the match.",
+    "Two coaches left the same match and each believes the three points were his. But seven chances without a goal is not bad luck. It is the lack of a scorer, and the proof is that a centre-back rescued Mahalla. Praising the other goalkeeper does not change the fact that the team is still close to the worrying end of the table."],
+ l=["Talaat Moharam's complaint about the referee","The match report"], c=dict(h1="Khaled Galal: Mokawloon<br>came for a draw",sub="Mahalla wasted seven chances",tag="Egyptian League")),
+"abou-rida-media-ban-referees-committee-sabahy-disciplinary-nour-el-din": dict(
+ t="Forced Silence on the Way.. Abou Rida Moves Towards a Media Ban on the Referees Committee",
+ f=[("First step","A media ban on the committee"),("Second step","A request to refer El Sabahy to discipline"),("Name mentioned","Ibrahim Nour El Din"),("Decision","After a meeting with the board")],
+ b=["Hany Abou Rida, president of the Egyptian Football Association, is moving towards a media ban on the referees committee after the public exchange between its head Essam Abdel Fattah and Mohamed El Sabahy, the member who resigned.",
+    "Abdel Fattah plans to send the association a formal memo asking for El Sabahy to be referred to the disciplinary committee over his statements. The committee may also change its members, with Ibrahim Nour El Din mentioned as a possible addition, and it will be settled after Abdel Fattah meets the board.",
+    "A media ban is needed, but it treats the noise and not the problem. Fans do not need a silent committee. They need one that explains its important decisions through a single official channel, as many leagues do. Full silence after a week like this will leave the field to rumours, and the referee who walks out tonight is the one who pays."],
+ l=["Mohamed El Sabahy's resignation","Abdel Fattah and Mahmoud Wafa"], c=dict(h1="Media ban awaits the<br>referees committee",sub="After the El Sabahy crisis",tag="Referees")),
+"nassr-no-final-win-over-ahli-since-1976-saudi-super-cup-tonight": dict(
+ t="Fifty Years of Waiting.. Al Nassr Look for a First Final Win Over Saudi Al Ahli Since 1976",
+ f=[("Match","Saudi Super Cup final, 6 pm Cairo"),("Finals between them","11, tonight is the 12th"),("Al Ahli","7 titles"),("Al Nassr","4 titles, the last in 1976")],
+ b=["Al Nassr meet Saudi Al Ahli at 6 pm Cairo time today in the Saudi Super Cup final in Kuwait, and Al Nassr have not beaten them in a final since 1976.",
+    "It is the 12th final between the two. Al Ahli have won seven to Al Nassr's four, which all came between 1974 and 1976. Since then Al Nassr have lost five in a row to them, the heaviest a 4-1 defeat in the 2012 King's Cup, and the latest last season's Super Cup, 5-3 on penalties after a 2-2 draw in which Roger Ibanez equalised in the 89th minute.",
+    "Cristiano Ronaldo chases records everywhere, but this one is chasing him. Al Nassr spend like a team that wants everything and then stumble over the last few metres. The problem is no longer the names but how they handle the hard minutes. If they lose tonight as well, nobody will be convinced by talk of bad luck."],
+ l=["When the Saudi Super Cup final starts"], c=dict(h1="Nassr have waited<br>50 years for this win",sub="Saudi Super Cup final, 6 pm Cairo",tag="Saudi Super Cup")),
+"mohamed-hany-best-match-bayern-hardest-title-2020-zamalek-monterrey-goal": dict(
+ t="Bayern, Monterrey and the Zamalek Final.. Mohamed Hany Picks His Best Moments With Ahly",
+ f=[("Best match","Against Bayern Munich"),("Hardest title","2020 CAF Champions League"),("Unforgettable goal","Against Monterrey"),("Five-a-side pick","Hussein El Shahat")],
+ b=["Ahly right-back Mohamed Hany has picked the match against Bayern Munich at the Club World Cup as his best for the club, and the 2020 CAF Champions League, won against Zamalek, as his hardest title.",
+    "He said the goal he cannot forget is the one against Mexico's Monterrey, which took Ahly to the Club World Cup semi-finals while several stars were away with their national teams. He named Yasser Ibrahim as the player who hates losing most, even in small games, and sees a little of his own character in Taher Mohamed Taher.",
+    "These choices show a player who measures his career by the big matches and not by the years. The mention of Yasser Ibrahim also carries a message for the board: teams that win a lot need someone who gets angry when they lose, and such players are not replaced by a winter signing."],
+ l=["Hany and the dream of playing abroad","Mohamed Hany's new contract"], c=dict(h1="Mohamed Hany picks<br>his best moments",sub="Bayern, Monterrey and the 2020 final",tag="Ahly")),
+"nordsjaelland-deny-mostafa-shobeir-interest-ibrahim-adel-not-leaving-ahly": dict(
+ t="Nordsjaelland Close Both Doors.. No Talks for Mostafa Shobeir and No Ibrahim Adel Move to Ahly",
+ f=[("Speaker","Alexander Riget, head of football"),("Mostafa Shobeir","No interest in signing him"),("Ibrahim Adel","Not expected to leave"),("Adel's numbers","13 goals, 10 assists")],
+ b=["Alexander Riget, head of football at Denmark's Nordsjaelland, has denied that his club want Ahly goalkeeper Mostafa Shobeir, and said he does not expect Ibrahim Adel to leave in the coming period, in reply to talk linking him with Ahly.",
+    "Riget said the reports about Shobeir are not true, and that the club are happy with their goalkeeper and study every signing carefully, but he called Shobeir an excellent goalkeeper. On Adel, he said the club had followed him for a long time and that he is one of the best players in the team.",
+    "Ahly come out of this with one piece of good news and one they should have expected. Keeping Shobeir settles the most important position for Qamsan before a crowded month. Ibrahim Adel was never a realistic winter signing. A player with a hand in 23 goals does not leave Europe in January to return to the Egyptian league, and whoever wants a winger now should look elsewhere instead of selling dreams to the fans."],
+ l=["Ibrahim Adel in the team of the week","Ahly's January files"], c=dict(h1="Nordsjaelland settle Shobeir<br>and Ibrahim Adel",sub="No signing here, no exit there",tag="Ahly")),
+}
