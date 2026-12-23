@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:C;src:url(../../assets/fonts/cairo-arabic-900-normal.woff2);font-weight:900}
+@font-face{font-family:C;src:url(../../assets/fonts/cairo-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:C;src:url(../../assets/fonts/cairo-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:C;src:url(../../assets/fonts/cairo-latin-700-normal.woff2);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:C,sans-serif;color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+#bg{inset:0;background:radial-gradient(120% 70% at 50% 38%,#5a0c10 0%,#2a0507 45%,#070102 100%)}
+#rays{left:50%;top:38%;width:3200px;height:3200px;margin:-1600px 0 0 -1600px;background:repeating-conic-gradient(from 0deg,rgba(255,60,60,.10) 0deg 6deg,rgba(0,0,0,0) 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0%,rgba(0,0,0,.6) 25%,transparent 55%)}
+#stripes{inset:-200px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 26px,transparent 26px 90px)}
+#mark{left:50%;top:50%;width:1500px;margin-left:-750px;margin-top:-375px;opacity:.07;filter:grayscale(1) brightness(2)}
+#grain{inset:0;background:url(grain.png);background-size:540px 960px;mix-blend-mode:overlay;opacity:.22}
+#vig{inset:0;background:radial-gradient(130% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.85) 100%)}
+#beam{left:-50%;top:0;width:200%;height:220px;background:linear-gradient(180deg,transparent,rgba(255,80,80,.18),transparent);filter:blur(20px)}
+#top{top:70px;left:60px;right:60px;height:8px;display:flex;gap:10px}
+#top i{flex:1;background:rgba(255,255,255,.22);border-radius:6px;overflow:hidden;position:relative}
+#top i b{position:absolute;inset:0;background:#fff;transform-origin:right;transform:scaleX(0)}
+#brand{top:110px;right:60px}#brand img{height:96px}
+#url{bottom:90px;left:0;right:0;text-align:center;font-weight:700;font-size:34px;letter-spacing:2px;opacity:.75;direction:ltr}
+.pill{background:linear-gradient(180deg,#ff3b3b,#c40d12);border-radius:999px;padding:14px 46px;font-weight:900;font-size:50px;box-shadow:0 10px 40px rgba(255,0,0,.45),inset 0 2px 0 rgba(255,255,255,.35);white-space:nowrap}
+.big{font-weight:900;line-height:1.08;text-shadow:0 12px 50px rgba(0,0,0,.7)}
+.center{left:0;right:0;text-align:center}
+.chip{border:3px solid rgba(255,255,255,.7);border-radius:20px;padding:8px 28px;font-weight:700;font-size:42px;background:rgba(0,0,0,.35);white-space:nowrap}
+.scene{inset:0;opacity:0}
+.idx{left:0;right:0;text-align:center;top:180px;font-size:900px;font-weight:900;color:transparent;-webkit-text-stroke:6px rgba(255,255,255,.10);direction:ltr;line-height:1}
+.tagp{top:330px;left:50%}
+.crests{left:0;right:0;top:450px;height:560px;display:flex;justify-content:center;align-items:center;gap:40px}
+.crests img{max-height:520px;max-width:440px;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
+.crests.two img{max-height:380px;max-width:330px}
+.vs{font-weight:900;font-size:150px;direction:ltr;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.vs.x{font-size:110px;color:#ff4747}
+.glow{left:50%;top:730px;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),rgba(255,40,40,.22) 35%,transparent 65%)}
+.ring{left:50%;top:730px;width:600px;height:600px;margin:-300px 0 0 -300px;border-radius:50%;border:10px solid rgba(255,255,255,.85)}
+.h1{left:40px;right:40px;text-align:center;top:1060px;line-height:1.25}
+.h1 .ln{display:block;white-space:nowrap;width:max-content;margin:0 auto;padding:0 6px}
+.h1 .ln:nth-child(2){color:#ff4747}
+.subs{left:50%;display:flex;gap:18px;justify-content:center}
+.bignum{left:0;right:0;text-align:center;top:520px;font-size:300px;font-weight:900;direction:ltr;color:#fff;text-shadow:0 20px 60px rgba(255,0,0,.5)}
+/* intro */
+#iTag{top:470px;left:50%}
+#iBig{top:640px;font-size:250px}
+#iBig2{top:900px;font-size:190px;color:#ff4747}
+#iDate{top:1180px;font-size:62px;font-weight:700;color:#ffd0d0}
+#iCount{top:1300px;left:50%}
+/* end */
+#eLogo{left:50%;top:640px;width:900px;height:450px;margin-left:-450px}
+#eLogo img{width:100%}
+#shine{inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%);-webkit-mask:url(../../assets/logo-original.png) center/contain no-repeat;mix-blend-mode:overlay}
+#e1{top:1170px;font-size:64px;font-weight:700}
+#e2{top:1270px;font-size:104px;direction:ltr}
+#eLine{top:1405px;left:50%;width:640px;margin-left:-320px;height:10px;border-radius:6px;background:linear-gradient(90deg,#fff,#ff2b2b)}
+#e3{top:1470px;font-size:72px;font-weight:900;opacity:1}
+#flash{inset:0;background:#fff;opacity:0}
+#wipeP{top:-400px;height:2800px;width:900px;left:0;background:linear-gradient(90deg,#c40d12,#ff3b3b);opacity:0}
+
+/* BOBOS 23 Dec: red pills = his pill image (short or wide by the text) */
+.pill{background:none!important;box-shadow:none!important;border-radius:0!important;border:solid transparent;border-image:url(pill-wide.png) 0 76 fill/0 1.05em/0 stretch;border-width:0 1.05em;padding:.3em .5em!important;text-shadow:0 3px 6px rgba(0,0,0,.45)}
+.pill.pshort{border-image-source:url(pill-short.png);border-image-slice:0 92 fill}
+
+/* WhatsApp ad scenes */
+.phone{left:50%;top:400px;width:640px;height:640px;margin-left:-320px;border-radius:46px;background:#0b141a;border:6px solid rgba(255,255,255,.85);box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 0 14px rgba(255,40,40,.18);overflow:hidden}
+.ph-top{height:96px;background:#202c33;display:flex;align-items:center;gap:20px;padding:0 28px;direction:rtl}
+.ph-top img{height:62px;width:62px;border-radius:50%;background:#000;object-fit:contain;border:2px solid #ff3b3b}
+.ph-top b{font-size:34px;font-weight:900;direction:ltr}.ph-top s{text-decoration:none;font-size:24px;color:#8fa3ad;display:block;font-weight:700}
+.chat{position:absolute;top:96px;left:0;right:0;bottom:0;padding:26px 24px;display:flex;flex-direction:column;gap:18px;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.03),transparent 60%)}
+.bub{max-width:92%;padding:18px 26px;border-radius:24px;font-weight:700;font-size:40px;line-height:1.35;white-space:pre-line}
+.me{align-self:flex-start;background:#005c4b;border-top-left-radius:6px}
+.bot{align-self:flex-end;background:#202c33;border-top-right-radius:6px}
+.menu .opt{display:block;margin-top:12px;padding:12px 20px;border-radius:14px;background:rgba(255,255,255,.07);font-size:38px}
+.menu .opt.hi{background:linear-gradient(90deg,#c40d12,#ff3b3b)}
+.tap{position:absolute;width:110px;height:110px;border-radius:50%;border:6px solid #fff;opacity:0}
+.stepn{left:0;right:0;text-align:center;top:180px;font-size:900px;font-weight:900;color:transparent;-webkit-text-stroke:6px rgba(255,255,255,.10);direction:ltr;line-height:1}
+.h1w{left:40px;right:40px;text-align:center;top:1110px;line-height:1.25;font-size:120px}
+.h1w .ln{display:block;white-space:nowrap;width:max-content;margin:0 auto;padding:0 6px}
+.h1w .ln:nth-child(2){color:#ff4747}
+.note{left:0;right:0;text-align:center;font-weight:700;font-size:46px;color:#ffd0d0}
+#fBig{top:520px;font-size:240px}
+#fChips{top:880px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:28px}
+#fChips .chip{font-size:52px}
+#fNum{top:1300px}
+#fNum2{top:1390px;font-size:76px;font-weight:900;direction:ltr;color:#fff}
+</style></head><body><div id="stage">
+<div id="bg" class="abs"></div><div id="rays" class="abs"></div><div id="stripes" class="abs"></div><div id="beam" class="abs"></div>
+<img id="mark" class="abs" src="../../assets/logo-original.png">
+
+<div id="s0" class="abs scene">
+ <div id="iTag" class="abs pill">جديد من Kora247</div>
+ <div id="iBig" class="abs big center">الكورة</div>
+ <div id="iBig2" class="abs big center">على واتساب 💬</div>
+ <div id="iDate" class="abs center">رد في ثانية • من غير ما تفتح أي موقع</div>
+</div>
+
+<div id="s1" class="abs scene">
+ <div class="abs stepn">1</div>
+ <div class="abs pill tagp" style="top:250px">الخطوة الأولى</div>
+ <div class="abs phone"><div class="ph-top"><img src="../../assets/logo-original.png"><div><b>Kora247</b><s>حساب أعمال</s></div></div>
+  <div class="chat"><div class="bub me" id="b1" style="font-size:64px;padding:18px 40px">ابدأ</div></div></div>
+ <div class="abs h1w big"><span class="ln">ابعت «ابدأ»</span><span class="ln">على واتساب Kora247</span></div>
+ <div class="abs note" id="n1" style="top:1440px"></div>
+</div>
+
+<div id="s2" class="abs scene">
+ <div class="abs stepn">2</div>
+ <div class="abs pill tagp" style="top:250px">الخطوة التانية</div>
+ <div class="abs phone"><div class="ph-top"><img src="../../assets/logo-original.png"><div><b>Kora247</b><s>حساب أعمال</s></div></div>
+  <div class="chat"><div class="bub bot menu" id="b2">اختار اللي عايزه 👇<span class="opt">⚽ مباريات النهارده</span><span class="opt">📰 آخر الأخبار</span><span class="opt" id="o3">🏆 جدول الدوري المصري</span><span class="opt">🏆 جداول 7 دوريات تانية</span></div></div>
+  <div class="tap" id="tap"></div></div>
+ <div class="abs h1w big"><span class="ln">اختار اللي عايزه</span><span class="ln">من القائمة</span></div>
+</div>
+
+<div id="s3" class="abs scene">
+ <div class="abs stepn">3</div>
+ <div class="abs pill tagp" style="top:250px">الخطوة التالتة</div>
+ <div class="abs phone"><div class="ph-top"><img src="../../assets/logo-original.png"><div><b>Kora247</b><s>حساب أعمال</s></div></div>
+  <div class="chat"><div class="bub bot" id="b3"></div></div></div>
+ <div class="abs h1w big"><span class="ln">الرد يوصلك</span><span class="ln">في ثانية ⚡</span></div>
+</div>
+
+<div id="s4" class="abs scene">
+ <div id="fBig" class="abs big center">ببلاش ✅</div>
+ <div id="fChips" class="abs"><span class="chip">⚽ مواعيد ونتايج لحظة بلحظة</span><span class="chip">🏆 جداول 8 دوريات</span><span class="chip">📰 آخر الأخبار أول بأول</span></div>
+ <div id="fNum" class="abs note"></div>
+ <div id="fNum2" class="abs center"></div>
+</div>
+
+<div id="end" class="abs scene">
+ <div id="eLogo" class="abs"><img src="../../assets/logo-original.png"><div id="shine" class="abs"></div></div>
+ <div id="e1" class="abs center">ابعت «ابدأ» دلوقتي</div>
+ <div id="e2" class="abs big center">kora247.online</div>
+ <div id="eLine" class="abs"></div>
+ <div id="e3" class="abs center">كل الكورة في جيبك ⚽</div>
+</div>
+<div id="wipeP" class="abs"></div>
+<div id="top" class="abs"></div>
+<div id="brand" class="abs"><img src="../../assets/logo-original.png"></div>
+<div id="url" class="abs">kora247.online</div>
+<div id="grain" class="abs"></div><div id="vig" class="abs"></div><div id="flash" class="abs"></div>
+</div>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,4), ei=x=>x*x*x, eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const wipeIn=k=>`inset(-30% -2% -30% ${(1-k)*100}%)`;
+function T(e,{o=1,x=0,y=0,s=1,r=0,b=0,base=''}={}){e.style.opacity=o;e.style.transform=`${base}translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;e.style.filter=b?`blur(${b}px)`:'';}
+const D=window.DATA||{};
+const SEG=[[0,2.6],[2.6,6.6],[6.6,10.8],[10.8,15.2],[15.2,19.0],[19.0,23.2]];
+const TOTAL=SEG[5][1]; window.TOTAL=TOTAL; window.SEGS=SEG;
+$('b3').textContent=D.reply||'';
+if(D.number){$('n1').textContent='الرقم: '+D.number; $('fNum').textContent='ابعت «ابدأ» على'; $('fNum2').textContent=D.number;}
+else {$('n1').textContent='الرقم على صفحتنا وعلى الموقع'; $('fNum').textContent='الرقم موجود على صفحتنا'; $('fNum2').textContent='وعلى kora247.online';$('fNum2').style.direction='rtl';}
+for(let i=0;i<SEG.length;i++){const s=document.createElement('i');s.innerHTML='<b></b>';$('top').appendChild(s);}
+function fit(){document.querySelectorAll('.h1w').forEach(h=>{let fs=120;h.style.fontSize=fs+'px';
+  const w=()=>Math.max(...[...h.querySelectorAll('.ln')].map(l=>l.getBoundingClientRect().width));
+  while(w()>960&&fs>60){fs-=4;h.style.fontSize=fs+'px';}});
+ [['iBig2',170],['iDate',52]].forEach(([id,fs])=>{const e=$(id);e.style.whiteSpace='nowrap';e.innerHTML='<span>'+e.textContent+'</span>';const sp=e.firstChild;e.style.fontSize=fs+'px';while(sp.getBoundingClientRect().width>1000&&fs>36){fs-=4;e.style.fontSize=fs+'px';}});
+ const b=$('b3');let fs=38;b.style.fontSize=fs+'px';while(b.scrollHeight>500&&fs>18){fs-=1;b.style.fontSize=fs+'px';}}
+window.fit=fit;
+function sceneIn(E,lt,out){const q=s=>E.querySelector(s);
+ const st=q('.stepn'); if(st) T(st,{o:p(lt,.1,.5)*(1-out),s:1.1-.1*eo(p(lt,.1,1.6)),y:-25*lt});
+ const pl=q('.pill'); if(pl) T(pl,{base:'translateX(-50%) ',o:p(lt,.1,.22)*(1-out),y:(1-back(p(lt,.1,.5)))*-140});
+ const ph=q('.phone'); if(ph){const k=back(p(lt,.15,.7)); T(ph,{o:p(lt,.15,.3)*(1-out),s:.7+.3*k+out*.4,y:(1-k)*200-Math.sin(lt*2)*5,b:out*14});}
+ const h=q('.h1w'); if(h){[...h.children].forEach((l,j)=>{l.style.clipPath=wipeIn(eo(p(lt,.55+j*.25,1.0+j*.25)));}); T(h,{o:1-out,y:out*140});}
+}
+function render(t){
+ $('rays').style.transform=`rotate(${t*6}deg)`;$('stripes').style.transform=`translateX(${(t*60)%90}px)`;
+ $('mark').style.transform=`scale(${1+0.03*Math.sin(t*.8)})`;$('beam').style.transform=`translateY(${((t*520)%2400)-300}px)`;
+ $('grain').style.backgroundPosition=`${(Math.sin(t*97)*300)|0}px ${(Math.cos(t*61)*500)|0}px`;
+ [...$('top').children].forEach((s,i)=>{s.firstChild.style.transform=`scaleX(${p(t,SEG[i][0],SEG[i][1])})`});
+ let fl=0; $('wipeP').style.opacity=0;
+ for(let i=0;i<SEG.length;i++){const E=i===5?$('end'):$('s'+i);const [a,b]=SEG[i];
+  E.style.opacity=(t>=a-.05&&t<=b+.05)?1:0; if(E.style.opacity==0) continue;
+  const lt=t-a, out=i===5?0:ei(p(t,b-.38,b));
+  if(i===0){T($('iTag'),{base:'translateX(-50%) ',o:p(lt,.1,.25),y:(1-back(p(lt,.1,.55)))*-160,x:out*-1100});
+   const k=eo(p(lt,.35,.8));T($('iBig'),{o:p(lt,.35,.5),s:2.4-1.4*k,b:(1-k)*36,x:out*1300});
+   $('iBig2').style.clipPath=wipeIn(eo(p(lt,.7,1.15)));T($('iBig2'),{x:out*-1300});
+   T($('iDate'),{o:p(lt,1.1,1.3),y:(1-eo(p(lt,1.1,1.5)))*60,x:out*1300});
+   if(lt>.75&&lt<1.05)fl=Math.max(fl,(1-p(lt,.75,1.05))*.35);}
+  else if(i<4){sceneIn(E,lt,out);
+   if(i===1){const k=back(p(lt,1.0,1.4));T($('b1'),{o:p(lt,1.0,1.1),y:(1-k)*80,s:.6+.4*k});T($('n1'),{o:p(lt,1.6,1.9)*(1-out),y:(1-eo(p(lt,1.6,2)))*40});}
+   if(i===2){const k=back(p(lt,.8,1.2));T($('b2'),{o:p(lt,.8,.9),y:(1-k)*80});
+    const tp=p(lt,2.0,2.6);$('o3').classList.toggle('hi',lt>2.25);const tap=$('tap');const r=$('o3').getBoundingClientRect(),pr=tap.parentElement.getBoundingClientRect();
+    tap.style.left=(r.left-pr.left+r.width/2-55)+'px';tap.style.top=(r.top-pr.top+r.height/2-55)+'px';
+    T(tap,{o:tp>0&&tp<1?1-tp:0,s:.4+tp*1.2});}
+   if(i===3){const k=eo(p(lt,.8,1.3));T($('b3'),{o:p(lt,.8,.95),y:(1-k)*60});$('b3').style.clipPath=`inset(0 0 ${(1-eo(p(lt,.9,2.2)))*100}% 0)`;}}
+  else if(i===4){T($('fBig'),{o:p(lt,.1,.25)*(1-out),s:2-1*back(p(lt,.1,.6)),b:(1-eo(p(lt,.1,.5)))*20});
+   [...$('fChips').children].forEach((c,j)=>{const k=back(p(lt,.6+j*.25,1.0+j*.25));c.style.opacity=p(lt,.6+j*.25,.7+j*.25)*(1-out);c.style.transform=`translateY(${(1-k)*80}px)`;});
+   T($('fNum'),{o:p(lt,1.6,1.8)*(1-out)});T($('fNum2'),{o:p(lt,1.8,2.0)*(1-out),s:1.2-.2*eo(p(lt,1.8,2.2))});
+   if(lt>.1&&lt<.4)fl=Math.max(fl,(1-p(lt,.1,.4))*.4);}
+  else {T($('eLogo'),{o:p(lt,.05,.2),s:.5+.5*back(p(lt,.05,.65))+0.02*Math.sin(t*2)});
+   $('shine').style.transform=`translateX(${-900+1800*eio(p(lt,.6,1.4))}px)`;
+   $('e1').style.clipPath=wipeIn(eo(p(lt,.8,1.2)));
+   T($('e2'),{o:p(lt,1.0,1.15),s:1.25-.25*eo(p(lt,1,1.4)),b:(1-eo(p(lt,1,1.35)))*16});
+   $('eLine').style.transform=`scaleX(${eo(p(lt,1.3,1.8))})`;
+   T($('e3'),{o:p(lt,1.6,1.9),y:(1-eo(p(lt,1.6,2)))*40});}
+ }
+ for(let i=1;i<SEG.length;i++){const at=SEG[i][0]; if(Math.abs(t-at)<.4){
+  if(i%2===0){const k=eio(p(t,at-.35,at+.35));$('wipeP').style.opacity=1;$('wipeP').style.transform=`translateX(${-1500+k*3200}px) rotate(18deg)`;}
+  else fl=Math.max(fl,1-Math.abs(t-at)/.3);}}
+ $('flash').style.opacity=fl;
+ const hideC=t>SEG[5][0]; $('url').style.opacity=hideC?0:.75; $('brand').style.opacity=hideC?0:1;
+}
+window.render=render;
+</script><script>setInterval(function(){document.querySelectorAll('.pill').forEach(function(e){e.classList.toggle('pshort',(e.textContent||'').trim().length<=8)})},50)</script></body></html>
