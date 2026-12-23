@@ -68,7 +68,7 @@ def send(key, text, url):
 FB_PAGE_ID = "1467601473107029"  # Kora247.Online page (public id)
 
 
-def fb_send(token, text, url, image=None):
+def fb_send(token, text, url, image=None, page=None):
     """Post to the Kora247.Online Facebook page (Graph API, page token from the repo secret).
     With a banner image it is a photo post (caption = text + link); otherwise a text post with the link card."""
     import urllib.parse, uuid
@@ -80,13 +80,24 @@ def fb_send(token, text, url, image=None):
         parts.append(("--%s\r\nContent-Disposition: form-data; name=\"source\"; filename=\"banner.png\"\r\nContent-Type: image/png\r\n\r\n" % bd).encode())
         parts.append(open(image, "rb").read())
         parts.append(("\r\n--%s--\r\n" % bd).encode())
-        req = urllib.request.Request("https://graph.facebook.com/v21.0/%s/photos" % FB_PAGE_ID, data=b"".join(parts), method="POST",
+        req = urllib.request.Request("https://graph.facebook.com/v21.0/%s/photos" % (page or FB_PAGE_ID), data=b"".join(parts), method="POST",
                                      headers={"Content-Type": "multipart/form-data; boundary=" + bd})
     else:
         data = urllib.parse.urlencode({"message": text + "\n\nلحظة بلحظة 👇", "link": url, "access_token": token}).encode()
-        req = urllib.request.Request("https://graph.facebook.com/v21.0/%s/feed" % FB_PAGE_ID, data=data, method="POST")
+        req = urllib.request.Request("https://graph.facebook.com/v21.0/%s/feed" % (page or FB_PAGE_ID), data=data, method="POST")
     with urllib.request.urlopen(req, timeout=60) as r:
-        return r.status
+        st = r.status
+    if page is None:                      # same post on the extra pages (fbpages.py); never fails the main post
+        try:
+            import fbpages
+            for pid, tk in fbpages.extra():
+                try:
+                    fb_send(tk, text, url, image, page=pid)
+                except Exception as e:
+                    print("facebook post failed on extra page", pid, e)
+        except Exception as e:
+            print("fbpages:", e)
+    return st
 
 
 LEAGUE_AR = {"CAF Confederation Cup": "كأس الكونفدرالية الأفريقية", "CAF Champions League": "دوري أبطال أفريقيا",

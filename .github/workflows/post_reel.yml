@@ -25,6 +25,7 @@ jobs:
       - name: Facebook Reel
         env:
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          FACEBOOK_PAGE_TOKEN_2: ${{ secrets.FACEBOOK_PAGE_TOKEN_2 }}
         run: |
           python3 - <<'PY'
           import json, os, sys
@@ -42,5 +43,6 @@ jobs:
         if: ${{ github.event.inputs.story == 'yes' }}
         env:
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          FACEBOOK_PAGE_TOKEN_2: ${{ secrets.FACEBOOK_PAGE_TOKEN_2 }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: python3 tools/reel/story_post.py "$SHA" "$F"

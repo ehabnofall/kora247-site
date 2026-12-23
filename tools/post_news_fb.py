@@ -9,9 +9,9 @@ WAIT = 240      # seconds between first seen and posting (site deploy)
 MAX_PER_RUN = 4
 
 
-def _state():
+def _state(path=STATE):
     try:
-        return json.load(open(STATE, encoding="utf-8"))
+        return json.load(open(path, encoding="utf-8"))
     except Exception:
         return None
 
@@ -26,7 +26,7 @@ def story_info(sid):
     return title, (i.group(1) if i else None)
 
 
-def fb_photo(token, caption, image_path):
+def fb_photo(token, caption, image_path, page=PAGE):
     bd = uuid.uuid4().hex
     parts = []
     for k, v in (("caption", caption), ("access_token", token)):
@@ -34,18 +34,22 @@ def fb_photo(token, caption, image_path):
     parts.append(("--%s\r\nContent-Disposition: form-data; name=\"source\"; filename=\"news.jpg\"\r\nContent-Type: image/jpeg\r\n\r\n" % bd).encode())
     parts.append(open(image_path, "rb").read())
     parts.append(("\r\n--%s--\r\n" % bd).encode())
-    req = urllib.request.Request("https://graph.facebook.com/v21.0/%s/photos" % PAGE, data=b"".join(parts), method="POST",
+    req = urllib.request.Request("https://graph.facebook.com/v21.0/%s/photos" % page, data=b"".join(parts), method="POST",
                                  headers={"Content-Type": "multipart/form-data; boundary=" + bd})
     with urllib.request.urlopen(req, timeout=90) as r:
         return r.status
 
 
-def run(token, post=fb_photo, now=None):
+def run(token, post=None, now=None, state=STATE, page=PAGE):
+    """state/page: a second page keeps its own state file so it never misses or repeats a story."""
+    if post is None:
+        post = lambda tk, cap, img: fb_photo(tk, cap, img, page)
+    STATE_ = state
     now = now or time.time()
     ids = json.load(open("news.json", encoding="utf-8"))["ids"]
-    st = _state()
+    st = _state(STATE_)
     if st is None:                       # first run: everything that exists is considered already posted
-        json.dump({"posted": ids, "seen": {}}, open(STATE, "w", encoding="utf-8"), ensure_ascii=False)
+        json.dump({"posted": ids, "seen": {}}, open(STATE_, "w", encoding="utf-8"), ensure_ascii=False)
         return []
     posted, seen, sent, changed = set(st.get("posted", [])), st.get("seen", {}), [], False
     new = [i for i in ids if i not in posted and not i.startswith("m-")]
@@ -67,5 +71,5 @@ def run(token, post=fb_photo, now=None):
             changed = True
     if changed:
         json.dump({"posted": sorted(posted, key=ids.index) if all(p in ids for p in posted) else sorted(posted), "seen": {k: v for k, v in seen.items() if k not in posted}},
-                  open(STATE, "w", encoding="utf-8"), ensure_ascii=False)
+                  open(STATE_, "w", encoding="utf-8"), ensure_ascii=False)
     return sent

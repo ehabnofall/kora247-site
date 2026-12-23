@@ -204,16 +204,29 @@ def fb_cover(token, vid, jpg):
     return False
 
 
-def fb_reel(token, mp4, caption, cover=None):
-    st = _post(f'https://graph.facebook.com/v21.0/{PAGE}/video_reels', {'upload_phase': 'start', 'access_token': token})
+def fb_reel(token, mp4, caption, cover=None, page=None):
+    """page=None: the main page, then the same reel on every extra page (tools/fbpages.py)."""
+    pg = page or PAGE
+    st = _post(f'https://graph.facebook.com/v21.0/{pg}/video_reels', {'upload_phase': 'start', 'access_token': token})
     vid = st['video_id']
     blob = open(mp4, 'rb').read()
     _post(st.get('upload_url') or f'https://rupload.facebook.com/video-upload/v21.0/{vid}', None,
           headers={'Authorization': 'OAuth ' + token, 'offset': '0', 'file_size': str(len(blob)), 'Content-Type': 'application/octet-stream'}, data=blob)
-    fin = _post(f'https://graph.facebook.com/v21.0/{PAGE}/video_reels',
+    fin = _post(f'https://graph.facebook.com/v21.0/{pg}/video_reels',
                 {'upload_phase': 'finish', 'video_id': vid, 'video_state': 'PUBLISHED', 'description': caption, 'access_token': token})
     if cover:
         fb_cover(token, vid, cover)
+    if page is None:
+        try:
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+            import fbpages
+            for pid, tk in fbpages.extra():
+                try:
+                    print('facebook reel (extra page)', pid, fb_reel(tk, mp4, caption, cover, page=pid))
+                except Exception as e:
+                    print('facebook reel failed on extra page', pid, e)
+        except Exception as e:
+            print('fbpages:', e)
     return vid, fin
 
 

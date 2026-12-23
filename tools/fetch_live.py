@@ -150,6 +150,12 @@ except Exception as e:
 try:
     import post_news_fb
     print("facebook news:", post_news_fb.run(os.environ.get("FACEBOOK_PAGE_TOKEN", "").strip() or None))
+    try:
+        import fbpages
+        for _pid, _tk in fbpages.extra():
+            print("facebook news (extra page):", post_news_fb.run(_tk, state="live/fbnews-%s.json" % _pid, page=_pid))
+    except Exception as e:
+        print("facebook news extra failed:", e)
 except Exception as e:
     print("facebook news step failed:", e)
 # New news stories -> OneSignal push (headline + link + banner), automatic, no browser needed.
