@@ -54,7 +54,7 @@ def _note(score, pens=None, home=None, away=None):
     return ' • '.join(n)
 
 def mgrid(rows):
-    return '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px">' + ''.join(rows) + '</div>'
+    return '<div class="cgc" style="--w: 310px; gap: 10px">' + ''.join(rows) + '</div>'
 
 def sub(title):
     return f'<h3 style="margin: 6px 0 0; font-size: 18px; font-weight: 900; color: #ff7a7a">{E(title)}</h3>'

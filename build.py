@@ -190,14 +190,14 @@ MAIN = f'''<main style="max-width: 1280px; margin: 0 auto; padding: 32px 24px; d
 <h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">أخبار الكرة المصرية – {E(DATE_AR)}</h1>
 <section style="display: flex; flex-direction: column; gap: 16px">
 {h2('آخر الأخبار')}
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
+<div class="cgc" style="--w: 300px; gap: 16px">
 {''.join(news_card(n) for n in ARTICLES[1:])}
 
 </div>
 </section>
 <section style="display: flex; flex-direction: column; gap: 16px">
 {h2('المحترفين المصريين')}
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px">
+<div class="cgc" style="--w: 190px; gap: 16px">
 {''.join(pro_card(p) for p in PROS)}
 </div>
 </section>

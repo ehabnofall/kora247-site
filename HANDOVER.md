@@ -192,3 +192,4 @@ Indexing task (00:15) stays too.
     CSS swaps heading bars/padding and crest margins to the other side in English. Scores follow the page direction (home goals next
     to the home team in both languages). egypt-live.js + the home live strip speak English in English mode.
   * League tab buttons in 4 columns (4+4).
+- 23 Dec: card grids use class cgc (fixed card width, rows centred); league-cup groups 2x2 (class grid2); boxes of standings tables follow their column count.

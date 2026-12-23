@@ -20,7 +20,7 @@ def _vcard(v):
             f'<img src="{v["jpg"]}" alt="{E(v["title"])}" loading="lazy" style="width: 100%; aspect-ratio: 9/16; object-fit: cover; display: block">'
             f'<div style="padding: 8px 10px; font-weight: 800; font-size: 14px; line-height: 1.6">▶ {E(v["title"])}</div></a>')
 def _vgrid(lst):
-    return ('<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px">'
+    return ('<div class="cgc" style="--w: 150px; gap: 14px">'
             + ''.join(_vcard(v) for v in lst) + '</div>')
 _known = {a['id'] for a in ALL}
 for _i, v in enumerate(VIDEOS):

@@ -63,6 +63,6 @@ for o in OPINIONS:
 def _op_item(o):
     return f'''<a href="maqalat/{o["id"]}.html" class="card-a" title="{E(o["title"])}" style="border-radius: 12px; overflow: hidden; display: block; box-shadow: 0 6px 16px rgba(0,0,0,.5)">
 <img src="assets/maqalat/{o["id"]}.jpg" alt="{E(o["title"])}" loading="lazy" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block"></a>'''
-_ops = '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">' + ''.join(_op_item(o) for o in reversed(OPINIONS)) + '</div>'
+_ops = '<div class="cgc" style="--w: 300px; gap: 16px">' + ''.join(_op_item(o) for o in reversed(OPINIONS)) + '</div>'
 open(f'{SITE}/maqalat.html', 'w', encoding='utf-8').write(page_shell('مقالات', 'مقالات | Kora247', 'مقالات رأي وبورتريهات عن نجوم الكرة المصرية ومدربيها.', 'مقالات', _ops))
 print('opinion pages built')
