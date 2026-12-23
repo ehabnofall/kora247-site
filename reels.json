@@ -1,5 +1,66 @@
 [
 {
+"id": "zamalek-medical-wensh-hamstring-omar-gaber-adductor-scans-before-pyramids",
+"title": "رسميًا.. الزمالك يكشف إصابة الونش وعمر جابر، والدفاع مهدد قبل 4 أيام من بيراميدز",
+"h1": "إصابة الونش<br>وعمر جابر",
+"sub": "الزمالك ينتظر نتيجة الفحوصات قبل بيراميدز",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-23T23:59:41+02:00"
+},
+{
+"id": "pyramids-miss-ahly-record-16-straight-wins-mokwena-jurcic-14",
+"title": "رقم الأهلي في أمان.. بيراميدز يتوقف عند 11 انتصارًا متتاليًا ويبتعد عن رقم 2018",
+"h1": "رقم الأهلي في أمان<br>بيراميدز يتوقف عند 11",
+"sub": "16 فوزًا متتاليًا للأهلي منذ 2018",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"pyramids",
+"ahly"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T23:59:41+02:00"
+},
+{
+"id": "wehdat-president-denies-afsha-talks-ahly-egyptian-players-emad-nahas",
+"title": "«لا أساس له من الصحة».. رئيس الوحدات ينفي مفاوضات أفشة ويؤكد البحث عن لاعبين مصريين",
+"h1": "رئيس الوحدات<br>ينفي مفاوضات أفشة",
+"sub": "«لا أساس له من الصحة»",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T23:59:41+02:00"
+},
+{
+"id": "caf-tom-abongile-referee-club-africain-zamalek-16-january-rades",
+"title": "صافرة يعرفها الزمالك.. أبونجيل توم حكمًا لموقعة الأفريقي في رادس",
+"h1": "أبونجيل توم حكمًا<br>للأفريقي والزمالك",
+"sub": "16 يناير في رادس – دوري الأبطال",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T23:59:41+02:00"
+},
+{
 "id": "zamalek-four-losses-pyramids-moetamad-gamal-red-card-banza-sherif-wensh",
 "title": "فوز بثمن باهظ.. الزمالك يخسر معتمد جمال وبانزا وشريف قبل قمة بيراميدز والونش في خطر",
 "h1": "4 ضربات للزمالك<br>قبل مواجهة بيراميدز",
@@ -11,7 +72,7 @@
 "pyramids"
 ],
 "club": "zamalek",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-23T22:58:25+02:00"
 },
@@ -552,67 +613,5 @@
 "hero": false,
 "section": "world",
 "time": "2026-12-23T15:00:40+02:00"
-},
-{
-"id": "ahly-never-lost-ceramica-sixteen-matches-thirteen-wins-taher-four-goals",
-"title": "16 مباراة بلا هزيمة.. سيراميكا يحلم بأول فوز على الأهلي وطاهر أمام فرصة خاصة",
-"h1": "16 مباراة والأهلي<br>لا يخسر من سيراميكا",
-"sub": "الخميس 8 مساءً",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ceramica"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T15:00:40+02:00"
-},
-{
-"id": "barcelona-tornike-kvaratskhelia-brother-dinamo-tbilisi-bayern-january",
-"title": "كفاراتسخيليا آخر في الطريق.. برشلونة يراقب الشقيق الأصغر لنجم باريس",
-"h1": "برشلونة يراقب<br>شقيق كفاراتسخيليا",
-"sub": "موهبة من مواليد 2010",
-"big": "",
-"tag": "الدوري الإسباني",
-"clubs": [
-"barcelona"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-23T13:59:31+02:00"
-},
-{
-"id": "mendes-offers-balde-liverpool-january-barcelona-contract-2028-martin",
-"title": "مينديز يطرق باب ليفربول.. بالدي يفضل إنجلترا وبرشلونة يملك القرار",
-"h1": "مينديز يعرض بالدي<br>على ليفربول",
-"sub": "برشلونة يملك القرار حتى 2028",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"liverpool",
-"barcelona"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-23T13:59:31+02:00"
-},
-{
-"id": "manzambi-aston-villa-bayern-barcelona-psg-scouts-stamford-bridge-eight-assists",
-"title": "ثلاثة عمالقة في مدرج واحد.. بايرن وبرشلونة وباريس يراقبون مانزامبي نجم أستون فيلا",
-"h1": "3 عمالقة يراقبون<br>نجم أستون فيلا",
-"sub": "مانزامبي: 4 أهداف و8 تمريرات",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"aston-villa"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-23T13:59:31+02:00"
 }
 ]
