@@ -1,0 +1,24 @@
+name: Facebook weekly comparison
+# Every Monday ~09:10 Cairo: reach / engagement / followers / earnings of the 3 Kora247 pages -> live/fbweekly.json
+on:
+  schedule:
+    - cron: "10 7 * * 1"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect
+        env:
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          FACEBOOK_PAGE_TOKEN_2: ${{ secrets.FACEBOOK_PAGE_TOKEN_2 }}
+          FACEBOOK_PAGE_TOKEN_3: ${{ secrets.FACEBOOK_PAGE_TOKEN_3 }}
+        run: python3 tools/fb_weekly.py
+      - name: Save
+        run: |
+          git config user.name "Kora247"; git config user.email "noreply@kora247.online"
+          git add live/fbweekly.json
+          git diff --cached --quiet || { git commit -q -m "Facebook weekly comparison"; git pull -q --rebase origin main && git push -q; }

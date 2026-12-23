@@ -36,3 +36,53 @@ def extra():
         else:
             out.append((pid, t))
     return out
+
+
+STAGGER = 300   # seconds between pages: main page first, 2nd page +5 min, 3rd page +10 min (owner 23 Dec: avoid identical posts at the same minute)
+QUEUE = "/tmp/kora247-fbqueue.json"   # outside the repo: never committed; lives as long as the live job (tokens are NOT stored here)
+
+
+def delay(i):
+    """delay in seconds for the i-th extra page (0-based)."""
+    return STAGGER * (i + 1)
+
+
+def enqueue(kind, payload, now=None):
+    """remember a post for every extra page, due after its stagger delay."""
+    import time
+    now = now or time.time()
+    try:
+        q = json.load(open(QUEUE))
+    except Exception:
+        q = []
+    for i, (pid, _) in enumerate(extra()):
+        q.append({"kind": kind, "page": pid, "due": now + delay(i), "payload": payload})
+    json.dump(q, open(QUEUE, "w"), ensure_ascii=False)
+
+
+def run_queue(senders, now=None):
+    """post every due item; senders = {kind: fn(token, page_id, payload)}. Items that fail are retried 3 times."""
+    import time
+    now = now or time.time()
+    try:
+        q = json.load(open(QUEUE))
+    except Exception:
+        return []
+    tokens = dict(extra())
+    keep, done = [], []
+    for it in q:
+        if it["due"] > now:
+            keep.append(it); continue
+        tk = tokens.get(it["page"])
+        fn = senders.get(it["kind"])
+        if not tk or not fn:
+            continue
+        try:
+            fn(tk, it["page"], it["payload"]); done.append((it["kind"], it["page"]))
+        except Exception as e:
+            print("fbpages queue: post failed", it["page"], e)
+            it["tries"] = it.get("tries", 0) + 1
+            if it["tries"] < 3:
+                it["due"] = now + 120; keep.append(it)
+    json.dump(keep, open(QUEUE, "w"), ensure_ascii=False)
+    return done

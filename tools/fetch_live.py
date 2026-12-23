@@ -152,8 +152,10 @@ try:
     print("facebook news:", post_news_fb.run(os.environ.get("FACEBOOK_PAGE_TOKEN", "").strip() or None))
     try:
         import fbpages
-        for _pid, _tk in fbpages.extra():
-            print("facebook news (extra page):", post_news_fb.run(_tk, state="live/fbnews-%s.json" % _pid, page=_pid))
+        for _i, (_pid, _tk) in enumerate(fbpages.extra()):   # each extra page a few minutes after the one before (fbpages.STAGGER)
+            print("facebook news (extra page):", post_news_fb.run(_tk, state="live/fbnews-%s.json" % _pid, page=_pid, extra_wait=fbpages.delay(_i)))
+        import push_live as _pl
+        print("facebook queue (extra pages):", fbpages.run_queue({"goal": lambda tk, pid, p: _pl.fb_send(tk, p["text"], p["url"], p.get("image"), page=pid)}))
     except Exception as e:
         print("facebook news extra failed:", e)
 except Exception as e:

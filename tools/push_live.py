@@ -89,12 +89,12 @@ def fb_send(token, text, url, image=None, page=None):
         st = r.status
     if page is None:                      # same post on the extra pages (fbpages.py); never fails the main post
         try:
-            import fbpages
-            for pid, tk in fbpages.extra():
-                try:
-                    fb_send(tk, text, url, image, page=pid)
-                except Exception as e:
-                    print("facebook post failed on extra page", pid, e)
+            import fbpages, shutil, os as _os
+            img = None
+            if image and _os.path.exists(image):   # keep a copy: the banner file may be replaced before the delayed post
+                img = "/tmp/fbq-%d-%s" % (int(time.time() * 1000), _os.path.basename(image))
+                shutil.copy(image, img)
+            fbpages.enqueue("goal", {"text": text, "url": url, "image": img})
         except Exception as e:
             print("fbpages:", e)
     return st

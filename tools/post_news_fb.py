@@ -40,7 +40,7 @@ def fb_photo(token, caption, image_path, page=PAGE):
         return r.status
 
 
-def run(token, post=None, now=None, state=STATE, page=PAGE):
+def run(token, post=None, now=None, state=STATE, page=PAGE, extra_wait=0):
     """state/page: a second page keeps its own state file so it never misses or repeats a story."""
     if post is None:
         post = lambda tk, cap, img: fb_photo(tk, cap, img, page)
@@ -57,7 +57,7 @@ def run(token, post=None, now=None, state=STATE, page=PAGE):
         if sid not in seen:
             seen[sid] = now; changed = True
     for sid in reversed(new):            # oldest first, so the newest ends on top of the page
-        if len(sent) >= MAX_PER_RUN or now - seen[sid] < WAIT or not token:
+        if len(sent) >= MAX_PER_RUN or now - seen[sid] < WAIT + extra_wait or not token:
             continue
         try:
             title, img = story_info(sid)

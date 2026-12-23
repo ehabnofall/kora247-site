@@ -220,7 +220,8 @@ def fb_reel(token, mp4, caption, cover=None, page=None):
         try:
             sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
             import fbpages
-            for pid, tk in fbpages.extra():
+            for i, (pid, tk) in enumerate(fbpages.extra()):
+                time.sleep(fbpages.STAGGER)   # each page a few minutes after the one before
                 try:
                     print('facebook reel (extra page)', pid, fb_reel(tk, mp4, caption, cover, page=pid))
                 except Exception as e:
