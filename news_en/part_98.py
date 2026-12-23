@@ -1,0 +1,58 @@
+EN = {
+"salah-64th-top-100-players-2026-drop-55-places": dict(
+ t="From Ninth to 64th.. Salah Drops 55 Places in the World's Top 100 but Stays Ahead of Palmer and Modric",
+ f=[("2025 position","9th"),("2026 position","64th"),("Voters","237 experts"),("Behind Salah","Palmer 71, Isak 73, Mane 77")],
+ b=["Mohamed Salah is 64th in a list of the world's 100 best players for 2026, voted on by 237 coaches, former players and journalists. He has fallen 55 places from last year, when he was ninth.",
+    "Even so, the Trabzonspor star stays ahead of big names: Cole Palmer is 71st, Alexander Isak 73rd, Sadio Mane 77th, Luka Modric 81st, Jamal Musiala 85th and Kevin De Bruyne 95th.",
+    "End-of-year lists reward the spotlight as much as the feet. Salah left Liverpool in the summer for a league with a smaller audience, and he paid for it in the vote and not only on the pitch, in a year he ends as the top Egyptian scorer. But a fall this big also says that the world no longer treats him as one of the leading ten, and only a strong European season can change that."],
+ l=["Egypt's top scorers in 2026"], c=dict(h1="Salah is 64th<br>among the world's best",sub="Down 55 places from the 2025 list",tag="Egyptians abroad")),
+"salah-returns-england-complete-rehab-misses-sebat-fenerbahce-january-4": dict(
+ t="Not a Holiday.. Salah Returns to England to Finish His Rehab With Fenerbahce on 4 January in Mind",
+ f=[("Reason for the trip","Completing treatment and rehab"),("He misses","Sebat Spor, Turkish Cup"),("Target return","4 January"),("The match","Fenerbahce, Turkish Super Cup semi-final")],
+ b=["Mohamed Salah has left Trabzon and gone back to England to complete his treatment and rehabilitation. He will miss Trabzonspor's Turkish Cup match with Sebat Spor on Thursday, as will Cameroonian goalkeeper Andre Onana.",
+    "An informed source said the original plan was for him to stay in England until the rehab was finished, but he asked to come back for the Kocaelispor match. The aim now is to have him ready for Fenerbahce in the Turkish Super Cup semi-final on 4 January.",
+    "Salah's wish to play is to his credit, but allowing it is a decision worth reviewing. He came back before the rehab was complete, the team lost, and the player then returned to the same treatment. Trabzonspor should learn from that as they plan for 4 January, because the second half of the season is longer than one match and Egypt need him fit too."],
+ l=["Trabzonspor lose to Kocaelispor","Trabzonspor v Sebat Spor in the cup"], c=dict(h1="Salah back in England<br>to finish his rehab",sub="Out of the cup, aiming for 4 January",tag="Egyptians abroad")),
+"abdel-fattah-mahmoud-wafa-will-referee-ahly-match-this-season": dict(
+ t="A Public Promise.. Referees Chief Says Mahmoud Wafa Will Take Charge of an Ahly Match This Season",
+ f=[("Referee","Mahmoud Wafa"),("Last Ahly match","Against Ceramica last season"),("Who promised","Essam Abdel Fattah"),("When","During the current season")],
+ b=["Essam Abdel Fattah, head of the Egyptian FA's referees committee, has promised that Mahmoud Wafa will take charge of an Ahly match this season. It would be his first since last season's disputed meeting with Ceramica Cleopatra.",
+    "The promise came in reply to Maher Ghareeb, Zamalek's media chief, who criticised the appointments and asked for Wafa to referee Ahly for the sake of balance. Abdel Fattah said the incidents Ghareeb listed happened before he took the job, and that his principle is for every referee to take matches of every club.",
+    "The principle is right; the delay in applying it is the problem. A referee good enough for the league should not be kept away from one club for this long, because that means anger is choosing the referees. A promise is not enough either. The test is an appointment in a match that matters, and a committee that protects him after a mistake as it protects others."],
+ l=["Ceramica v Ahly on Thursday"], c=dict(h1="Mahmoud Wafa to return<br>to Ahly matches",sub="A promise from the head of the referees committee",tag="Egyptian League")),
+"mohamed-el-sabahy-resigns-referees-committee-live-var-sayed-mourad": dict(
+ t="Resignation Live on Air.. Mohamed El Sabahy Leaves the Referees Committee and Abdel Fattah Hits Back",
+ f=[("Who resigned","Mohamed El Sabahy"),("His file","VAR"),("The dispute","Sayed Mourad's place on the committee"),("Committee's reply","Suspended for 10 days")],
+ b=["Mohamed El Sabahy resigned live on air from the Egyptian FA's referees committee on Tuesday night. He said the present atmosphere did not help him achieve what he had hoped for, and that the time he had served was enough.",
+    "El Sabahy said he was asked to take over the VAR file after Mahmoud Ashour left, and told committee head Essam Abdel Fattah that he did not want to work with Sayed Mourad. Abdel Fattah replied that El Sabahy had been suspended for ten days and that the committee had asked the FA to dismiss him, with the final decision left to the FA.",
+    "The problem is bigger than two names. A committee that asks clubs to respect its decisions and then settles its own disputes on screen weakens its case. A day before three league matches, this should have been closed inside the FA building with one clear statement. The referee on the pitch will pay for the disorder before any official does."],
+ l=["Mahmoud Wafa and Ahly matches"], c=dict(h1="Live resignation shakes<br>the referees committee",sub="El Sabahy leaves and Abdel Fattah replies",tag="Egyptian League")),
+"shabana-ahly-board-decided-skip-egyptian-super-cup-qatar-treasure": dict(
+ t="Mohamed Shabana: Ahly Have Decided Not to Play the Egyptian Super Cup in Qatar Unless the Price Is Huge",
+ f=[("Who said it","Presenter Mohamed Shabana"),("Status","No official word from Ahly"),("Possible replacement","Ceramica Cleopatra or Zed"),("Host","Qatar")],
+ b=["Presenter Mohamed Shabana stated that Ahly's board has taken an unannounced decision not to play in the Egyptian Super Cup in Qatar, and that the club will change its mind only for a very large payment. Ahly have issued no official statement confirming it.",
+    "Shabana added that the FA could turn to Ceramica Cleopatra or Zed if Ahly pull out. A few days ago a source at the club set three conditions for taking part, among them 500,000 dollars and an entry as holders.",
+    "If this is true, Ahly owe their fans an announcement and not a leak. The club has every right to refuse a tournament whose terms it finds unfair, but silence leaves the public, the FA and three other clubs waiting for nothing. And holders who stay away over money lose more from their image than they add to the bank."],
+ l=["Ahly's three conditions for the Super Cup","Super Cup semi-final date and prizes"], c=dict(h1="Will Ahly miss<br>the Egyptian Super Cup?",sub="Shabana: decided but not announced",tag="Egyptian Super Cup")),
+"ceramica-want-ahly-player-not-money-qalawa-ahmed-reda-right-back": dict(
+ t="A Player, Not Money.. Ceramica Name Their Price for Amr Qalawa and Ahmed Reda Is Closest to Going the Other Way",
+ f=[("Player","Amr Qalawa, 29"),("This season","16 matches, one goal, one assist"),("Ceramica want","A midfielder or a right-back"),("Closest to leaving","Ahmed Reda")],
+ b=["Ahly have agreed with Ceramica Cleopatra midfielder Amr Qalawa on a January move, an informed source said, but Ceramica want an Ahly player in return and not a fee. Neither club has announced a completed deal.",
+    "Ceramica would like a midfielder to replace Qalawa, or a right-back to follow Ahmed Hany, whose contract ends this season. Ahmed Reda looks closest to that road because he is outside Sami Qamsan's plans. Qalawa's own contract also runs out at the end of the season.",
+    "Ceramica are negotiating cleverly, turning a player who would leave for free in six months into one who is ready now. Ahly lose little by giving up a man their coach does not want. The harder question inside the club is whether Qalawa, at 29, is an answer in midfield or just one more body. It is a useful deal for this season, not a plan for the future."],
+ l=["How the Qalawa talks began","Ahly's line-up against Ceramica"], c=dict(h1="Ceramica want a player<br>not money for Qalawa",sub="Ahmed Reda closest to leaving Ahly",tag="Transfers")),
+"talaea-coach-gomaa-mashhour-no-smouha-plan-zamalek-fans-number-one": dict(
+ t="Gomaa Mashhour Before Zamalek: We Will Not Copy Smouha's Plan.. and Their Fans Are Player Number One",
+ f=[("Coach","Gomaa Mashhour"),("Talaea","10 points from 11 matches"),("Players he warned about","Abdallah El Said and Chico Banza"),("Kick-off","Tonight, 8 pm")],
+ b=["Talaea El Gaish coach Gomaa Mashhour says his team will not repeat the plan Smouha used to beat Zamalek, because every match needs its own preparation. He confirmed a full squad for tonight's 8 pm meeting in Ismailia.",
+    "Mashhour believes Zamalek's slips in the last two rounds make the match harder. He called their fans player number one and the main reason for the team's results, picked out Abdallah El Said and Chico Banza as men who can make the difference, and said a draw would be a positive result although his side will play to win.",
+    "There is respect in the coach's words, and also an early admission that one point would do. Zamalek should read that carefully: an opponent who may close the spaces and wait for a mistake is one against whom haste is worse than patience. Talaea, for their part, cannot blame all their numbers on bad luck and cards. A team with seven goals in 11 matches has a problem in attack first."],
+ l=["Zamalek v Talaea: the history","Zamalek between Africa and the league"], c=dict(h1="We will not copy<br>Smouha's plan",sub="Gomaa Mashhour, Talaea El Gaish coach",tag="Egyptian League")),
+"zamalek-expected-lineup-talaea-awad-or-soliman-rabie-starts-tonight": dict(
+ t="Awad or El Mahdy Soliman? One Question Left in Moetamad Gamal's Zamalek Line-up Against Talaea Tonight",
+ f=[("Kick-off","Tonight, 8 pm, Ismailia"),("Returning","Ahmed Rabie after suspension"),("Injured","Ahmed Fatouh and Adam Kaied"),("Left out by choice","Mohamed Sobhi, Hossam Ashraf, Ahmed Hossam")],
+ b=["Zamalek meet Talaea El Gaish at 8 pm tonight at the Suez Canal Authority Stadium in Ismailia, and one position is still open in Moetamad Gamal's mind: goalkeeper, between Mohamed Awad and El Mahdy Soliman, who has been missing from recent squads.",
+    "The expected side in front of him has Omar Gaber, Mohamed Ismail, Mahmoud El Wensh and Mahmoud Bentayg in defence, Mohamed Shehata, Abdallah El Said and Ahmed Rabie, back from suspension, in midfield, and Chico Banza, Ahmed Sherif and Oday Dabbagh in attack. Ahmed Fatouh and Adam Kaied are injured.",
+    "Rabie's return matters more than the goalkeeper question. Zamalek took one point from the last two rounds and need someone who moves the ball quickly from midfield to attack, which is what he offers. The front three failed against Smouha and succeeded in Africa, so repeating them is a bet on form and not on names. Tiredness is an understandable excuse in a crowded run of matches, but nobody will accept it if tonight ends in a third slip in a row."],
+ l=["One win puts Zamalek level with Ahly","Mohamed El Ghazy to referee"], c=dict(h1="Zamalek's keeper tonight<br>Awad or El Mahdy?",sub="Rabie returns and the attack is unchanged",tag="Zamalek")),
+}
