@@ -1,5 +1,101 @@
 [
 {
+"id": "real-madrid-best-defence-la-liga-2026-courtois-13-goals-17-matches",
+"title": "كورتوا يغلق الباب.. ريال مدريد ينهي 2026 بأقوى دفاع في الليجا",
+"h1": "أقوى دفاع في الليجا<br>بقفاز كورتوا",
+"sub": "13 هدفًا في 17 مباراة",
+"big": "",
+"tag": "الدوري الإسباني",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-23T12:59:19+02:00"
+},
+{
+"id": "three-coaches-without-win-egyptian-league-shebita-shehata-moharam",
+"title": "16 مباراة بلا فوز واحد.. ثلاثة مدربين ينتظرون الانتصار الأول في الدوري المصري",
+"h1": "3 مدربين ينتظرون<br>الفوز الأول",
+"sub": "16 مباراة بلا انتصار",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T12:59:19+02:00"
+},
+{
+"id": "khaled-galal-mokawloon-came-for-draw-mahalla-seven-chances-wasted",
+"title": "خالد جلال يرد: المقاولون جاء من أجل التعادل وغزل المحلة أهدر سبع فرص",
+"h1": "خالد جلال: المقاولون<br>جاء من أجل التعادل",
+"sub": "غزل المحلة أهدر سبع فرص",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T12:59:19+02:00"
+},
+{
+"id": "abou-rida-media-ban-referees-committee-sabahy-disciplinary-nour-el-din",
+"title": "صمت إجباري في الطريق.. أبو ريدة يتجه لحظر ظهور لجنة الحكام إعلاميًا بعد أزمة الصباحي",
+"h1": "حظر إعلامي ينتظر<br>لجنة الحكام",
+"sub": "بعد أزمة الصباحي وعبد الفتاح",
+"big": "",
+"tag": "لجنة الحكام",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T12:59:19+02:00"
+},
+{
+"id": "nassr-no-final-win-over-ahli-since-1976-saudi-super-cup-tonight",
+"title": "خمسون عامًا من الانتظار.. النصر يبحث الليلة عن أول نهائي يكسبه أمام الأهلي السعودي منذ 1976",
+"h1": "50 عامًا والنصر<br>ينتظر هذا الفوز",
+"sub": "نهائي السوبر السعودي، 6 مساءً",
+"big": "",
+"tag": "السوبر السعودي",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-23T12:59:19+02:00"
+},
+{
+"id": "mohamed-hany-best-match-bayern-hardest-title-2020-zamalek-monterrey-goal",
+"title": "بايرن ميونخ ومونتيري ونهائي الزمالك.. محمد هاني يختار أجمل محطاته مع الأهلي",
+"h1": "محمد هاني يختار<br>أجمل محطاته",
+"sub": "بايرن ومونتيري ونهائي 2020",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T12:59:19+02:00"
+},
+{
+"id": "nordsjaelland-deny-mostafa-shobeir-interest-ibrahim-adel-not-leaving-ahly",
+"title": "نوردشيلاند يغلق البابين.. لا مفاوضات لضم مصطفى شوبير ولا رحيل لإبراهيم عادل إلى الأهلي",
+"h1": "نوردشيلاند يحسم موقف<br>شوبير وإبراهيم عادل",
+"sub": "لا صفقة هنا ولا رحيل هناك",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"nordsjaelland"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-23T12:59:19+02:00"
+},
+{
 "id": "ali-maher-dual-nationals-selim-talab-hertha-younes-ibrahim-brighton-march",
 "title": "عيون علي ماهر على برلين وبرايتون.. لاعبان مزدوجا الجنسية في حسابات منتخب مصر لمارس",
 "h1": "علي ماهر يبحث<br>عن وجوه من أوروبا",
@@ -79,7 +175,7 @@
 "zamalek"
 ],
 "club": "zamalek",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-23T11:58:22+02:00"
 },
@@ -487,115 +583,5 @@
 "hero": false,
 "section": "national",
 "time": "2026-12-22T22:58:26+02:00"
-},
-{
-"id": "qalawy-referee-smouha-pyramids-ibrahim-mohamed-masry-gouna",
-"title": "القلاوي لسموحة وبيراميدز وإبراهيم محمد للمصري والجونة.. حكام مباريات الأربعاء",
-"h1": "القلاوي حكمًا<br>لسموحة وبيراميدز",
-"sub": "وإبراهيم محمد للمصري والجونة غدًا",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"smouha",
-"pyramids"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T22:58:26+02:00"
-},
-{
-"id": "mohamed-el-ghazy-referee-zamalek-talaea-elgaish-round12",
-"title": "رسميًا.. محمد الغازي حكمًا لمباراة الزمالك وطلائع الجيش ومحمد الشناوي على الفيديو",
-"h1": "محمد الغازي حكمًا<br>للزمالك والطلائع",
-"sub": "الشناوي على الفيديو، غدًا 8 مساءً",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"talaea-elgaish"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T22:58:26+02:00"
-},
-{
-"id": "evra-wants-manchester-united-relegated-two-reasons-owners-sale",
-"title": "«أتمنى أن يهبط».. إيفرا يفجرها في وجه مانشستر يونايتد ويكشف سببين",
-"h1": "إيفرا: أتمنى هبوط<br>مانشستر يونايتد",
-"sub": "سببان وراء أمنية المدافع السابق الصادمة",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"man-united"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-22T22:20:57+02:00"
-},
-{
-"id": "ghazl-mahalla-mokawloon-1-1-shousha-cancels-own-goal",
-"title": "هدف ذاتي ثم رد من شوشة.. غزل المحلة ينقذ نقطة أمام المقاولون العرب",
-"h1": "المحلة والمقاولون<br>تعادل 1-1",
-"sub": "شوشة يرد على هدف نشاط في مرماه",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"ghazl-mahalla",
-"mokawloon"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T22:20:57+02:00"
-},
-{
-"id": "nbe-canal-2-2-rudolf-mensah-double-stoppage-time-rayan",
-"title": "دخل في الدقيقة 83 وقلب المباراة.. مينساه يخطف للقناة تعادلًا مجنونًا أمام البنك الأهلي",
-"h1": "القناة يخطف التعادل<br>من البنك الأهلي",
-"sub": "مينساه يسجل هدفين بعد دخوله في الدقيقة 83",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"nbe",
-"canal"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T22:20:57+02:00"
-},
-{
-"id": "zamalek-nine-of-nine-africa-one-of-six-league-gamal-demands-win-talaea",
-"title": "9 من 9 في أفريقيا ونقطة من 6 في الدوري.. معتمد جمال يطالب لاعبي الزمالك بالفوز على الطلائع",
-"h1": "9 من 9 في أفريقيا<br>ونقطة من 6 في الدوري",
-"sub": "معتمد جمال يطلب الفوز على الطلائع غدًا",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"talaea-elgaish"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T22:20:57+02:00"
-},
-{
-"id": "ghazl-mahalla-stadium-screens-tribute-mohamed-mounir-mokawloon",
-"title": "صورة الملك على شاشات الملعب.. غزل المحلة يودع محمد منير قبل مواجهة المقاولون",
-"h1": "غزل المحلة يحيي<br>ذكرى محمد منير",
-"sub": "صور الملك على شاشات الملعب قبل المباراة",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"ghazl-mahalla"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T20:58:41+02:00"
 }
 ]
