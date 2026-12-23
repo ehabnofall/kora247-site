@@ -1,5 +1,65 @@
 [
 {
+"id": "simeone-fifteen-years-atletico-madrid-eight-titles-december-2011",
+"title": "15 عامًا على مقعد واحد.. سيميوني وأتلتيكو مدريد حكاية لا تشبه زمن الإقالات",
+"h1": "سيميوني يكمل 15 عامًا<br>مع أتلتيكو مدريد",
+"sub": "ثمانية ألقاب منذ ديسمبر 2011",
+"big": "",
+"tag": "الدوري الإسباني",
+"clubs": [
+"atletico"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-23T15:00:40+02:00"
+},
+{
+"id": "fifa-five-percent-transfer-fee-players-january-1-2027-low-salary-rule",
+"title": "5% من الصفقة في جيب اللاعب.. قاعدة جديدة من فيفا تبدأ أول يناير وقد تغير حسابات الأندية المصرية",
+"h1": "5% من الصفقة للاعب<br>قاعدة فيفا الجديدة",
+"sub": "تبدأ أول يناير 2027",
+"big": "",
+"tag": "فيفا",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-23T15:00:40+02:00"
+},
+{
+"id": "ronaldo-991-goals-nine-away-from-1000-saudi-super-cup-final-ahli-tonight",
+"title": "تسعة أهداف على الألف.. رونالدو يدخل نهائي السوبر السعودي الليلة برقم 991",
+"h1": "رونالدو 991 هدفًا<br>وتسعة على الألف",
+"sub": "نهائي السوبر السعودي 6 مساءً",
+"big": "",
+"tag": "السوبر السعودي",
+"clubs": [
+"nassr",
+"ahli-saudi"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-23T15:00:40+02:00"
+},
+{
+"id": "ahly-never-lost-ceramica-sixteen-matches-thirteen-wins-taher-four-goals",
+"title": "16 مباراة بلا هزيمة.. سيراميكا يحلم بأول فوز على الأهلي وطاهر أمام فرصة خاصة",
+"h1": "16 مباراة والأهلي<br>لا يخسر من سيراميكا",
+"sub": "الخميس 8 مساءً",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ceramica"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-23T15:00:40+02:00"
+},
+{
 "id": "barcelona-tornike-kvaratskhelia-brother-dinamo-tbilisi-bayern-january",
 "title": "كفاراتسخيليا آخر في الطريق.. برشلونة يراقب الشقيق الأصغر لنجم باريس",
 "h1": "برشلونة يراقب<br>شقيق كفاراتسخيليا",
@@ -102,7 +162,7 @@
 "talaea-elgaish"
 ],
 "club": "zamalek",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-23T13:59:31+02:00"
 },
@@ -517,69 +577,6 @@
 "tag": "الدوري المصري",
 "clubs": [],
 "club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T08:59:57+02:00"
-},
-{
-"id": "shabana-ahly-board-decided-skip-egyptian-super-cup-qatar-treasure",
-"title": "محمد شبانة: الأهلي حسم موقفه ولن يلعب السوبر المصري في قطر إلا بمقابل ضخم",
-"h1": "هل يغيب الأهلي<br>عن السوبر المصري؟",
-"sub": "شبانة: القرار محسوم ولم يُعلن",
-"big": "",
-"tag": "السوبر المصري",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T08:59:57+02:00"
-},
-{
-"id": "ceramica-want-ahly-player-not-money-qalawa-ahmed-reda-right-back",
-"title": "لاعب لا أموال.. سيراميكا يحدد ثمن عمرو قلاوة وأحمد رضا الأقرب للطريق العكسي",
-"h1": "سيراميكا يريد لاعبًا<br>لا أموال مقابل قلاوة",
-"sub": "أحمد رضا الأقرب للرحيل من الأهلي",
-"big": "",
-"tag": "الانتقالات",
-"clubs": [
-"ahly",
-"ceramica"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T08:59:57+02:00"
-},
-{
-"id": "talaea-coach-gomaa-mashhour-no-smouha-plan-zamalek-fans-number-one",
-"title": "جمعة مشهور قبل مواجهة الزمالك: لن نكرر خطة سموحة.. وجمهور الأبيض هو اللاعب رقم 1",
-"h1": "لن نكرر خطة سموحة<br>أمام الزمالك",
-"sub": "جمعة مشهور مدرب طلائع الجيش",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"zamalek",
-"talaea-elgaish"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T08:59:57+02:00"
-},
-{
-"id": "zamalek-expected-lineup-talaea-awad-or-soliman-rabie-starts-tonight",
-"title": "عواد أم المهدي سليمان؟ سؤال واحد يفصل معتمد جمال عن تشكيل الزمالك أمام الطلائع الليلة",
-"h1": "حارس الزمالك الليلة<br>عواد أم المهدي؟",
-"sub": "ربيع يعود والهجوم بلا تغيير",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"talaea-elgaish"
-],
-"club": "zamalek",
 "hero": false,
 "section": "league",
 "time": "2026-12-23T08:59:57+02:00"
