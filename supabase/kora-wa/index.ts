@@ -61,7 +61,7 @@ const LEAGUES: [string, string][] = [
 const ROWS: [string, string][] = [["m", "⚽ مباريات النهارده"], ["n", "📰 آخر الأخبار"],
   ...LEAGUES.map(([k, t]) => ["t_" + k, t] as [string, string])];
 
-const MENU_TEXT = "أهلاً بيك في Kora247 ⚽\nاختار من القائمة، أو ابعت رقم الاختيار:\n" +
+const MENU_TEXT = "أهلاً بيك في Kora247 ⚽\nاختار من القائمة، أو ابعت رقم الاختيار\nبالعربي أو بالإنجليزي، مثلاً ١ أو 1:\n" +
   ROWS.map(([, t], i) => `${i + 1}. ${t.replace(/^[⚽📰]\s/u, "")}`).join("\n");
 
 const LAST_NOTE = "\n\n👋 ده آخر رد النهارده، نكمّل بكرة إن شاء الله.\nكل الأخبار على مدار الساعة:\nhttps://kora247.online";
@@ -73,8 +73,9 @@ function cairoDay(): string {
 function choice(msg: any): string | null {
   if (msg?.type === "interactive") return msg?.interactive?.list_reply?.id ?? msg?.interactive?.button_reply?.id ?? null;
   if (msg?.type !== "text") return null;
-  const t = String(msg?.text?.body ?? "").trim()
-    .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+  const t = String(msg?.text?.body ?? "").replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\u061c\ufeff]/g, "").trim()
+    .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
+    .replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
   const n = parseInt(t, 10);
   if (String(n) === t && n >= 1 && n <= ROWS.length) return ROWS[n - 1][0];
   if (/مباري|ماتش|مواعيد/.test(t)) return "m";
