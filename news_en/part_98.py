@@ -49,10 +49,10 @@ EN = {
     "There is respect in the coach's words, and also an early admission that one point would do. Zamalek should read that carefully: an opponent who may close the spaces and wait for a mistake is one against whom haste is worse than patience. Talaea, for their part, cannot blame all their numbers on bad luck and cards. A team with seven goals in 11 matches has a problem in attack first."],
  l=["Zamalek v Talaea: the history","Zamalek between Africa and the league"], c=dict(h1="We will not copy<br>Smouha's plan",sub="Gomaa Mashhour, Talaea El Gaish coach",tag="Egyptian League")),
 "zamalek-expected-lineup-talaea-awad-or-soliman-rabie-starts-tonight": dict(
- t="Awad or El Mahdy Soliman? One Question Left in Moetamad Gamal's Zamalek Line-up Against Talaea Tonight",
+ t="Awad or Mahdi Soliman? One Question Left in Moetamad Gamal's Zamalek Line-up Against Talaea Tonight",
  f=[("Kick-off","Tonight, 8 pm, Ismailia"),("Returning","Ahmed Rabie after suspension"),("Injured","Ahmed Fatouh and Adam Kaied"),("Left out by choice","Mohamed Sobhi, Hossam Ashraf, Ahmed Hossam")],
- b=["Zamalek meet Talaea El Gaish at 8 pm tonight at the Suez Canal Authority Stadium in Ismailia, and one position is still open in Moetamad Gamal's mind: goalkeeper, between Mohamed Awad and El Mahdy Soliman, who has been missing from recent squads.",
+ b=["Zamalek meet Talaea El Gaish at 8 pm tonight at the Suez Canal Authority Stadium in Ismailia, and one position is still open in Moetamad Gamal's mind: goalkeeper, between Mohamed Awad and Mahdi Soliman, who has been missing from recent squads.",
     "The expected side in front of him has Omar Gaber, Mohamed Ismail, Mahmoud El Wensh and Mahmoud Bentayg in defence, Mohamed Shehata, Abdallah El Said and Ahmed Rabie, back from suspension, in midfield, and Chico Banza, Ahmed Sherif and Oday Dabbagh in attack. Ahmed Fatouh and Adam Kaied are injured.",
     "Rabie's return matters more than the goalkeeper question. Zamalek took one point from the last two rounds and need someone who moves the ball quickly from midfield to attack, which is what he offers. The front three failed against Smouha and succeeded in Africa, so repeating them is a bet on form and not on names. Tiredness is an understandable excuse in a crowded run of matches, but nobody will accept it if tonight ends in a third slip in a row."],
- l=["One win puts Zamalek level with Ahly","Mohamed El Ghazy to referee"], c=dict(h1="Zamalek's keeper tonight<br>Awad or El Mahdy?",sub="Rabie returns and the attack is unchanged",tag="Zamalek")),
+ l=["One win puts Zamalek level with Ahly","Mohamed El Ghazy to referee"], c=dict(h1="Zamalek's keeper tonight<br>Awad or Mahdi?",sub="Rabie returns and the attack is unchanged",tag="Zamalek")),
 }
