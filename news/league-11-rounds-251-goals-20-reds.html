@@ -148,6 +148,9 @@ html[dir="ltr"] [style*="text-align: right"],html[dir="ltr"] [style*="text-align
 html[dir="ltr"] img[style*="margin-left: 6px"],html[dir="ltr"] img[style*="margin-left:6px"],html[dir="ltr"] img[style*="margin-left:8px"],html[dir="ltr"] img[style*="margin-left:5px"]{margin-left:0!important;margin-right:6px!important}
 html[dir="ltr"] .k247-dot{margin-left:0!important;margin-right:8px!important}
 @media(max-width:700px){.grid2{grid-template-columns:1fr!important}}
+/* card grids: fixed card width, rows centred (a short last row stays in the middle) */
+.cgc{display:flex;flex-wrap:wrap;justify-content:center}.cgc>*{flex:0 0 var(--w);max-width:100%;box-sizing:border-box}
+@media(max-width:600px){.cgc[style*="--w: 300px"]>*,.cgc[style*="--w: 310px"]>*{flex-basis:100%}}
 /* BOBOS 22 Dec: his own images for the language and back buttons */
 nav #k247-lang,nav #k247-back,#k247-lang,#k247-back{background:transparent no-repeat center/contain!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:transparent!important;text-shadow:none!important;font-size:0!important;padding:0!important;height:auto!important;min-height:0!important;width:100%!important;max-width:240px;justify-self:center;aspect-ratio:400/112;transition:transform .08s,filter .08s}
 nav #k247-lang,#k247-lang{background-image:url("/assets/navbtn/english-red.webp")!important}

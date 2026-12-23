@@ -145,6 +145,9 @@ html[dir="ltr"] [style*="text-align: right"],html[dir="ltr"] [style*="text-align
 html[dir="ltr"] img[style*="margin-left: 6px"],html[dir="ltr"] img[style*="margin-left:6px"],html[dir="ltr"] img[style*="margin-left:8px"],html[dir="ltr"] img[style*="margin-left:5px"]{margin-left:0!important;margin-right:6px!important}
 html[dir="ltr"] .k247-dot{margin-left:0!important;margin-right:8px!important}
 @media(max-width:700px){.grid2{grid-template-columns:1fr!important}}
+/* card grids: fixed card width, rows centred (a short last row stays in the middle) */
+.cgc{display:flex;flex-wrap:wrap;justify-content:center}.cgc>*{flex:0 0 var(--w);max-width:100%;box-sizing:border-box}
+@media(max-width:600px){.cgc[style*="--w: 300px"]>*,.cgc[style*="--w: 310px"]>*{flex-basis:100%}}
 /* BOBOS 22 Dec: his own images for the language and back buttons */
 nav #k247-lang,nav #k247-back,#k247-lang,#k247-back{background:transparent no-repeat center/contain!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:transparent!important;text-shadow:none!important;font-size:0!important;padding:0!important;height:auto!important;min-height:0!important;width:100%!important;max-width:240px;justify-self:center;aspect-ratio:400/112;transition:transform .08s,filter .08s}
 nav #k247-lang,#k247-lang{background-image:url("/assets/navbtn/english-red.webp")!important}
@@ -249,7 +252,7 @@ size();addEventListener('resize',size);setTimeout(size,800);requestAnimationFram
 
 <main style="max-width: 1000px; margin: 0 auto; padding: 28px 18px; display: flex; flex-direction: column; gap: 30px">
 <h1 style="margin: 0; font-size: 30px; font-weight: 900; border-right: 6px solid #d90f0f; padding-right: 12px">مقالات</h1>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px"><a href="maqalat/hist-ajax.html" class="card-a" title="أياكس أمستردام.. النادي الذي غيّر وجه كرة القدم وصنع مدرسة لا تنسى" style="border-radius: 12px; overflow: hidden; display: block; box-shadow: 0 6px 16px rgba(0,0,0,.5)">
+<div class="cgc" style="--w: 300px; gap: 16px"><a href="maqalat/hist-ajax.html" class="card-a" title="أياكس أمستردام.. النادي الذي غيّر وجه كرة القدم وصنع مدرسة لا تنسى" style="border-radius: 12px; overflow: hidden; display: block; box-shadow: 0 6px 16px rgba(0,0,0,.5)">
 <img src="assets/maqalat/hist-ajax.jpg" alt="أياكس أمستردام.. النادي الذي غيّر وجه كرة القدم وصنع مدرسة لا تنسى" loading="lazy" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block"></a><a href="maqalat/hist-psg.html" class="card-a" title="باريس سان جيرمان.. من مشروع وُلد بالاندماج إلى عملاق هز عرش أوروبا" style="border-radius: 12px; overflow: hidden; display: block; box-shadow: 0 6px 16px rgba(0,0,0,.5)">
 <img src="assets/maqalat/hist-psg.jpg" alt="باريس سان جيرمان.. من مشروع وُلد بالاندماج إلى عملاق هز عرش أوروبا" loading="lazy" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block"></a><a href="maqalat/hist-inter.html" class="card-a" title="إنتر ميلان.. حكاية التمرد الذي صنع عملاقًا أزرق وأسود في قلب إيطاليا" style="border-radius: 12px; overflow: hidden; display: block; box-shadow: 0 6px 16px rgba(0,0,0,.5)">
 <img src="assets/maqalat/hist-inter.jpg" alt="إنتر ميلان.. حكاية التمرد الذي صنع عملاقًا أزرق وأسود في قلب إيطاليا" loading="lazy" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block"></a><a href="maqalat/hist-milan.html" class="card-a" title="من شوارع ميلانو إلى قمة أوروبا.. كيف بدأت حكاية الروسونيري؟" style="border-radius: 12px; overflow: hidden; display: block; box-shadow: 0 6px 16px rgba(0,0,0,.5)">
