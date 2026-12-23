@@ -1,5 +1,122 @@
 [
 {
+"id": "salah-64th-top-100-players-2026-drop-55-places",
+"title": "من التاسع إلى 64.. صلاح يتراجع 55 مركزًا في قائمة أفضل 100 لاعب ويبقى أمام بالمر ومودريتش",
+"h1": "صلاح في المركز 64<br>بين نجوم العالم",
+"sub": "تراجع 55 مركزًا عن قائمة 2025",
+"big": "",
+"tag": "المحترفون",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-23T08:59:57+02:00"
+},
+{
+"id": "salah-returns-england-complete-rehab-misses-sebat-fenerbahce-january-4",
+"title": "ليست إجازة.. صلاح يعود إلى إنجلترا لاستكمال التأهيل وعينه على فنربخشة في 4 يناير",
+"h1": "صلاح يعود إلى إنجلترا<br>لاستكمال التأهيل",
+"sub": "يغيب عن الكأس وهدفه مباراة 4 يناير",
+"big": "",
+"tag": "المحترفون",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-23T08:59:57+02:00"
+},
+{
+"id": "abdel-fattah-mahmoud-wafa-will-referee-ahly-match-this-season",
+"title": "تعهد على العلن.. رئيس لجنة الحكام: محمود وفا سيدير مباراة للأهلي هذا الموسم",
+"h1": "محمود وفا يعود<br>إلى مباريات الأهلي",
+"sub": "تعهد من رئيس لجنة الحكام",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T08:59:57+02:00"
+},
+{
+"id": "mohamed-el-sabahy-resigns-referees-committee-live-var-sayed-mourad",
+"title": "استقالة على الهواء.. محمد الصباحي يترك لجنة الحكام وعبد الفتاح يرد: مجمد منذ عشرة أيام",
+"h1": "استقالة على الهواء<br>تهز لجنة الحكام",
+"sub": "الصباحي يرحل وعبد الفتاح يرد",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T08:59:57+02:00"
+},
+{
+"id": "shabana-ahly-board-decided-skip-egyptian-super-cup-qatar-treasure",
+"title": "محمد شبانة: الأهلي حسم موقفه ولن يلعب السوبر المصري في قطر إلا بمقابل ضخم",
+"h1": "هل يغيب الأهلي<br>عن السوبر المصري؟",
+"sub": "شبانة: القرار محسوم ولم يُعلن",
+"big": "",
+"tag": "السوبر المصري",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T08:59:57+02:00"
+},
+{
+"id": "ceramica-want-ahly-player-not-money-qalawa-ahmed-reda-right-back",
+"title": "لاعب لا أموال.. سيراميكا يحدد ثمن عمرو قلاوة وأحمد رضا الأقرب للطريق العكسي",
+"h1": "سيراميكا يريد لاعبًا<br>لا أموال مقابل قلاوة",
+"sub": "أحمد رضا الأقرب للرحيل من الأهلي",
+"big": "",
+"tag": "الانتقالات",
+"clubs": [
+"ahly",
+"ceramica"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T08:59:57+02:00"
+},
+{
+"id": "talaea-coach-gomaa-mashhour-no-smouha-plan-zamalek-fans-number-one",
+"title": "جمعة مشهور قبل مواجهة الزمالك: لن نكرر خطة سموحة.. وجمهور الأبيض هو اللاعب رقم 1",
+"h1": "لن نكرر خطة سموحة<br>أمام الزمالك",
+"sub": "جمعة مشهور مدرب طلائع الجيش",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"zamalek",
+"talaea-elgaish"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T08:59:57+02:00"
+},
+{
+"id": "zamalek-expected-lineup-talaea-awad-or-soliman-rabie-starts-tonight",
+"title": "عواد أم المهدي سليمان؟ سؤال واحد يفصل معتمد جمال عن تشكيل الزمالك أمام الطلائع الليلة",
+"h1": "حارس الزمالك الليلة<br>عواد أم المهدي؟",
+"sub": "ربيع يعود والهجوم بلا تغيير",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"talaea-elgaish"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-23T08:59:57+02:00"
+},
+{
 "id": "cairo-stadium-closed-zamalek-two-league-matches-ismailia-ahly-ittihad-salam",
 "title": "غلق استاد القاهرة يغيّر عناوين القطبين.. مباراتان للزمالك في الإسماعيلية والأهلي إلى السلام",
 "h1": "الزمالك في الإسماعيلية<br>والأهلي إلى السلام",
@@ -43,7 +160,7 @@
 "ahly"
 ],
 "club": "zamalek",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-23T00:13:30+02:00"
 },
@@ -489,124 +606,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-22T19:14:16+02:00"
-},
-{
-"id": "zamalek-talaea-head-to-head-40-matches-23-wins-one-goalless-draw",
-"title": "40 مباراة وتعادل سلبي وحيد.. التاريخ يعد جماهير الزمالك بليلة أهداف أمام الطلائع",
-"h1": "40 مباراة وتعادل<br>سلبي وحيد",
-"sub": "تاريخ الزمالك والطلائع يعد بالأهداف غدًا",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"talaea-elgaish"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T19:14:16+02:00"
-},
-{
-"id": "syria-part-ways-jose-lana-mutual-consent-contract-2027",
-"title": "قبل ستة أشهر من نهاية عقده.. منتخب سوريا ينفصل عن الإسباني خوسيه لانا",
-"h1": "سوريا تنفصل<br>عن خوسيه لانا",
-"sub": "إنهاء العقد بالتراضي بعد تراجع النتائج",
-"big": "",
-"tag": "منتخبات عربية",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-22T17:57:25+02:00"
-},
-{
-"id": "man-united-january-plan-three-signings-martinez-amad-zirkzee-exit",
-"title": "50 مليونًا لإنقاذ الموسم.. مانشستر يونايتد يطلب ثلاثة لاعبين ويعرض ثلاثة",
-"h1": "3 يدخلون و3 يخرجون<br>في يونايتد",
-"sub": "خطة يناير بميزانية 50 مليون إسترليني",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"man-united"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-22T17:57:25+02:00"
-},
-{
-"id": "ribeiro-leaves-aik-linked-far-rabat-former-ahly-coach",
-"title": "فوز واحد في سبع مباريات مع الأهلي.. ريبيرو على رادار الجيش الملكي المغربي",
-"h1": "ريبيرو أقرب<br>إلى الدوري المغربي",
-"sub": "مدرب الأهلي السابق على رادار الجيش الملكي",
-"big": "",
-"tag": "الدوري المغربي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "world",
-"time": "2026-12-22T17:57:25+02:00"
-},
-{
-"id": "fatouh-rehab-program-zamalek-group-training-before-talaea",
-"title": "قبل 24 ساعة من الطلائع.. فتوح في برنامج تأهيلي والزمالك لا يستعجل عودته",
-"h1": "فتوح يسابق الوقت<br>قبل الطلائع",
-"sub": "برنامج تأهيلي بسبب آلام العضلة الضامة",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T17:57:25+02:00"
-},
-{
-"id": "egypt-consul-hamburg-visits-mahmoud-el-khatib-heidelberg-hospital",
-"title": "قنصل مصر في هامبورج يزور محمود الخطيب في هايدلبرج للاطمئنان على صحته",
-"h1": "قنصل مصر يزور<br>محمود الخطيب",
-"sub": "زيارة في المستشفى الجامعي بهايدلبرج",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T17:57:25+02:00"
-},
-{
-"id": "ahly-delegation-visits-57357-children-cancer-hospital-komsan-gomaa",
-"title": "ورود ورسوم ودعوات للخطيب.. نجوم الأهلي في ضيافة أطفال مستشفى 57357",
-"h1": "نجوم الأهلي<br>مع أطفال 57357",
-"sub": "زيارة يقودها وائل جمعة وسامي قمصان",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T17:57:25+02:00"
-},
-{
-"id": "ahly-official-mohamed-hany-renewal-2030-410-matches-24-titles",
-"title": "رسميًا.. محمد هاني في الأهلي حتى 2030: 410 مباريات و24 لقبًا بقميص واحد",
-"h1": "رسميًا.. محمد هاني<br>في الأهلي حتى 2030",
-"sub": "410 مباريات و24 لقبًا بقميص واحد",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T17:57:25+02:00"
 }
 ]
