@@ -194,3 +194,4 @@ Indexing task (00:15) stays too.
     to the home team in both languages). egypt-live.js + the home live strip speak English in English mode.
   * League tab buttons in 4 columns (4+4).
 - 23 Dec: card grids use class cgc (fixed card width, rows centred); league-cup groups 2x2 (class grid2); boxes of standings tables follow their column count.
+- 23 Dec: English mode translations added for tags, notes, legal/app pages, video texts (i18n_en.py STR.update blocks at the end); video pages use the story's CURRENT title (an old title still named a source). Nav images versioned ?v=3 (bump it when an image changes).

@@ -26,6 +26,9 @@ function T(s){
  if(/^[٠-٩٬]+$/.test(s))return s.replace(/[٠-٩]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-1632);}).replace(/٬/g,',');
  if(s.indexOf('🕘')===0&&/[٠-٩]/.test(s))return s.replace(/[٠-٩]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-1632);}).replace(/ م /,' PM ').replace(/ ص /,' AM ');
  if((r=date(s)))return r;if((r=time(s)))return r;
+ if(s.indexOf('▶ ')===0){var v0=T(s.slice(2).trim());if(v0!==null)return '▶ '+v0;}
+ if(s.indexOf(' | ')>0){var any0=false,o0=s.split(' | ').map(function(p){var x=T(p.trim());if(x!==null){any0=true;return x;}return p;});if(any0)return o0.join(' | ');}
+ if((m=s.match(/^الأخضر: المراكز من 1 إلى (\d+) تتأهل مباشرة إلى دور الـ16\. الأصفر: المراكز من (\d+) إلى (\d+) تلعب الملحق المؤهل لدور الـ16\. الأحمر: يود\u0651?ع البطولة\.$/)))return 'Green: places 1 to '+m[1]+' go straight to the last 16. Yellow: places '+m[2]+' to '+m[3]+' play the play-off for the last 16. Red: knocked out.';
  if(s.indexOf(' • ')>0||s.indexOf(' – ')>0){var sep=s.indexOf(' • ')>0?' • ':' – ';var any=false,o=s.split(sep).map(function(p){var x=T(p.trim());if(x!==null){any=true;return x;}return p;});return any?o.join(sep):null;}
  if(s.indexOf(' × ')>0||/ ×$/.test(s)||/^× /.test(s)){var any2=false,o2=s.split(/ ?× ?/).map(function(p){if(!p)return p;var x=T(p.trim());if(x!==null){any2=true;return x;}return p;});return any2?o2.join(' × ').replace(/ × $/,' ×').replace(/^ × /,'× '):null;}
  if((m=s.match(/^(?:(\S+) )?(\d{1,2}:\d{2}) ([مص])$/))){var wd=D.d[m[1]];if(wd||!m[1])return (wd?wd+' ':'')+m[2]+(m[3]==='م'?' PM':' AM');}

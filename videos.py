@@ -23,9 +23,10 @@ def _vgrid(lst):
     return ('<div class="cgc" style="--w: 150px; gap: 14px">'
             + ''.join(_vcard(v) for v in lst) + '</div>')
 _known = {a['id'] for a in ALL}
+_title = {a['id']: a['title'] for a in ALL}
 for _i, v in enumerate(VIDEOS):
     URL = f'https://kora247.online/videos/{v["id"]}.html'
-    items = [it for it in v.get('items', []) if it.get('id') in _known]
+    items = [dict(it, title=_title[it['id']]) for it in v.get('items', []) if it.get('id') in _known]  # always the story's CURRENT title (no old source names)
     cap = [l for l in v.get('caption', '').split('\n') if l.strip() and 'kora247.online' not in l and not l.strip().startswith('#') and not l.strip().startswith('•') and 'التفاصيل' not in l and '👇' not in l]
     intro = ' '.join(cap)[:400]
     desc = (intro or v['title']) + ('' if not items else ' — ' + '، '.join(it['title'] for it in items))
