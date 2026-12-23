@@ -1,5 +1,68 @@
 [
 {
+"id": "zamalek-beat-talaea-1-0-ten-men-analysis-dabbagh-suffering-26-points",
+"title": "فوز لا يُطمئن أحدًا.. الزمالك يخطف الطلائع بعشرة لاعبين وينجو من 21 تسديدة",
+"h1": "الزمالك يفوز بعشرة لاعبين<br>وينجو من 21 تسديدة",
+"sub": "هدف الدباغ يكفي أمام طلائع الجيش",
+"big": "1-0",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"talaea-elgaish"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-23T22:20:07+02:00"
+},
+{
+"id": "smouha-hold-pyramids-0-0-end-perfect-eleven-wins-first-dropped-points",
+"title": "نهاية العلامة الكاملة.. سموحة يوقف قطار بيراميدز بعد 11 فوزًا ويهدي المطاردين الأمل",
+"h1": "سموحة يوقف بيراميدز<br>بعد 11 فوزًا متتاليًا",
+"sub": "أول نقطتين يفقدهما المتصدر هذا الموسم",
+"big": "0-0",
+"tag": "الدوري المصري",
+"clubs": [
+"smouha",
+"pyramids"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T22:20:07+02:00"
+},
+{
+"id": "walid-el-karti-hamstring-injury-pyramids-scan-before-zamalek-sunday",
+"title": "صداع جديد قبل الزمالك.. إصابة وليد الكرتي وطبيب بيراميدز يكشف التفاصيل",
+"h1": "إصابة وليد الكرتي<br>قبل مواجهة الزمالك",
+"sub": "أشعة تحدد موقف لاعب بيراميدز",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"pyramids"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T22:20:07+02:00"
+},
+{
+"id": "title-race-pyramids-34-zamalek-ahly-26-ahly-can-cut-gap-five-ceramica",
+"title": "بيراميدز يفتح الباب.. الأهلي أمام فرصة تقليص الفارق إلى خمس نقاط على حساب سيراميكا",
+"h1": "الأهلي أمام فرصة<br>لتقليص الفارق إلى 5 نقاط",
+"sub": "بعد تعثر بيراميدز وقبل مواجهة سيراميكا",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ceramica"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T22:20:07+02:00"
+},
+{
 "id": "ahmed-sherif-red-card-talaea-misses-pyramids-sunday-dabbagh-penalty",
 "title": "دقيقتان بين الفرحة والصدمة.. الدباغ يسجل وطرد أحمد شريف يحرم الزمالك منه أمام بيراميدز",
 "h1": "طرد أحمد شريف<br>يحرم الزمالك منه أمام بيراميدز",
@@ -11,7 +74,7 @@
 "talaea-elgaish"
 ],
 "club": "zamalek",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-23T21:08:26+02:00"
 },
@@ -550,57 +613,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-23T13:59:31+02:00"
-},
-{
-"id": "real-madrid-best-defence-la-liga-2026-courtois-13-goals-17-matches",
-"title": "كورتوا يغلق الباب.. ريال مدريد ينهي 2026 بأقوى دفاع في الليجا",
-"h1": "أقوى دفاع في الليجا<br>بقفاز كورتوا",
-"sub": "13 هدفًا في 17 مباراة",
-"big": "",
-"tag": "الدوري الإسباني",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-23T12:59:19+02:00"
-},
-{
-"id": "three-coaches-without-win-egyptian-league-shebita-shehata-moharam",
-"title": "16 مباراة بلا فوز واحد.. ثلاثة مدربين ينتظرون الانتصار الأول في الدوري المصري",
-"h1": "3 مدربين ينتظرون<br>الفوز الأول",
-"sub": "16 مباراة بلا انتصار",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T12:59:19+02:00"
-},
-{
-"id": "khaled-galal-mokawloon-came-for-draw-mahalla-seven-chances-wasted",
-"title": "خالد جلال يرد: المقاولون جاء من أجل التعادل وغزل المحلة أهدر سبع فرص",
-"h1": "خالد جلال: المقاولون<br>جاء من أجل التعادل",
-"sub": "غزل المحلة أهدر سبع فرص",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T12:59:19+02:00"
-},
-{
-"id": "abou-rida-media-ban-referees-committee-sabahy-disciplinary-nour-el-din",
-"title": "صمت إجباري في الطريق.. أبو ريدة يتجه لحظر ظهور لجنة الحكام إعلاميًا بعد أزمة الصباحي",
-"h1": "حظر إعلامي ينتظر<br>لجنة الحكام",
-"sub": "بعد أزمة الصباحي وعبد الفتاح",
-"big": "",
-"tag": "لجنة الحكام",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T12:59:19+02:00"
 }
 ]
