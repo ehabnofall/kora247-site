@@ -1,5 +1,66 @@
 [
 {
+"id": "mostafa-mohamed-next-club-libyan-ittihad-offer-pyramids-ahli-tripoli-denied",
+"title": "إلى أين يذهب مصطفى محمد؟ عرض ليبي على الطاولة وناديان أغلقا الباب",
+"h1": "أين يلعب<br>مصطفى محمد؟",
+"sub": "عرض ليبي وناديان ينفيان الاهتمام",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"konyaspor"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-23T16:59:49+02:00"
+},
+{
+"id": "pyramids-expected-lineup-smouha-without-marei-sami-lasheen-obama-attack",
+"title": "دفاع مؤقت أمام خصم لا يُؤمن جانبه.. تشكيل بيراميدز المتوقع ضد سموحة الليلة",
+"h1": "تشكيل بيراميدز المتوقع<br>أمام سموحة",
+"sub": "ثنائي جديد في قلب الدفاع",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"smouha",
+"pyramids"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T16:59:49+02:00"
+},
+{
+"id": "ahly-ten-contract-renewals-six-months-koka-to-hany-three-files-left",
+"title": "من كوكا إلى هاني.. الأهلي يجدد 10 عقود في ستة أشهر وثلاثة ملفات ما زالت معلقة",
+"h1": "10 تجديدات في 6 أشهر<br>والأهلي لم ينته",
+"sub": "ثلاثة ملفات ما زالت مفتوحة",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T16:59:49+02:00"
+},
+{
+"id": "zamalek-bezerra-installment-one-million-dollars-february-15-early-payment-request",
+"title": "مليون دولار ينتظرها الجميع.. الزمالك يطلب قسط بيزيرا مبكرًا لإنقاذ مستحقات لاعبيه",
+"h1": "مليون دولار<br>ينتظرها الزمالك",
+"sub": "قسط بيزيرا قبل 15 فبراير",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-23T16:59:49+02:00"
+},
+{
 "id": "konyaspor-part-ways-mostafa-mohamed-official-14-matches-two-goals",
 "title": "14 مباراة وهدفان.. كونيا سبور يعلن رسميًا الاستغناء عن مصطفى محمد بعد أشهر من ضمه",
 "h1": "كونيا سبور يستغني<br>عن مصطفى محمد",
@@ -71,7 +132,7 @@
 "talaea-elgaish"
 ],
 "club": "zamalek",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-23T16:00:25+02:00"
 },
@@ -524,67 +585,6 @@
 "club": "",
 "hero": false,
 "section": "pros",
-"time": "2026-12-23T10:01:05+02:00"
-},
-{
-"id": "ibrahim-adel-africa-team-of-the-week-nordsjaelland-13-goals-10-assists",
-"title": "23 مساهمة في 30 مباراة.. إبراهيم عادل يقود هجوم تشكيل الأسبوع لنجوم أفريقيا",
-"h1": "إبراهيم عادل في تشكيل<br>أسبوع نجوم أفريقيا",
-"sub": "13 هدفًا و10 تمريرات حاسمة هذا الموسم",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"nordsjaelland"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-23T10:01:05+02:00"
-},
-{
-"id": "abdel-hafiz-return-germany-ahly-january-files-african-holding-midfielder",
-"title": "كل الملفات تنتظر طائرة ألمانيا.. عبد الحفيظ يعود لحسم صفقات الأهلي ووسط أفريقي على رأس الطلبات",
-"h1": "عبد الحفيظ يعود<br>لحسم صفقات الأهلي",
-"sub": "وسط مدافع أفريقي على رأس الطلبات",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T10:01:05+02:00"
-},
-{
-"id": "pyramids-perfect-eleven-wins-smouha-borg-el-arab-beat-zamalek-tonight",
-"title": "11 فوزًا من 11 أمام ملعب أسقط الزمالك.. بيراميدز يختبر العلامة الكاملة في برج العرب",
-"h1": "بيراميدز يبحث<br>عن الفوز رقم 12",
-"sub": "أمام سموحة الليلة في برج العرب",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"smouha",
-"pyramids"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T10:01:05+02:00"
-},
-{
-"id": "zamalek-gives-moetamad-gamal-full-powers-january-departures",
-"title": "القرار في يد المدرب.. الزمالك يمنح معتمد جمال صلاحيات كاملة لاختيار الراحلين في يناير",
-"h1": "الزمالك يترك القرار<br>لمعتمد جمال",
-"sub": "صلاحيات كاملة لاختيار الراحلين",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
 "time": "2026-12-23T10:01:05+02:00"
 }
 ]
