@@ -1,5 +1,68 @@
 [
 {
+"id": "ahly-squad-ceramica-emam-ashour-out-first-time-under-qamsan-salah-returns",
+"title": "قرار صادم قبل سيراميكا.. قمصان يستبعد إمام عاشور لأول مرة منذ توليه الأهلي",
+"h1": "الأهلي يستبعد إمام عاشور<br>أمام سيراميكا",
+"sub": "عودة محمود صلاح واستمرار غياب بقرار",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ceramica"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-23T20:13:35+02:00"
+},
+{
+"id": "nassr-win-saudi-super-cup-beat-ahli-3-1-ronaldo-992-mane-seals-it",
+"title": "كسر عقدة عمرها 50 عامًا.. النصر بطل السوبر السعودي بثلاثية في الأهلي ورونالدو يصل إلى 992",
+"h1": "النصر بطل السوبر السعودي<br>بعد فوزه على الأهلي",
+"sub": "رونالدو يصل إلى الهدف 992 وماني يحسمها",
+"big": "3-1",
+"tag": "السوبر السعودي",
+"clubs": [
+"nassr",
+"ahli-saudi"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-23T20:13:35+02:00"
+},
+{
+"id": "milan-80-million-euros-endrick-january-real-madrid-mourinho-closed-door",
+"title": "80 مليون يورو لا تكفي.. ريال مدريد يغلق الباب أمام ميلان وإندريك يريد الرحيل",
+"h1": "ميلان مستعد لدفع 80 مليونًا<br>وريال مدريد يرفض",
+"sub": "إندريك يريد الرحيل ومورينيو يغلق الباب",
+"big": "",
+"tag": "الدوري الإسباني",
+"clubs": [
+"real-madrid"
+],
+"club": "real-madrid",
+"hero": false,
+"section": "world",
+"time": "2026-12-23T20:13:35+02:00"
+},
+{
+"id": "pyramids-official-lineup-smouha-otta-leads-attack-obama-not-starting-mokwena",
+"title": "موكوينا يخالف كل التوقعات.. قطة يقود هجوم بيراميدز وأوباما خارج التشكيل أمام سموحة",
+"h1": "رسميًا.. تشكيل بيراميدز<br>أمام سموحة",
+"sub": "قطة في الهجوم وأوباما خارج التشكيل الأساسي",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"smouha",
+"pyramids"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T20:13:35+02:00"
+},
+{
 "id": "zamalek-official-lineup-talaea-mahdi-soliman-returns-farag-replaces-gaber",
 "title": "مفاجأة في المرمى.. المهدي سليمان يعود وعواد على الدكة في تشكيل الزمالك أمام الطلائع",
 "h1": "رسميًا.. تشكيل الزمالك<br>المهدي سليمان في المرمى",
@@ -11,7 +74,7 @@
 "talaea-elgaish"
 ],
 "club": "zamalek",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-23T19:28:32+02:00"
 },
@@ -533,62 +596,6 @@
 "club": "",
 "hero": false,
 "section": "national",
-"time": "2026-12-23T11:58:22+02:00"
-},
-{
-"id": "talaat-moharam-mokawloon-deserved-win-mahalla-free-kick-not-foul",
-"title": "«ركلة حرة من لا شيء».. مدرب المقاولون غاضب بعد ضياع الفوز على غزل المحلة",
-"h1": "مدرب المقاولون<br>غاضب من التحكيم",
-"sub": "ركلة حرة أضاعت الفوز في المحلة",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T11:58:22+02:00"
-},
-{
-"id": "maradona-doctor-luque-ten-years-prison-six-convicted-appeal",
-"title": "بعد ست سنوات من الرحيل.. السجن عشر سنوات لطبيب مارادونا وإدانة خمسة آخرين",
-"h1": "السجن 10 سنوات<br>لطبيب مارادونا",
-"sub": "إدانة ستة من الفريق الطبي",
-"big": "",
-"tag": "كرة عالمية",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-23T11:58:22+02:00"
-},
-{
-"id": "zamalek-one-win-quarter-final-champions-league-scenarios-group-b",
-"title": "فوز واحد يكفي.. حسابات تأهل الزمالك إلى ربع نهائي دوري الأبطال وفرصة الحسم في تنزانيا",
-"h1": "فوز واحد يكفي الزمالك<br>لربع نهائي الأبطال",
-"sub": "فرصة الحسم في تنزانيا 9 يناير",
-"big": "",
-"tag": "دوري أبطال أفريقيا",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "cup",
-"time": "2026-12-23T11:58:22+02:00"
-},
-{
-"id": "zamalek-unbeaten-eight-matches-referee-mohamed-el-ghazy-one-penalty",
-"title": "ثماني مباريات بلا هزيمة.. ماذا يقول سجل الزمالك مع محمد الغازي قبل الطلائع الليلة؟",
-"h1": "8 مباريات بلا هزيمة<br>للزمالك مع الغازي",
-"sub": "سجل الأبيض مع حكم الليلة",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
 "time": "2026-12-23T11:58:22+02:00"
 }
 ]
