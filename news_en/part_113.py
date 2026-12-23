@@ -1,0 +1,30 @@
+EN = {
+"zamalek-medical-wensh-hamstring-omar-gaber-adductor-scans-before-pyramids": dict(
+ t="Official.. Zamalek Reveal El Wensh and Omar Gaber Injuries, With the Defence at Risk Four Days Before Pyramids",
+ f=[("Mahmoud Hamdy El Wensh","Hamstring"),("Omar Gaber","Adductor"),("Next step","Scans to assess both injuries"),("Next match","Pyramids, Sunday 27 December")],
+ b=["Zamalek's medical team have announced that Mahmoud Hamdy El Wensh injured his hamstring in the win over Talaea El Gaish and came off as soon as he felt pain to avoid making it worse, with El Sayed Osama replacing him. The defender will have new tests in the coming hours to find out how serious the injury is.",
+    "El Wensh was not alone: Omar Gaber also injured his adductor after coming on as a substitute, and he is waiting for a final diagnosis on whether he can play in the next matches. Zamalek face leaders Pyramids on Sunday with Chico Banza and Ahmed Sherif certain to miss out through suspension, and Moetamad Gamal off the bench.",
+    "Two muscle injuries in one night are not just bad luck, but the bill for a crowded calendar and too few alternatives. The staff rested Omar Gaber at the start and then needed him once the team was a man down, which shows how thin the squad has become. What matters now is that nobody gambles on a muscle that has not healed for the sake of one match; losing El Wensh for two weeks is better than losing him for two months, and El Sayed Osama has the chance of his life."],
+ l=["Zamalek's four blows","Marei and Sami back for Pyramids"], c=dict(h1="El Wensh and Omar Gaber<br>injured",sub="Zamalek await scans before Pyramids",tag="Zamalek")),
+"pyramids-miss-ahly-record-16-straight-wins-mokwena-jurcic-14": dict(
+ t="Ahly's Record Is Safe.. Pyramids Stop at 11 Straight Wins, Well Short of the 2018 Mark",
+ f=[("Ahly's record","16 straight wins, 2017-2018"),("Pyramids' best","14 wins, 2023-2024"),("Mokwena's run","11 straight wins"),("Total","34 points from 12 matches")],
+ b=["Pyramids' goalless draw with Smouha has kept Ahly's record safe. The team's winning run in the league this season stopped at 11 in a row, while Ahly won 16 in a row in 2017-2018 under Hossam El Badry.",
+    "Rulani Mokwena did not reach Pyramids' own best either, the 14 straight wins under former coach Krunoslav Jurcic in 2023-2024. This is the team's second draw in a row, after the one with Al Hilal of Sudan in the CAF Champions League.",
+    "Records do not hand out the shield, and nobody knows that better than Pyramids, who once won 14 in a row and did not become champions. El Badry's team turned their run into a title, and that is the real difference between a number people remember and one they forget. Two draws in a row are no crisis, but they are the first test of Mokwena's nerve, and the Zamalek match will show whether the team is tired or only catching its breath."],
+ l=["Smouha 0-0 Pyramids","The title race in numbers"], c=dict(h1="Ahly's record is safe<br>Pyramids stop at 11",sub="16 straight wins for Ahly since 2018",tag="Egyptian League")),
+"wehdat-president-denies-afsha-talks-ahly-egyptian-players-emad-nahas": dict(
+ t="“No Basis in Truth”.. Al-Wehdat President Denies Afsha Talks but Confirms the Search for Egyptian Players",
+ f=[("Player","Mohamed Magdy Afsha"),("Denied by","Youssef El Mokhtar, Al-Wehdat president"),("Al-Wehdat coach","Emad El Nahas"),("Al-Wehdat's position","In talks with other Egyptian players")],
+ b=["Youssef El Mokhtar, president of Jordan's Al-Wehdat, has denied any talks to sign Mohamed Magdy Afsha from Ahly in January, saying there were no discussions with the player or the club and that the reports have no basis in truth. He described Afsha as a big player any club would wish for.",
+    "El Mokhtar explained that a club delegation visited Egypt and met several players' agents, and that Al-Wehdat are in talks with Egyptian players and will announce their signings in due time. The team is coached by the Egyptian Emad El Nahas, who has coached Ahly before. Afsha is back in Ahly's squad for Thursday's match with Ceramica Cleopatra.",
+    "The closer January gets, the easier Afsha's name becomes for rumours, because Ahly themselves have not said a clear word. A player with his history does not deserve to live every week on a new story about leaving. Either Sami Qamsan gives him real minutes or the club opens the door with respect; waiting on the bench is a loss for both sides."],
+ l=["Ahly squad for Ceramica"], c=dict(h1="Al-Wehdat president<br>denies Afsha talks",sub="“No basis in truth”",tag="Ahly")),
+"caf-tom-abongile-referee-club-africain-zamalek-16-january-rades": dict(
+ t="A Whistle Zamalek Know.. Abongile Tom to Referee the Club Africain Match in Rades",
+ f=[("Match","Club Africain v Zamalek"),("Date","Saturday 16 January, 7 pm Cairo time"),("Stadium","Hammadi Agrebi, Rades"),("VAR","Brighton Chimene (Zimbabwe)")],
+ b=["The Confederation of African Football has given the match between Zamalek and Tunisia's Club Africain to South African referee Abongile Tom, in round five of the CAF Champions League groups, on Saturday 16 January at the Hammadi Agrebi stadium in Rades.",
+    "He will be assisted by his compatriots Zakhele Siwela and Kledwyn Baloyi, with a Namibian fourth official and Zimbabwe's Brighton Chimene on VAR. Abongile was in charge of the first leg of last April's Confederation Cup semi-final between CR Belouizdad and Zamalek. Zamalek top group two with nine points from three matches.",
+    "Fans care more than they should about the name of the referee; what matters more is that Zamalek go to Rades from a position of strength. The team that stumbles at home plays with another face in Africa, and that is a question for Moetamad Gamal to answer: where does this focus go in the league? A single point in Tunisia may be enough for a lot of comfort, as long as everyone keeps calm in front of the referee."],
+ l=["El Wensh and Omar Gaber injuries"], c=dict(h1="Abongile Tom to referee<br>Club Africain v Zamalek",sub="16 January in Rades – CAF Champions League",tag="Zamalek")),
+}
