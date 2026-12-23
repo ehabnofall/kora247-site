@@ -1,5 +1,94 @@
 [
 {
+"id": "mohamed-sobhy-wants-to-stay-zamalek-despite-january-market-list",
+"title": "النادي يسوّقه وهو متمسك بالبقاء.. محمد صبحي لا يريد مغادرة الزمالك في يناير",
+"h1": "محمد صبحي<br>متمسك بالزمالك",
+"sub": "النادي يدرس تسويقه في يناير",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T10:59:10+02:00"
+},
+{
+"id": "diab-egyptian-super-cup-qatar-no-contract-signed-yet-abou-rida",
+"title": "البطولة بعد شهر والعقد لم يُوقّع.. أحمد دياب يكشف موقف السوبر المصري في قطر",
+"h1": "السوبر المصري في قطر<br>بلا عقد حتى الآن",
+"sub": "أحمد دياب يكشف الموقف",
+"big": "",
+"tag": "السوبر المصري",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T10:59:10+02:00"
+},
+{
+"id": "egyptian-league-ends-may-20-title-group-six-clubs-electronic-ticket",
+"title": "النهاية 20 مايو كحد أقصى.. خريطة ما تبقى من الدوري ومجموعة التتويج والتذكرة الإلكترونية",
+"h1": "الدوري المصري<br>ينتهي 20 مايو",
+"sub": "مجموعة التتويج تبدأ 8 مارس",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T10:59:10+02:00"
+},
+{
+"id": "four-clubs-two-points-race-fourth-place-ceramica-ittihad-zed-modern",
+"title": "أربعة أندية في نقطتين.. الخميس قد يقلب المربع الذهبي رأسًا على عقب",
+"h1": "أربعة أندية<br>على المركز الرابع",
+"sub": "نقطتان تفصلان بين الجميع قبل الخميس",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"ittihad",
+"zed"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T10:59:10+02:00"
+},
+{
+"id": "masry-gouna-5pm-mostafa-el-ash-returns-daghmoum-suspended",
+"title": "العش يعود ودغموم يغيب.. المصري يستقبل الجونة الباحث عن أول فوز في الدوري اليوم",
+"h1": "المصري والجونة اليوم<br>العش يعود",
+"sub": "5 مساءً على استاد السويس الجديد",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"masry",
+"gouna"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T10:59:10+02:00"
+},
+{
+"id": "ahly-zamalek-five-matches-each-until-january-9-schedule-pyramids-raja",
+"title": "خمس مباريات لكل قطب حتى 9 يناير.. جدول واحد قد يرسم موسم الأهلي والزمالك",
+"h1": "خمس مباريات لكل قطب<br>حتى 9 يناير",
+"sub": "جدول قد يرسم موسم الأهلي والزمالك",
+"big": "",
+"tag": "الأهلي والزمالك",
+"clubs": [
+"ahly",
+"zamalek"
+],
+"club": "",
+"hero": true,
+"section": "league",
+"time": "2026-12-23T10:59:10+02:00"
+},
+{
 "id": "marmoush-tottenham-christmas-fixtures-bournemouth-brighton-man-city-loan-rule",
 "title": "عيد بلا راحة لمرموش.. ثلاث مباريات في تسعة أيام والأخيرة أمام ناديه الأصلي مانشستر سيتي",
 "h1": "مرموش أمام مباراتين<br>لتغيير الصورة",
@@ -87,7 +176,7 @@
 "talaea-elgaish"
 ],
 "club": "zamalek",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-23T10:01:05+02:00"
 },
@@ -514,95 +603,6 @@
 "club": "",
 "hero": false,
 "section": "world",
-"time": "2026-12-22T19:58:21+02:00"
-},
-{
-"id": "de-bruyne-napoli-january-exit-psv-eindhoven-two-million-offer",
-"title": "استُبعد من القائمة ونابولي يفتح الباب.. دي بروين على أعتاب آيندهوفن",
-"h1": "دي بروين يقترب<br>من مغادرة نابولي",
-"sub": "آيندهوفن يتحرك والفارق 3 ملايين يورو",
-"big": "",
-"tag": "الدوري الإيطالي",
-"clubs": [
-"napoli"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-22T19:58:21+02:00"
-},
-{
-"id": "trabzonspor-sebatspor-turkish-cup-thursday-salah-after-kocaelispor",
-"title": "بعد صدمة كوجالي.. هل يريح طرابزون محمد صلاح أمام فريق الدرجة الثالثة؟",
-"h1": "طرابزون في الكأس<br>وراحة صلاح مطلوبة",
-"sub": "سباتسبور من الدرجة الثالثة الخميس 6 مساءً",
-"big": "",
-"tag": "محمد صلاح",
-"clubs": [
-"trabzonspor"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-22T19:58:21+02:00"
-},
-{
-"id": "konyaspor-beat-umraniyespor-2-1-turkish-cup-mostafa-mohamed-starts",
-"title": "مصطفى محمد أساسي وخروج في الدقيقة 57.. كونيا سبور يعبر في كأس تركيا بشق الأنفس",
-"h1": "كونيا سبور يتأهل<br>ومصطفى محمد أساسي",
-"sub": "الفوز على عمرانية سبور بهدفين مقابل هدف",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"konyaspor"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-22T19:58:21+02:00"
-},
-{
-"id": "pyramids-boost-benbouali-zalaka-awad-return-smouha-six-absentees",
-"title": "ثلاثة يعودون وستة يغيبون.. بيراميدز يستعيد مهاجمه الجزائري قبل سموحة",
-"h1": "بو علي يعود<br>وستة غائبين في بيراميدز",
-"sub": "زلاكة وعوض يعودان أيضًا قبل مواجهة سموحة",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"pyramids",
-"smouha"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T19:58:21+02:00"
-},
-{
-"id": "egypt-winter-transfer-window-january-1-february-18-dates-zamalek-ban",
-"title": "49 يومًا تغيّر شكل الدوري.. مواعيد القيد الشتوي والزمالك يقف خلف الباب",
-"h1": "القيد الشتوي<br>من 1 يناير إلى 18 فبراير",
-"sub": "49 يومًا للأندية والزمالك ينتظر رفع الإيقاف",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-22T19:58:21+02:00"
-},
-{
-"id": "zamalek-pay-adam-kaied-two-months-end-crisis-new-payment-squad",
-"title": "راتب شهرين يطفئ الحريق.. الزمالك يغلق أزمة آدم كايد ويجهز دفعة لباقي اللاعبين",
-"h1": "الزمالك ينهي<br>أزمة آدم كايد",
-"sub": "صرف مستحقات شهرين ودفعة جديدة للاعبين",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
 "time": "2026-12-22T19:58:21+02:00"
 }
 ]
