@@ -1,5 +1,81 @@
 [
 {
+"id": "konyaspor-part-ways-mostafa-mohamed-official-14-matches-two-goals",
+"title": "14 مباراة وهدفان.. كونيا سبور يعلن رسميًا الاستغناء عن مصطفى محمد بعد أشهر من ضمه",
+"h1": "كونيا سبور يستغني<br>عن مصطفى محمد",
+"sub": "بيان رسمي بعد 14 مباراة وهدفين",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"konyaspor"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-23T16:00:25+02:00"
+},
+{
+"id": "bernal-barcelona-new-contract-june-2031-official-la-masia",
+"title": "رسميًا حتى 2031.. برشلونة يحصّن مارك بيرنال جوهرة خط الوسط",
+"h1": "برشلونة يمدد عقد بيرنال<br>حتى 2031",
+"sub": "إعلان رسمي من النادي",
+"big": "",
+"tag": "الدوري الإسباني",
+"clubs": [
+"barcelona"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-23T16:00:25+02:00"
+},
+{
+"id": "zamalek-insists-half-stadium-fans-enppi-egypt-cup-december-31",
+"title": "نصف المدرجات حقنا.. الزمالك يرفض التنازل عن حصة جماهيره أمام الشرقية إنبي",
+"h1": "الزمالك يتمسك<br>بنصف المدرجات",
+"sub": "أمام الشرقية إنبي في كأس مصر",
+"big": "",
+"tag": "كأس مصر",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "cup",
+"time": "2026-12-23T16:00:25+02:00"
+},
+{
+"id": "talaea-elgaish-seven-goals-eleven-matches-two-wins-before-zamalek",
+"title": "سبعة أهداف في 11 مباراة.. هجوم طلائع الجيش الصائم أمام فرصة مفاجأة الزمالك",
+"h1": "سبعة أهداف فقط<br>لطلائع الجيش",
+"sub": "قبل مواجهة الزمالك الليلة",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"talaea-elgaish"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-23T16:00:25+02:00"
+},
+{
+"id": "dabbagh-thirty-days-without-league-goal-zamalek-talaea-tonight",
+"title": "30 يومًا بلا هدف في الدوري.. الدباغ يبحث عن نفسه الليلة أمام خصم يعرف طريق مرماه",
+"h1": "30 يومًا بلا هدف<br>الدباغ أمام الاختبار",
+"sub": "الزمالك وطلائع الجيش الليلة 8 مساءً",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"talaea-elgaish"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-23T16:00:25+02:00"
+},
+{
 "id": "simeone-fifteen-years-atletico-madrid-eight-titles-december-2011",
 "title": "15 عامًا على مقعد واحد.. سيميوني وأتلتيكو مدريد حكاية لا تشبه زمن الإقالات",
 "h1": "سيميوني يكمل 15 عامًا<br>مع أتلتيكو مدريد",
@@ -55,7 +131,7 @@
 "ceramica"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-23T15:00:40+02:00"
 },
@@ -510,75 +586,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-23T10:01:05+02:00"
-},
-{
-"id": "zamalek-six-absentees-talaea-gafali-fatouh-kaied-hossam-ashraf-technical",
-"title": "ثلاثة في العيادة وثلاثة خارج الحسابات.. ستة غيابات للزمالك أمام الطلائع الليلة",
-"h1": "ستة غيابات<br>في الزمالك الليلة",
-"sub": "ثلاثة مصابين وثلاثة لأسباب فنية",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"talaea-elgaish"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T10:01:05+02:00"
-},
-{
-"id": "salah-64th-top-100-players-2026-drop-55-places",
-"title": "من التاسع إلى 64.. صلاح يتراجع 55 مركزًا في قائمة أفضل 100 لاعب ويبقى أمام بالمر ومودريتش",
-"h1": "صلاح في المركز 64<br>بين نجوم العالم",
-"sub": "تراجع 55 مركزًا عن قائمة 2025",
-"big": "",
-"tag": "المحترفون",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-23T08:59:57+02:00"
-},
-{
-"id": "salah-returns-england-complete-rehab-misses-sebat-fenerbahce-january-4",
-"title": "ليست إجازة.. صلاح يعود إلى إنجلترا لاستكمال التأهيل وعينه على فنربخشة في 4 يناير",
-"h1": "صلاح يعود إلى إنجلترا<br>لاستكمال التأهيل",
-"sub": "يغيب عن الكأس وهدفه مباراة 4 يناير",
-"big": "",
-"tag": "المحترفون",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-23T08:59:57+02:00"
-},
-{
-"id": "abdel-fattah-mahmoud-wafa-will-referee-ahly-match-this-season",
-"title": "تعهد على العلن.. رئيس لجنة الحكام: محمود وفا سيدير مباراة للأهلي هذا الموسم",
-"h1": "محمود وفا يعود<br>إلى مباريات الأهلي",
-"sub": "تعهد من رئيس لجنة الحكام",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T08:59:57+02:00"
-},
-{
-"id": "mohamed-el-sabahy-resigns-referees-committee-live-var-sayed-mourad",
-"title": "استقالة على الهواء.. محمد الصباحي يترك لجنة الحكام وعبد الفتاح يرد: مجمد منذ عشرة أيام",
-"h1": "استقالة على الهواء<br>تهز لجنة الحكام",
-"sub": "الصباحي يرحل وعبد الفتاح يرد",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T08:59:57+02:00"
 }
 ]
