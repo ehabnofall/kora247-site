@@ -30,7 +30,14 @@ for local in files[1::2]:
     except Exception as e:
         print("yt_post cover make failed:", e); tall = wide_jpg = None
     try:
-        sid = yt_upload.upload(local, title, desc, tags + ["Shorts"])
+        short = local
+        if tall:  # the Short opens on our cover for half a second (the API cannot set a Shorts cover)
+            try:
+                short = local[:-4] + "-yt.mp4"
+                subprocess.run(["bash", os.path.join(os.path.dirname(__file__), "tiktok_copy.sh"), local, tall, short], check=True)
+            except Exception as e:
+                print("yt_post cover-first copy failed:", e); short = local
+        sid = yt_upload.upload(short, title, desc, tags + ["Shorts"])
         if tall:
             try: yt_upload.set_thumbnail(sid, tall)
             except Exception as e: print("yt_post short cover failed:", e)
