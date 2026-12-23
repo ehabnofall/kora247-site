@@ -10,6 +10,10 @@ qa.py now BLOCKS publishing if a story dated 21 Dec 2026 or later names a source
 News reels: nothing by hand in YouTube Studio any more, no video and no cover. This REPLACES the older "set the Shorts cover by hand"
 notes below and in the run text. Only read the reels run log ("uploaded", "thumbnail set") and report a failure in one line.
 Note: the log said "thumbnail set" for the 22 Dec evening Short, but Studio still showed a video frame; the automatic cover needs a check in code.
+################################################################################
+## METRICOOL = TIKTOK ONLY, LAST VIDEO OF THE DAY ONLY (BOBOS 23 Dec 15:53 Cairo: «ما تستخدمش ميتريكول غير مع تيك توك في فيديو اخر اليوم فقط»)
+Use Metricool only for TikTok and only for the EVENING reel. Morning, noon and match-day reels are NOT posted through Metricool any more.
+This REPLACES every older line that says "TikTok = Metricool, all reels". Reason: the plan allows 20 posts a month (11 used on 23 Dec).
 # HANDOVER — read this FIRST, every session (written Sun 20 Dec 2026, 23:00 Cairo)
 
 From the main account to the BACKUP account (Mon–Thu runs). BOBOS (site owner) asked for this file so the backup account
