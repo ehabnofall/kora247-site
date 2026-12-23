@@ -46,6 +46,27 @@ def page_stats(pid, token, since, until):
             out.setdefault("refused", {})[m] = msg
         except Exception as e:
             out.setdefault("refused", {})[m] = str(e)[:120]
+    # engagement from the posts themselves (works with the posting permission even when page insights are empty)
+    try:
+        url = pid + "/posts"
+        q = dict(since=since, until=until, limit=100, access_token=token,
+                 fields="reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0),shares")
+        posts = re_ = cm = sh = 0
+        d = get(url, **q)
+        while True:
+            for x in d.get("data", []):
+                posts += 1
+                re_ += (x.get("reactions") or {}).get("summary", {}).get("total_count", 0)
+                cm += (x.get("comments") or {}).get("summary", {}).get("total_count", 0)
+                sh += (x.get("shares") or {}).get("count", 0)
+            nxt = (d.get("paging") or {}).get("next")
+            if not nxt or posts > 1000:
+                break
+            with urllib.request.urlopen(nxt, timeout=40) as r:
+                d = json.load(r)
+        out.update(posts=posts, reactions=re_, comments=cm, shares=sh)
+    except Exception as e:
+        out.setdefault("refused", {})["posts"] = str(e)[:120]
     return out
 
 
