@@ -88,25 +88,26 @@ function choice(msg: any): string | null {
 // one token per business portfolio: KORA_WA_TOKEN, KORA_WA_TOKEN_2 ... _9 (or KORA_WA_TOKEN_<phone id>).
 // The right one for each number is found by trying, then remembered.
 const tokenFor = new Map<string, string>();
-async function send(phoneId: string, body: unknown) {
+async function send(phoneId: string, body: unknown): Promise<boolean> {
   const all = [env("KORA_WA_TOKEN_" + phoneId), tokenFor.get(phoneId) ?? "", env("KORA_WA_TOKEN"),
     ...[2, 3, 4, 5, 6, 7, 8, 9].map((n) => env("KORA_WA_TOKEN_" + n))]
     .map((t) => t.replace(/\s+/g, "")).filter((t, i, a) => t && a.indexOf(t) === i);
-  if (!all.length) { console.error("no token"); return; }
+  if (!all.length) { console.error("no token"); return false; }
   for (const token of all) {
     const res = await fetch(`https://graph.facebook.com/v25.0/${phoneId}/messages`, {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify(body),
     });
-    if (res.ok) { tokenFor.set(phoneId, token); return; }
+    if (res.ok) { tokenFor.set(phoneId, token); return true; }
     const err = (await res.text()).slice(0, 300);
     // wrong token for this number -> try the next one; any other error -> stop
     if (!/OAuth|permission|does not exist|Unsupported post request|\b(100|190|200|10)\b/.test(err)) {
-      console.error("send", res.status, err); return;
+      console.error("send", res.status, err); return false;
     }
   }
   console.error("send: no token works for number", phoneId);
+  return false;
 }
 
 function menu(to: string, last: boolean) {
@@ -181,6 +182,12 @@ Deno.serve(async (req) => {
         const id = choice(msg);
         try {
           if (!id) { await send(phoneId, menu(from, last)); continue; }
+          // league table: a picture (tools/table_img.py) with a short caption; the text below stays as the fallback
+          if (id.startsWith("t_")) {
+            const t = (await data()).tables?.[id.slice(2)];
+            if (t?.img && t?.cap && await send(phoneId, { messaging_product: "whatsapp", to: from, type: "image",
+              image: { link: t.img, caption: (t.cap + (last ? LAST_NOTE : "")).slice(0, 1000) } })) continue;
+          }
           let text = await answer(id);
           if (!text) { await send(phoneId, menu(from, last)); continue; }
           if (last) text += LAST_NOTE;
