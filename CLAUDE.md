@@ -332,3 +332,9 @@ This REPLACES the section structure in POST-MATCH ANALYSIS above: the analysis i
 - SCORE NEXT TO ITS CREST: with two crests the home crest is on the RIGHT, so the home goals must sit on the right
   (reel.html scoreLR). A wrong-way score (looked like Raja 3-1 Ahly) went out on 20 Dec — CHECK every frame with a score
   before posting anything.
+
+## FLASH FIRST (BOBOS 24 Dec 2026: the Ceramica v Ahly line-up took 20 minutes, "too late for a scoop") — BOTH accounts
+- Official line-up of Ahly/Zamalek/Egypt, a signing, a sacking, an official statement, or anything BOBOS sends with "بسرعة": post it FIRST with `python3 tools/flash.py file.json` in kora247-site (3 Facebook pages + site push, about 30 seconds after the command). Target: under 3 minutes from knowing. THEN write the site story with publish.sh.
+- Do not wait for the API, for the automatic post or for the other account: flash.py marks the line-up as posted, so the live job never repeats it, and refuses if it is already out. Before a non-line-up flash, check live/fbnews.json and `git log` once (seconds, not minutes) so it is not posted twice.
+- JSON format is at the top of tools/flash.py. `dry` = only look at the text and picture. Rows: goalkeeper first, each row left side first. Check numbers and names against the source picture before sending.
+- The fact must be official or from a source we trust; speed never means an unchecked rumour.
