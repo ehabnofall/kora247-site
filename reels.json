@@ -1,5 +1,66 @@
 [
 {
+"id": "ahly-official-lineup-ceramica-attia-zizo-bench-akram-tawfik-shahat-start",
+"title": "عطية وزيزو على الدكة.. التشكيل الرسمي للأهلي أمام سيراميكا بأكرم توفيق والشحات",
+"h1": "التشكيل الرسمي للأهلي<br>أمام سيراميكا",
+"sub": "عطية وزيزو على مقاعد البدلاء",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ceramica"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-24T19:42:08+02:00"
+},
+{
+"id": "moetamad-gamal-denies-withdrawal-why-wait-until-we-lose-only-instructions",
+"title": "معتمد جمال يدافع عن نفسه: لو أردت الانسحاب فهل كنت سأنتظر حتى نخسر؟",
+"h1": "معتمد جمال: لماذا أنتظر<br>حتى نخسر ثم أنسحب؟",
+"sub": "المدرب يرد على اتهام التحريض",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T19:42:08+02:00"
+},
+{
+"id": "hisham-nasr-zamalek-new-year-harvest-debts-more-branches-football-company-october-land",
+"title": "هشام نصر: 2027 قد يكون عام الحصاد للزمالك.. وشركة الكرة ليست الحل الوحيد للديون",
+"h1": "هشام نصر: 2027<br>عام الحصاد",
+"sub": "الزمالك يبحث عن الخروج من الديون",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T19:42:08+02:00"
+},
+{
+"id": "alisson-wants-liverpool-stay-2029-contract-van-dijk-gerrard-warning-salah",
+"title": "حتى لا يتكرر سيناريو صلاح.. أليسون يريد البقاء في ليفربول وجيرارد يطالب بالتجديد له ولفان دايك",
+"h1": "أليسون يريد البقاء<br>في ليفربول",
+"sub": "وجيرارد يحذر من تكرار سيناريو صلاح",
+"big": "",
+"tag": "الدوري الإنجليزي",
+"clubs": [
+"liverpool"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-24T19:42:08+02:00"
+},
+{
 "id": "talaea-coach-mashhour-clear-penalty-zamalek-var-banza-booking-no-effect",
 "title": "الشكوى من الجانب الآخر.. مدرب الطلائع: لنا ركلة جزاء واضحة أمام الزمالك",
 "h1": "مدرب الطلائع:<br>لنا ركلة جزاء واضحة",
@@ -11,7 +72,7 @@
 "zamalek"
 ],
 "club": "zamalek",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-24T18:04:11+02:00"
 },
@@ -548,66 +609,5 @@
 "hero": false,
 "section": "world",
 "time": "2026-12-24T10:01:55+02:00"
-},
-{
-"id": "zamalek-five-demands-football-association-referees-committee-el-ghazy-statement",
-"title": "«فقدت شرعيتها».. الزمالك يفتح النار على لجنة الحكام ويضع 5 مطالب أمام اتحاد الكرة",
-"h1": "5 مطالب من الزمالك<br>لاتحاد الكرة",
-"sub": "«لجنة الحكام فقدت شرعيتها المهنية»",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T09:01:31+02:00"
-},
-{
-"id": "abdel-nasser-mohamed-denies-moetamad-gamal-withdraw-players-talaea",
-"title": "«كيف ننسحب ونحن متقدمون؟».. عبد الناصر محمد ينفي تهديد معتمد جمال بسحب اللاعبين",
-"h1": "«كيف ننسحب<br>ونحن متقدمون؟»",
-"sub": "عبد الناصر محمد يدافع عن معتمد جمال",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T09:01:31+02:00"
-},
-{
-"id": "ahly-ceramica-tonight-mahmoud-nagy-18-matches-12-wins-qamsan-sixth-win",
-"title": "الليلة الفرصة الذهبية.. الأهلي أمام سيراميكا بحثًا عن الفوز السادس تواليًا وصافرة ناجي في الذاكرة",
-"h1": "سيراميكا – الأهلي<br>الليلة 8 مساءً",
-"sub": "فرصة تقليص الفارق إلى 5 نقاط",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ceramica",
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T09:01:31+02:00"
-},
-{
-"id": "haitham-hassan-celtic-martin-oneill-january-wants-him-to-stay",
-"title": "مدرب سيلتك يحسم موقفه: لا أتمنى رحيل هيثم حسن.. ويناير يبقى مفتوحًا",
-"h1": "مدرب سيلتك:<br>أتمنى بقاء هيثم حسن",
-"sub": "مستقبل الجناح المصري في يناير",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"flag-egypt"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-24T09:01:31+02:00"
 }
 ]
