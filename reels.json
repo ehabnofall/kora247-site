@@ -1,5 +1,66 @@
 [
 {
+"id": "zamalek-five-demands-football-association-referees-committee-el-ghazy-statement",
+"title": "«فقدت شرعيتها».. الزمالك يفتح النار على لجنة الحكام ويضع 5 مطالب أمام اتحاد الكرة",
+"h1": "5 مطالب من الزمالك<br>لاتحاد الكرة",
+"sub": "«لجنة الحكام فقدت شرعيتها المهنية»",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-24T09:01:31+02:00"
+},
+{
+"id": "abdel-nasser-mohamed-denies-moetamad-gamal-withdraw-players-talaea",
+"title": "«كيف ننسحب ونحن متقدمون؟».. عبد الناصر محمد ينفي تهديد معتمد جمال بسحب اللاعبين",
+"h1": "«كيف ننسحب<br>ونحن متقدمون؟»",
+"sub": "عبد الناصر محمد يدافع عن معتمد جمال",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T09:01:31+02:00"
+},
+{
+"id": "ahly-ceramica-tonight-mahmoud-nagy-18-matches-12-wins-qamsan-sixth-win",
+"title": "الليلة الفرصة الذهبية.. الأهلي أمام سيراميكا بحثًا عن الفوز السادس تواليًا وصافرة ناجي في الذاكرة",
+"h1": "سيراميكا – الأهلي<br>الليلة 8 مساءً",
+"sub": "فرصة تقليص الفارق إلى 5 نقاط",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ceramica",
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T09:01:31+02:00"
+},
+{
+"id": "haitham-hassan-celtic-martin-oneill-january-wants-him-to-stay",
+"title": "مدرب سيلتك يحسم موقفه: لا أتمنى رحيل هيثم حسن.. ويناير يبقى مفتوحًا",
+"h1": "مدرب سيلتك:<br>أتمنى بقاء هيثم حسن",
+"sub": "مستقبل الجناح المصري في يناير",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"flag-egypt"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-24T09:01:31+02:00"
+},
+{
 "id": "zamalek-medical-wensh-hamstring-omar-gaber-adductor-scans-before-pyramids",
 "title": "رسميًا.. الزمالك يكشف إصابة الونش وعمر جابر، والدفاع مهدد قبل 4 أيام من بيراميدز",
 "h1": "إصابة الونش<br>وعمر جابر",
@@ -10,7 +71,7 @@
 "zamalek"
 ],
 "club": "zamalek",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-23T23:59:41+02:00"
 },
@@ -553,65 +614,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-23T16:00:25+02:00"
-},
-{
-"id": "dabbagh-thirty-days-without-league-goal-zamalek-talaea-tonight",
-"title": "30 يومًا بلا هدف في الدوري.. الدباغ يبحث عن نفسه الليلة أمام خصم يعرف طريق مرماه",
-"h1": "30 يومًا بلا هدف<br>الدباغ أمام الاختبار",
-"sub": "الزمالك وطلائع الجيش الليلة 8 مساءً",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"talaea-elgaish"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T16:00:25+02:00"
-},
-{
-"id": "simeone-fifteen-years-atletico-madrid-eight-titles-december-2011",
-"title": "15 عامًا على مقعد واحد.. سيميوني وأتلتيكو مدريد حكاية لا تشبه زمن الإقالات",
-"h1": "سيميوني يكمل 15 عامًا<br>مع أتلتيكو مدريد",
-"sub": "ثمانية ألقاب منذ ديسمبر 2011",
-"big": "",
-"tag": "الدوري الإسباني",
-"clubs": [
-"atletico"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-23T15:00:40+02:00"
-},
-{
-"id": "fifa-five-percent-transfer-fee-players-january-1-2027-low-salary-rule",
-"title": "5% من الصفقة في جيب اللاعب.. قاعدة جديدة من فيفا تبدأ أول يناير وقد تغير حسابات الأندية المصرية",
-"h1": "5% من الصفقة للاعب<br>قاعدة فيفا الجديدة",
-"sub": "تبدأ أول يناير 2027",
-"big": "",
-"tag": "فيفا",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-23T15:00:40+02:00"
-},
-{
-"id": "ronaldo-991-goals-nine-away-from-1000-saudi-super-cup-final-ahli-tonight",
-"title": "تسعة أهداف على الألف.. رونالدو يدخل نهائي السوبر السعودي الليلة برقم 991",
-"h1": "رونالدو 991 هدفًا<br>وتسعة على الألف",
-"sub": "نهائي السوبر السعودي 6 مساءً",
-"big": "",
-"tag": "السوبر السعودي",
-"clubs": [
-"nassr",
-"ahli-saudi"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-23T15:00:40+02:00"
 }
 ]
