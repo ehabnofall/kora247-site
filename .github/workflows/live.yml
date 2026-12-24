@@ -39,12 +39,15 @@ jobs:
             python3 tools/wa_text.py || true
             python3 tools/reel/check.py || true
             git add live
-            if ! git diff --cached --quiet && [ $((SECONDS-last)) -ge 360 ]; then
+            read U NAP <<< "$(python3 tools/live_urgent.py 2>/dev/null || echo x 120)"
+            [ -n "$LU" ] || LU=$U
+            # goals and whistles of the Egyptian league are pushed at once, everything else every 6 minutes
+            if ! git diff --cached --quiet && { [ $((SECONDS-last)) -ge 360 ] || [ "$U" != "$LU" ]; }; then
               git commit -q -m "Live scores update"
               git pull -q --rebase origin main && git push -q || { git pull -q --rebase origin main && git push -q; } || true
-              last=$SECONDS
+              last=$SECONDS; LU=$U
             fi
-            sleep 120
+            sleep "${NAP:-120}"
           done
           git add live
           if ! git diff --cached --quiet; then

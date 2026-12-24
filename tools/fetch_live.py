@@ -80,6 +80,7 @@ try:
     except Exception: _big = {}
     _k0 = _lt.load(); _kick = _lt.update(_k0, out["fixtures"], {**_big, 233: out["egypt_raw"]})
     if _kick != _k0: json.dump(_kick, open(_lt.FILE, "w"), ensure_ascii=False)
+    out["kick"] = _kick
     out["egypt_table"] = _lt.apply(out["egypt_raw"], 233, _kick)
     out["tables_live"] = {str(l): _lt.apply(_big[l], l, _kick) for l in {v["l"] for v in _kick.values()} if l in _big}
 except Exception as e:
@@ -189,7 +190,10 @@ try:
     age = (now - datetime.datetime.strptime(prev["updated"], "%Y-%m-%d %H:%M").replace(tzinfo=CAIRO)).total_seconds()
 except Exception:
     age = 1e9
-if prev and age < 900 and (sig(out) == sig(prev) or age < 300):
+# a kick-off, goal or whistle in the Egyptian league or of Ahly/Zamalek/Egypt is written at once
+def urgent(o):
+    return [(f["id"], f["status"], f["gh"], f["ga"]) for f in o.get("fixtures", []) if f.get("league_id") == 233 or {f["home"], f["away"]} & {"Al Ahly", "Zamalek SC", "Egypt"}]
+if prev and age < 900 and (sig(out) == sig(prev) or age < 300) and urgent(out) == urgent(prev):
     print("no change, file kept")
 else:
     json.dump(out, open("live/data.json", "w"), ensure_ascii=False)
