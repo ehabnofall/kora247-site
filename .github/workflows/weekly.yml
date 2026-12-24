@@ -1,0 +1,31 @@
+name: weekly
+# Post the weekly long video (files weekly* already on branch reels) everywhere. Dispatched by hand after gen/weekly made it. One run = one post: never re-run whole, use "parts".
+on:
+  workflow_dispatch:
+    inputs:
+      sha: { description: "commit on branch reels holding the weekly files", required: true }
+      parts: { description: "comma list: youtube,short,facebook,instagram,stories", required: false, default: "youtube,short,facebook,instagram,stories" }
+permissions:
+  contents: read
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          SHA: ${{ github.event.inputs.sha }}
+          PARTS: ${{ github.event.inputs.parts }}
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          FACEBOOK_PAGE_TOKEN_2: ${{ secrets.FACEBOOK_PAGE_TOKEN_2 }}
+          FACEBOOK_PAGE_TOKEN_3: ${{ secrets.FACEBOOK_PAGE_TOKEN_3 }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          case "$SHA" in (*[!0-9a-f]*|'') echo "bad sha"; exit 1;; esac
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          git fetch -q --depth 1 origin "$SHA"; mkdir /tmp/w
+          for f in weekly.mp4 weekly-tall.mp4 weekly-teaser.mp4 weekly-wide.jpg weekly-cover.jpg weekly.json; do git show "$SHA:$f" > "/tmp/w/$f"; done
+          T="$PWD/tools/reel/weekly_post.py"; cd /tmp/w; ls -la; python3 "$T" "$SHA" "$PARTS"

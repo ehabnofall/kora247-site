@@ -1,0 +1,57 @@
+"""Post the weekly long video «حصيلة الأسبوع» everywhere (weekly.yml). BOBOS 24 Dec 2026: every Thursday 22:30 Cairo, everywhere like the reels.
+Files on branch "reels" (made by gen/weekly): weekly.mp4 (16:9), weekly-tall.mp4 (9:16, whole), weekly-teaser.mp4 (9:16, < 60 s),
+weekly-wide.jpg, weekly-cover.jpg, weekly.json {title, short_title, caption, yt_caption, teaser_caption}.
+Usage: python3 weekly_post.py <sha> [parts]   parts = youtube,short,facebook,instagram,stories (default all). Run from the folder with the files."""
+import json, os, subprocess, sys, time, uuid
+H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '..')]
+import urllib.request
+import fbpages, ig_post as I, story_post as ST, yt_upload
+sha = sys.argv[1]; parts = (sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] else 'youtube,short,facebook,instagram,stories').split(',')
+m = json.load(open('weekly.json', encoding='utf-8')); RAW = f'https://raw.githubusercontent.com/{I.REPO}/{sha}/'
+TAGS = ["Kora247", "الكرة المصرية", "الأهلي", "الزمالك", "الدوري المصري", "حصيلة الأسبوع"]; bad = 0
+
+
+def fb_video(page, token, mp4, title, desc, thumb):
+    """a normal page video (Reels through the API stop at 90 s)"""
+    b = uuid.uuid4().hex; body = b''
+    for k, v in dict(title=title, description=desc, access_token=token).items():
+        body += f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+    for k, f, t in (('thumb', thumb, 'image/jpeg'), ('source', mp4, 'video/mp4')):
+        body += f'--{b}\r\nContent-Disposition: form-data; name="{k}"; filename="{f}"\r\nContent-Type: {t}\r\n\r\n'.encode() + open(f, 'rb').read() + b'\r\n'
+    body += f'--{b}--\r\n'.encode()
+    with urllib.request.urlopen(urllib.request.Request(f'https://graph-video.facebook.com/v21.0/{page}/videos', data=body, method='POST',
+            headers={'Content-Type': 'multipart/form-data; boundary=' + b}), timeout=900) as r:
+        return json.load(r).get('id')
+
+
+def go(name, f):
+    global bad
+    try: print(name, f(), flush=True)
+    except (Exception, SystemExit) as e:
+        bad = 1; print(name, 'FAILED', type(e).__name__, str(e)[:300], getattr(e, 'read', lambda: b'')()[:300], flush=True)
+
+
+def youtube():
+    v = yt_upload.upload('weekly.mp4', m['title'], m['yt_caption'], TAGS); go('  thumbnail', lambda: yt_upload.set_thumbnail(v, 'weekly-wide.jpg')); return v
+
+
+def short():
+    subprocess.run(['bash', os.path.join(H, 'tiktok_copy.sh'), 'weekly-teaser.mp4', 'weekly-cover.jpg', 'short.mp4'], check=True)
+    return yt_upload.upload('short.mp4', m['short_title'] + ' #Shorts', m['teaser_caption'] + ' #Shorts', TAGS + ['Shorts'])
+
+
+def instagram():
+    tk = os.environ['IG_TOKEN'].strip(); ig = I.call(I.PAGE, dict(fields='instagram_business_account', access_token=tk))['instagram_business_account']['id']
+    return I.reel(tk, ig, RAW + 'weekly-tall.mp4', m['caption'], RAW + 'weekly-cover.jpg')
+
+
+pages = [(fbpages.MAIN, os.environ.get('FACEBOOK_PAGE_TOKEN', '').strip())] + fbpages.extra()
+if 'youtube' in parts: go('YOUTUBE', youtube)
+if 'facebook' in parts:
+    for p, tk in pages: go('FACEBOOK ' + p, lambda: fb_video(p, tk, 'weekly.mp4', m['title'], m['caption'], 'weekly-wide.jpg'))
+if 'instagram' in parts: go('INSTAGRAM', instagram)
+if 'short' in parts: go('SHORT', short)
+if 'stories' in parts:
+    for p, tk in pages: go('STORY ' + p, lambda: ST.facebook(tk, 'weekly-teaser.mp4', p))
+    go('STORY instagram', lambda: ST.instagram(os.environ['IG_TOKEN'].strip(), RAW + 'weekly-teaser.mp4'))
+sys.exit(bad)
