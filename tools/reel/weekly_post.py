@@ -36,8 +36,8 @@ def youtube():
 
 
 def short():
-    subprocess.run(['bash', os.path.join(H, 'tiktok_copy.sh'), 'weekly-teaser.mp4', 'weekly-cover.jpg', 'short.mp4'], check=True)
-    return yt_upload.upload('short.mp4', m['short_title'] + ' #Shorts', m['teaser_caption'] + ' #Shorts', TAGS + ['Shorts'])
+    # weekly-short.mp4 (gen/weekly/short.py): fast, music only, ends on "link in the comments"
+    return yt_upload.upload('weekly-short.mp4', m['short_title'] + ' #Shorts', m.get('short_caption') or m['teaser_caption'] + ' #Shorts', TAGS + ['Shorts'])
 
 
 def instagram():
