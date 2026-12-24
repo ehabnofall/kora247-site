@@ -52,7 +52,8 @@ def main():
         except Exception:
             print('ig_post: no caption for', local); continue
         url = f'https://raw.githubusercontent.com/{REPO}/{sha}/{remote}'
-        cover = f'https://raw.githubusercontent.com/{REPO}/{sha}/cover-latest.jpg'
+        own = remote[:-4] + '-cover.jpg'  # a hand-made video's own cover, else the news cover
+        cover = f'https://raw.githubusercontent.com/{REPO}/{sha}/' + (own if os.path.exists(own) else 'cover-latest.jpg')
         try:
             urllib.request.urlopen(urllib.request.Request(cover, method='HEAD'), timeout=30)
         except Exception:

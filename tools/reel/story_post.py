@@ -33,7 +33,7 @@ if __name__ == '__main__':
     sha, f = sys.argv[1:3]; bad = 0
     jobs = [('facebook story', lambda: facebook(os.environ['FACEBOOK_PAGE_TOKEN'], f)),
                      ('instagram story', lambda: instagram(os.environ['IG_TOKEN'].strip(), f'https://raw.githubusercontent.com/{I.REPO}/{sha}/{f}'))]
-    if os.environ.get('PAGES') == 'facebook':  # the 3 Facebook pages, no Instagram
+    if os.environ.get('STORY') == 'facebook':  # the 3 Facebook pages, no Instagram
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import fbpages
         jobs = jobs[:1] + [('facebook story ' + pid, lambda pid=pid, tk=tk: facebook(tk, f, pid)) for pid, tk in fbpages.extra()]
     for name, go in jobs:
