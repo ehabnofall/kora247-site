@@ -82,6 +82,7 @@ def render():
             pg.goto(f'file:///home/claude/gen/cards_en/{name}.html'); pg.wait_for_timeout(400)
             pg.screenshot(path=f'/home/claude/gen/cards_en/{name}.png'); pg.close()
         b.close()
+    C.drawn('cards_en', out, todo)
     print('en cards drawn:', len(todo), 'of', len(out))
 if __name__ == '__main__':
     render()
