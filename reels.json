@@ -1,5 +1,67 @@
 [
 {
+"id": "qamsan-apologises-ahly-fans-worst-half-ceramica-warned-players-rotation-every-four-days",
+"title": "قمصان يعتذر لجماهير الأهلي: لعبنا أسوأ أشواطنا.. وحذرت اللاعبين مما حدث",
+"h1": "قمصان يعتذر:<br>لعبنا أسوأ أشواطنا",
+"sub": "ويدافع عن سياسة التدوير",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-24T23:42:59+02:00"
+},
+{
+"id": "ceramica-fine-bassam-investigation-yasser-ibrahim-clash-apology-three-match-ban-rules",
+"title": "سيراميكا يحقق مع حارسه.. غرامة كبيرة على بسام بعد واقعة ياسر إبراهيم والعقوبة قد تصل إلى الإيقاف",
+"h1": "غرامة وتحقيق<br>مع محمد بسام",
+"sub": "سيراميكا يتحرك بعد واقعة ياسر إبراهيم",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"ceramica"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T23:42:59+02:00"
+},
+{
+"id": "emad-meteb-who-decided-gradisar-leave-ahly-current-official-not-coach-double",
+"title": "عماد متعب بعد ثنائية جراديشار: مسؤول حالي في الأهلي قرر رحيله وليس المدرب",
+"h1": "متعب: من قرر<br>رحيل جراديشار؟",
+"sub": "بعد ثنائيته في مرمى الأهلي",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ceramica"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T23:42:59+02:00"
+},
+{
+"id": "olise-bayern-munich-new-contract-2032-real-madrid-perez-mbappe-psg-interest",
+"title": "بايرن يغلق الباب بالمال.. عرض ضخم لأوليسيه حتى 2032 وريال مدريد يراقب",
+"h1": "بايرن يعرض على أوليسيه<br>عقدًا حتى 2032",
+"sub": "وريال مدريد يراقب",
+"big": "",
+"tag": "كرة عالمية",
+"clubs": [
+"bayern",
+"real-madrid"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-24T23:42:59+02:00"
+},
+{
 "id": "yasser-ibrahim-bassam-red-cards-after-final-whistle-ahly-ittihad-monday-defence-problem",
 "title": "الحمراء بعد الصافرة.. ياسر إبراهيم يغيب أمام الاتحاد بعد اشتباك مع حارس سيراميكا",
 "h1": "ياسر إبراهيم يغيب<br>أمام الاتحاد",
@@ -11,7 +73,7 @@
 "ceramica"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-24T22:44:21+02:00"
 },
@@ -550,66 +612,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-24T14:02:27+02:00"
-},
-{
-"id": "suez-petrojet-modern-sport-tonight-top-scorer-mamdouh-weak-defence-abdel-raouf",
-"title": "هداف الدوري أمام دفاع استقبل 22 هدفًا.. اختبار صعب لأحمد عبد الرؤوف الليلة",
-"h1": "هداف الدوري أمام<br>دفاع استقبل 22 هدفًا",
-"sub": "بتروجت ومودرن سبورت الليلة",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"montakhab-suez",
-"modern-sport"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T14:02:27+02:00"
-},
-{
-"id": "rodrygo-real-madrid-contract-talks-postponed-until-return-knee-injury-2028",
-"title": "لا خلاف ولا استعجال.. ريال مدريد ورودريجو يؤجلان ملف العقد حتى يعود إلى الملعب",
-"h1": "رودريجو وريال مدريد<br>العقد بعد العودة",
-"sub": "الإصابة تؤجل المفاوضات",
-"big": "",
-"tag": "الدوري الإسباني",
-"clubs": [
-"real-madrid"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-24T14:02:27+02:00"
-},
-{
-"id": "barcelona-one-billion-euros-revenue-first-time-still-lost-18-million-debt",
-"title": "مليار يورو في الخزينة وخسارة في النهاية.. مفارقة برشلونة المالية بالأرقام",
-"h1": "مليار يورو إيرادات<br>وبرشلونة يخسر",
-"sub": "الديون نحو 1.84 مليار يورو",
-"big": "",
-"tag": "الدوري الإسباني",
-"clubs": [
-"barcelona"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-24T14:02:27+02:00"
-},
-{
-"id": "moetamad-gamal-three-match-ban-100-thousand-referee-report-el-ghazy",
-"title": "سطر واحد في تقرير الغازي.. معتمد جمال مهدد بالغياب 3 مباريات وغرامة 100 ألف جنيه",
-"h1": "معتمد جمال مهدد<br>بالإيقاف 3 مباريات",
-"sub": "تقرير الحكم أمام رابطة الأندية",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T13:01:46+02:00"
 }
 ]
