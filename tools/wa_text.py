@@ -113,7 +113,13 @@ def pictures():
         if not os.path.exists(f):
             png = table_img.make("جدول " + title, f"موسم {y} – {y + 1}", R, "/tmp/wa-table.png")
             if not png: continue
-            from PIL import Image
+            try:
+                from PIL import Image
+            except ImportError:      # a runner without pillow
+                import subprocess
+                subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "pillow"], check=False)
+                import importlib, site; importlib.reload(site); importlib.invalidate_caches()
+                from PIL import Image
             Image.open(png).convert("RGB").save(f, quality=88, optimize=True)
             for o in sorted(glob.glob(os.path.join(ROOT, f"live/wa/{key}-*.jpg")), key=os.path.getmtime)[:-3]: os.remove(o)
             print("table picture", rel)
