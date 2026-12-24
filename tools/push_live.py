@@ -273,6 +273,14 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
     def goals(f, cur, events, seeded, watched):
         home, away = f["home"], f["away"]
         seen = set(cur.get("ev", []))
+        gkey = lambda e: "%s:%s:%s:%s" % ((e.get("time") or {}).get("elapsed"), (e.get("time") or {}).get("extra") or 0, (e.get("player") or {}).get("id"), e.get("detail"))
+        now_keys = {gkey(e) for e in events if e.get("type") == "Goal" and e.get("detail") != "Missed Penalty"}
+        # the API often gives a goal first without a scorer or a minute off, then corrects it: same goal, never a second post
+        gone = seen - now_keys if now_keys else set()
+        for n in sorted(now_keys - seen):
+            old = next((g for g in sorted(gone) if abs(int(g.split(":")[0]) - int(n.split(":")[0])) <= 2), None)
+            if old:
+                gone.discard(old); seen.discard(old); seen.add(n)
         for e in events:
             if e.get("type") != "Goal" or e.get("detail") == "Missed Penalty":
                 continue
