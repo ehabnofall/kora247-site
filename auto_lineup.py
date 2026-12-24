@@ -96,6 +96,8 @@ facts = [['المباراة', f"{j['home']['ar']} – {j['away']['ar']}، {when}
 if ch: facts.append(['التغييرات', str(n) if n else 'لا شيء']); fe.append(('Changes', str(n) if n else 'None'))
 cl = [c for c in (slug_of(MA), slug_of(OA)) if c]
 h1 = f"التشكيل الرسمي ل{MA[1:] if MA.startswith('ال') else MA}<br>أمام {OA}"
+iso_ = lambda x: re.sub(r'\b\d(?:-\d){2,4}\b', lambda m: '\u2066' + m[0] + '\u2069', x)   # shapes read 4-2-3-1 inside Arabic, not reversed
+b1, b2, b3, sub = map(iso_, (b1, b2, b3, sub))
 a = (f'\n_n(id="{sid}", images={json.dumps(pics, ensure_ascii=False)}, section={json.dumps("national" if me["team"] == "Egypt" else "league")}, tag={json.dumps(MA, ensure_ascii=False)}, club={json.dumps(BIG[me["team"]][1])}, hero=True, date_ar="{day}", date_iso="{iso}",\n'
      f' title={t!r},\n facts={facts!r},\n body={[b1, b2, b3]!r},\n links=[], card="{sid}", cardspec=dict(tag={MA!r}, date="{day}", big="", h1={h1!r}, sub={sub!r}, clubs={cl!r}))\n')
 e = f'# automatic line-up story\nEN = {{{sid!r}: dict(t={te!r}, f={fe!r}, b={[e1, e2, e3]!r}, l=[], c=dict(h1={ME + "s official line-up<br>against " + OE!r}, sub={(str(n) + " changes from the last match") if n and n > 1 else (star_en + " in attack")!r}, tag={ME!r}))}}\n'.replace(f'{ME}s official', f"{ME} official")
