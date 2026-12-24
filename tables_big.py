@@ -52,7 +52,7 @@ function render(){
  var tabs='<div class="lgbox" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px">'+LG.map(function(l){var on=l[0]===cur;return '<a href="#'+l[0]+'" data-k="'+l[0]+'" class="lgb'+(on?' lgb-on':'')+'" style="background-image:url(/assets/navbtn/lg-'+l[0]+'-'+(EN?'en':'ar')+'.webp?v=3)" aria-label="'+l[2]+'">'+l[2]+'</a>';}).join('')+'</div>';
  var rows=[];
  if(L[0]==='egypt'){rows=(DATA&&DATA.egypt_table&&DATA.egypt_table.length)?DATA.egypt_table:OWN;}
- else{rows=(DATA&&DATA.tables_live&&DATA.tables_live[L[1]])||(TABS&&TABS[L[1]]&&TABS[L[1]].rows)||[];}
+ else{rows=(TABS&&TABS[L[1]]&&TABS[L[1]].rows)||[];if(DATA&&window.K247L)rows=K247L.table(DATA,L[1],rows);}
  var pl={};((DATA&&DATA.fixtures)||[]).forEach(function(f){if(f.league_id===L[1]&&LIVE[f.status]){pl[f.home]=1;pl[f.away]=1;}});
  var upd=(L[0]==='egypt')?((DATA&&DATA.updated)||''):((TABS&&TABS[L[1]]&&TABS[L[1]].updated)||'');
  var h=tabs+'<h2 style="margin:6px 0 0;font-size:24px;font-weight:900;border-right:6px solid #d90f0f;padding-right:10px">جدول '+L[2]+'</h2>';
@@ -65,15 +65,15 @@ function render(){
  Array.prototype.forEach.call(document.querySelectorAll('#tb-box a[data-k]'),function(a){a.onclick=function(e){e.preventDefault();cur=a.getAttribute('data-k');history.replaceState(null,'','#'+cur);render();};});
 }
 function load(){
- fetch('/live/data.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){DATA=d;render();}).catch(function(){render();});
+ (window.K247L?K247L.get():fetch('/live/data.json?t='+Date.now()).then(function(r){return r.json();})).then(function(d){DATA=d;render();}).catch(function(){render();});
  fetch('/live/tables.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){TABS=d.leagues||{};render();}).catch(function(){});
 }
-load();setInterval(load,60000);
+load();setInterval(load,30000);
 })();</script>"""
 _TJS = (_TJS.replace('__LG__', _tj.dumps([[k, i, n] for k, i, n in _LEAGUES], ensure_ascii=False))
         .replace('__NM__', _tj.dumps(_ALLN, ensure_ascii=False)).replace('__CL__', _tj.dumps(_CLS, ensure_ascii=False))
         .replace('__OWN__', _tj.dumps(_own, ensure_ascii=False)))
-_tin = '<div style="display: flex; flex-direction: column; gap: 18px"><div id="tb-box" style="display: flex; flex-direction: column; gap: 16px"><p style="color:#bdbdbd">جارٍ التحميل…</p></div></div>' + _TJS
+_tin = '<div style="display: flex; flex-direction: column; gap: 18px"><div id="tb-box" style="display: flex; flex-direction: column; gap: 16px"><p style="color:#bdbdbd">جارٍ التحميل…</p></div></div><script src="/assets/live-core.js?v=1"></script>' + _TJS
 _thtml = page_shell('جداول الدوريات الكبرى', 'جداول الدوريات الكبرى: المصري والإنجليزي والإسباني والإيطالي والألماني والفرنسي والسعودي والتركي | Kora247',
                     'ترتيب الدوريات الكبرى لحظة بلحظة مع شعار نابض لكل فريق يلعب الآن.', 'جداول الدوريات الكبرى', _tin)
 _thtml = _thtml.replace('<link rel="canonical" href="https://kora247.online/">', '<link rel="canonical" href="https://kora247.online/tables.html">')

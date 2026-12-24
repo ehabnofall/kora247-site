@@ -169,8 +169,8 @@ function draw(d){NM=d.names||{};var r=d.egypt_round||{},ms=(r.matches||[]).map(f
   if(r.num)[].forEach.call(document.querySelectorAll('.eg-rtitle'),function(h){h.textContent=EN?'Round '+r.num+' Fixtures':'مباريات الجولة '+r.num;});}
  var t=d.egypt_table||[];if(t.length){if(el=document.getElementById('eg-table'))el.innerHTML=tbl(t);if(el=document.getElementById('eg-top4'))el.innerHTML=tbl(t.slice(0,4));
   var C={},p=0,b=0;t.forEach(function(x){C[x.p]=(C[x.p]||0)+1;});for(var k in C){if(C[k]>b||(C[k]===b&&+k>p)){b=C[k];p=+k;}}[].forEach.call(document.querySelectorAll('.eg-ttitle'),function(h){h.textContent=EN?((/جدول/.test(h.getAttribute('data-pre'))?'Table after round ':'After round ')+p):h.getAttribute('data-pre')+p;});}}
-function load(){fetch('/live/data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(draw).catch(function(){});}
-load();setInterval(load,60000);})();'''
+function load(){(window.K247L?K247L.get():fetch('/live/data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();})).then(draw).catch(function(){});}
+load();setInterval(load,30000);})();'''
 
 
 def write_js():
@@ -178,4 +178,4 @@ def write_js():
     open(f'{SITE}/assets/egypt-live.js', 'w', encoding='utf-8').write(js)
 
 
-SCRIPT = '<script src="/assets/egypt-live.js?v=3" defer></script>'
+SCRIPT = '<script src="/assets/live-core.js?v=1" defer></script><script src="/assets/egypt-live.js?v=4" defer></script>'
