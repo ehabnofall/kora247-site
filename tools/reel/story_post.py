@@ -7,13 +7,14 @@ import ig_post as I
 G = 'https://graph.facebook.com/v21.0/'
 
 
-def facebook(token, mp4):
-    st = I.call(I.PAGE + '/video_stories', dict(upload_phase='start', access_token=token), post=True)
+def facebook(token, mp4, page=None):
+    pg = page or I.PAGE
+    st = I.call(pg + '/video_stories', dict(upload_phase='start', access_token=token), post=True)
     blob = open(mp4, 'rb').read()
     req = urllib.request.Request(st['upload_url'], data=blob, method='POST', headers={
         'Authorization': 'OAuth ' + token, 'offset': '0', 'file_size': str(len(blob)), 'Content-Type': 'application/octet-stream'})
     with urllib.request.urlopen(req, timeout=300) as r: r.read()
-    return I.call(I.PAGE + '/video_stories', dict(upload_phase='finish', video_id=st['video_id'], access_token=token), post=True)
+    return I.call(pg + '/video_stories', dict(upload_phase='finish', video_id=st['video_id'], access_token=token), post=True)
 
 
 def instagram(token, url):
@@ -30,8 +31,12 @@ def instagram(token, url):
 
 if __name__ == '__main__':
     sha, f = sys.argv[1:3]; bad = 0
-    for name, go in (('facebook story', lambda: facebook(os.environ['FACEBOOK_PAGE_TOKEN'], f)),
-                     ('instagram story', lambda: instagram(os.environ['IG_TOKEN'].strip(), f'https://raw.githubusercontent.com/{I.REPO}/{sha}/{f}'))):
+    jobs = [('facebook story', lambda: facebook(os.environ['FACEBOOK_PAGE_TOKEN'], f)),
+                     ('instagram story', lambda: instagram(os.environ['IG_TOKEN'].strip(), f'https://raw.githubusercontent.com/{I.REPO}/{sha}/{f}'))]
+    if os.environ.get('PAGES') == 'facebook':  # the 3 Facebook pages, no Instagram
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import fbpages
+        jobs = jobs[:1] + [('facebook story ' + pid, lambda pid=pid, tk=tk: facebook(tk, f, pid)) for pid, tk in fbpages.extra()]
+    for name, go in jobs:
         try: print(name, go())
         except (Exception, SystemExit) as e: print(name, 'FAILED', e); bad = 1
     sys.exit(bad)
