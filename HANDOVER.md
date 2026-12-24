@@ -236,7 +236,7 @@ Indexing task (00:15) stays too.
 - 25 Dec 00:05 (backup): BOBOS: reel stories moved to ~25 min after each reel (old times came before the reel was ready, so nothing was posted). See 4b.
 
 ## WHATSAPP NUMBERS — 24 Dec 2026, 23:00 UK
-- Added tonight and CONNECTED: +447522741504 (Kayan, phone id 1582452051610392), +447522741505 (1605294245994046) and +447522741506 (1439124232627434), both Pokanda (WABA 1954572572618455, app Kora247 Bot 3 published, token/secret _3, webhook verified, "messages" on). Logo + site link set on all three. Put a number on the site buttons (app.py x2, share.html) only after a real «ابدأ» got an answer.
+- Added tonight and CONNECTED: +447522741504 (Kayan, phone id 1582452051610392), +447522741505 (1605294245994046) and +447522741506 (1439124232627434), both Pokanda (WABA 1954572572618455, app Kora247 Bot 3 published, token/secret _3, webhook verified, "messages" on). Logo + site link set on all three. BOBOS confirmed all three answer (22:57 UK); they are on the site buttons (app.py x2, share.html). Add a new number there only after a real «ابدأ» got an answer.
 - Meta blocks code requests for 27 h at the 4th number of a day (24 Dec 22:51 UK). Do at most 3 a day.
 - Waiting: 507 + 508 -> portfolio Really ? (606890986664924, app Kora247 Bot 4 1872930950575541, published); 503 + 07541303580 -> pets4palsuk (546654216370057, app Kora247 Bot 5 2317201508823049, published). Still needed there: kora-bot system user + assets, token/secret _4/_5 (BOBOS pastes), webhook verify word (BOBOS types).
 - WhatsApp Manager picture upload: the file input is created on click; override HTMLInputElement.prototype.click to append it to the page, then file_upload.
