@@ -19,7 +19,7 @@ MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', '�
 FPS = 30
 
 
-def pick(slot, now, crest_dir, max_items=4):
+def pick(slot, now, crest_dir, max_items=6):
     h, m, back = SLOTS[slot][1]
     start = (now - dt.timedelta(days=back)).replace(hour=h, minute=m, second=0, microsecond=0)
     items = json.load(open(os.path.join(ROOT, 'reels.json'), encoding='utf-8'))
@@ -42,8 +42,26 @@ def pick(slot, now, crest_dir, max_items=4):
         return (r, -dt.datetime.fromisoformat(a['time']).timestamp())
     win.sort(key=rank)
     win = pins + win
+    # BOBOS 24 Dec: the last 6 important stories in every reel. At most 2 per club first, so the reel is varied;
+    # a short window is filled with the newest older stories that were not in an earlier reel.
+    def take(pool, cap):
+        for a in pool:
+            if len(sel) >= max_items: return
+            c = a.get('club') or ''
+            if a in sel or (cap and c and sum(x.get('club') == c for x in sel) >= cap): continue
+            sel.append(a)
+    sel = []
+    take(win, 2); take(win, 0)
+    if len(win) >= 2 and len(sel) < max_items:
+        try:  # videos/videos.json = every reel already made, with its stories (tools/reel/archive.py)
+            v = json.load(open(os.path.join(ROOT, 'videos', 'videos.json'), encoding='utf-8'))
+            used = {x['id'] for r in (v if isinstance(v, list) else list(v.values())[0]) for x in r.get('items', [])}
+        except Exception as e: print('used stories:', e); used = set()
+        old = [a for a in items if dt.datetime.fromisoformat(a['time']) < start and a['id'] not in used
+               and now - dt.datetime.fromisoformat(a['time']) < dt.timedelta(hours=26)]
+        old.sort(key=rank); take(old, 2)
     out = []
-    for a in win[:max_items]:
+    for a in sel:
         cr = [os.path.join(crest_dir, c + '.png') for c in a.get('clubs', [])]
         cr = ['file://' + c for c in cr if os.path.exists(c)]
         out.append(dict(a, crests=cr))
@@ -239,12 +257,12 @@ def main():
         return matchday.main(args)
     crest_dir = os.path.abspath(args[args.index('--crests') + 1] if '--crests' in args else os.path.join(ROOT, '..', 'gen', 'club_logos'))
     now = dt.datetime.fromisoformat(args[args.index('--now') + 1]) if '--now' in args else dt.datetime.now(CAIRO)
-    items = pick(slot, now, crest_dir, max_items=5 if slot == 'evening' else 4)
+    items = pick(slot, now, crest_dir)
     if len(items) < 2:
         print('reel: not enough stories for', slot, len(items)); return
     d = now
     big = 'حصيلة' if slot == 'evening' else 'أخبار'
-    data = dict(big=big, slot=SLOTS[slot][0], date=f'{DAYS[d.weekday()]} {d.day} {MONTHS[d.month - 1]} {d.year}', items=items)
+    data = dict(big=big, slot=SLOTS[slot][0], date=f'{DAYS[d.weekday()]} {d.day} {MONTHS[d.month - 1]} {d.year}', items=items, item=3.84, wa=True)
     out = os.path.join(ROOT, f'reel-{slot}.mp4')
     total = render(data, out)
     print('reel rendered', out, round(total, 1), 's', os.path.getsize(out) // 1024, 'KB', [a['id'] for a in items])

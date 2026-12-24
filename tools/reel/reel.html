@@ -46,6 +46,19 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 #iBig2{top:900px;font-size:190px;color:#ff4747}
 #iDate{top:1180px;font-size:62px;font-weight:700;color:#ffd0d0}
 #iCount{top:1300px;left:50%}
+/* WhatsApp bit after the news (BOBOS 24 Dec): shown when DATA.wa is true */
+#wPill{top:205px;left:50%}
+#w1{top:355px;font-size:104px}#w2{top:480px;font-size:104px;color:#35e06a}
+#w1 span,#w2 span{display:inline-block;white-space:nowrap;padding:0 8px}
+#wPh{left:190px;top:680px;width:700px;height:790px;border-radius:56px;background:#efe7dd;overflow:hidden;box-shadow:0 0 0 12px #17171b,0 0 0 15px #5a5a62,0 40px 90px rgba(0,0,0,.75);color:#111b21}
+#wTop{left:0;right:0;top:0;height:104px;background:#fff;display:flex;align-items:center;gap:18px;padding:0 26px;direction:ltr;border-bottom:2px solid #ddd}
+#wTop img{width:74px;height:74px;border-radius:50%}#wTop b{display:block;font-weight:900;font-size:34px;line-height:1.2}#wTop s{display:block;text-decoration:none;font-weight:700;font-size:22px;color:#667781;line-height:1.2}
+.wm{border-radius:24px;padding:16px 24px;font-weight:700;line-height:1.5;box-shadow:0 2px 2px rgba(0,0,0,.16)}
+#wMe{right:22px;top:126px;background:#d9fdd3;font-size:36px;transform-origin:100% 0}
+#wDots{left:22px;top:226px;background:#fff;width:120px;height:66px;padding:0;transform-origin:0 0}#wDots i{position:absolute;top:26px;width:15px;height:15px;border-radius:50%;background:#8a979e}
+#wBot{left:22px;right:40px;top:226px;background:#fff;font-size:35px;transform-origin:0 0}#wBot h5{font-size:40px;font-weight:900}
+#wBot p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.42;margin-top:10px;padding-right:20px;border-right:6px solid #25d366}
+#wBtn{left:90px;top:1530px;width:900px}#wBtn img{width:100%;display:block;filter:drop-shadow(0 18px 34px rgba(0,0,0,.65))}
 /* end */
 #eLogo{left:50%;top:640px;width:900px;height:450px;margin-left:-450px}
 #eLogo img{width:100%}
@@ -71,6 +84,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
  <div id="iCount" class="abs chip"></div>
 </div>
 <div id="items"></div>
+<div id="wa" class="abs scene">
+ <div id="wPill" class="abs pill">ما تنساش</div>
+ <div id="w1" class="abs big center"><span>وإنت في مكانك وفي أي لحظة</span></div>
+ <div id="w2" class="abs big center"><span>تعرف أهم الأخبار على واتساب</span></div>
+ <div id="wPh" class="abs"><div id="wTop" class="abs"><img src="wa-logo.png"><div><b>Kora247</b><s>Business account</s></div></div>
+  <div id="wMe" class="abs wm">آخر الأخبار</div><div id="wDots" class="abs wm"><i style="left:27px"></i><i style="left:52px"></i><i style="left:77px"></i></div>
+  <div id="wBot" class="abs wm"></div></div>
+ <div id="wBtn" class="abs"><img src="wa-btn.png"></div>
+</div>
 <div id="end" class="abs scene">
  <div id="eLogo" class="abs"><img src="../../assets/logo-original.png"><div id="shine" class="abs"></div></div>
  <div id="e1" class="abs center">التفاصيل كاملة على</div>
@@ -93,8 +115,8 @@ const eo=x=>1-Math.pow(1-x,4), ei=x=>x*x*x, eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+
 const back=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
 const wipeIn=k=>`inset(-30% -2% -30% ${(1-k)*100}%)`;
 function T(e,{o=1,x=0,y=0,s=1,r=0,b=0,base=''}={}){e.style.opacity=o;e.style.transform=`${base}translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;e.style.filter=b?`blur(${b}px)`:'';}
-const D=window.DATA, INTRO=2.4, ITEM=3.36, END=2.88;
-const N=D.items.length; const TOTAL=INTRO+N*ITEM+END; window.TOTAL=TOTAL;
+const D=window.DATA, INTRO=2.4, ITEM=D.item||3.36, END=2.88, WA=D.wa?7.2:0;
+const N=D.items.length; const TOTAL=INTRO+N*ITEM+WA+END; window.TOTAL=TOTAL;
 // build
 $('iBig').textContent=D.big||'أخبار'; $('iBig2').textContent=D.slot; $('iDate').textContent=D.date; $('iCount').textContent=D.count||`أهم ${['','','خبرين','3 أخبار','4 أخبار','5 أخبار'][N]||N+' أخبار'}`;
 // score next to its crest: crests[0] (home) is drawn on the RIGHT, so in left-to-right text the home goals go last
@@ -115,16 +137,18 @@ D.items.forEach((it,i)=>{
   <div class="abs subs" style="top:${h1top+50+lines.length*170}px">${subs.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>`;
  $('items').appendChild(d);
 });
+if(WA)$('wBot').innerHTML='<h5>📰 آخر الأخبار</h5>'+D.items.slice(0,3).map(a=>`<p>${esc(a.title)}</p>`).join('');
 // progress segments
-for(let i=0;i<N+2;i++){const s=document.createElement('i');s.innerHTML='<b></b>';$('top').appendChild(s);}
+for(let i=0;i<N+2+(WA?1:0);i++){const s=document.createElement('i');s.innerHTML='<b></b>';$('top').appendChild(s);}
 // fit text widths
 function fit(){document.querySelectorAll('.h1').forEach(h=>{let fs=130;h.style.fontSize=fs+'px';
   const w=()=>Math.max(...[...h.querySelectorAll('.ln')].map(l=>l.getBoundingClientRect().width));
   while(w()>940&&fs>60){fs-=4;h.style.fontSize=fs+'px';}});
  document.querySelectorAll('.subs').forEach(s=>{let fs=42;while(s.scrollWidth>1000&&fs>26){fs-=2;s.querySelectorAll('.chip').forEach(c=>c.style.fontSize=fs+'px');}});
+ [['w1',104],['w2',104]].forEach(([id,fs])=>{const e=$(id),x=e.firstElementChild;while(x.getBoundingClientRect().width>1000&&fs>50){fs-=2;e.style.fontSize=fs+'px';}});
  [['iBig2',190],['iDate',62]].forEach(([id,fs])=>{const e=$(id);e.style.whiteSpace='nowrap';e.innerHTML='<span>'+e.textContent+'</span>';const sp=e.firstChild;e.style.fontSize=fs+'px';while(sp.getBoundingClientRect().width>1000&&fs>40){fs-=4;e.style.fontSize=fs+'px';}});}
 window.fit=fit;
-const segs=[[0,INTRO]];for(let i=0;i<N;i++)segs.push([INTRO+i*ITEM,INTRO+(i+1)*ITEM]);segs.push([TOTAL-END,TOTAL]);
+const segs=[[0,INTRO]];for(let i=0;i<N;i++)segs.push([INTRO+i*ITEM,INTRO+(i+1)*ITEM]);if(WA)segs.push([TOTAL-END-WA,TOTAL-END]);segs.push([TOTAL-END,TOTAL]);
 window.SEGS=segs;
 function render(t){
  $('rays').style.transform=`rotate(${t*6}deg)`;$('stripes').style.transform=`translateX(${(t*60)%90}px)`;
@@ -160,7 +184,19 @@ function render(t){
   T(q('.subs'),{base:'translateX(-50%) '});
   if(lt>.25&&lt<.5&&cr) fl=Math.max(fl,(1-p(lt,.25,.5))*.4);
  }
+ // WhatsApp bit
+ {const E=$('wa'),a=TOTAL-END-WA,b=TOTAL-END,on=WA&&t>=a-.05&&t<b+.05;E.style.opacity=on?1:0;
+ if(on){const l=t-a,o=ei(p(t,b-.35,b)),up=o*-160;
+  T($('wPill'),{base:'translateX(-50%) ',o:p(l,.15,.28)*(1-o),y:(1-back(p(l,.15,.6)))*-160});
+  $('w1').style.clipPath=wipeIn(eo(p(l,.4,.95)));T($('w1'),{o:1-o,y:up});
+  $('w2').style.clipPath=wipeIn(eo(p(l,.95,1.5)));T($('w2'),{o:1-o,y:up});
+  const k=back(p(l,1.2,1.8));T($('wPh'),{o:p(l,1.2,1.35)*(1-o),y:(1-k)*700+Math.sin(t*2)*5+o*500});
+  const pop=(id,x,y=1e9)=>{const q=back(p(l,x,x+.35));T($(id),{o:l<x||l>=y?0:p(l,x,x+.1),s:.6+.4*q});};
+  pop('wMe',2.1);pop('wDots',2.55,3.1);pop('wBot',3.1);
+  [...$('wDots').children].forEach((d,i)=>d.style.transform=`translateY(${-7*Math.max(0,Math.sin(t*11-i*.9))}px)`);
+  const m=back(p(l,1.55,2.1)),pr=Math.max(0,1-Math.abs(l-5.2)/.13);T($('wBtn'),{o:p(l,1.55,1.7)*(1-o),y:(1-m)*260+o*300,s:1+.025*Math.sin(l*6.5)*p(l,2.1,2.4)-.08*pr});}}
  // transitions
+ if(WA&&Math.abs(t-(TOTAL-END))<.3)fl=Math.max(fl,.8*(1-Math.abs(t-(TOTAL-END))/.3));
  for(let i=0;i<=N;i++){const at=INTRO+i*ITEM; if(Math.abs(t-at)<.4){
   if(i%2===0){const k=eio(p(t,at-.35,at+.35));$('wipeP').style.opacity=1;$('wipeP').style.transform=`translateX(${-1500+k*3200}px) rotate(18deg)`;}
   else fl=Math.max(fl,1-Math.abs(t-at)/.3);}}
