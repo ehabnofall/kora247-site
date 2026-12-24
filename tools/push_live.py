@@ -184,6 +184,8 @@ def lineup_post(f, resp):
             return None, None
         side = {"team": nm, "ar": ar(nm), "formation": t.get("formation") or "",
                 "xi": xi, "kit": _kit(nm, (t.get("team") or {}).get("colors"), False), "gk": _kit(nm, (t.get("team") or {}).get("colors"), True)}
+        side.update(id=(t.get("team") or {}).get("id"), ids=[p["player"].get("id") for p in t["startXI"]],
+                    subs=[p["player"]["name"] for p in (t.get("substitutes") or [])])   # for the automatic site story
         sides[nm] = side
         subs = [pname(p["player"]["name"]) for p in (t.get("substitutes") or [])]
         lines += ["", "%s (%s):" % (side["ar"], side["formation"]), "، ".join(pname(n) for n, *_ in xi)]
@@ -195,6 +197,17 @@ def lineup_post(f, resp):
     info = "%s • %s" % (LEAGUE_AR.get(f.get("league"), ar(f.get("league") or "")), time_words(f["time"])) if f.get("time") else ""
     text = "📋 التشكيل الرسمي: %s × %s" % (h["ar"], a["ar"]) + "\n" + "\n".join(lines)
     return text, {"home": h, "away": a, "info": info}
+
+
+def story(f, spec):
+    """start lineup_story.yml: it writes and publishes the site story with both pictures by itself (about 3 minutes)"""
+    import base64
+    d = {"fid": f["id"], "home": spec["home"], "away": spec["away"], "time": f["time"], "league": f.get("league") or "", "league_ar": LEAGUE_AR.get(f.get("league"), ar(f.get("league") or ""))}
+    body = json.dumps({"ref": "main", "inputs": {"data": base64.b64encode(json.dumps(d, ensure_ascii=False).encode()).decode()}}).encode()
+    req = urllib.request.Request("https://api.github.com/repos/ehabnofall/kora247-site/actions/workflows/lineup_story.yml/dispatches", data=body, method="POST",
+                                 headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.status
 
 
 def motm_post(f, teams):
@@ -341,6 +354,11 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
                                 fb_post(fb_token, text, SITE + "/live.html", img)
                             except Exception as e:
                                 print("facebook lineup post failed:", e)
+                        if spec and os.environ.get("GH_TOKEN"):
+                            try:
+                                print("site story started:", story(f, spec))
+                            except Exception as e:
+                                print("site story failed to start:", e)
                         if key:
                             try:
                                 post(key, "📋 التشكيل الرسمي: %s × %s" % (ar(home), ar(away)), SITE + "/live.html")

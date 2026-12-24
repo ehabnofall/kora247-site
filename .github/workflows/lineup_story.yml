@@ -1,0 +1,32 @@
+name: lineup-story
+# Automatic site story of an official line-up (gen/auto_lineup.py). Started by push_live.py (live job) or flash.py.
+on:
+  workflow_dispatch:
+    inputs:
+      data: { description: "base64 JSON made by push_live.story", required: true }
+      dry: { description: "true = write and build, publish nothing", required: false, default: "false" }
+permissions:
+  contents: write
+  actions: read
+concurrency: { group: lineup-story, cancel-in-progress: false }
+jobs:
+  story:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - env:
+          DATA: ${{ github.event.inputs.data }}
+          DRY: ${{ github.event.inputs.dry }}
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude && cd /home/claude
+          U="https://x-access-token:${GH_TOKEN}@github.com/ehabnofall/kora247-site"
+          git clone -q --depth 30 -b main "$U" kora247-site & git clone -q --depth 30 -b source "$U" gen & (python3 -m venv v && v/bin/pip -q install playwright pillow) & wait
+          export PATH="/home/claude/v/bin:$PATH"
+          python3 -m playwright install --only-shell chromium >/dev/null
+          printf '%s' "$DATA" | base64 -d > /tmp/lu.json
+          cd gen && python3 auto_lineup.py /tmp/lu.json
+          if [ "$DRY" = "true" ]; then python3 cards.py; python3 cards_en.py; python3 qa.py cards; python3 build.py | tail -1; python3 qa.py site; git diff --stat | tail -3; exit 0; fi
+          for i in 1 2 3; do bash publish.sh "Official line-up story (automatic)" && break; sleep 20; done

@@ -7,6 +7,7 @@ on:
       dry: { description: "true = draw only, post nothing", required: false, default: "false" }
 permissions:
   contents: write
+  actions: write
 jobs:
   flash:
     runs-on: ubuntu-latest
@@ -21,4 +22,5 @@ jobs:
           FACEBOOK_PAGE_TOKEN_2: ${{ secrets.FACEBOOK_PAGE_TOKEN_2 }}
           FACEBOOK_PAGE_TOKEN_3: ${{ secrets.FACEBOOK_PAGE_TOKEN_3 }}
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: python3 tools/flash.py ci

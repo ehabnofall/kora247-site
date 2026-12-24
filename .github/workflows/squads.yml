@@ -1,0 +1,21 @@
+name: squads
+# Names of all players of a league (for tools/names_ar.json: Arabic spelling on line-ups). Prints only names.
+on:
+  workflow_dispatch:
+    inputs:
+      league: { description: "API-Football league id", required: false, default: "233" }
+      season: { description: "season", required: false, default: "2026" }
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { KEY: "${{ secrets.API_FOOTBALL_KEY }}", L: "${{ github.event.inputs.league }}", S: "${{ github.event.inputs.season }}" }
+        run: |
+          python3 - <<'PY'
+          import os,json,time,urllib.request
+          def g(p):
+              time.sleep(.3);return json.load(urllib.request.urlopen(urllib.request.Request('https://v3.football.api-sports.io/'+p,headers={'x-apisports-key':os.environ['KEY'].strip()}),timeout=30))['response']
+          for t in g(f"teams?league={int(os.environ['L'])}&season={int(os.environ['S'])}"):
+              r=g(f"players/squads?team={t['team']['id']}")
+              print('SQ',t['team']['name'],'|',json.dumps([[p['number'],p['name']] for p in (r[0]['players'] if r else [])],ensure_ascii=False))
+          PY

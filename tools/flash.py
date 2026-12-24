@@ -22,12 +22,13 @@ def prepare(j):
             for c, x in enumerate(row, 1):
                 n, name = x.split(' ', 1); xi.append([name, int(n), 'G' if r == 1 else 'M', f'{r}:{c}'])
         if len(xi) != 11 or len({x[1] for x in xi}) != 11: sys.exit(f'{nm}: {len(xi)} players / repeated number')
-        side[k] = dict(team=nm, ar=P.ar(nm), formation=s['formation'], xi=xi, kit=P._kit(nm, None, False), gk=P._kit(nm, None, True))
+        side[k] = dict(team=nm, ar=P.ar(nm), formation=s['formation'], xi=xi, id=None, ids=[], subs=s.get('subs', []), kit=P._kit(nm, None, False), gk=P._kit(nm, None, True))
         lines += ['', f"{side[k]['ar']} ({s['formation']}):", '، '.join(x[0] for x in xi)]
     t = f"📋 التشكيل الرسمي: {side['home']['ar']} × {side['away']['ar']}"
     import lineup_team
     info = f"{l['league']} • {P.time_words(l['time'])}"; img = lineup_team.pair(side['home'], side['away'], info) or lineup_banner.make(dict(home=side['home'], away=side['away'], info=info))
     if not img: sys.exit('drawing failed')
+    j['_spec'] = side
     return t + '\n' + '\n'.join(lines), t, P.SITE + '/live.html', img
 
 
@@ -57,6 +58,7 @@ if __name__ == '__main__':
         except Exception as e: bad = 1; print(n, 'FAILED', e, getattr(e, 'read', lambda: b'')()[:200], flush=True)
     go('main page', lambda: P.fb_send(os.environ['FACEBOOK_PAGE_TOKEN'].strip(), t, u, img, page=fbpages.MAIN))
     go('site push', lambda: P.send(os.environ['ONESIGNAL_API_KEY'].strip(), p, u))
+    if fid: go('site story', lambda: P.story({'id': fid, 'time': j['lineup']['time'], 'league': j['lineup'].get('league_en', 'Premier League')}, j['_spec']))
     for pid, tk in fbpages.extra():
         time.sleep(fbpages.STAGGER); go('page ' + pid, lambda: P.fb_send(tk, t, u, img, page=pid))
     sys.exit(bad)

@@ -34,7 +34,7 @@ def run(key, post=send, now=None):
         json.dump({"posted": ids, "seen": {}}, open(STATE, "w", encoding="utf-8"), ensure_ascii=False)
         return []
     posted, seen, sent, changed = set(st.get("posted", [])), st.get("seen", {}), [], False
-    new = [i for i in ids if i not in posted and not i.startswith("m-")]
+    new = [i for i in ids if i not in posted and not i.startswith(("m-", "official-lineup-"))]
     for sid in new:
         if sid not in seen:
             seen[sid] = now; changed = True
