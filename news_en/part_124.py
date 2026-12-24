@@ -1,10 +1,10 @@
 EN = {
 "ahly-official-lineup-ceramica-attia-zizo-bench-akram-tawfik-shahat-start": dict(
  t="Attia and Zizo on the Bench.. Ahly's Official Line-up Against Ceramica With Akram Tawfik and El Shahat",
- f=[("Match","Ceramica – Ahly, 8 pm"),("Ahly's shape","4-3-3"),("Ceramica's shape","5-4-1"),("On the bench","Attia, Zizo, Afsha and Taher")],
+ f=[("Match","Ceramica – Ahly, 8 pm"),("Ahly's shape","4-2-3-1"),("Ceramica's shape","4-2-3-1"),("On the bench","Attia, Zizo, Afsha and Taher")],
  b=["Sami Qamsan has named Ahly's team to face Ceramica Cleopatra at 8 pm tonight at the Arab Contractors stadium. Mostafa Shobeir starts in goal behind Mohamed Hany, Achraf Dari, Yasser Ibrahim and Ahmed Nabil Koka, with Akram Tawfik, Ali Mahmoud and Omar El Saaey in midfield and Achraf Ben Sharki, Sofiane Benjdida and Hussein El Shahat in attack.",
-    "Akram Tawfik and El Saaey come in for Marwan Attia and the left-out Emam Ashour, and El Shahat takes Taher Mohamed Taher's place. Ceramica start with Mohamed Bassam, behind Hussein El Sayed, Ahmed Ramadan Beckham, Mohamed El Maghraby, Justice Arthur and Ahmed Hany, with Amr Qalawa, Ahmed Belhadj, Marwan Osman and Peter Gwargis in midfield and Gradisar up front, a former Ahly player like his team-mate Beckham.",
-    "Leaving Attia out is Qamsan's boldest call tonight, because he plays without the team's first-choice holding midfielder against opponents who fill their area with five defenders and wait to counter. If Akram Tawfik wins the ball early Ahly will gain speed, and if gaps open behind him Attia and Zizo will be the first men the coach looks to on the bench."],
+    "Akram Tawfik and El Saaey come in for Marwan Attia and the left-out Emam Ashour, and El Shahat takes Taher Mohamed Taher's place. Ceramica start with Mohamed Bassam, behind Hussein El Sayed, Mohamed El Maghraby, Justice Arthur and Ahmed Hany, with Amr Qalawa, Ahmed Belhadj, Ahmed Ramadan Beckham, Marwan Osman and Peter Gwargis in midfield and Gradisar up front, a former Ahly player like his team-mate Beckham.",
+    "Leaving Attia out is Qamsan's boldest call tonight, because he plays without the team's first-choice holding midfielder against opponents who are quick on the counter. If Akram Tawfik wins the ball early Ahly will gain speed, and if gaps open behind him Attia and Zizo will be the first men the coach looks to on the bench."],
  l=["The expected line-up before the match","Three battles that decide the game"], c=dict(h1="Ahly's official line-up<br>against Ceramica",sub="Attia and Zizo among the substitutes",tag="Ahly")),
 "moetamad-gamal-denies-withdrawal-why-wait-until-we-lose-only-instructions": dict(
  t="Moetamad Gamal Defends Himself: If I Wanted to Withdraw, Would I Have Waited Until We Lost?",
