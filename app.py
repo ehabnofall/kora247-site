@@ -318,6 +318,26 @@ WABTN = ('<a id="k247-wa" href="https://wa.me/447348548385?text=%D8%A7%D8%A8%D8%
   'if(en){var i=a.querySelector("img");i.src="/assets/wa-en.png?v=1";i.alt="Kora247 on WhatsApp";a.style.right="auto";a.style.left="10px";'
   'setTimeout(function(){if(document.getElementById("k247-refresh"))a.style.bottom="calc(74px + env(safe-area-inset-bottom))";},300);}})();</script>\n')
 
+# BOBOS 24 Dec: the WhatsApp ad stands in a fixed card on the home page, right under the social icons (tap the picture = plays with sound)
+for _n in ('wa-ad.mp4', 'wa-ad.jpg'):
+    _sh.copy(f'{os.path.dirname(os.path.abspath(__file__))}/{_n}', f'{SITE}/assets/{_n}')
+WACARD = """<!--wa-card--><section id="k247-wacard" style="background:#0d0d0f;padding:14px 12px">
+<div style="max-width:720px;margin:0 auto;display:flex;align-items:center;gap:16px;background:linear-gradient(115deg,#0d3a20,#0b2416 55%,#1a0a0c);border:1.5px solid #2fae5a;border-radius:18px;padding:12px;box-shadow:0 8px 26px rgba(0,0,0,.45)">
+<button type="button" id="k247-waplay" aria-label="شاهد الفيديو" style="position:relative;flex:0 0 auto;width:clamp(108px,30vw,150px);aspect-ratio:9/16;padding:0;border:0;border-radius:12px;overflow:hidden;background:#000;cursor:pointer;display:block">
+<video src="/assets/wa-ad.mp4?v=1" poster="/assets/wa-ad.jpg?v=1" muted loop playsinline preload="none" style="width:100%;height:100%;object-fit:cover;display:block"></video>
+<span aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.6);border:2px solid #fff;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#fff" d="M8 5v14l11-7z"/></svg></span></button>
+<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:8px">
+<strong style="font-size:clamp(20px,6vw,30px);font-weight:900;line-height:1.3;color:#fff">كل الكورة على واتساب</strong>
+<span style="font-size:clamp(14px,3.9vw,18px);font-weight:700;line-height:1.7;color:#cfeedd">مواعيد المباريات وجداول الدوريات وآخر الأخبار، مجانًا</span>
+<a id="k247-wacta" href="https://wa.me/447348548385?text=%D8%A7%D8%A8%D8%AF%D8%A3" target="_blank" rel="noopener" style="display:block;line-height:0;margin-top:4px"><img src="/assets/wa-ar.png?v=1" alt="Kora247 على واتس اب" width="480" height="102" style="width:100%;max-width:300px;height:auto;display:block"></a></div></div></section>
+<script>(function(){var n=["447348548385","447348548384","447541303581"],a=document.getElementById("k247-wacta"),b=document.getElementById("k247-waplay"),v=b.querySelector("video");
+a.href="https://wa.me/"+n[Math.floor(Math.random()*n.length)]+"?text=%D8%A7%D8%A8%D8%AF%D8%A3";
+try{if(localStorage.getItem("k247lang")==="en"||/[?&]lang=en/.test(location.search)){var i=a.querySelector("img");i.src="/assets/wa-en.png?v=1";i.alt="Kora247 on WhatsApp";}}catch(e){}
+b.onclick=function(){var d=document.createElement("div");d.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.93);display:flex;align-items:center;justify-content:center";
+d.innerHTML='<video src="/assets/wa-ad.mp4?v=1" poster="/assets/wa-ad.jpg?v=1" controls autoplay playsinline style="max-width:96vw;max-height:88vh;border-radius:14px"></video><button type="button" aria-label="إغلاق" style="position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:#c40d12;color:#fff;font:900 22px/1 sans-serif;cursor:pointer">✕</button>';
+function x(e){if(e.target===d||e.target.tagName==="BUTTON")d.remove();}d.onclick=x;document.body.appendChild(d);};})();</script><!--/wa-card-->
+"""
+
 def inject_app():
   for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html') + glob.glob(f'{SITE}/maqalat/*.html') + glob.glob(f'{SITE}/videos/*.html'):
     if 'google' in os.path.basename(f): continue
@@ -362,6 +382,10 @@ def inject_app():
         i = s.index('id="k247-social"') if 'id="k247-social"' in s else s.index('id="k247-visitor"')
         j = s.index('</span></div>', i) + 13 if 'id="k247-social"' in s else s.index('</div>', i) + 6
         s = s[:j] + '\n' + _tabvid(_base) + s[j:]
+    s = re.sub(r'<!--wa-card-->.*?<!--/wa-card-->\n', '', s, flags=re.S)
+    if f == f'{SITE}/index.html' and 'id="k247-reel"' in s:
+        k = s.rindex('<style>#k247-reel .sharebar', 0, s.index('id="k247-reel"'))
+        s = s[:k] + WACARD + s[k:]
     if 'href="app.html"' not in s:
         s = s.replace('<a href="about.html" style="color: #cfcfcf">من نحن</a>', APPLINK + '<a href="about.html" style="color: #cfcfcf">من نحن</a>', 1)
     s = re.sub(r'<a id="k247-wa".*?</script>\n', '', s, flags=re.S)
