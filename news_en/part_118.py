@@ -1,0 +1,30 @@
+EN = {
+"moetamad-gamal-three-match-ban-100-thousand-referee-report-el-ghazy": dict(
+ t="One Line in El Ghazy's Report.. Moetamad Gamal Faces a Three-Match Ban and a 100,000-Pound Fine",
+ f=[("Coach","Moetamad Gamal"),("What the report says","Inciting players not to finish the match"),("Penalty if proven","3 matches and EGP 100,000"),("Usual red card penalty","1 match and EGP 10,000")],
+ b=["Zamalek are waiting for the clubs' association to rule on their coach Moetamad Gamal after referee Mohamed El Ghazy wrote in his report, according to an informed source, that the red card against Talaea El Gaish was for inciting players not to finish the match in protest at Chico Banza's booking.",
+    "Competition rules set a three-match ban and a 100,000-pound fine if the offence is proven, while the usual penalty for a straight red is one match and 10,000 pounds. Zamalek firmly deny the incident, and football director Abdel Nasser Mohamed said the coach was calling his players to warn them about cards and did not ask them to leave the pitch.",
+    "Three matches lie between the two accounts, which is why it is not enough for the association to read the report and issue the penalty. It has to hear the coach, go through the recordings and then state its findings clearly. If what the referee wrote is right, the penalty is deserved and nobody should plead for him; if it is not, the questions must move to the other side. Zamalek would do well to prepare whoever leads the team against Pyramids now rather than wait for a ruling that may come hours before kick-off."],
+ l=["Abdel Nasser Mohamed's denial","Four losses before Pyramids"], c=dict(h1="Moetamad Gamal faces<br>a three-match ban",sub="Referee's report goes to the clubs' association",tag="Zamalek")),
+"shobair-zamalek-statements-do-not-win-titles-el-ghazy-no-mistakes-ahly-example": dict(
+ t="Shobair to Zamalek: Statements Do Not Win Titles.. Just Ask Ahly",
+ f=[("Speaker","Media figure Ahmed Shobair"),("On El Ghazy","No mistakes, bookings deserved"),("Ahmed Sherif's red card","Correct decision"),("El Ghazy's Zamalek record","A win in every match")],
+ b=["Media figure Ahmed Shobair stated that referee Mohamed El Ghazy made no mistakes in Zamalek's match against Talaea El Gaish, that the bookings were deserved and that Ahmed Sherif's red card was correct, and he was surprised by the club's demand to keep the referee away from its matches.",
+    "He added that Zamalek have won every match El Ghazy has refereed for them and that too many statements do not bring titles, pointing to Ahly's experience of issuing plenty without collecting trophies. He felt the team was lucky after Talaea wasted clear chances, and praised goalkeeper Mahdi Soliman.",
+    "Shobair's example is the strongest part of what he said, because it comes from a former Ahly goalkeeper who admits his own club fell into the same trap. But saying Zamalek won all of El Ghazy's matches does not answer whether the decision was right; a team can win and be wronged on the same night. What everyone needs is not one opinion against another but an official explanation from the referees committee of the disputed incidents."],
+ l=["Zamalek's five demands","Analysis of the win over Talaea"], c=dict(h1="Shobair: statements<br>do not win titles",sub="A message to Zamalek after the El Ghazy row",tag="Egyptian League")),
+"zamalek-new-assiut-branch-contract-signing-today-20-feddans-no-construction-cost": dict(
+ t="The White Castle Reaches Upper Egypt.. Zamalek Sign the Contract Today to Build Their New Assiut Branch",
+ f=[("When","Today, Thursday, at the club"),("Area","20 feddans"),("Where","New Assiut City"),("Building costs","Not paid by the club")],
+ b=["Zamalek's board, led by Hussein Labib, holds a press conference today, Thursday, at the club to announce the signing of the contract to build its new branch in New Assiut City, attended by vice-president Hisham Nasr, treasurer Hossam El Mandouh and a representative of the developer in charge of the work.",
+    "The branch will stand on 20 feddans allocated to the club in October and will include sports and social facilities for members in Upper Egypt, with Zamalek paying none of the building costs, according to the club.",
+    "The step comes days after the contract to build the October Gardens branch was signed, as part of the club's plan to increase its branches across the country."],
+ l=["Mohamed Tarek and the refereeing crisis","Zamalek return to training"], c=dict(h1="Zamalek sign for<br>New Assiut branch",sub="20 feddans in the heart of Upper Egypt",tag="Zamalek")),
+"raja-wydad-casablanca-derby-tonight-fans-boycott-ahly-confederation-rival": dict(
+ t="A Derby Without Its Usual Voice.. Ahly's Rivals Raja Face Wydad Tonight as Fan Groups Boycott",
+ f=[("Match","Raja – Wydad"),("Time","Tonight, 8 pm Cairo"),("Stadium","Mohammed V, Casablanca"),("Boycotting","Fan groups of both clubs")],
+ b=["Raja host their great rivals Wydad at 8 pm Cairo time tonight at the Mohammed V stadium in round 11 of the Moroccan league, the same time that Ahly play Ceramica Cleopatra.",
+    "The Green Boys and Eagles groups that back Raja and the Winners group that backs Wydad have decided to boycott the match in protest at the way it is being organised, according to Moroccan press reports. Raja go into the derby after losing 3-1 to Ahly in the Confederation Cup, before the two sides meet again on 9 January.",
+    "A Casablanca derby without its fan groups is like a theatre with the lights off; players there are used to being pushed on by the stands. The match matters to Ahly more than it seems, because the Raja who will host them in January will come out tonight either with confidence restored or in deeper trouble. Sami Qamsan's staff should ask for the full recording tomorrow morning, as the best time to read an opponent is when he is playing under pressure."],
+ l=["Raja and Ahly on 9 January","Raja's exit list"], c=dict(h1="Raja v Wydad tonight<br>without fan groups",sub="Ahly's rivals under pressure",tag="Moroccan League")),
+}
