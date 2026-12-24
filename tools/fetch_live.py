@@ -69,8 +69,21 @@ except Exception:
 if not out["fixtures"] and out["errors"].get("fixtures"):
     out["fixtures"] = prev.get("fixtures", [])
 if not rows and out["errors"].get("standings"):
-    out["egypt_table"] = prev.get("egypt_table", [])
+    out["egypt_table"] = prev.get("egypt_raw") or prev.get("egypt_table", [])
     out["egypt_season"] = prev.get("egypt_season", season)
+# 2b) live tables: one more match played from the first whistle, green crest while playing, result added at the final whistle (live_tables.py)
+out["egypt_raw"] = out["egypt_table"]
+try:
+    import sys as _s2; _s2.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import live_tables as _lt
+    try: _big = {int(k): v["rows"] for k, v in json.load(open("live/tables.json"))["leagues"].items()}
+    except Exception: _big = {}
+    _k0 = _lt.load(); _kick = _lt.update(_k0, out["fixtures"], {**_big, 233: out["egypt_raw"]})
+    if _kick != _k0: json.dump(_kick, open(_lt.FILE, "w"), ensure_ascii=False)
+    out["egypt_table"] = _lt.apply(out["egypt_raw"], 233, _kick)
+    out["tables_live"] = {str(l): _lt.apply(_big[l], l, _kick) for l in {v["l"] for v in _kick.values()} if l in _big}
+except Exception as e:
+    print("live tables failed:", type(e).__name__, e)
 # 3) Al Ahly's next match, for the iPhone Lock Screen widget: {"next": {...}}. The match can be days away, so it is not in
 #    "fixtures" (today only). Asked at most every 30 minutes, or once the stored kick-off has passed; the last good one is kept.
 AHLY = next((r["team"]["id"] for lg in t.get("response", []) for grp in lg["league"]["standings"] for r in grp if r["team"]["name"] in ("Al Ahly", "Al Ahly SC", "Al Ahly Cairo")), 1577)
@@ -169,7 +182,8 @@ except Exception as e:
 # Write only when scores/status/table changed (at most every 5 minutes), or every 15 minutes, so a 5-minute schedule does not flood GitHub Pages with builds
 def sig(o):
     return json.dumps([[(f["id"], f["status"], f["gh"], f["ga"]) for f in o.get("fixtures", [])],
-                       [(r["team"], r["p"], r["pts"]) for r in o.get("egypt_table", [])], o.get("errors"), [(o.get("next") or {}).get(k) for k in ("id", "ts", "status")],
+                       [(r["team"], r["p"], r["pts"], r.get("live")) for r in o.get("egypt_table", [])],
+                       {k: [(r["team"], r["p"], r["pts"], r.get("live")) for r in v] for k, v in (o.get("tables_live") or {}).items()}, o.get("errors"), [(o.get("next") or {}).get(k) for k in ("id", "ts", "status")],
                        [(f["id"], f["status"], f["gh"], f["ga"], f["ts"]) for f in (o.get("egypt_round") or {}).get("matches", [])]], sort_keys=True)
 try:
     age = (now - datetime.datetime.strptime(prev["updated"], "%Y-%m-%d %H:%M").replace(tzinfo=CAIRO)).total_seconds()

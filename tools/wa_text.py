@@ -69,7 +69,7 @@ def matches():
 def table(title, rows, link):
     out = [f"🏆 *جدول {title}*", "الترتيب. الفريق — النقاط (لعب)"]
     for r in rows[:20]:
-        out.append(f"{r['rank']}. {ar(r['team'])} — *{r['pts']}* ({r['p']})")
+        out.append(f"{r['rank']}. {ar(r['team'])}{' 🟢' if r.get('live') else ''} — *{r['pts']}* ({r['p']})")
     out.append(f"\nالجدول كامل:\n{link}")
     return "\n".join(out)
 
@@ -87,6 +87,8 @@ try:
     T = J("live/tables.json").get("leagues", {})
 except Exception:
     T = {}
+for _k, _v in (d.get("tables_live") or {}).items():   # leagues with a match on now (live_tables.py)
+    if _k in T: T[_k] = dict(T[_k], rows=_v)
 res = {"updated": d.get("updated"), "matches": matches(), "news": news(), "tables": {}}
 for key, title, lid in LG:
     rows = d.get("egypt_table") if key == "egypt" else (T.get(lid) or {}).get("rows")
@@ -104,9 +106,9 @@ def pictures():
     for key, title, lid in LG:
         rows = d.get("egypt_table") if key == "egypt" else (T.get(lid) or {}).get("rows")
         if not rows: continue
-        R = [dict(rank=r["rank"], ar=ar(r["team"]), crest=FIX[r["team"]][1] if r["team"] in FIX else CREST.get(ar(r["team"])), p=r["p"], gd=r["gd"], pts=r["pts"]) for r in rows[:20]]
+        R = [dict(rank=r["rank"], ar=ar(r["team"]), crest=FIX[r["team"]][1] if r["team"] in FIX else CREST.get(ar(r["team"])), p=r["p"], gd=r["gd"], pts=r["pts"], live=r.get("live", 0)) for r in rows[:20]]
         R = [dict(r, crest=r["crest"] if r["crest"] and os.path.exists(f"{ROOT}/assets/clubs/{r['crest']}.png") else None) for r in R]
-        h = hashlib.md5(json.dumps([3, y, R], ensure_ascii=False).encode()).hexdigest()[:10]
+        h = hashlib.md5(json.dumps([4, y, R], ensure_ascii=False).encode()).hexdigest()[:10]
         rel = f"live/wa/{key}-{h}.jpg"; f = os.path.join(ROOT, rel)
         if not os.path.exists(f):
             png = table_img.make("جدول " + title, f"موسم {y} – {y + 1}", R, "/tmp/wa-table.png")
@@ -116,7 +118,9 @@ def pictures():
             for o in sorted(glob.glob(os.path.join(ROOT, f"live/wa/{key}-*.jpg")), key=os.path.getmtime)[:-3]: os.remove(o)
             print("table picture", rel)
         res["tables"][key]["img"] = "https://raw.githubusercontent.com/ehabnofall/kora247-site/main/" + rel
-        res["tables"][key]["cap"] = f"🏆 *جدول {title}*\nآخر تحديث: {str(d.get('updated') or '')[:16]} بتوقيت القاهرة\n\nالجدول كامل:\nhttps://kora247.online/tables.html#{key}"
+        now = [f for f in d.get("fixtures", []) if f.get("league_id") == int(lid or 233) and f.get("status") in LIVE]
+        on = "".join(f"\n🟢 {ar(f['home'])} {f.get('gh') or 0} - {f.get('ga') or 0} {ar(f['away'])} ({'استراحة' if f['status'] == 'HT' else 'د ' + str(f.get('elapsed') or '')})" for f in now)
+        res["tables"][key]["cap"] = f"🏆 *جدول {title}*\nآخر تحديث: {str(d.get('updated') or '')[:16]} بتوقيت القاهرة{chr(10) + chr(10) + 'بيلعبوا دلوقتي:' + on if on else ''}\n\nالجدول كامل:\nhttps://kora247.online/tables.html#{key}"
 try:
     pictures()
 except Exception as e:
