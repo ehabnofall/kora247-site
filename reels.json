@@ -1,5 +1,67 @@
 [
 {
+"id": "talaea-coach-mashhour-clear-penalty-zamalek-var-banza-booking-no-effect",
+"title": "الشكوى من الجانب الآخر.. مدرب الطلائع: لنا ركلة جزاء واضحة أمام الزمالك",
+"h1": "مدرب الطلائع:<br>لنا ركلة جزاء واضحة",
+"sub": "رد من الجانب الآخر على شكوى الزمالك",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"talaea-elgaish",
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-24T18:04:11+02:00"
+},
+{
+"id": "mohamed-ismail-zamalek-defender-we-were-not-good-talaea-all-matches-hard",
+"title": "صراحة نادرة بعد الفوز.. محمد إسماعيل: أداؤنا لم يكن الأفضل أمام الطلائع",
+"h1": "محمد إسماعيل:<br>لم نكن في أفضل حال",
+"sub": "اعتراف صريح بعد الفوز على الطلائع",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T18:04:11+02:00"
+},
+{
+"id": "luis-enrique-enjoys-watching-barcelona-return-difficult-wants-mourinho-real-madrid",
+"title": "إنريكي: أستمتع ببرشلونة أكثر من مواجهته.. وأتمنى لقاء ريال مدريد مع مورينيو",
+"h1": "إنريكي: أستمتع<br>بمشاهدة برشلونة",
+"sub": "ويتمنى مواجهة مورينيو",
+"big": "",
+"tag": "كرة عالمية",
+"clubs": [
+"psg",
+"barcelona"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-24T18:04:11+02:00"
+},
+{
+"id": "vinicius-tough-period-racism-ancelotti-understood-me-flamengo-dream",
+"title": "من غرفة صغيرة في بيت الجدة إلى ريال مدريد.. فينيسيوس: لن يكسروني وحلمي العودة إلى فلامنجو",
+"h1": "فينيسيوس:<br>لن يكسروني",
+"sub": "العنصرية وأنشيلوتي وحلم فلامنجو",
+"big": "",
+"tag": "الدوري الإسباني",
+"clubs": [
+"real-madrid"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-24T18:04:11+02:00"
+},
+{
 "id": "taawoun-withdraw-emam-ashour-deal-ahly-conditions-player-wants-to-leave",
 "title": "شروط الأهلي تطرد المشتري.. تقارير: التعاون ينسحب من صفقة إمام عاشور واللاعب يريد الرحيل",
 "h1": "التعاون يتراجع<br>عن ضم إمام عاشور",
@@ -11,7 +73,7 @@
 "taawoun"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-24T17:04:36+02:00"
 },
@@ -547,66 +609,5 @@
 "hero": false,
 "section": "pros",
 "time": "2026-12-24T09:01:31+02:00"
-},
-{
-"id": "zamalek-medical-wensh-hamstring-omar-gaber-adductor-scans-before-pyramids",
-"title": "رسميًا.. الزمالك يكشف إصابة الونش وعمر جابر، والدفاع مهدد قبل 4 أيام من بيراميدز",
-"h1": "إصابة الونش<br>وعمر جابر",
-"sub": "الزمالك ينتظر نتيجة الفحوصات قبل بيراميدز",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T23:59:41+02:00"
-},
-{
-"id": "pyramids-miss-ahly-record-16-straight-wins-mokwena-jurcic-14",
-"title": "رقم الأهلي في أمان.. بيراميدز يتوقف عند 11 انتصارًا متتاليًا ويبتعد عن رقم 2018",
-"h1": "رقم الأهلي في أمان<br>بيراميدز يتوقف عند 11",
-"sub": "16 فوزًا متتاليًا للأهلي منذ 2018",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"pyramids",
-"ahly"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T23:59:41+02:00"
-},
-{
-"id": "wehdat-president-denies-afsha-talks-ahly-egyptian-players-emad-nahas",
-"title": "«لا أساس له من الصحة».. رئيس الوحدات ينفي مفاوضات أفشة ويؤكد البحث عن لاعبين مصريين",
-"h1": "رئيس الوحدات<br>ينفي مفاوضات أفشة",
-"sub": "«لا أساس له من الصحة»",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T23:59:41+02:00"
-},
-{
-"id": "caf-tom-abongile-referee-club-africain-zamalek-16-january-rades",
-"title": "صافرة يعرفها الزمالك.. أبونجيل توم حكمًا لموقعة الأفريقي في رادس",
-"h1": "أبونجيل توم حكمًا<br>للأفريقي والزمالك",
-"sub": "16 يناير في رادس – دوري الأبطال",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T23:59:41+02:00"
 }
 ]
