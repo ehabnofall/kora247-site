@@ -1,5 +1,69 @@
 [
 {
+"id": "smouha-coach-hisham-hafez-ahly-no-official-offer-no-departures-january-replacement",
+"title": "سموحة يغلق الباب أمام الأهلي: لا عرض رسميًا لهشام حافظ ولا رحيل دون بديل",
+"h1": "سموحة: لا عرض رسميًا<br>من الأهلي لهشام حافظ",
+"sub": "ولا رحيل في يناير دون بديل",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"smouha"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-24T20:17:08+02:00"
+},
+{
+"id": "ittihad-beat-zed-2-0-floodlights-27-minutes-stoppage-fourth-place-wahid-toni",
+"title": "27 دقيقة في الظلام ثم هدفان.. الاتحاد يهزم زد ويخطف المركز الرابع من سيراميكا",
+"h1": "الاتحاد 2-0 زد<br>والرابع سكندري",
+"sub": "توقف 27 دقيقة بسبب الإضاءة",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"ittihad",
+"zed"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T20:17:08+02:00"
+},
+{
+"id": "premier-league-boxing-day-fixtures-tottenham-marmoush-bournemouth-hull-liverpool-newcastle-city",
+"title": "مرموش على موعد مع بورنموث والسيتي في اختبار نيوكاسل.. جدول «البوكسينج داي» بتوقيت القاهرة",
+"h1": "جدول البوكسينج داي<br>بتوقيت القاهرة",
+"sub": "مرموش وليفربول والسيتي وأرسنال",
+"big": "",
+"tag": "الدوري الإنجليزي",
+"clubs": [
+"tottenham",
+"liverpool"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-24T20:17:08+02:00"
+},
+{
+"id": "roma-gasperini-lookman-atletico-madrid-january-loan-option-35-million",
+"title": "جاسبريني ينادي تلميذه القديم.. روما يخطط لاستعادة لوكمان من أتلتيكو مدريد",
+"h1": "روما يريد لوكمان<br>في يناير",
+"sub": "جاسبريني يطلب لاعبه السابق",
+"big": "",
+"tag": "الدوري الإيطالي",
+"clubs": [
+"roma",
+"atletico"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-24T20:17:08+02:00"
+},
+{
 "id": "ahly-official-lineup-ceramica-attia-zizo-bench-akram-tawfik-shahat-start",
 "title": "عطية وزيزو على الدكة.. التشكيل الرسمي للأهلي أمام سيراميكا بأكرم توفيق والشحات",
 "h1": "التشكيل الرسمي للأهلي<br>أمام سيراميكا",
@@ -11,7 +75,7 @@
 "ceramica"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-24T19:42:08+02:00"
 },
@@ -548,66 +612,5 @@
 "hero": false,
 "section": "world",
 "time": "2026-12-24T11:01:18+02:00"
-},
-{
-"id": "ahly-january-meeting-after-ceramica-bekrar-two-million-dollars-midfielder",
-"title": "بعد صافرة سيراميكا يبدأ الحساب.. اجتماع رباعي يحسم الراحلين عن الأهلي ومليونا دولار ثمن بقرار",
-"h1": "اجتماع الحسم في الأهلي<br>بعد سيراميكا",
-"sub": "بيع بقرار ولاعب وسط أجنبي على الطاولة",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T10:01:55+02:00"
-},
-{
-"id": "zamalek-doctor-banza-no-adductor-tear-appeal-yellow-card-pyramids-enppi",
-"title": "لا تمزق ولا إصابة خطيرة.. طبيب الزمالك يطمئن الجماهير على بانزا والنادي يتحرك ضد إنذاره",
-"h1": "طبيب الزمالك:<br>لا تمزق عند بانزا",
-"sub": "إجهاد خفيف وعودة منتظرة في الكأس",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T10:01:55+02:00"
-},
-{
-"id": "amin-omar-returns-ittihad-zed-after-zamalek-complaint-round-12",
-"title": "بعد جولة من الغياب.. أمين عمر يعود اليوم بصافرة الاتحاد وزد والأنظار على كل قرار",
-"h1": "أمين عمر يعود<br>الاتحاد وزد 5 مساءً",
-"sub": "صراع على المربع الذهبي",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"ittihad",
-"zed"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T10:01:55+02:00"
-},
-{
-"id": "real-madrid-mbappe-contract-extension-2032-three-more-years",
-"title": "عقده حتى 2029 ولا يكفي.. ريال مدريد يريد مبابي ثلاث سنوات إضافية",
-"h1": "ريال مدريد يريد مبابي<br>حتى 2032",
-"sub": "تمديد ثلاث سنوات على الطاولة",
-"big": "",
-"tag": "الدوري الإسباني",
-"clubs": [
-"real-madrid"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-24T10:01:55+02:00"
 }
 ]
