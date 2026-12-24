@@ -1,5 +1,66 @@
 [
 {
+"id": "qamsan-tactical-changes-ahly-4-1-4-1-ben-sharki-taher-striker-attia-holding",
+"title": "وجه جديد للأحمر.. ثلاث أفكار غيّر بها قمصان شكل الأهلي قبل اختبار سيراميكا الليلة",
+"h1": "ثلاث أفكار غيّرت<br>شكل الأهلي",
+"sub": "قمصان يختبر مشروعه أمام سيراميكا الليلة",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-24T11:01:18+02:00"
+},
+{
+"id": "zamalek-rest-thursday-training-friday-air-defence-pyramids-sunday-two-sessions",
+"title": "راحة ثم سباق مع الوقت.. الزمالك يعود للتدريبات الجمعة وأمامه 48 ساعة لإعادة بناء هجومه",
+"h1": "الزمالك يعود الجمعة<br>استعدادًا لبيراميدز",
+"sub": "راحة اليوم ثم مران في الدفاع الجوي",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"pyramids"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T11:01:18+02:00"
+},
+{
+"id": "mahmoud-salah-19-ahly-striker-returns-ceramica-squad-ghazl-mahalla",
+"title": "19 عامًا وفرصة ثانية.. محمود صلاح يعود إلى قائمة الأهلي بعد غياب مباراتين",
+"h1": "محمود صلاح يعود<br>إلى قائمة الأهلي",
+"sub": "19 عامًا وفرصة جديدة أمام سيراميكا",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T11:01:18+02:00"
+},
+{
+"id": "flick-12-straight-wins-barcelona-passes-guardiola-enrique-rijkaard-18",
+"title": "تجاوز جوارديولا وإنريكي.. فليك يقود برشلونة إلى 12 فوزًا متتاليًا ورقم ريكارد هو الهدف",
+"h1": "12 فوزًا متتاليًا<br>لبرشلونة مع فليك",
+"sub": "ستة انتصارات تفصله عن رقم ريكارد",
+"big": "",
+"tag": "الدوري الإسباني",
+"clubs": [
+"barcelona"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-24T11:01:18+02:00"
+},
+{
 "id": "ahly-january-meeting-after-ceramica-bekrar-two-million-dollars-midfielder",
 "title": "بعد صافرة سيراميكا يبدأ الحساب.. اجتماع رباعي يحسم الراحلين عن الأهلي ومليونا دولار ثمن بقرار",
 "h1": "اجتماع الحسم في الأهلي<br>بعد سيراميكا",
@@ -10,7 +71,7 @@
 "ahly"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-24T10:01:55+02:00"
 },
@@ -554,66 +615,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-23T18:02:23+02:00"
-},
-{
-"id": "mostafa-mohamed-next-club-libyan-ittihad-offer-pyramids-ahli-tripoli-denied",
-"title": "إلى أين يذهب مصطفى محمد؟ عرض ليبي على الطاولة وناديان أغلقا الباب",
-"h1": "أين يلعب<br>مصطفى محمد؟",
-"sub": "عرض ليبي وناديان ينفيان الاهتمام",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"konyaspor"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-23T16:59:49+02:00"
-},
-{
-"id": "pyramids-expected-lineup-smouha-without-marei-sami-lasheen-obama-attack",
-"title": "دفاع مؤقت أمام خصم لا يُؤمن جانبه.. تشكيل بيراميدز المتوقع ضد سموحة الليلة",
-"h1": "تشكيل بيراميدز المتوقع<br>أمام سموحة",
-"sub": "ثنائي جديد في قلب الدفاع",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"smouha",
-"pyramids"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T16:59:49+02:00"
-},
-{
-"id": "ahly-ten-contract-renewals-six-months-koka-to-hany-three-files-left",
-"title": "من كوكا إلى هاني.. الأهلي يجدد 10 عقود في ستة أشهر وثلاثة ملفات ما زالت معلقة",
-"h1": "10 تجديدات في 6 أشهر<br>والأهلي لم ينته",
-"sub": "ثلاثة ملفات ما زالت مفتوحة",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T16:59:49+02:00"
-},
-{
-"id": "zamalek-bezerra-installment-one-million-dollars-february-15-early-payment-request",
-"title": "مليون دولار ينتظرها الجميع.. الزمالك يطلب قسط بيزيرا مبكرًا لإنقاذ مستحقات لاعبيه",
-"h1": "مليون دولار<br>ينتظرها الزمالك",
-"sub": "قسط بيزيرا قبل 15 فبراير",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T16:59:49+02:00"
 }
 ]
