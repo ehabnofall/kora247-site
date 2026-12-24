@@ -126,7 +126,7 @@ def pictures():
         res["tables"][key]["img"] = "https://raw.githubusercontent.com/ehabnofall/kora247-site/main/" + rel
         now = [f for f in d.get("fixtures", []) if f.get("league_id") == int(lid or 233) and f.get("status") in LIVE]
         on = "".join(f"\n🟢 {ar(f['home'])} {f.get('gh') or 0} - {f.get('ga') or 0} {ar(f['away'])} ({'استراحة' if f['status'] == 'HT' else 'د ' + str(f.get('elapsed') or '')})" for f in now)
-        res["tables"][key]["cap"] = f"🏆 *جدول {title}*\nآخر تحديث: {str(d.get('updated') or '')[:16]} بتوقيت القاهرة{chr(10) + chr(10) + 'بيلعبوا دلوقتي:' + on if on else ''}\n\nالجدول كامل:\nhttps://kora247.online/tables.html#{key}"
+        res["tables"][key]["cap"] = f"🏆 *جدول {title}*\nآخر تحديث: {str(d.get('updated') or '')[:16]} بتوقيت القاهرة{chr(10) + chr(10) + 'بيلعبوا دلوقتي:' + on if on else ''}\n\nالجدول كامل:\nhttps://kora247.online/tables.html#{key}\n\nابعته لصاحبك:\nhttps://kora247.online/share.html"
 try:
     pictures()
 except Exception as e:
