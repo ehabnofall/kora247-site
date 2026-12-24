@@ -1,5 +1,66 @@
 [
 {
+"id": "ahly-eleven-absentees-ceramica-eight-technical-reasons-ashour-bekrar-marei",
+"title": "فريق كامل خارج القائمة.. 11 غائبًا عن الأهلي أمام سيراميكا وثمانية منهم بقرار المدرب",
+"h1": "11 غائبًا عن الأهلي<br>و8 بقرار قمصان",
+"sub": "أمام سيراميكا الليلة",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-24T15:02:45+02:00"
+},
+{
+"id": "moetamad-gamal-keeps-nasser-mansi-zamalek-striker-stays-pyramids-chance",
+"title": "ناصر منسي باقٍ في الزمالك.. ومعتمد جمال يحتاجه الآن أكثر من أي وقت",
+"h1": "ناصر منسي<br>باقٍ في الزمالك",
+"sub": "فرصة أمام بيراميدز الأحد",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T15:02:45+02:00"
+},
+{
+"id": "ceramica-fourth-place-threatened-moamen-soliman-five-matches-ittihad-one-point",
+"title": "قد يخسر مركزه قبل أن يلعب.. سيراميكا يراقب الاتحاد قبل مواجهة الأهلي",
+"h1": "المركز الرابع مهدد<br>قبل أن يلعب سيراميكا",
+"sub": "الاتحاد على بعد نقطة واحدة",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"ceramica",
+"ittihad"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T15:02:45+02:00"
+},
+{
+"id": "hincapie-arsenal-new-contract-awaiting-official-announcement-after-timber",
+"title": "بعد تيمبر يأتي الدور على هينكابي.. أرسنال يغلق باب الرحيل على دفاعه",
+"h1": "أرسنال يقترب من<br>تجديد عقد هينكابي",
+"sub": "بعد أيام من تمديد عقد تيمبر",
+"big": "",
+"tag": "الدوري الإنجليزي",
+"clubs": [
+"arsenal"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-24T15:02:45+02:00"
+},
+{
 "id": "ahly-expected-lineup-ceramica-tonight-saaey-ali-mahmoud-attia-benjdida-zizo",
 "title": "الساعي يعود وزيزو في الهجوم.. التشكيل المتوقع للأهلي أمام سيراميكا الليلة",
 "h1": "الساعي وزيزو أساسيان؟<br>تشكيل الأهلي المتوقع",
@@ -11,7 +72,7 @@
 "ceramica"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-24T14:02:27+02:00"
 },
@@ -549,67 +610,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-23T22:20:07+02:00"
-},
-{
-"id": "ahmed-sherif-red-card-talaea-misses-pyramids-sunday-dabbagh-penalty",
-"title": "دقيقتان بين الفرحة والصدمة.. الدباغ يسجل وطرد أحمد شريف يحرم الزمالك منه أمام بيراميدز",
-"h1": "طرد أحمد شريف<br>يحرم الزمالك منه أمام بيراميدز",
-"sub": "الدباغ يسجل من ركلة جزاء في مرمى الطلائع",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"talaea-elgaish"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T21:08:26+02:00"
-},
-{
-"id": "ahly-source-emam-ashour-technical-reasons-trained-today-ceramica",
-"title": "لا إصابة ولا عقوبة.. مصدر في الأهلي يكشف سبب استبعاد إمام عاشور أمام سيراميكا",
-"h1": "لماذا استُبعد إمام عاشور؟<br>مصدر في الأهلي يوضح",
-"sub": "قرار فني واللاعب شارك في المران",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T21:08:26+02:00"
-},
-{
-"id": "ahly-returns-tetch-pitch-ahmed-reda-back-group-training-after-ban",
-"title": "عودة إلى البيت.. الأهلي يختتم استعداداته لسيراميكا على ملعب التتش وأحمد رضا في الصورة",
-"h1": "الأهلي يعود<br>إلى ملعب التتش",
-"sub": "المران الأخير قبل سيراميكا وأحمد رضا يشارك",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ceramica"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T21:08:26+02:00"
-},
-{
-"id": "pochettino-rejects-osimhen-manchester-united-january-style-galatasaray",
-"title": "الأخير في الجدول ويرفض أوسيمين.. قرار مفاجئ من بوتشيتينو في مانشستر يونايتد",
-"h1": "بوتشيتينو يرفض أوسيمين<br>رغم أزمة يونايتد",
-"sub": "أسلوب المهاجم النيجيري لا يناسبه",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"man-united"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-23T21:08:26+02:00"
 }
 ]
