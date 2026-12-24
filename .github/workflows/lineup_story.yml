@@ -28,5 +28,20 @@ jobs:
           python3 -m playwright install --only-shell chromium >/dev/null
           printf '%s' "$DATA" | base64 -d > /tmp/lu.json
           cd gen && python3 auto_lineup.py /tmp/lu.json $([ "$DRY" = true ] && echo force)
-          if [ "$DRY" = "true" ]; then python3 cards.py; python3 cards_en.py; python3 qa.py cards; python3 build.py | tail -1; python3 qa.py site; git diff --stat | tail -3; exit 0; fi
+          if [ "$DRY" = "true" ]; then
+            DRYRUN=1 bash publish.sh; cat > /tmp/s.py <<'PY'
+          from playwright.sync_api import sync_playwright
+          import glob,subprocess
+          subprocess.Popen(['python3','-m','http.server','8123','-d','/home/claude/kora247-site'],stdout=-3,stderr=-3);import time;time.sleep(2)
+          i=max(glob.glob('/home/claude/kora247-site/news/official-lineup-*.html')).split('/')[-1]
+          with sync_playwright() as p:
+              b=p.chromium.launch()
+              for n,w,h,u in(('page',412,3600,'/news/'+i),('home',412,1500,'/')):
+                  g=b.new_page(viewport={'width':w,'height':h});g.goto('http://localhost:8123'+u);g.wait_for_timeout(4000);g.screenshot(path=f'/tmp/out/{n}.png')
+          PY
+            mkdir -p /tmp/out; python3 /tmp/s.py; cp /home/claude/kora247-site/assets/news/official-lineup-*.jpg /tmp/out/; exit 0
+          fi
           for i in 1 2 3; do bash publish.sh "Official line-up story (automatic)" && break; sleep 20; done
+      - if: github.event.inputs.dry == 'true'
+        uses: actions/upload-artifact@v4
+        with: { name: look, path: /tmp/out, retention-days: 2 }
