@@ -1,5 +1,66 @@
 [
 {
+"id": "taawoun-withdraw-emam-ashour-deal-ahly-conditions-player-wants-to-leave",
+"title": "شروط الأهلي تطرد المشتري.. تقارير: التعاون ينسحب من صفقة إمام عاشور واللاعب يريد الرحيل",
+"h1": "التعاون يتراجع<br>عن ضم إمام عاشور",
+"sub": "بسبب شروط الأهلي وفق تقارير سعودية",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"taawoun"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-24T17:04:36+02:00"
+},
+{
+"id": "zamalek-mandouh-nasr-keep-escalating-referees-only-want-justice-assiut-signed",
+"title": "«لا نطلب أكثر من العدل».. الزمالك يوقع عقد أسيوط ويتمسك بالتصعيد في ملف الحكام",
+"h1": "الزمالك: لا نطلب<br>أكثر من العدل",
+"sub": "المندوه ونصر: التصعيد مستمر",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T17:04:36+02:00"
+},
+{
+"id": "ceramica-cleopatra-new-shirt-first-appearance-against-ahly-tonight",
+"title": "بقميص جديد أمام الأهلي.. سيراميكا يغير مظهره في ليلة يحتاج فيها إلى تغيير الحظ",
+"h1": "قميص جديد<br>لسيراميكا أمام الأهلي",
+"sub": "الظهور الأول الليلة",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"ceramica"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T17:04:36+02:00"
+},
+{
+"id": "dembele-umrah-makkah-thobe-ghutra-perfume-shop-after-intercontinental-title",
+"title": "بالثوب والغترة.. ديمبيلي في مكة لأداء العمرة بعد أيام من لقب القارات",
+"h1": "ديمبيلي في مكة<br>لأداء العمرة",
+"sub": "بالثوب والغترة بين الجماهير",
+"big": "",
+"tag": "كرة عالمية",
+"clubs": [
+"psg"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-24T17:04:36+02:00"
+},
+{
 "id": "three-battles-decide-ceramica-ahly-tonight-early-goal-midfield-bencharki-wing",
 "title": "ثلاث معارك تحسم ليلة الجبل الأخضر.. أين يفوز الأهلي وأين يؤلمه سيراميكا؟",
 "h1": "3 معارك تحسم<br>سيراميكا والأهلي",
@@ -11,7 +72,7 @@
 "ahly"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-24T16:03:17+02:00"
 },
@@ -547,67 +608,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-23T23:59:41+02:00"
-},
-{
-"id": "zamalek-four-losses-pyramids-moetamad-gamal-red-card-banza-sherif-wensh",
-"title": "فوز بثمن باهظ.. الزمالك يخسر معتمد جمال وبانزا وشريف قبل قمة بيراميدز والونش في خطر",
-"h1": "4 ضربات للزمالك<br>قبل مواجهة بيراميدز",
-"sub": "معتمد جمال وبانزا وشريف موقوفون",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"pyramids"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T22:58:25+02:00"
-},
-{
-"id": "younes-ibrahim-brighton-new-contract-2029-egypt-national-team-wait",
-"title": "برايتون يحصّن الموهبة المصرية.. يونس إبراهيم يوقّع حتى 2029 ومصر ما زالت تنتظر رده",
-"h1": "يونس إبراهيم<br>مع برايتون حتى 2029",
-"sub": "الموهبة المصرية تجدد عقدها في إنجلترا",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"flag-egypt"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-23T22:58:25+02:00"
-},
-{
-"id": "pyramids-marei-ahmed-sami-back-from-suspension-zamalek-sunday-defence",
-"title": "خبر سار لموكوينا.. مرعي وسامي ينهيان الإيقاف ويعودان إلى دفاع بيراميدز أمام الزمالك",
-"h1": "بيراميدز يستعيد مرعي وسامي<br>أمام الزمالك",
-"sub": "قلبا الدفاع يعودان من الإيقاف",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"pyramids",
-"zamalek"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T22:58:25+02:00"
-},
-{
-"id": "talaea-ten-matches-without-win-21-shots-two-on-target-zamalek-relegation",
-"title": "21 تسديدة بلا هدف.. طلائع الجيش يضيع فرصة العمر أمام الزمالك ويصل إلى 10 مباريات بلا فوز",
-"h1": "طلائع الجيش<br>10 مباريات بلا فوز",
-"sub": "21 تسديدة أمام الزمالك بلا هدف",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"talaea-elgaish"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T22:58:25+02:00"
 }
 ]
