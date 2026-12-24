@@ -1,9 +1,9 @@
 """FLASH POST: breaking news / official line-up on Facebook + site push within a minute, without the site build (BOBOS 24 Dec 2026: 20 minutes is too late).
-Local: python3 tools/flash.py file.json [dry]   -> makes the picture locally for a look and dispatches flash.yml
+Local: python3 tools/flash.py file.json [dry|citest]   -> makes the picture locally for a look and dispatches flash.yml
 CI   : python3 tools/flash.py ci
 JSON : {"text": "...", "push": "short line", "url": "/live.html", "img": "assets/..jpg" (already on main; optional)}
    or a line-up: {"lineup": {"fid": "1612317", "time": "20:00", "league": "الدوري المصري", "home": SIDE, "away": SIDE}}
-   SIDE = {"team": "Al Ahly", "formation": "4-3-3", "rows": [["31 مصطفى شوبير"], ["36 كوكا", ...], ...]}  rows from goalkeeper to attack, each row as the API grid order"""
+   SIDE = {"team": "Al Ahly", "formation": "4-3-3", "rows": [["31 مصطفى شوبير"], ["36 كوكا", ...], ...]}  rows from goalkeeper to attack; in each row LEFT side of the team first (= left to right as in a normal line-up picture that attacks upwards)"""
 import base64, json, os, subprocess, sys, time
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); os.chdir(os.path.join(H, '..'))
 import push_live as P
@@ -34,7 +34,8 @@ if __name__ == '__main__':
     if sys.argv[1] != 'ci':
         j = json.load(open(sys.argv[1], encoding='utf-8')); t, p, u, i = prepare(j); print(t, '\nPUSH:', p, u, '\nPICTURE:', i)
         if 'dry' not in sys.argv:
-            subprocess.run(['gh', 'workflow', 'run', 'flash.yml', '-R', 'ehabnofall/kora247-site', '-f', 'data=' + base64.b64encode(json.dumps(j, ensure_ascii=False).encode()).decode()], check=True)
+            subprocess.run(['gh', 'api', '-X', 'POST', 'repos/ehabnofall/kora247-site/actions/workflows/flash.yml/dispatches', '-f', 'ref=main', '-f', 'inputs[dry]=' + ('true' if 'citest' in sys.argv else 'false'),
+                            '-f', 'inputs[data]=' + base64.b64encode(json.dumps(j, ensure_ascii=False).encode()).decode()], check=True)
         sys.exit()
     j = json.loads(base64.b64decode(os.environ['DATA'])); t, p, u, img = prepare(j)
     if os.environ.get('DRY') == 'true': print('DRY', p, img); sys.exit()
