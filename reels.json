@@ -1,5 +1,51 @@
 [
 {
+"id": "ceramica-2-0-ahly-half-time-gradisar-double-against-former-club-qamsan-two-changes",
+"title": "صدمة الشوط الأول.. جراديشار يعاقب الأهلي بثنائية وقمصان يغير لاعبين في الدقيقة 35",
+"h1": "سيراميكا 2-0 الأهلي<br>في الشوط الأول",
+"sub": "ثنائية جراديشار وتغييران مبكران",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ceramica",
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-24T20:53:00+02:00"
+},
+{
+"id": "mostafa-mohamed-market-value-10-to-1-5-million-konyaspor-price-four-million-contract-2029",
+"title": "من 10 ملايين إلى مليون ونصف.. مصطفى محمد يخسر أغلب قيمته وكونيا سبور يضع سعر الرحيل",
+"h1": "مصطفى محمد:<br>من 10 ملايين إلى 1.5",
+"sub": "كونيا سبور يعرضه للبيع",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"konyaspor"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-24T20:53:00+02:00"
+},
+{
+"id": "egyptian-pros-trophies-2026-marmoush-fa-cup-rabia-treble-hamza-hat-trick-shakshak",
+"title": "حصاد 2026.. مرموش بكأسين وربيعة بثلاثية وحمزة عبد الكريم يتوج بهاتريك",
+"h1": "حصاد 2026: ألقاب<br>المحترفين المصريين",
+"sub": "مرموش وربيعة وحمزة وشكشك",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"flag-egypt"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-24T20:53:00+02:00"
+},
+{
 "id": "smouha-coach-hisham-hafez-ahly-no-official-offer-no-departures-january-replacement",
 "title": "سموحة يغلق الباب أمام الأهلي: لا عرض رسميًا لهشام حافظ ولا رحيل دون بديل",
 "h1": "سموحة: لا عرض رسميًا<br>من الأهلي لهشام حافظ",
@@ -11,7 +57,7 @@
 "smouha"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-24T20:17:08+02:00"
 },
@@ -565,52 +611,6 @@
 "club": "ahly",
 "hero": false,
 "section": "league",
-"time": "2026-12-24T11:01:18+02:00"
-},
-{
-"id": "zamalek-rest-thursday-training-friday-air-defence-pyramids-sunday-two-sessions",
-"title": "راحة ثم سباق مع الوقت.. الزمالك يعود للتدريبات الجمعة وأمامه 48 ساعة لإعادة بناء هجومه",
-"h1": "الزمالك يعود الجمعة<br>استعدادًا لبيراميدز",
-"sub": "راحة اليوم ثم مران في الدفاع الجوي",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"pyramids"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T11:01:18+02:00"
-},
-{
-"id": "mahmoud-salah-19-ahly-striker-returns-ceramica-squad-ghazl-mahalla",
-"title": "19 عامًا وفرصة ثانية.. محمود صلاح يعود إلى قائمة الأهلي بعد غياب مباراتين",
-"h1": "محمود صلاح يعود<br>إلى قائمة الأهلي",
-"sub": "19 عامًا وفرصة جديدة أمام سيراميكا",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T11:01:18+02:00"
-},
-{
-"id": "flick-12-straight-wins-barcelona-passes-guardiola-enrique-rijkaard-18",
-"title": "تجاوز جوارديولا وإنريكي.. فليك يقود برشلونة إلى 12 فوزًا متتاليًا ورقم ريكارد هو الهدف",
-"h1": "12 فوزًا متتاليًا<br>لبرشلونة مع فليك",
-"sub": "ستة انتصارات تفصله عن رقم ريكارد",
-"big": "",
-"tag": "الدوري الإسباني",
-"clubs": [
-"barcelona"
-],
-"club": "",
-"hero": false,
-"section": "world",
 "time": "2026-12-24T11:01:18+02:00"
 }
 ]
