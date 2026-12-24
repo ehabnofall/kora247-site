@@ -1,5 +1,67 @@
 [
 {
+"id": "three-battles-decide-ceramica-ahly-tonight-early-goal-midfield-bencharki-wing",
+"title": "ثلاث معارك تحسم ليلة الجبل الأخضر.. أين يفوز الأهلي وأين يؤلمه سيراميكا؟",
+"h1": "3 معارك تحسم<br>سيراميكا والأهلي",
+"sub": "الليلة 8 مساءً",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ceramica",
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-24T16:03:17+02:00"
+},
+{
+"id": "ibrahim-salah-zamalek-coach-talaea-press-conference-said-wensh-safwat-banza",
+"title": "إبراهيم صلاح يفتح دفتر ليلة الطلائع: ظلم كبير.. وشكرًا عبد الله السعيد",
+"h1": "إبراهيم صلاح:<br>تعرضنا لظلم كبير",
+"sub": "رسالة شكر لعبد الله السعيد",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T16:03:17+02:00"
+},
+{
+"id": "egyptian-super-cup-most-titles-ahly-16-zamalek-4-before-doha-january-27",
+"title": "16 لقبًا مقابل 4.. الأهلي ملك السوبر المصري قبل نسخة الدوحة",
+"h1": "الأهلي ملك السوبر<br>16 لقبًا مقابل 4",
+"sub": "قبل نسخة الدوحة في يناير",
+"big": "",
+"tag": "السوبر المصري",
+"clubs": [
+"ahly",
+"zamalek"
+],
+"club": "",
+"hero": false,
+"section": "cup",
+"time": "2026-12-24T16:03:17+02:00"
+},
+{
+"id": "uefa-fourth-european-club-competition-three-options-cup-winners-cup-return",
+"title": "كأس الكؤوس قد يعود من الذاكرة.. يويفا يدرس بطولة أوروبية رابعة بثلاثة أفكار",
+"h1": "يويفا يدرس<br>بطولة أوروبية رابعة",
+"sub": "وكأس الكؤوس بين المقترحات",
+"big": "",
+"tag": "كرة أوروبية",
+"clubs": [
+"fed-uefa"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-24T16:03:17+02:00"
+},
+{
 "id": "ahly-eleven-absentees-ceramica-eight-technical-reasons-ashour-bekrar-marei",
 "title": "فريق كامل خارج القائمة.. 11 غائبًا عن الأهلي أمام سيراميكا وثمانية منهم بقرار المدرب",
 "h1": "11 غائبًا عن الأهلي<br>و8 بقرار قمصان",
@@ -10,7 +72,7 @@
 "ahly"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-24T15:02:45+02:00"
 },
@@ -547,68 +609,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-23T22:58:25+02:00"
-},
-{
-"id": "zamalek-beat-talaea-1-0-ten-men-analysis-dabbagh-suffering-26-points",
-"title": "فوز لا يُطمئن أحدًا.. الزمالك يخطف الطلائع بعشرة لاعبين وينجو من 21 تسديدة",
-"h1": "الزمالك يفوز بعشرة لاعبين<br>وينجو من 21 تسديدة",
-"sub": "هدف الدباغ يكفي أمام طلائع الجيش",
-"big": "1-0",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"talaea-elgaish"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T22:20:07+02:00"
-},
-{
-"id": "smouha-hold-pyramids-0-0-end-perfect-eleven-wins-first-dropped-points",
-"title": "نهاية العلامة الكاملة.. سموحة يوقف قطار بيراميدز بعد 11 فوزًا ويهدي المطاردين الأمل",
-"h1": "سموحة يوقف بيراميدز<br>بعد 11 فوزًا متتاليًا",
-"sub": "أول نقطتين يفقدهما المتصدر هذا الموسم",
-"big": "0-0",
-"tag": "الدوري المصري",
-"clubs": [
-"smouha",
-"pyramids"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T22:20:07+02:00"
-},
-{
-"id": "walid-el-karti-hamstring-injury-pyramids-scan-before-zamalek-sunday",
-"title": "صداع جديد قبل الزمالك.. إصابة وليد الكرتي وطبيب بيراميدز يكشف التفاصيل",
-"h1": "إصابة وليد الكرتي<br>قبل مواجهة الزمالك",
-"sub": "أشعة تحدد موقف لاعب بيراميدز",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"pyramids"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T22:20:07+02:00"
-},
-{
-"id": "title-race-pyramids-34-zamalek-ahly-26-ahly-can-cut-gap-five-ceramica",
-"title": "بيراميدز يفتح الباب.. الأهلي أمام فرصة تقليص الفارق إلى خمس نقاط على حساب سيراميكا",
-"h1": "الأهلي أمام فرصة<br>لتقليص الفارق إلى 5 نقاط",
-"sub": "بعد تعثر بيراميدز وقبل مواجهة سيراميكا",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ceramica"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T22:20:07+02:00"
 }
 ]
