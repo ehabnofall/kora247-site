@@ -1,5 +1,50 @@
 [
 {
+"id": "yasser-ibrahim-denies-insulting-bassam-misses-ittihad-suspension-is-it-fair",
+"title": "ياسر إبراهيم يغيب عن الاتحاد ويقسم: لم أسب بسام.. من يتحمل الخطأ الأكبر؟",
+"h1": "ياسر إبراهيم يغيب<br>ويقسم: لم أسب بسام",
+"sub": "من يتحمل الخطأ الأكبر؟",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-25T01:39:19+02:00"
+},
+{
+"id": "zamalek-2027-harvest-hisham-nasr-debt-numbers-player-wages-december-deadline-next-step",
+"title": "هشام نصر يعد بعام الحصاد.. أربعة ملفات تحدد هل يعود الزمالك إلى منصات التتويج في 2027",
+"h1": "هل يكون 2027<br>عام حصاد الزمالك؟",
+"sub": "أربعة ملفات تحسم وعد هشام نصر",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-25T01:39:19+02:00"
+},
+{
+"id": "ahly-rotation-or-january-signings-qamsan-first-dropped-points-nine-lost-this-season",
+"title": "التدوير أم صفقات يناير؟ الأهلي يفقد أول نقطتين مع قمصان ويفتح باب الأسئلة",
+"h1": "التدوير أم يناير؟<br>أين مشكلة الأهلي",
+"sub": "أول نقطتين تضيعان مع قمصان",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-25T01:39:19+02:00"
+},
+{
 "id": "qamsan-apologises-ahly-fans-worst-half-ceramica-warned-players-rotation-every-four-days",
 "title": "قمصان يعتذر لجماهير الأهلي: لعبنا أسوأ أشواطنا.. وحذرت اللاعبين مما حدث",
 "h1": "قمصان يعتذر:<br>لعبنا أسوأ أشواطنا",
@@ -10,7 +55,7 @@
 "ahly"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-24T23:42:59+02:00"
 },
@@ -565,52 +610,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-24T15:02:45+02:00"
-},
-{
-"id": "ceramica-fourth-place-threatened-moamen-soliman-five-matches-ittihad-one-point",
-"title": "قد يخسر مركزه قبل أن يلعب.. سيراميكا يراقب الاتحاد قبل مواجهة الأهلي",
-"h1": "المركز الرابع مهدد<br>قبل أن يلعب سيراميكا",
-"sub": "الاتحاد على بعد نقطة واحدة",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"ceramica",
-"ittihad"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T15:02:45+02:00"
-},
-{
-"id": "hincapie-arsenal-new-contract-awaiting-official-announcement-after-timber",
-"title": "بعد تيمبر يأتي الدور على هينكابي.. أرسنال يغلق باب الرحيل على دفاعه",
-"h1": "أرسنال يقترب من<br>تجديد عقد هينكابي",
-"sub": "بعد أيام من تمديد عقد تيمبر",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"arsenal"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-24T15:02:45+02:00"
-},
-{
-"id": "ahly-expected-lineup-ceramica-tonight-saaey-ali-mahmoud-attia-benjdida-zizo",
-"title": "الساعي يعود وزيزو في الهجوم.. التشكيل المتوقع للأهلي أمام سيراميكا الليلة",
-"h1": "الساعي وزيزو أساسيان؟<br>تشكيل الأهلي المتوقع",
-"sub": "أمام سيراميكا الليلة 8 مساءً",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ceramica"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T14:02:27+02:00"
 }
 ]
