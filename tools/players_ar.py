@@ -36,6 +36,7 @@ AR = {
 # Young Africans
 "Abdutwalib Mshery": "مشيري", "Kouassi Yao": "كواسي ياو", "Ibrahim Hamad": "إبراهيم حمد", "Dickson Job": "ديكسون جوب",
 "Mohamed Hussein": "محمد حسين", "Housseine Zakouani": "زاكواني", "Duke Abuya": "ديوك أبويا", "Mudathir Yahya": "مدثر يحيى",
+"N. Gradisar": "جراديشار", "N. Gradišar": "جراديشار", "Nejc Gradisar": "جراديشار", "Nejc Gradišar": "جراديشار",
 "Stephane Aziz Ki": "عزيز كي", "Peter Shalulile": "شالوليلي", "Clement Mzize": "مزيزي",
 }
 
