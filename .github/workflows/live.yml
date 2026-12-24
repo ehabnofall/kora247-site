@@ -29,6 +29,7 @@ jobs:
         run: |
           git config user.name "Kora247"
           git config user.email "noreply@kora247.online"
+          python3 -c "import PIL" 2>/dev/null || pip install -q pillow --break-system-packages || true   # table pictures for WhatsApp (wa_text.py)
           end=$((SECONDS+19800))
           last=-1000
           # GitHub Pages rebuilds the whole site on every commit (soft limit ~10 builds/hour), so commit at most every 6 minutes

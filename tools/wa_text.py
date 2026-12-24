@@ -9,8 +9,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 J = lambda p: json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
 d = J("live/data.json")
 NAMES = dict(d.get("names") or {})
+# API name: (Arabic as we write it, crest file) — spelling or crest the general lists miss (24 Dec 2026)
+FIX = {"Hull City": ("هال سيتي", "hull-city"), "Coventry": ("كوفنتري", "coventry"), "Ipswich": ("إبسويتش", "ipswich"), "Barcelona": ("برشلونة", "barcelona"),
+       "Rayo Vallecano": ("رايو فاييكانو", "rayo"), "Racing Santander": ("راسينج سانتاندير", "racing-santander"), "Deportivo La Coruna": ("ديبورتيفو لاكورونيا", "deportivo-la-coruna"),
+       "Malaga": ("مالاجا", "malaga"), "Juventus": ("يوفنتوس", "juventus"), "Frosinone": ("فروزينوني", "frosinone"), "Monza": ("مونزا", "monza"), "Venezia": ("فينيزيا", "venezia"),
+       "Bayern München": ("بايرن ميونخ", "bayern"), "SV Elversberg": ("إلفرسبيرج", "sv-elversberg"), "SC Paderborn 07": ("بادربورن", "sc-paderborn-07"), "FC Schalke 04": ("شالكه", "fc-schalke-04"),
+       "Union Berlin": ("يونيون برلين", "union-berlin"), "Paris Saint Germain": ("باريس سان جيرمان", "psg"), "Le Mans": ("لومان", "le-mans"), "Estac Troyes": ("تروا", "estac-troyes"),
+       "Al-Ittihad FC": ("الاتحاد", "ittihad-jeddah"), "Al Shabab": ("الشباب", "shabab-saudi"), "NEOM": ("نيوم", "neom"), "Al-Ettifaq": ("الاتفاق", "ettifaq"), "Al Diriyah": ("الدرعية", "al-diriyah"),
+       "Al Khaleej Saihat": ("الخليج", "khaleej"), "Al-Faisaly FC": ("الفيصلي", "al-faisaly-fc"), "Al Riyadh": ("الرياض", "al-riyadh"), "Al Taawon": ("التعاون", "taawoun"), "Al-Fateh": ("الفتح", "al-fateh"),
+       "Abha": ("أبها", "abha"), "Galatasaray": ("جالطة سراي", "galatasaray"), "Beşiktaş": ("بشكتاش", "besiktas"), "Amed": ("آمد سبور", "amed"), "Gençlerbirliği S.K.": ("جنتشلر بيرليجي", "genclerbirligi"),
+       "Çorum FK": ("تشوروم", "corum-fk"), "Erzurumspor FK": ("أرضروم سبور", "erzurumspor-fk")}
 
 def ar(x):
+    if x in FIX: return FIX[x][0]
     if x in NAMES: return NAMES[x]
     if x in AR: return AR[x]
     for k, v in SUF.items():
@@ -81,5 +92,34 @@ for key, title, lid in LG:
     rows = d.get("egypt_table") if key == "egypt" else (T.get(lid) or {}).get("rows")
     if rows:
         res["tables"][key] = {"title": title, "text": table(title, rows, f"https://kora247.online/tables.html#{key}")}
+
+# pictures of the tables: live/wa/<league>-<hash>.jpg, drawn only when a table changes; the text stays as the fallback
+def pictures():
+    import glob, hashlib
+    import table_img
+    from banner import CREST
+    os.makedirs(os.path.join(ROOT, "live/wa"), exist_ok=True)
+    y, m = (int(x) for x in str(d.get("updated") or "2026-12")[:7].split("-")[:2]) if str(d.get("updated") or "")[:4].isdigit() else (2026, 12)
+    y -= m < 7
+    for key, title, lid in LG:
+        rows = d.get("egypt_table") if key == "egypt" else (T.get(lid) or {}).get("rows")
+        if not rows: continue
+        R = [dict(rank=r["rank"], ar=ar(r["team"]), crest=FIX[r["team"]][1] if r["team"] in FIX else CREST.get(ar(r["team"])), p=r["p"], gd=r["gd"], pts=r["pts"]) for r in rows[:20]]
+        R = [dict(r, crest=r["crest"] if r["crest"] and os.path.exists(f"{ROOT}/assets/clubs/{r['crest']}.png") else None) for r in R]
+        h = hashlib.md5(json.dumps([3, y, R], ensure_ascii=False).encode()).hexdigest()[:10]
+        rel = f"live/wa/{key}-{h}.jpg"; f = os.path.join(ROOT, rel)
+        if not os.path.exists(f):
+            png = table_img.make("جدول " + title, f"موسم {y} – {y + 1}", R, "/tmp/wa-table.png")
+            if not png: continue
+            from PIL import Image
+            Image.open(png).convert("RGB").save(f, quality=88, optimize=True)
+            for o in sorted(glob.glob(os.path.join(ROOT, f"live/wa/{key}-*.jpg")), key=os.path.getmtime)[:-3]: os.remove(o)
+            print("table picture", rel)
+        res["tables"][key]["img"] = "https://raw.githubusercontent.com/ehabnofall/kora247-site/main/" + rel
+        res["tables"][key]["cap"] = f"🏆 *جدول {title}*\nآخر تحديث: {str(d.get('updated') or '')[:16]} بتوقيت القاهرة\n\nالجدول كامل:\nhttps://kora247.online/tables.html#{key}"
+try:
+    pictures()
+except Exception as e:
+    print("table pictures failed:", e)
 json.dump(res, open(os.path.join(ROOT, "live/wa.json"), "w", encoding="utf-8"), ensure_ascii=False)
 print("wa.json ok", len(res["tables"]), "tables")
