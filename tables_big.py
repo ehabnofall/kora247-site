@@ -42,7 +42,7 @@ _LEAGUES = [("egypt", 233, "الدوري المصري"), ("pl", 39, "الدور�
 _TJS = """<script>(function(){
 var LG=__LG__,NM=__NM__,CL=__CL__,OWN=__OWN__,LIVE={'1H':1,'2H':1,ET:1,P:1,LIVE:1,HT:1,BT:1};
 var cur=location.hash.replace('#','')||'egypt',DATA=null,TABS=null;
-var st=document.createElement('style');st.textContent='.k247-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22e55c;margin-left:8px;vertical-align:middle;animation:k247p 1.4s infinite}@media(max-width:560px){.xs-h{display:none}}@keyframes k247p{0%{box-shadow:0 0 0 0 rgba(34,229,92,.7)}70%{box-shadow:0 0 0 9px rgba(34,229,92,0)}100%{box-shadow:0 0 0 0 rgba(34,229,92,0)}}';document.head.appendChild(st);
+var st=document.createElement('style');st.textContent='.k247-on img{animation:k247c 1.3s ease-in-out infinite;border-radius:50%;padding:3px;box-sizing:border-box;background:rgba(34,229,92,.22)}@keyframes k247c{0%,100%{filter:drop-shadow(0 0 1px #22e55c);box-shadow:0 0 0 0 rgba(34,229,92,.9);transform:scale(1.15)}50%{filter:drop-shadow(0 0 5px #22e55c) drop-shadow(0 0 9px #22e55c);box-shadow:0 0 0 6px rgba(34,229,92,.35);transform:scale(1.32)}}@media(prefers-reduced-motion:reduce){.k247-on img{animation:none;box-shadow:0 0 0 4px #22e55c}}@media(max-width:560px){.xs-h{display:none}}@keyframes k247p{0%{box-shadow:0 0 0 0 rgba(34,229,92,.7)}70%{box-shadow:0 0 0 9px rgba(34,229,92,0)}100%{box-shadow:0 0 0 0 rgba(34,229,92,0)}}';document.head.appendChild(st);
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
 function ar(x){return NM[x]||x;}
 var EN=false;try{EN=localStorage.getItem('k247lang')==='en'||/[?&]lang=en/.test(location.search);}catch(e){}
@@ -52,15 +52,15 @@ function render(){
  var tabs='<div class="lgbox" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px">'+LG.map(function(l){var on=l[0]===cur;return '<a href="#'+l[0]+'" data-k="'+l[0]+'" class="lgb'+(on?' lgb-on':'')+'" style="background-image:url(/assets/navbtn/lg-'+l[0]+'-'+(EN?'en':'ar')+'.webp?v=3)" aria-label="'+l[2]+'">'+l[2]+'</a>';}).join('')+'</div>';
  var rows=[];
  if(L[0]==='egypt'){rows=(DATA&&DATA.egypt_table&&DATA.egypt_table.length)?DATA.egypt_table:OWN;}
- else{rows=(TABS&&TABS[L[1]]&&TABS[L[1]].rows)||[];}
+ else{rows=(DATA&&DATA.tables_live&&DATA.tables_live[L[1]])||(TABS&&TABS[L[1]]&&TABS[L[1]].rows)||[];}
  var pl={};((DATA&&DATA.fixtures)||[]).forEach(function(f){if(f.league_id===L[1]&&LIVE[f.status]){pl[f.home]=1;pl[f.away]=1;}});
  var upd=(L[0]==='egypt')?((DATA&&DATA.updated)||''):((TABS&&TABS[L[1]]&&TABS[L[1]].updated)||'');
  var h=tabs+'<h2 style="margin:6px 0 0;font-size:24px;font-weight:900;border-right:6px solid #d90f0f;padding-right:10px">جدول '+L[2]+'</h2>';
  if(!rows.length){h+='<p style="color:#bdbdbd;font-size:17px">جارٍ تجهيز الجدول… يتحدث تلقائيًا كل نصف ساعة.</p>';}
  else{h+='<div style="background:#18181b;border-radius:14px;padding:6px 10px;overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px;min-width:0"><thead><tr style="color:#b5b5b5"><th style="padding:8px">#</th><th style="padding:8px;text-align:start">الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th class="xs-h">له</th><th class="xs-h">عليه</th><th>الفارق</th><th>نقاط</th></tr></thead><tbody>'+
-  rows.map(function(r){var on=pl[r.team]?'<span class="k247-dot" title="تلعب الآن"></span>':'';var a=ar(r.team);
-   return '<tr style="border-top:1px solid #26262b;text-align:center"><td style="padding:8px">'+r.rank+'</td><td style="padding:8px;text-align:start;font-weight:800">'+on+crest(a)+esc(EN?r.team:a)+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td class="xs-h">'+r.gf+'</td><td class="xs-h">'+r.ga+'</td><td dir="ltr">'+(r.gd>0?'+':'')+r.gd+'</td><td style="font-weight:900;color:#fff">'+r.pts+'</td></tr>';}).join('')+'</tbody></table></div>';
-  h+='<div style="color:#8a8a8a;font-size:13px;font-weight:700">'+(upd?('آخر تحديث: '+esc(upd)+' بتوقيت القاهرة • '):'')+'النقطة الخضراء النابضة = الفريق يلعب الآن</div>';}
+  rows.map(function(r){var on=(r.live||pl[r.team])?' class="k247-on" title="'+(EN?'Playing now':'تلعب الآن')+'"':'';var a=ar(r.team);
+   return '<tr style="border-top:1px solid #26262b;text-align:center"><td style="padding:8px">'+r.rank+'</td><td style="padding:8px;text-align:start;font-weight:800"'+on+'>'+crest(a)+esc(EN?r.team:a)+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td class="xs-h">'+r.gf+'</td><td class="xs-h">'+r.ga+'</td><td dir="ltr">'+(r.gd>0?'+':'')+r.gd+'</td><td style="font-weight:900;color:#fff">'+r.pts+'</td></tr>';}).join('')+'</tbody></table></div>';
+  h+='<div style="color:#8a8a8a;font-size:13px;font-weight:700">'+(upd?('آخر تحديث: '+esc(upd)+' بتوقيت القاهرة • '):'')+'الشعار النابض بالأخضر = الفريق يلعب الآن</div>';}
  document.getElementById('tb-box').innerHTML=h;if(window.__k247lastcur!==cur){window.__k247lastcur=cur;var sc=document.querySelector('#tb-box div[style*="overflow-x"]');if(sc)sc.scrollLeft=0;}
  Array.prototype.forEach.call(document.querySelectorAll('#tb-box a[data-k]'),function(a){a.onclick=function(e){e.preventDefault();cur=a.getAttribute('data-k');history.replaceState(null,'','#'+cur);render();};});
 }
@@ -75,7 +75,7 @@ _TJS = (_TJS.replace('__LG__', _tj.dumps([[k, i, n] for k, i, n in _LEAGUES], en
         .replace('__OWN__', _tj.dumps(_own, ensure_ascii=False)))
 _tin = '<div style="display: flex; flex-direction: column; gap: 18px"><div id="tb-box" style="display: flex; flex-direction: column; gap: 16px"><p style="color:#bdbdbd">جارٍ التحميل…</p></div></div>' + _TJS
 _thtml = page_shell('جداول الدوريات الكبرى', 'جداول الدوريات الكبرى: المصري والإنجليزي والإسباني والإيطالي والألماني والفرنسي والسعودي والتركي | Kora247',
-                    'ترتيب الدوريات الكبرى لحظة بلحظة مع نقطة خضراء نابضة بجانب كل فريق يلعب الآن.', 'جداول الدوريات الكبرى', _tin)
+                    'ترتيب الدوريات الكبرى لحظة بلحظة مع شعار نابض بالأخضر لكل فريق يلعب الآن.', 'جداول الدوريات الكبرى', _tin)
 _thtml = _thtml.replace('<link rel="canonical" href="https://kora247.online/">', '<link rel="canonical" href="https://kora247.online/tables.html">')
 open(f'{SITE}/tables.html', 'w', encoding='utf-8').write(_thtml)
 print('tables page built')

@@ -7,7 +7,7 @@ var AR={'Al Ahly':'الأهلي','Zamalek SC':'الزمالك','Zamalek':'الز
 var ST={NS:'لم تبدأ',TBD:'لم يحدد',FT:'انتهت',AET:'انتهت بعد الأشواط الإضافية',PEN:'انتهت بركلات الترجيح',HT:'بين الشوطين',PST:'مؤجلة',CANC:'ملغاة',ABD:'متوقفة',SUSP:'متوقفة',INT:'متوقفة',BT:'استراحة',P:'ركلات الترجيح',LIVE:'مباشر'};
 var LIVE={'1H':1,'2H':1,ET:1,P:1,LIVE:1,HT:1,BT:1};
 (function(){var st=document.createElement('style');st.textContent='.k247-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22e55c;margin-left:8px;vertical-align:middle;animation:k247p 1.4s infinite}@keyframes k247p{0%{box-shadow:0 0 0 0 rgba(34,229,92,.75)}70%{box-shadow:0 0 0 9px rgba(34,229,92,0)}100%{box-shadow:0 0 0 0 rgba(34,229,92,0)}}';document.head.appendChild(st);})();
-var PL={};
+var PL={};var k0=document.createElement('style');k0.textContent='.k247-on img{animation:k247c 1.3s ease-in-out infinite;border-radius:50%;padding:3px;box-sizing:border-box;background:rgba(34,229,92,.22)}@keyframes k247c{0%,100%{filter:drop-shadow(0 0 1px #22e55c);box-shadow:0 0 0 0 rgba(34,229,92,.9);transform:scale(1.15)}50%{filter:drop-shadow(0 0 5px #22e55c) drop-shadow(0 0 9px #22e55c);box-shadow:0 0 0 6px rgba(34,229,92,.35);transform:scale(1.32)}}@media(prefers-reduced-motion:reduce){.k247-on img{animation:none;box-shadow:0 0 0 4px #22e55c}}';document.head.appendChild(k0);
 AR=Object.assign(AR,__EXTRA__);var SUF=__SUF__;
 var NM={};function n(x){x=String(x==null?'':x);if(AR[x])return AR[x];for(var k in SUF){if(x.length>k.length&&x.slice(-k.length)===k){var b=x.slice(0,-k.length);if(AR[b])return AR[b]+SUF[k];}}if(NM[x]&&!EN)return NM[x];return x;}
 var EN=false;try{EN=localStorage.getItem('k247lang')==='en'||/[?&]lang=en/.test(location.search);}catch(e){}
@@ -42,7 +42,7 @@ function load(){fetch('/live/data.json?t='+Date.now()).then(function(r){return r
  PL={};(d.fixtures||[]).forEach(function(f){if(f.league_id===233&&LIVE[f.status]){PL[n(f.home)]=1;PL[n(f.away)]=1;}});
  var t=(d.egypt_table&&d.egypt_table.length)?d.egypt_table:OWN;
  if(t.length){tb.innerHTML='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px"><thead><tr style="color:#b5b5b5"><th style="padding:8px">#</th><th style="padding:8px;text-align:right">الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th class="xs-h">له</th><th class="xs-h">عليه</th><th>الفارق</th><th>نقاط</th></tr></thead><tbody>'+
-  t.map(function(r){return '<tr style="border-top:1px solid #26262b;text-align:center"><td style="padding:8px">'+r.rank+'</td><td style="padding:8px;text-align:right;font-weight:800">'+(PL[n(r.team)]?'<span class="k247-dot" title="تلعب الآن"></span>':'')+tle(r.team)+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td class="xs-h">'+r.gf+'</td><td class="xs-h">'+r.ga+'</td><td dir="ltr">'+(r.gd>0?'+':'')+r.gd+'</td><td style="font-weight:900;color:#ff7a7a">'+r.pts+'</td></tr>';}).join('')+'</tbody></table></div>';}
+  t.map(function(r){return '<tr style="border-top:1px solid #26262b;text-align:center"><td style="padding:8px">'+r.rank+'</td><td style="padding:8px;text-align:right;font-weight:800"'+(r.live?' class="k247-on" title="تلعب الآن"':'')+'>'+tle(r.team)+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td class="xs-h">'+r.gf+'</td><td class="xs-h">'+r.ga+'</td><td dir="ltr">'+(r.gd>0?'+':'')+r.gd+'</td><td style="font-weight:900;color:#ff7a7a">'+r.pts+'</td></tr>';}).join('')+'</tbody></table></div>';}
  else{var hh=document.getElementById('live-th');if(hh)hh.style.display='none';}
 }).catch(function(){});}
 sbtn();load();setInterval(load,60000);
@@ -71,26 +71,6 @@ _inner = ('<div style="display: flex; flex-direction: column; gap: 22px">'
 open(f'{SITE}/live.html', 'w', encoding='utf-8').write(nav_href(page_shell('__none__', 'مباريات اليوم والنتائج المباشرة | Kora247', 'نتائج مباريات اليوم لحظة بلحظة في الدوري المصري والبطولات العالمية، وجدول ترتيب الدوري المصري.', 'مباريات اليوم والنتائج المباشرة', _inner), 'live.html'))
 print('live page built')
 
-# ---- pulsing green dot next to teams that are playing now, in the home-page league table ----
-import re as _re
-_AR_JS = _re.search(r"var AR=\{.*?\};", LIVE_JS, _re.S).group(0)
-_AR_JS += "AR=Object.assign(AR," + _json.dumps(_an.ALL, ensure_ascii=False) + ");"
-PULSE_JS = """(function(){
-""" + _AR_JS + """
-var LIVE={'1H':1,'2H':1,ET:1,P:1,LIVE:1,HT:1,BT:1};
-var st=document.createElement('style');st.textContent='.k247-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22e55c;margin-left:8px;vertical-align:middle;animation:k247p 1.4s infinite}@keyframes k247p{0%{box-shadow:0 0 0 0 rgba(34,229,92,.75)}70%{box-shadow:0 0 0 9px rgba(34,229,92,0)}100%{box-shadow:0 0 0 0 rgba(34,229,92,0)}}';document.head.appendChild(st);
-function run(){fetch('/live/data.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
- var pl={};(d.fixtures||[]).forEach(function(f){if(f.league_id===233&&LIVE[f.status]){pl[AR[f.home]||f.home]=1;pl[AR[f.away]||f.away]=1;}});
- var tds=document.querySelectorAll('table td');
- for(var i=0;i<tds.length;i++){var td=tds[i],dot=td.querySelector('.k247-dot'),nm=(td.textContent||'').trim();
-  if(pl[nm]){if(!dot){var sp=document.createElement('span');sp.className='k247-dot';sp.title='\u062a\u0644\u0639\u0628 \u0627\u0644\u0622\u0646';td.insertBefore(sp,td.firstChild);}}
-  else if(dot){dot.parentNode.removeChild(dot);}}
- }).catch(function(){});}
-run();setInterval(run,60000);
-})();
-"""
-open(f'{SITE}/assets/pulse.js', 'w', encoding='utf-8').write(PULSE_JS)
-_ix = open(f'{SITE}/index.html', encoding='utf-8').read()
-if 'assets/pulse.js' not in _ix:
-    _ix = _ix.replace('</body>', '<script src="/assets/pulse.js?v=1" defer></script></body>', 1)
-    open(f'{SITE}/index.html', 'w', encoding='utf-8').write(_ix)
+# (24 Dec 2026) the pulsing green dot is now the crest itself: rows with live:1 in data.json (tools/live_tables.py) get class k247-on in egypt-live.js, live.html and tables.html.
+import os as _osp
+if _osp.path.exists(f'{SITE}/assets/pulse.js'): _osp.remove(f'{SITE}/assets/pulse.js')
