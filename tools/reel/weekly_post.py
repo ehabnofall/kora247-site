@@ -4,7 +4,7 @@ weekly-wide.jpg, weekly-cover.jpg, weekly.json {title, short_title, caption, yt_
 Usage: python3 weekly_post.py <sha> [parts]   parts = youtube,short,facebook,instagram,stories (default all). Run from the folder with the files."""
 import json, os, subprocess, sys, time, uuid
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '..')]
-import urllib.request
+import urllib.error, urllib.request
 import fbpages, ig_post as I, story_post as ST, yt_upload
 sha = sys.argv[1]; parts = (sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] else 'youtube,short,facebook,instagram,stories').split(',')
 m = json.load(open('weekly.json', encoding='utf-8')); RAW = f'https://raw.githubusercontent.com/{I.REPO}/{sha}/'
@@ -54,4 +54,17 @@ if 'short' in parts: go('SHORT', short)
 if 'stories' in parts:
     for p, tk in pages: go('STORY ' + p, lambda: ST.facebook(tk, 'weekly-teaser.mp4', p))
     go('STORY instagram', lambda: ST.instagram(os.environ['IG_TOKEN'].strip(), RAW + 'weekly-teaser.mp4'))
+def drop(token, i):
+    # takes one story down by its id
+    for x in ([i] if ':' not in i else [i.split(':')[1], i.replace(':', '_')]):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(ST.G + x + '?access_token=' + token, method='DELETE'), timeout=60) as r: return json.load(r)
+        except urllib.error.HTTPError as e: err = json.load(e).get('error', {}); last = (err.get('code'), (err.get('message') or '')[:160])
+    raise RuntimeError(last)
+
+
+# parts entries "drop=<page>:<story post id>" and "dropig=<media id>": take exactly these stories down (BOBOS's order only)
+for x in parts:
+    if x.startswith('drop='): go('DROP ' + x[5:], lambda: drop(dict(pages)[x[5:].split(':')[0]], x[5:]))
+    if x.startswith('dropig='): go('DROPIG ' + x[7:], lambda: drop(os.environ['IG_TOKEN'].strip(), x[7:]))
 sys.exit(bad)
