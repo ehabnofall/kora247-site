@@ -27,5 +27,5 @@ jobs:
           case "$SHA" in (*[!0-9a-f]*|'') echo "bad sha"; exit 1;; esac
           which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
           git fetch -q --depth 1 origin "$SHA"; mkdir /tmp/w
-          for f in weekly.mp4 weekly-tall.mp4 weekly-teaser.mp4 weekly-wide.jpg weekly-cover.jpg weekly.json; do git show "$SHA:$f" > "/tmp/w/$f"; done
+          for f in weekly.mp4 weekly-tall.mp4 weekly-teaser.mp4 weekly-wide.jpg weekly-cover.jpg weekly-short.mp4 weekly.json; do git show "$SHA:$f" > "/tmp/w/$f"; done
           T="$PWD/tools/reel/weekly_post.py"; cd /tmp/w; ls -la; python3 "$T" "$SHA" "$PARTS"
