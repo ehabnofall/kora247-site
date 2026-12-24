@@ -1,6 +1,6 @@
-"""Live league tables (BOBOS 24 Dec 2026): from the first whistle both teams show one more match played and are marked live (their crest pulses green);
-if the match is abandoned / cancelled / postponed the extra match goes away by itself. After the final whistle the result is added at once
-(points, goals, rank) until API-Football's own table has it. State: live/kick.json {fixture: {l, h, a, bh, ba, st, gh, ga, ts}} (bh/ba = matches played before kick-off)."""
+"""Live league tables (BOBOS 24 Dec 2026): from the first whistle both teams show one more match played and are marked live (the crest pulses green when winning, red when losing, grey when level);
+if the match is abandoned / cancelled / postponed the extra match goes away by itself. Points, goals and rank follow the live score
+(as FotMob does) until API-Football's own table has the match. State: live/kick.json {fixture: {l, h, a, bh, ba, st, gh, ga, ts}} (bh/ba = matches played before kick-off)."""
 import json, time
 FILE = "live/kick.json"
 ON = ("1H", "HT", "2H", "ET", "BT", "P", "LIVE", "INT", "SUSP")
@@ -9,8 +9,13 @@ DONE = ("FT", "AET", "PEN")
 
 
 def load():
-    try: return json.load(open(FILE, encoding="utf-8"))
-    except Exception: return {}
+    try: k = json.load(open(FILE, encoding="utf-8"))
+    except Exception: k = {}
+    try:   # tools/kick_seed.json: matches added by hand (e.g. the job was down at kick-off); ignored after 12 hours
+        for f, v in json.load(open("tools/kick_seed.json", encoding="utf-8")).items():
+            if time.time() - v["ts"] < 43200: k.setdefault(f, v)
+    except Exception: pass
+    return k
 
 
 def update(kick, fixtures, tables, now=None):
@@ -40,12 +45,11 @@ def apply(rows, lid, kick):
         for t, b, f, g in ((v["h"], v["bh"], v["gh"], v["ga"]), (v["a"], v["ba"], v["ga"], v["gh"])):
             r = R.get(t)
             if not r: continue
-            if v["st"] in PLAY: r["live"] = 1
+            if v["st"] in PLAY: r["live"] = "w" if f > g else "l" if f < g else "d"
             if r["p"] > b: continue    # the API already counts it
             r["p"] += 1
-            if v["st"] in DONE:
-                moved = True; r["w"] += f > g; r["d"] += f == g; r["l"] += f < g
-                r["gf"] += f; r["ga"] += g; r["gd"] += f - g; r["pts"] += 3 if f > g else 1 if f == g else 0
+            moved = True; r["w"] += f > g; r["d"] += f == g; r["l"] += f < g
+            r["gf"] += f; r["ga"] += g; r["gd"] += f - g; r["pts"] += 3 if f > g else 1 if f == g else 0
     if moved:
         rows.sort(key=lambda r: (-r["pts"], -r["gd"], -r["gf"], r["rank"]))
         for i, r in enumerate(rows, 1): r["rank"] = i

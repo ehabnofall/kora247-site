@@ -69,7 +69,7 @@ def matches():
 def table(title, rows, link):
     out = [f"🏆 *جدول {title}*", "الترتيب. الفريق — النقاط (لعب)"]
     for r in rows[:20]:
-        out.append(f"{r['rank']}. {ar(r['team'])}{' 🟢' if r.get('live') else ''} — *{r['pts']}* ({r['p']})")
+        out.append(f"{r['rank']}. {ar(r['team'])}{ {'w': ' 🟢', 'l': ' 🔴', 'd': ' ⚪'}.get(r.get('live'), '') } — *{r['pts']}* ({r['p']})")
     out.append(f"\nالجدول كامل:\n{link}")
     return "\n".join(out)
 
@@ -108,7 +108,7 @@ def pictures():
         if not rows: continue
         R = [dict(rank=r["rank"], ar=ar(r["team"]), crest=FIX[r["team"]][1] if r["team"] in FIX else CREST.get(ar(r["team"])), p=r["p"], gd=r["gd"], pts=r["pts"], live=r.get("live", 0)) for r in rows[:20]]
         R = [dict(r, crest=r["crest"] if r["crest"] and os.path.exists(f"{ROOT}/assets/clubs/{r['crest']}.png") else None) for r in R]
-        h = hashlib.md5(json.dumps([4, y, R], ensure_ascii=False).encode()).hexdigest()[:10]
+        h = hashlib.md5(json.dumps([5, y, R], ensure_ascii=False).encode()).hexdigest()[:10]
         rel = f"live/wa/{key}-{h}.jpg"; f = os.path.join(ROOT, rel)
         if not os.path.exists(f):
             png = table_img.make("جدول " + title, f"موسم {y} – {y + 1}", R, "/tmp/wa-table.png")
