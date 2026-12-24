@@ -69,10 +69,33 @@ FB_PAGE_ID = "1467601473107029"  # Kora247.Online page (public id)
 
 
 def fb_send(token, text, url, image=None, page=None):
+    """_fb_send; a post with several pictures that Facebook refuses goes out with the first picture only."""
+    try:
+        return _fb_send(token, text, url, image, page)
+    except Exception as e:
+        if not isinstance(image, (list, tuple)):
+            raise
+        print("several pictures refused, posting the first one:", e)
+        return _fb_send(token, text, url, image[0], page)
+
+
+def _fb_send(token, text, url, image=None, page=None):
     """Post to the Kora247.Online Facebook page (Graph API, page token from the repo secret).
     With a banner image it is a photo post (caption = text + link); otherwise a text post with the link card."""
     import urllib.parse, uuid
-    if image:
+    if isinstance(image, (list, tuple)):    # several pictures in one post: upload unpublished, then one feed post
+        ids = []
+        for im in image:
+            bd = uuid.uuid4().hex
+            body = b"".join(("--%s\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n%s\r\n" % (bd, k, v)).encode() for k, v in (("published", "false"), ("access_token", token)))
+            body += ("--%s\r\nContent-Disposition: form-data; name=\"source\"; filename=\"p.png\"\r\nContent-Type: image/png\r\n\r\n" % bd).encode() + open(im, "rb").read() + ("\r\n--%s--\r\n" % bd).encode()
+            with urllib.request.urlopen(urllib.request.Request("https://graph.facebook.com/v21.0/%s/photos" % (page or FB_PAGE_ID), data=body, method="POST",
+                                        headers={"Content-Type": "multipart/form-data; boundary=" + bd}), timeout=60) as r:
+                ids.append(json.load(r)["id"])
+        d = {"message": text + "\n\nلحظة بلحظة 👇 " + url, "access_token": token}
+        d.update({"attached_media[%d]" % i: json.dumps({"media_fbid": x}) for i, x in enumerate(ids)})
+        req = urllib.request.Request("https://graph.facebook.com/v21.0/%s/feed" % (page or FB_PAGE_ID), data=urllib.parse.urlencode(d).encode(), method="POST")
+    elif image:
         bd = uuid.uuid4().hex
         parts = []
         for k, v in (("caption", text + "\n\nلحظة بلحظة 👇 " + url), ("access_token", token)):
@@ -90,10 +113,11 @@ def fb_send(token, text, url, image=None, page=None):
     if page is None:                      # same post on the extra pages (fbpages.py); never fails the main post
         try:
             import fbpages, shutil, os as _os
-            img = None
-            if image and _os.path.exists(image):   # keep a copy: the banner file may be replaced before the delayed post
-                img = "/tmp/fbq-%d-%s" % (int(time.time() * 1000), _os.path.basename(image))
-                shutil.copy(image, img)
+            def keep(im):   # keep a copy: the banner file may be replaced before the delayed post
+                o = "/tmp/fbq-%d-%s" % (time.time_ns(), _os.path.basename(im))
+                shutil.copy(im, o)
+                return o
+            img = [keep(i) for i in image] if isinstance(image, (list, tuple)) else keep(image) if image and _os.path.exists(image) else None
             fbpages.enqueue("goal", {"text": text, "url": url, "image": img})
         except Exception as e:
             print("fbpages:", e)
@@ -107,6 +131,7 @@ HOURS = ["الثانية عشرة", "الواحدة", "الثانية", "الث�
 KITS = {"Al Ahly": {"body": "#d90f0f", "trim": "#ffffff", "num": "#ffffff"},
         "Zamalek SC": {"body": "#ffffff", "trim": "#c8102e", "num": "#c8102e", "stripe": "#c8102e"},
         "Egypt": {"body": "#c8102e", "trim": "#ffffff", "num": "#ffffff"},
+        "Ceramica Cleopatra": {"body": "#0a1040", "trim": "#ffffff", "num": "#ffffff"},
         "Raja Casablanca": {"body": "#0a7a3c", "trim": "#ffffff", "num": "#ffffff"}}
 
 
@@ -306,8 +331,8 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
                         lu.add(fid)
                         img = None
                         try:
-                            import lineup_banner
-                            img = lineup_banner.make(spec) if not man else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", man["img"])
+                            import lineup_banner, lineup_team
+                            img = (lineup_team.pair(spec["home"], spec["away"], spec["info"]) or lineup_banner.make(spec)) if not man else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", man["img"])
                         except Exception as e:
                             print("lineup banner failed:", e)
                         sent.append(text)

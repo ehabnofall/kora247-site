@@ -25,7 +25,8 @@ def prepare(j):
         side[k] = dict(team=nm, ar=P.ar(nm), formation=s['formation'], xi=xi, kit=P._kit(nm, None, False), gk=P._kit(nm, None, True))
         lines += ['', f"{side[k]['ar']} ({s['formation']}):", '، '.join(x[0] for x in xi)]
     t = f"📋 التشكيل الرسمي: {side['home']['ar']} × {side['away']['ar']}"
-    img = lineup_banner.make(dict(home=side['home'], away=side['away'], info=f"{l['league']} • {P.time_words(l['time'])}"))
+    import lineup_team
+    info = f"{l['league']} • {P.time_words(l['time'])}"; img = lineup_team.pair(side['home'], side['away'], info) or lineup_banner.make(dict(home=side['home'], away=side['away'], info=info))
     if not img: sys.exit('drawing failed')
     return t + '\n' + '\n'.join(lines), t, P.SITE + '/live.html', img
 
