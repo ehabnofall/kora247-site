@@ -30,6 +30,7 @@ EOF
 python3 build.py
 # QA GATE 2: built site (broken images/links/og:image)
 python3 qa.py site || { echo 'QA FAILED on the built site: nothing was published'; exit 1; }
+[ -z "$DRYRUN" ] || { echo "DRY RUN: built and checked, nothing published"; exit 0; }
 MSG="${1:-Kora247 news update}"
 cd "$SITE"
 # commit FIRST, then replay on top of what others pushed: a stash here left conflict marks on the live home page (22 Dec 20:58)
