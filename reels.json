@@ -1,5 +1,66 @@
 [
 {
+"id": "ahly-january-meeting-after-ceramica-bekrar-two-million-dollars-midfielder",
+"title": "بعد صافرة سيراميكا يبدأ الحساب.. اجتماع رباعي يحسم الراحلين عن الأهلي ومليونا دولار ثمن بقرار",
+"h1": "اجتماع الحسم في الأهلي<br>بعد سيراميكا",
+"sub": "بيع بقرار ولاعب وسط أجنبي على الطاولة",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-24T10:01:55+02:00"
+},
+{
+"id": "zamalek-doctor-banza-no-adductor-tear-appeal-yellow-card-pyramids-enppi",
+"title": "لا تمزق ولا إصابة خطيرة.. طبيب الزمالك يطمئن الجماهير على بانزا والنادي يتحرك ضد إنذاره",
+"h1": "طبيب الزمالك:<br>لا تمزق عند بانزا",
+"sub": "إجهاد خفيف وعودة منتظرة في الكأس",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T10:01:55+02:00"
+},
+{
+"id": "amin-omar-returns-ittihad-zed-after-zamalek-complaint-round-12",
+"title": "بعد جولة من الغياب.. أمين عمر يعود اليوم بصافرة الاتحاد وزد والأنظار على كل قرار",
+"h1": "أمين عمر يعود<br>الاتحاد وزد 5 مساءً",
+"sub": "صراع على المربع الذهبي",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"ittihad",
+"zed"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T10:01:55+02:00"
+},
+{
+"id": "real-madrid-mbappe-contract-extension-2032-three-more-years",
+"title": "عقده حتى 2029 ولا يكفي.. ريال مدريد يريد مبابي ثلاث سنوات إضافية",
+"h1": "ريال مدريد يريد مبابي<br>حتى 2032",
+"sub": "تمديد ثلاث سنوات على الطاولة",
+"big": "",
+"tag": "الدوري الإسباني",
+"clubs": [
+"real-madrid"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-24T10:01:55+02:00"
+},
+{
 "id": "zamalek-five-demands-football-association-referees-committee-el-ghazy-statement",
 "title": "«فقدت شرعيتها».. الزمالك يفتح النار على لجنة الحكام ويضع 5 مطالب أمام اتحاد الكرة",
 "h1": "5 مطالب من الزمالك<br>لاتحاد الكرة",
@@ -10,7 +71,7 @@
 "zamalek"
 ],
 "club": "zamalek",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-24T09:01:31+02:00"
 },
@@ -554,65 +615,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-23T16:59:49+02:00"
-},
-{
-"id": "konyaspor-part-ways-mostafa-mohamed-official-14-matches-two-goals",
-"title": "14 مباراة وهدفان.. كونيا سبور يعلن رسميًا الاستغناء عن مصطفى محمد بعد أشهر من ضمه",
-"h1": "كونيا سبور يستغني<br>عن مصطفى محمد",
-"sub": "بيان رسمي بعد 14 مباراة وهدفين",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"konyaspor"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-23T16:00:25+02:00"
-},
-{
-"id": "bernal-barcelona-new-contract-june-2031-official-la-masia",
-"title": "رسميًا حتى 2031.. برشلونة يحصّن مارك بيرنال جوهرة خط الوسط",
-"h1": "برشلونة يمدد عقد بيرنال<br>حتى 2031",
-"sub": "إعلان رسمي من النادي",
-"big": "",
-"tag": "الدوري الإسباني",
-"clubs": [
-"barcelona"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-23T16:00:25+02:00"
-},
-{
-"id": "zamalek-insists-half-stadium-fans-enppi-egypt-cup-december-31",
-"title": "نصف المدرجات حقنا.. الزمالك يرفض التنازل عن حصة جماهيره أمام الشرقية إنبي",
-"h1": "الزمالك يتمسك<br>بنصف المدرجات",
-"sub": "أمام الشرقية إنبي في كأس مصر",
-"big": "",
-"tag": "كأس مصر",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "cup",
-"time": "2026-12-23T16:00:25+02:00"
-},
-{
-"id": "talaea-elgaish-seven-goals-eleven-matches-two-wins-before-zamalek",
-"title": "سبعة أهداف في 11 مباراة.. هجوم طلائع الجيش الصائم أمام فرصة مفاجأة الزمالك",
-"h1": "سبعة أهداف فقط<br>لطلائع الجيش",
-"sub": "قبل مواجهة الزمالك الليلة",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"talaea-elgaish"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T16:00:25+02:00"
 }
 ]
