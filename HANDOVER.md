@@ -230,3 +230,5 @@ Indexing task (00:15) stays too.
 - kora-live v7: 30 s cache while a match of our leagues is on, 2 minutes otherwise.
 - live.yml polls every 50 s while an Egyptian league / Ahly / Zamalek / Egypt match is on, and pushes a goal or whistle at once (tools/live_urgent.py); everything else every 6 minutes.
 - share.html opens WhatsApp with an invitation and a random bot number (api.whatsapp.com, because wa.me spoils the ball emoji). Button in WACARD (app.py); link also in the table captions (wa_text.py).
+- 24 Dec 2026 22:24 Cairo: FIRST WEEKLY VIDEO «حصيلة الأسبوع» posted by MAIN through weekly.yml (sha e1b9f28e): YouTube 8S9lxCcQKxw, Short lBXljVBdiXs, 3 Facebook pages, Instagram reel, 4 stories; archived as videos/2026-12-24-weekly. Do NOT post it again. Voice = BOBOS (his own ad-libs are kept).
+- push_live.py: a goal the API sends first without a scorer and then corrects is not posted twice.
