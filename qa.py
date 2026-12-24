@@ -25,7 +25,10 @@ def cards():
     n = 0
     with sync_playwright() as pw:
         b = pw.chromium.launch()
+        # only the banners drawn in this run (older ones passed this check when they were drawn); QA_ALL=1 checks everything
+        new = set(open('/tmp/cards_changed').read().split()) if os.path.exists('/tmp/cards_changed') and not os.environ.get('QA_ALL') else None
         for f in sorted(glob.glob(f'{GEN}/cards/*.html') + glob.glob(f'{GEN}/cards_en/*.html')):
+            if new is not None and os.path.basename(os.path.dirname(f)) + '/' + os.path.basename(f)[:-5] not in new: continue
             name = os.path.basename(os.path.dirname(f)).replace('cards_en','EN') + '/' + os.path.basename(f)[:-5]
             pg = b.new_page(viewport={'width': 1080 if name.endswith('/table') else 1200, 'height': 1350 if name.endswith('/table') else 675})
             pg.goto('file://' + f); pg.wait_for_timeout(250)

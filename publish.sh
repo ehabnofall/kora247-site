@@ -7,6 +7,7 @@ cd "$GEN"
 # get any news another run published meanwhile, so we never overwrite it
 git -c user.name=Kora247 -c user.email=noreply@kora247.online pull -q --rebase --autostash origin source || true
 (cd "$SITE" && git pull -q --rebase --autostash origin main || true)
+rm -f /tmp/cards_changed; touch /tmp/cards_changed
 python3 cards.py
 python3 cards_en.py
 # QA GATE 1 (before anything is published): banner layout (text over date/tag/logo/crests, wrong crests)
@@ -14,13 +15,16 @@ python3 qa.py cards || { echo 'QA FAILED on banners: fix them, nothing was publi
 python3 - <<'EOF'
 from PIL import Image
 import glob, os
+new = set(open('/tmp/cards_changed').read().split())   # only the banners drawn now (or missing on the site)
 for p in glob.glob('/home/claude/gen/cards/*.png'):
     n = os.path.basename(p)[:-4]
     out = f'/home/claude/kora247-site/assets/news/{n}-2026-12-10.jpg'
+    if 'cards/' + n not in new and os.path.exists(out): continue
     Image.open(p).convert('RGB').save(out, quality=80, optimize=True, progressive=True)
 for p in glob.glob('/home/claude/gen/cards_en/*.png'):
     n = os.path.basename(p)[:-4]
     out = f'/home/claude/kora247-site/assets/news/{n}-en-2026-12-10.jpg'
+    if 'cards_en/' + n not in new and os.path.exists(out): continue
     Image.open(p).convert('RGB').save(out, quality=80, optimize=True, progressive=True)
 EOF
 python3 build.py

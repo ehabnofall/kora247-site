@@ -110,17 +110,29 @@ table_css = '''.card{width:1080px;height:1350px}.main{top:150px;bottom:80px;gap:
 .hd{display:flex;gap:6px;padding:0 16px;color:#aaa;font-size:20px;font-weight:700}.hd .n{flex:1}.hd .c{width:62px;text-align:center}.hd .pt{width:72px;text-align:center}'''
 cards['table'] = page('<div class="hd"><span style="width:40px">#</span><span class="n">الفريق</span><span class="c">لعب</span><span class="c">فاز</span><span class="c">تعادل</span><span class="c">خسر</span><span class="c">له</span><span class="c">عليه</span><span class="c">الفارق</span><span class="pt">نقاط</span></div>' + rows, 'ترتيب الدوري المصري', f'بعد الجولة {max(r[1]+r[2]+r[3] for r in TABLE_FULL)}', table_css)
 
+def changed(folder, cards):
+    """only cards whose HTML is new or different (24 Dec 2026: drawing all 1900 every time took 15 minutes). FORCE_CARDS=1 draws everything, e.g. after changing the logo or a crest."""
+    import os
+    r = []
+    for n, src in cards.items():
+        h = f'/home/claude/gen/{folder}/{n}.html'
+        if os.environ.get('FORCE_CARDS') or not os.path.exists(h[:-5] + '.png') or not os.path.exists(h) or open(h, encoding='utf-8').read() != src: r.append(n)
+    with open('/tmp/cards_changed', 'a') as f: f.writelines(f'{folder}/{n}\n' for n in r)
+    return r
+
 def render_all():
+  todo = changed('cards', cards)
   with sync_playwright() as pw:
       b = pw.chromium.launch()
-      for name, src in cards.items():
+      for name in todo:
+          src = cards[name]
           w, h = (1080, 1350) if name == 'table' else (1200, 675)
           pg = b.new_page(viewport={'width': w, 'height': h})
-          open(f'/home/claude/gen/cards/{name}.html','w').write(src); pg.goto(f'file:///home/claude/gen/cards/{name}.html'); pg.wait_for_timeout(500)
+          open(f'/home/claude/gen/cards/{name}.html','w',encoding='utf-8').write(src); pg.goto(f'file:///home/claude/gen/cards/{name}.html'); pg.wait_for_timeout(500)
           pg.screenshot(path=f'/home/claude/gen/cards/{name}.png')
           pg.close()
       b.close()
-  print('ok')
+  print('ok, drawn:', len(todo), 'of', len(cards))
 
 if __name__ == '__main__':
     render_all()

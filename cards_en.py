@@ -72,14 +72,16 @@ if 'africa' in out:
     out['africa'] = C.page(inner, meta['africa'][0], 'December 2026', extra_css=EXTRA + '.row{direction:ltr}.row .t{text-align:left}').replace('<html dir="rtl">', '<html dir="ltr">')
 
 def render():
+    todo = C.changed('cards_en', out)
     with sync_playwright() as pw:
         b = pw.chromium.launch()
-        for name, src in out.items():
+        for name in todo:
+            src = out[name]
             pg = b.new_page(viewport={'width': 1200, 'height': 675})
             open(f'/home/claude/gen/cards_en/{name}.html', 'w', encoding='utf-8').write(src)
             pg.goto(f'file:///home/claude/gen/cards_en/{name}.html'); pg.wait_for_timeout(400)
             pg.screenshot(path=f'/home/claude/gen/cards_en/{name}.png'); pg.close()
         b.close()
-    print('en cards:', len(out))
+    print('en cards drawn:', len(todo), 'of', len(out))
 if __name__ == '__main__':
     render()

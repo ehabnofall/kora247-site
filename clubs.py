@@ -389,6 +389,7 @@ def clubs_in(text):
         if b != 'المصري البورسعيدي': t = t.replace(b, ' ')
     found = []
     for n in _ORDER:
+        if n not in t: continue   # 24 Dec 2026: without this every run compiled 300,000 patterns (one minute)
         if re.search(r'(?<![\w])[وبلف]?' + re.escape(n) + r'(?![\w])', t):
             s = CLUB_AR[n]
             if has(s) and s not in found: found.append(s)
