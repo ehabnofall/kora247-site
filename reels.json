@@ -1,5 +1,64 @@
 [
 {
+"id": "yasser-ibrahim-bassam-red-cards-after-final-whistle-ahly-ittihad-monday-defence-problem",
+"title": "الحمراء بعد الصافرة.. ياسر إبراهيم يغيب أمام الاتحاد بعد اشتباك مع حارس سيراميكا",
+"h1": "ياسر إبراهيم يغيب<br>أمام الاتحاد",
+"sub": "طرده مع بسام بعد صافرة النهاية",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ceramica"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-24T22:44:21+02:00"
+},
+{
+"id": "raja-beat-wydad-3-2-casablanca-derby-amloud-stoppage-time-jabrane-missed-penalty",
+"title": "الوداد يهدر ركلة جزاء والرجاء يعاقبه في الوقت القاتل.. ديربي الدار البيضاء ينتهي 3-2",
+"h1": "الرجاء 3-2 الوداد<br>في الوقت القاتل",
+"sub": "العملود يحسم الديربي",
+"big": "",
+"tag": "الدوري المغربي",
+"clubs": [
+"raja"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-24T22:44:21+02:00"
+},
+{
+"id": "rami-rabia-scores-al-ain-beat-sharjah-2-1-uae-pro-league",
+"title": "رامي ربيعة هدافًا هذه المرة.. مدافع مصر يفتتح فوز العين على الشارقة",
+"h1": "ربيعة يسجل<br>والعين يفوز",
+"sub": "الشارقة 1-2 العين",
+"big": "",
+"tag": "المحترفون",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-24T22:44:21+02:00"
+},
+{
+"id": "trabzonspor-beat-sebat-4-1-turkish-cup-round-of-16-without-salah-malinovskyi-franculino",
+"title": "طرابزون سبور يفوز 4-1 دون صلاح ويبلغ دور الستة عشر.. والعين على فنربخشة",
+"h1": "طرابزون 4-1 سيبات<br>في غياب صلاح",
+"sub": "إلى دور الستة عشر من الكأس",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"trabzonspor"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-24T22:44:21+02:00"
+},
+{
 "id": "ahly-ceramica-2-2-analysis-ben-sharki-double-saves-qamsan-first-half-bassam-nine-saves",
 "title": "بن شرقي أنقذ ليلة أفسدها قمصان.. الأهلي يعود من بعيد أمام سيراميكا ويخسر نقطتين في سباق القمة",
 "h1": "الأهلي يعود من بعيد<br>أمام سيراميكا",
@@ -11,7 +70,7 @@
 "ahly"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-24T22:04:24+02:00"
 },
@@ -552,66 +611,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-24T13:01:46+02:00"
-},
-{
-"id": "shobair-zamalek-statements-do-not-win-titles-el-ghazy-no-mistakes-ahly-example",
-"title": "شوبير للزمالك: البيانات لا تصنع البطولات.. واسألوا الأهلي",
-"h1": "شوبير: البيانات<br>لا تصنع البطولات",
-"sub": "رسالة إلى الزمالك بعد أزمة الغازي",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T13:01:46+02:00"
-},
-{
-"id": "zamalek-new-assiut-branch-contract-signing-today-20-feddans-no-construction-cost",
-"title": "القلعة البيضاء تصل إلى الصعيد.. الزمالك يوقع اليوم عقد إنشاء فرعه في أسيوط الجديدة",
-"h1": "الزمالك يوقع عقد<br>فرع أسيوط الجديدة",
-"sub": "20 فدانًا في قلب الصعيد",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T13:01:46+02:00"
-},
-{
-"id": "raja-wydad-casablanca-derby-tonight-fans-boycott-ahly-confederation-rival",
-"title": "ديربي بلا صوته المعتاد.. الرجاء منافس الأهلي يواجه الوداد الليلة وروابط الجماهير تقاطع",
-"h1": "الرجاء والوداد الليلة<br>ديربي بلا روابط",
-"sub": "منافس الأهلي تحت الضغط",
-"big": "",
-"tag": "الدوري المغربي",
-"clubs": [
-"raja"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-24T13:01:46+02:00"
-},
-{
-"id": "ahly-targets-in-ceramica-qalawa-agreement-bobo-if-emam-ashour-leaves-tonight",
-"title": "خصوم الليلة وصفقات الغد.. الأهلي يواجه سيراميكا وعينه على قلاوة وبوبو",
-"h1": "قلاوة وبوبو<br>عين الأهلي على سيراميكا",
-"sub": "خصوم الليلة وصفقات الغد",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ceramica"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T12:01:38+02:00"
 }
 ]
