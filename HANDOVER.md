@@ -111,7 +111,7 @@ account runs inside its own chat. Runs that fire inside that chat need no approv
 ## 4b. Reel stories — who posts them (corrected 20 Dec, 23:55)
 The real reason no story went out on Sun 20 Dec was a bug: latest.json "made" was stuck on 19 Dec, so the story tasks
 thought every reel was old. Fixed in reels.yml (made + slots now written on every reel).
-The BACKUP's three scheduled story tasks on the laptop (≈11:20, 16:20, 23:45 Cairo + the 10:00 match-day one) post the
+The BACKUP's three scheduled story tasks on the laptop (since 25 Dec 2026, BOBOS: ~25 min AFTER the reel is out: 11:43, 16:43, 00:11 Cairo + the 10:12 match-day one; the 00:11 task posts the evening reel that carries the previous day's date) post the
 reel stories EVERY DAY, Fri–Sun included. Keep them running. The MAIN account does NOT post stories (avoids doubles).
 Indexing task (00:15) stays too.
 
@@ -233,3 +233,4 @@ Indexing task (00:15) stays too.
 - 24 Dec 2026 22:24 Cairo: FIRST WEEKLY VIDEO «حصيلة الأسبوع» posted by MAIN through weekly.yml (sha e1b9f28e): YouTube 8S9lxCcQKxw, Short lBXljVBdiXs, 3 Facebook pages, Instagram reel, 4 stories; archived as videos/2026-12-24-weekly. Do NOT post it again. Voice = BOBOS (his own ad-libs are kept).
 - push_live.py: a goal the API sends first without a scorer and then corrects is not posted twice.
 - 24 Dec 23:50: BOBOS on the weekly Short: focused, quick, NEVER with his voice (cut-up speech is "very bad"), last page «عاوز تشوف الفيديو كامل؟ اللينك في الكومنتات», and the full video's link as a comment under it. Made by gen/weekly/short.py (short-YYYY-MM-DD.json -> weekly-short.mp4, 20 s, 128 bpm, one fact per page); weekly_post.py part "short" posts that file. After posting, in the Mac Chrome: write the comment with the link and pin it, and set "Related video" in Studio (links in Shorts comments are not clickable, the related video is). For stories make the same with end texts t="التقرير كامل الآن", p="على صفحتنا ويوتيوب" as weekly-teaser.mp4, not social.py's teaser.
+- 25 Dec 00:05 (backup): BOBOS: reel stories moved to ~25 min after each reel (old times came before the reel was ready, so nothing was posted). See 4b.
