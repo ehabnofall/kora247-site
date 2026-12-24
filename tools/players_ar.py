@@ -58,7 +58,52 @@ for _k, _v in _KEYED.items():
 _LAST = {k: next(iter(v)) for k, v in _LAST.items() if len(v) == 1 and len(k) > 3}
 
 
+try:
+    import json as _json, os as _os
+    TOK = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "names_ar.json"), encoding="utf-8"))
+except Exception:
+    TOK = {}
+
+
+_COMMON = set(TOK.pop("_common", "").split())   # surnames that players of several clubs have: an initial is not enough («M. Hamdi» is not الونش)
+
+
+def words_ar(name):
+    """Arabic spelling word by word (names_ar.json: every word used in the Egyptian league squads, 24 Dec 2026). None when a word is unknown.
+    An initial at the start is dropped («J. Arthur» -> آرثر), «El/Al» joins the next word, «Abd El X» -> عبد الX."""
+    w = _re.sub(r"[.\-'’]", " ", (name or "").lower()).split()
+    while len(w) > 1 and len(w[0]) == 1:
+        w = w[1:]
+    while len(w) > 1 and w[-1] in ("el", "al"):
+        w = w[:-1]
+    out, i = [], 0
+    while i < len(w):
+        t = w[i]
+        if len(t) == 1:
+            i += 1; continue
+        if t in ("abd", "abdel", "abdul") and i + 1 < len(w):
+            j = i + 1
+            if w[j] in ("el", "al", "ul") and j + 1 < len(w): j += 1
+            v = TOK.get(w[j])
+            if not v: return None
+            out.append("عبد " + ("ال" + v if not v.startswith("ال") else v)); i = j + 1; continue
+        if t == "aboul" and i + 1 < len(w) and TOK.get(w[i + 1]):
+            out.append("أبو ال" + TOK[w[i + 1]]); i += 2; continue
+        if t in ("el", "al") and i + 1 < len(w):
+            v = TOK.get(w[i + 1])
+            if not v: return None
+            out.append(v if v.startswith("ال") else "ال" + v); i += 2; continue
+        v = TOK.get(t)
+        if not v and t[:2] in ("el", "al") and TOK.get(t[2:]):
+            v = "ال" + TOK[t[2:]]
+        if not v: return None
+        out.append(v); i += 1
+    return " ".join(out) or None
+
+
 def ar(name):
-    """Exact name, then the same name ignoring case/dots/hyphens/El, then a surname that only one known player has."""
-    k = _key(name)
-    return AR.get(name) or _KEYED.get(k) or (_LAST.get(k.split()[-1]) if k else None) or name
+    """Exact name, the same name ignoring case/dots/hyphens/El, a surname that only one known player has (only when the given name is missing or an initial:
+    «Ahmed Hany» is not «Mohamed Hany»), then word by word."""
+    k = _key(name); t = k.split()
+    return (AR.get(name) or _KEYED.get(k) or (_LAST.get(t[-1]) if t and (len(t) == 1 or len(t[0]) == 1) and t[-1] not in _COMMON else None)
+            or words_ar(name) or name)

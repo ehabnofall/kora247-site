@@ -27,6 +27,6 @@ jobs:
           export PATH="/home/claude/v/bin:$PATH"
           python3 -m playwright install --only-shell chromium >/dev/null
           printf '%s' "$DATA" | base64 -d > /tmp/lu.json
-          cd gen && python3 auto_lineup.py /tmp/lu.json
+          cd gen && python3 auto_lineup.py /tmp/lu.json $([ "$DRY" = true ] && echo force)
           if [ "$DRY" = "true" ]; then python3 cards.py; python3 cards_en.py; python3 qa.py cards; python3 build.py | tail -1; python3 qa.py site; git diff --stat | tail -3; exit 0; fi
           for i in 1 2 3; do bash publish.sh "Official line-up story (automatic)" && break; sleep 20; done
