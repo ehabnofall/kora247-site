@@ -1,5 +1,65 @@
 [
 {
+"id": "moetamad-gamal-three-match-ban-100-thousand-referee-report-el-ghazy",
+"title": "سطر واحد في تقرير الغازي.. معتمد جمال مهدد بالغياب 3 مباريات وغرامة 100 ألف جنيه",
+"h1": "معتمد جمال مهدد<br>بالإيقاف 3 مباريات",
+"sub": "تقرير الحكم أمام رابطة الأندية",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-24T13:01:46+02:00"
+},
+{
+"id": "shobair-zamalek-statements-do-not-win-titles-el-ghazy-no-mistakes-ahly-example",
+"title": "شوبير للزمالك: البيانات لا تصنع البطولات.. واسألوا الأهلي",
+"h1": "شوبير: البيانات<br>لا تصنع البطولات",
+"sub": "رسالة إلى الزمالك بعد أزمة الغازي",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T13:01:46+02:00"
+},
+{
+"id": "zamalek-new-assiut-branch-contract-signing-today-20-feddans-no-construction-cost",
+"title": "القلعة البيضاء تصل إلى الصعيد.. الزمالك يوقع اليوم عقد إنشاء فرعه في أسيوط الجديدة",
+"h1": "الزمالك يوقع عقد<br>فرع أسيوط الجديدة",
+"sub": "20 فدانًا في قلب الصعيد",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T13:01:46+02:00"
+},
+{
+"id": "raja-wydad-casablanca-derby-tonight-fans-boycott-ahly-confederation-rival",
+"title": "ديربي بلا صوته المعتاد.. الرجاء منافس الأهلي يواجه الوداد الليلة وروابط الجماهير تقاطع",
+"h1": "الرجاء والوداد الليلة<br>ديربي بلا روابط",
+"sub": "منافس الأهلي تحت الضغط",
+"big": "",
+"tag": "الدوري المغربي",
+"clubs": [
+"raja"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-24T13:01:46+02:00"
+},
+{
 "id": "ahly-targets-in-ceramica-qalawa-agreement-bobo-if-emam-ashour-leaves-tonight",
 "title": "خصوم الليلة وصفقات الغد.. الأهلي يواجه سيراميكا وعينه على قلاوة وبوبو",
 "h1": "قلاوة وبوبو<br>عين الأهلي على سيراميكا",
@@ -11,7 +71,7 @@
 "ceramica"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-24T12:01:38+02:00"
 },
@@ -552,66 +612,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-23T20:13:35+02:00"
-},
-{
-"id": "zamalek-official-lineup-talaea-mahdi-soliman-returns-farag-replaces-gaber",
-"title": "مفاجأة في المرمى.. المهدي سليمان يعود وعواد على الدكة في تشكيل الزمالك أمام الطلائع",
-"h1": "رسميًا.. تشكيل الزمالك<br>المهدي سليمان في المرمى",
-"sub": "عواد وعمر جابر على مقاعد البدلاء أمام الطلائع",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"talaea-elgaish"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T19:28:32+02:00"
-},
-{
-"id": "masry-beat-gouna-5-2-ali-sulieman-double-eighth-place-gouna-still-winless",
-"title": "سباعية في السويس.. المصري يكتسح الجونة 5-2 وعلي سليمان نجم الليلة بهدفين",
-"h1": "المصري يكتسح الجونة<br>بخماسية مقابل هدفين",
-"sub": "علي سليمان يسجل ثنائية وصلاح محسن يحسمها",
-"big": "5-2",
-"tag": "الدوري المصري",
-"clubs": [
-"masry",
-"gouna"
-],
-"club": "masry",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T19:28:32+02:00"
-},
-{
-"id": "ahly-three-positions-battle-ceramica-koka-tawfik-debes-playmaker-wing",
-"title": "عشرة لاعبين على ثلاثة مقاعد.. صراع ساخن في تشكيل الأهلي قبل سيراميكا",
-"h1": "صراع على 3 مراكز<br>في تشكيل الأهلي",
-"sub": "قبل مواجهة سيراميكا مساء الخميس",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ceramica"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T19:28:32+02:00"
-},
-{
-"id": "egyptian-super-cup-talks-final-stage-abou-rida-mohamed-yehia-lotfy-meeting",
-"title": "خبر سار لجماهير السوبر.. اتحاد الكرة: المفاوضات في مراحلها النهائية والحسم خلال أيام",
-"h1": "السوبر المصري<br>في المراحل النهائية",
-"sub": "اجتماع أبو ريدة ومحمد يحيى لطفي",
-"big": "",
-"tag": "السوبر المصري",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T19:28:32+02:00"
 }
 ]
