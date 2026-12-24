@@ -1,0 +1,24 @@
+name: flash
+# Breaking post in under a minute: tools/flash.py (never re-run a finished run: it would post again)
+on:
+  workflow_dispatch:
+    inputs:
+      data: { description: "base64 JSON, see tools/flash.py", required: true }
+      dry: { description: "true = draw only, post nothing", required: false, default: "false" }
+permissions:
+  contents: write
+jobs:
+  flash:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "tools\nlive\nassets", fetch-depth: 1 }
+      - env:
+          DATA: ${{ github.event.inputs.data }}
+          DRY: ${{ github.event.inputs.dry }}
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          FACEBOOK_PAGE_TOKEN_2: ${{ secrets.FACEBOOK_PAGE_TOKEN_2 }}
+          FACEBOOK_PAGE_TOKEN_3: ${{ secrets.FACEBOOK_PAGE_TOKEN_3 }}
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+        run: python3 tools/flash.py ci

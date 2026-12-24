@@ -288,7 +288,12 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
                 now = _dt.datetime.now(cai)
                 hh, mm = (int(x) for x in f["time"].split(":"))
                 mins = (now.replace(hour=hh, minute=mm, second=0, microsecond=0) - now).total_seconds() / 60
-                if -5 <= mins <= 75:
+                try:
+                    if json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lineup_manual.json"), encoding="utf-8")).get(fid, {}).get("posted"):
+                        lu.add(fid)
+                except Exception:
+                    pass
+                if -5 <= mins <= 75 and fid not in lu:
                     text, spec = lineup_post(f, get("fixtures/lineups?fixture=%s" % fid).get("response", []))
                     man = None
                     if not text:  # the API is late: tools/lineup_manual.json {fixture id: {text, img (repo path)}} posts at once, still only one time
