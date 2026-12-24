@@ -1,5 +1,65 @@
 [
 {
+"id": "ahly-targets-in-ceramica-qalawa-agreement-bobo-if-emam-ashour-leaves-tonight",
+"title": "خصوم الليلة وصفقات الغد.. الأهلي يواجه سيراميكا وعينه على قلاوة وبوبو",
+"h1": "قلاوة وبوبو<br>عين الأهلي على سيراميكا",
+"sub": "خصوم الليلة وصفقات الغد",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ceramica"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-24T12:01:38+02:00"
+},
+{
+"id": "collina-letter-egypt-fa-abdel-fattah-two-options-committee-or-saudi-tv-analysis",
+"title": "خطاب من كولينا يهز لجنة الحكام.. اتحاد الكرة يخيّر عبد الفتاح ونائبيه بين اللجنة والشاشة",
+"h1": "كولينا يخاطب<br>اتحاد الكرة",
+"sub": "عبد الفتاح ونائباه بين اللجنة والشاشة",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T12:01:38+02:00"
+},
+{
+"id": "zamalek-board-mohamed-tarek-minister-gohar-nabil-escalation-referees-abdel-fattah",
+"title": "محمد طارق يناشد وزير الرياضة: «ما يحدث مع الزمالك مهزلة».. والتصعيد مستمر",
+"h1": "الزمالك يناشد<br>وزير الرياضة",
+"sub": "محمد طارق: المطلب الرئيسي رحيل عبد الفتاح",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T12:01:38+02:00"
+},
+{
+"id": "ahmed-sami-pyramids-34-back-egypt-national-team-plans-march-angola",
+"title": "34 عامًا وما زال في الحسابات.. أحمد سامي يقترب من العودة إلى منتخب مصر في مارس",
+"h1": "أحمد سامي يقترب<br>من العودة للمنتخب",
+"sub": "في حسابات علي ماهر لمعسكر مارس",
+"big": "",
+"tag": "منتخب مصر",
+"clubs": [
+"flag-egypt",
+"pyramids"
+],
+"club": "",
+"hero": false,
+"section": "national",
+"time": "2026-12-24T12:01:38+02:00"
+},
+{
 "id": "qamsan-tactical-changes-ahly-4-1-4-1-ben-sharki-taher-striker-attia-holding",
 "title": "وجه جديد للأحمر.. ثلاث أفكار غيّر بها قمصان شكل الأهلي قبل اختبار سيراميكا الليلة",
 "h1": "ثلاث أفكار غيّرت<br>شكل الأهلي",
@@ -10,7 +70,7 @@
 "ahly"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-24T11:01:18+02:00"
 },
@@ -553,67 +613,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-23T19:28:32+02:00"
-},
-{
-"id": "mokwena-calmer-pyramids-football-legacy-needs-years-work-day-by-day",
-"title": "الإرث لا يُبنى في ليلة.. موكوينا يكشف خطة بيراميدز الطويلة وسر هدوئه على الخط",
-"h1": "موكوينا: إرث بيراميدز<br>يحتاج إلى سنوات",
-"sub": "تصريحات قبل مواجهة سموحة الليلة",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"pyramids"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T18:02:23+02:00"
-},
-{
-"id": "toney-manchester-united-january-shortlist-20-goals-half-million-weekly-ahli",
-"title": "20 هدفًا وراتب يبتلع الميزانية.. هل يكون توني طوق نجاة مانشستر يونايتد أم فخ يناير؟",
-"h1": "توني على قائمة<br>مانشستر يونايتد",
-"sub": "20 هدفًا وراتب ضخم",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"man-united"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-23T18:02:23+02:00"
-},
-{
-"id": "badr-banoun-message-after-raja-defeat-ahly-fans-criticism",
-"title": "«غدًا أنا حسيبكم».. رسالة غاضبة من بدر بانون بعد خسارة الرجاء أمام الأهلي",
-"h1": "بانون يرد على<br>جماهير الرجاء",
-"sub": "بعد الخسارة أمام الأهلي 3-1",
-"big": "",
-"tag": "الكونفدرالية",
-"clubs": [
-"raja",
-"ahly"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T18:02:23+02:00"
-},
-{
-"id": "ceramica-deny-special-bonus-beat-ahly-thursday-bobo-still-out",
-"title": "لا مكافأة خاصة لإسقاط الأهلي.. سيراميكا يرد على ما تردد ويخسر لاعبًا مهمًا",
-"h1": "لا مكافأة خاصة<br>لإسقاط الأهلي",
-"sub": "سيراميكا ينفي قبل مواجهة الخميس",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"ahly",
-"ceramica"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-23T18:02:23+02:00"
 }
 ]
