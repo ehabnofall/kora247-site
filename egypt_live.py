@@ -114,7 +114,7 @@ def table_html(rows=None, limit=None):
         return '<div style="color:#b5b5b5">الجدول يظهر هنا</div>'
     h = ('<tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th>'
          '<th class="xs-h">له</th><th class="xs-h">عليه</th><th>الفارق</th><th>نقاط</th></tr>')
-    r = ''.join(f'<tr><td>{x["rank"]}</td><td class="n{" k247-on" if x.get("live") else ""}">{crest(ar(x["team"]))}{E(ar(x["team"]))}</td><td>{x["p"]}</td><td>{x["w"]}</td>'
+    r = ''.join(f'<tr><td>{x["rank"]}</td><td class="n{f" k247-on k247-{x['live']}" if x.get("live") else ""}">{crest(ar(x["team"]))}{E(ar(x["team"]))}</td><td>{x["p"]}</td><td>{x["w"]}</td>'
                 f'<td>{x["d"]}</td><td>{x["l"]}</td><td class="xs-h">{x["gf"]}</td><td class="xs-h">{x["ga"]}</td>'
                 f'<td><bdi dir="ltr">{"+" if x["gd"] > 0 else ""}{x["gd"]}</bdi></td><td style="font-weight:900;color:#ff7a7a">{x["pts"]}</td></tr>' for x in rows)
     return f'<table class="egtb"><thead>{h}</thead><tbody>{r}</tbody></table>'
@@ -159,8 +159,8 @@ function row(f){var a=ar(f.home),b=ar(f.away),st=f.status,mid;
  return '<div class="egm"><span class="egt h"><span>'+e(a)+'</span>'+cr(a)+'</span><span class="egc">'+mid+'</span><span class="egt a">'+cr(b)+'<span>'+e(b)+'</span></span></div>';}
 function live(f,d){var x=(d.fixtures||[]).filter(function(g){return g.id===f.id;})[0];if(x){f.status=x.status;f.elapsed=x.elapsed;f.gh=x.gh;f.ga=x.ga;}return f;}
 function tbl(rows){var h=EN?'<tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th class="xs-h">GF</th><th class="xs-h">GA</th><th>GD</th><th>Pts</th></tr>':'<tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th class="xs-h">له</th><th class="xs-h">عليه</th><th>الفارق</th><th>نقاط</th></tr>';
- return '<table class="egtb"><thead>'+h+'</thead><tbody>'+rows.map(function(x){var n=ar(x.team);return '<tr><td>'+x.rank+'</td><td class="n'+(x.live?' k247-on" title="'+(EN?'Playing now':'تلعب الآن'):'')+'">'+cr(n)+e(n)+'</td><td>'+x.p+'</td><td>'+x.w+'</td><td>'+x.d+'</td><td>'+x.l+'</td><td class="xs-h">'+x.gf+'</td><td class="xs-h">'+x.ga+'</td><td><bdi dir="ltr">'+(x.gd>0?'+':'')+x.gd+'</bdi></td><td style="font-weight:900;color:#ff7a7a">'+x.pts+'</td></tr>';}).join('')+'</tbody></table>';}
-var st=document.createElement('style');st.textContent='.k247-on img{animation:k247c 1.3s ease-in-out infinite;border-radius:50%;padding:3px;box-sizing:border-box;background:rgba(34,229,92,.22)}@keyframes k247c{0%,100%{filter:drop-shadow(0 0 1px #22e55c);box-shadow:0 0 0 0 rgba(34,229,92,.9);transform:scale(1.15)}50%{filter:drop-shadow(0 0 5px #22e55c) drop-shadow(0 0 9px #22e55c);box-shadow:0 0 0 6px rgba(34,229,92,.35);transform:scale(1.32)}}@media(prefers-reduced-motion:reduce){.k247-on img{animation:none;box-shadow:0 0 0 4px #22e55c}}';document.head.appendChild(st);
+ return '<table class="egtb"><thead>'+h+'</thead><tbody>'+rows.map(function(x){var n=ar(x.team);return '<tr><td>'+x.rank+'</td><td class="n'+(x.live?' k247-on k247-'+x.live+'" title="'+(EN?'Playing now':'تلعب الآن'):'')+'">'+cr(n)+e(n)+'</td><td>'+x.p+'</td><td>'+x.w+'</td><td>'+x.d+'</td><td>'+x.l+'</td><td class="xs-h">'+x.gf+'</td><td class="xs-h">'+x.ga+'</td><td><bdi dir="ltr">'+(x.gd>0?'+':'')+x.gd+'</bdi></td><td style="font-weight:900;color:#ff7a7a">'+x.pts+'</td></tr>';}).join('')+'</tbody></table>';}
+var st=document.createElement('style');st.textContent='.k247-on{--c:#22e55c}.k247-l{--c:#ff2d2d}.k247-d{--c:#c3c8d0}.k247-on img{animation:k247c 1.3s ease-in-out infinite;border-radius:50%;padding:3px;box-sizing:border-box}@keyframes k247c{0%,100%{box-shadow:0 0 0 1px var(--c);transform:scale(1.15)}50%{box-shadow:0 0 0 3px var(--c),0 0 12px 5px var(--c);transform:scale(1.3)}}@media(prefers-reduced-motion:reduce){.k247-on img{animation:none;box-shadow:0 0 0 3px var(--c)}}';document.head.appendChild(st);
 function draw(d){NM=d.names||{};var r=d.egypt_round||{},ms=(r.matches||[]).map(function(f){return live(f,d);}),el;
  if(ms.length){var o=[],last=null;ms.forEach(function(f){if(f.date!==last){o.push('<div class="egd">'+day(f.date)+'</div>');last=f.date;}o.push(row(f));});
   if(el=document.getElementById('eg-round'))el.innerHTML='<div class="egr">'+o.join('')+'</div>';
@@ -178,4 +178,4 @@ def write_js():
     open(f'{SITE}/assets/egypt-live.js', 'w', encoding='utf-8').write(js)
 
 
-SCRIPT = '<script src="/assets/egypt-live.js?v=2" defer></script>'
+SCRIPT = '<script src="/assets/egypt-live.js?v=3" defer></script>'
