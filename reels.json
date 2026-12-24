@@ -1,5 +1,65 @@
 [
 {
+"id": "ahly-ceramica-2-2-analysis-ben-sharki-double-saves-qamsan-first-half-bassam-nine-saves",
+"title": "بن شرقي أنقذ ليلة أفسدها قمصان.. الأهلي يعود من بعيد أمام سيراميكا ويخسر نقطتين في سباق القمة",
+"h1": "الأهلي يعود من بعيد<br>أمام سيراميكا",
+"sub": "ثنائية بن شرقي تنقذ قمصان",
+"big": "2-2",
+"tag": "الأهلي",
+"clubs": [
+"ceramica",
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-24T22:04:24+02:00"
+},
+{
+"id": "modern-sport-beat-suez-petrojet-1-0-ten-men-ali-fawzi-level-with-ceramica-21-points",
+"title": "مدافع يسجل وعشرة لاعبين يصمدون.. مودرن سبورت يفوز على بتروجت ويلحق بسيراميكا",
+"h1": "بتروجت 0-1 مودرن<br>بهدف علي فوزي",
+"sub": "فوز بعشرة لاعبين و21 نقطة",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"montakhab-suez",
+"modern-sport"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T22:04:24+02:00"
+},
+{
+"id": "egyptian-league-top-scorers-after-round-12-mamdouh-9-mohsen-7-rayan-6-ben-sharki-5",
+"title": "بن شرقي يدخل سباق الهدافين بقوة.. ممدوح يحتفظ بالصدارة وصلاح محسن يطارده",
+"h1": "هدافو الدوري بعد<br>الجولة الثانية عشرة",
+"sub": "ممدوح 9 ومحسن 7 وريان 6 وبن شرقي 5",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T22:04:24+02:00"
+},
+{
+"id": "ahmed-hassan-criticises-ahly-players-second-goal-second-division-mistakes-pressure-title",
+"title": "«أخطاء لا يرتكبها فريق في الدرجة الثانية».. أحمد حسن يفتح النار على لاعبي الأهلي",
+"h1": "أحمد حسن ينتقد<br>لاعبي الأهلي",
+"sub": "بعد هدفي سيراميكا في الشوط الأول",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-24T22:04:24+02:00"
+},
+{
 "id": "ceramica-2-0-ahly-half-time-gradisar-double-against-former-club-qamsan-two-changes",
 "title": "صدمة الشوط الأول.. جراديشار يعاقب الأهلي بثنائية وقمصان يغير لاعبين في الدقيقة 35",
 "h1": "سيراميكا 2-0 الأهلي<br>في الشوط الأول",
@@ -11,7 +71,7 @@
 "ahly"
 ],
 "club": "ahly",
-"hero": true,
+"hero": false,
 "section": "league",
 "time": "2026-12-24T20:53:00+02:00"
 },
@@ -553,64 +613,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-24T12:01:38+02:00"
-},
-{
-"id": "collina-letter-egypt-fa-abdel-fattah-two-options-committee-or-saudi-tv-analysis",
-"title": "خطاب من كولينا يهز لجنة الحكام.. اتحاد الكرة يخيّر عبد الفتاح ونائبيه بين اللجنة والشاشة",
-"h1": "كولينا يخاطب<br>اتحاد الكرة",
-"sub": "عبد الفتاح ونائباه بين اللجنة والشاشة",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T12:01:38+02:00"
-},
-{
-"id": "zamalek-board-mohamed-tarek-minister-gohar-nabil-escalation-referees-abdel-fattah",
-"title": "محمد طارق يناشد وزير الرياضة: «ما يحدث مع الزمالك مهزلة».. والتصعيد مستمر",
-"h1": "الزمالك يناشد<br>وزير الرياضة",
-"sub": "محمد طارق: المطلب الرئيسي رحيل عبد الفتاح",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T12:01:38+02:00"
-},
-{
-"id": "ahmed-sami-pyramids-34-back-egypt-national-team-plans-march-angola",
-"title": "34 عامًا وما زال في الحسابات.. أحمد سامي يقترب من العودة إلى منتخب مصر في مارس",
-"h1": "أحمد سامي يقترب<br>من العودة للمنتخب",
-"sub": "في حسابات علي ماهر لمعسكر مارس",
-"big": "",
-"tag": "منتخب مصر",
-"clubs": [
-"flag-egypt",
-"pyramids"
-],
-"club": "",
-"hero": false,
-"section": "national",
-"time": "2026-12-24T12:01:38+02:00"
-},
-{
-"id": "qamsan-tactical-changes-ahly-4-1-4-1-ben-sharki-taher-striker-attia-holding",
-"title": "وجه جديد للأحمر.. ثلاث أفكار غيّر بها قمصان شكل الأهلي قبل اختبار سيراميكا الليلة",
-"h1": "ثلاث أفكار غيّرت<br>شكل الأهلي",
-"sub": "قمصان يختبر مشروعه أمام سيراميكا الليلة",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T11:01:18+02:00"
 }
 ]
