@@ -1,5 +1,37 @@
 [
 {
+"id": "hossam-hassan-ittihad-scorer-third-booking-misses-ahly-monday-suspension",
+"title": "بطاقة أثناء التبديل قد تهدي الأهلي غيابًا ثمينًا.. حسام حسن مهدد بالإيقاف قبل لقاء الاتحاد",
+"h1": "هداف الاتحاد مهدد<br>بالغياب أمام الأهلي",
+"sub": "إنذار ثالث لحسام حسن",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"ahly",
+"ittihad"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-25T10:41:59+02:00"
+},
+{
+"id": "biggest-market-value-rises-2026-diomande-olise-yamal-marmoush-kulusevski-falls",
+"title": "ديوماندي يقفز 75 مليون يورو ومرموش يفقد 20.. من كسب ومن خسر في سوق 2026؟",
+"h1": "ديوماندي يصعد<br>ومرموش يتراجع",
+"sub": "الرابحون والخاسرون في سوق 2026",
+"big": "",
+"tag": "كرة عالمية",
+"clubs": [
+"real-madrid",
+"tottenham"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-25T10:41:59+02:00"
+},
+{
 "id": "zamalek-attack-pyramids-ishu-or-hossam-ashraf-banza-replacement-sherif-suspended",
 "title": "إيشو أم حسام أشرف؟ الزمالك يبحث عن بديل بانزا قبل قمة بيراميدز",
 "h1": "إيشو أم حسام أشرف؟<br>من يعوض بانزا",
@@ -582,36 +614,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-24T17:04:36+02:00"
-},
-{
-"id": "dembele-umrah-makkah-thobe-ghutra-perfume-shop-after-intercontinental-title",
-"title": "بالثوب والغترة.. ديمبيلي في مكة لأداء العمرة بعد أيام من لقب القارات",
-"h1": "ديمبيلي في مكة<br>لأداء العمرة",
-"sub": "بالثوب والغترة بين الجماهير",
-"big": "",
-"tag": "كرة عالمية",
-"clubs": [
-"psg"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-24T17:04:36+02:00"
-},
-{
-"id": "three-battles-decide-ceramica-ahly-tonight-early-goal-midfield-bencharki-wing",
-"title": "ثلاث معارك تحسم ليلة الجبل الأخضر.. أين يفوز الأهلي وأين يؤلمه سيراميكا؟",
-"h1": "3 معارك تحسم<br>سيراميكا والأهلي",
-"sub": "الليلة 8 مساءً",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ceramica",
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T16:03:17+02:00"
 }
 ]
