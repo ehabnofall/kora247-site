@@ -1,5 +1,66 @@
 [
 {
+"id": "moetamad-gamal-three-matches-ban-decision-league-source-wensh-muscle-tear-pyramids",
+"title": "ضربتان في يوم واحد.. مصدر بالرابطة: إيقاف معتمد جمال 3 مباريات، والأشعة تُبعد الونش عن القمة",
+"h1": "إيقاف معتمد جمال<br>3 مباريات",
+"sub": "بحسب مصدر، والونش خارج القمة",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-25T18:42:34+02:00"
+},
+{
+"id": "women-league-round-15-ahly-7-0-pyramids-masar-4-0-enppi-zamalek-late-win-national-bank",
+"title": "سباعية للأهلي وهدف قاتل للزمالك.. فارق الأهداف وحده يفصل الأحمر عن مسار في دوري السيدات",
+"h1": "سباعية للأهلي<br>وفوز قاتل للزمالك",
+"sub": "دوري السيدات، الجولة 15",
+"big": "",
+"tag": "الكرة النسائية",
+"clubs": [
+"ahly",
+"zamalek"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-25T18:42:34+02:00"
+},
+{
+"id": "hussein-labib-zamalek-president-surgery-after-health-setback-missed-assiut-signing",
+"title": "غاب عن توقيع عقد أسيوط لهذا السبب.. حسين لبيب يستعد لجراحة بعد وعكة صحية",
+"h1": "حسين لبيب<br>يستعد لجراحة",
+"sub": "تمنيات بالشفاء لرئيس الزمالك",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-25T18:42:34+02:00"
+},
+{
+"id": "saka-ahead-of-schedule-arsenal-13-matches-out-crystal-palace-mateta-chilwell-nwaneri-recall",
+"title": "غاب 13 مباراة ويعود أسرع من المتوقع.. أرتيتا يطمئن جماهير أرسنال على ساكا قبل كريستال بالاس",
+"h1": "ساكا يعود<br>أسرع من المتوقع",
+"sub": "أرتيتا: لن نتعجل عودته",
+"big": "",
+"tag": "الدوري الإنجليزي",
+"clubs": [
+"arsenal"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-25T18:42:34+02:00"
+},
+{
 "id": "zanary-zamalek-exit-list-to-replace-omar-gaber-pyramids-80-percent-out",
 "title": "من قائمة البيع إلى قمة بيراميدز.. هل ينقذ مصطفى الزناري الجبهة اليمنى للزمالك؟",
 "h1": "الزناري من قائمة البيع<br>إلى القمة",
@@ -553,65 +614,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-24T22:04:24+02:00"
-},
-{
-"id": "modern-sport-beat-suez-petrojet-1-0-ten-men-ali-fawzi-level-with-ceramica-21-points",
-"title": "مدافع يسجل وعشرة لاعبين يصمدون.. مودرن سبورت يفوز على بتروجت ويلحق بسيراميكا",
-"h1": "بتروجت 0-1 مودرن<br>بهدف علي فوزي",
-"sub": "فوز بعشرة لاعبين و21 نقطة",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"montakhab-suez",
-"modern-sport"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T22:04:24+02:00"
-},
-{
-"id": "egyptian-league-top-scorers-after-round-12-mamdouh-9-mohsen-7-rayan-6-ben-sharki-5",
-"title": "بن شرقي يدخل سباق الهدافين بقوة.. ممدوح يحتفظ بالصدارة وصلاح محسن يطارده",
-"h1": "هدافو الدوري بعد<br>الجولة الثانية عشرة",
-"sub": "ممدوح 9 ومحسن 7 وريان 6 وبن شرقي 5",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T22:04:24+02:00"
-},
-{
-"id": "ahmed-hassan-criticises-ahly-players-second-goal-second-division-mistakes-pressure-title",
-"title": "«أخطاء لا يرتكبها فريق في الدرجة الثانية».. أحمد حسن يفتح النار على لاعبي الأهلي",
-"h1": "أحمد حسن ينتقد<br>لاعبي الأهلي",
-"sub": "بعد هدفي سيراميكا في الشوط الأول",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T22:04:24+02:00"
-},
-{
-"id": "ceramica-2-0-ahly-half-time-gradisar-double-against-former-club-qamsan-two-changes",
-"title": "صدمة الشوط الأول.. جراديشار يعاقب الأهلي بثنائية وقمصان يغير لاعبين في الدقيقة 35",
-"h1": "سيراميكا 2-0 الأهلي<br>في الشوط الأول",
-"sub": "ثنائية جراديشار وتغييران مبكران",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ceramica",
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T20:53:00+02:00"
 }
 ]
