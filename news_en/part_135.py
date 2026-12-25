@@ -1,0 +1,17 @@
+EN = {
+"zamalek-nine-players-free-to-sign-january-contracts-awad-fatouh-mansi-gaber": dict(
+ t="One Week and They Are Free: Nine Zamalek Players Can Sign for Any Club From January",
+ f=[("Number","9 players"),("Contracts end","At the end of this season"),("The club's position","No renewals before the unpaid wages are settled"),("The date","The start of January")],
+ b=["Zamalek are one week away from a date no club likes: from the start of January nine of their players will have the right to sign for another team and leave for free in the summer, because their contracts end with this season and no renewal talks have begun.",
+    "The names are goalkeepers Mohamed Awad and Mahdy Soliman, Omar Gaber, Ahmed Fatouh, Nasser Mansi and Abdallah El Said, along with Mostafa El Zenary, Youssef El Faransi and Seif Farouk Gaafar. El Said has announced that he intends to retire, while the board has put the whole file off until the late wages are paid, and is ready to hear suitable offers this winter.",
+    "The order of priorities is understandable: there is no sense in offering a new contract to a player who has not been paid for the old one. But the market does not wait. The two goalkeepers who have shared Zamalek's goal this season are on the same list, along with one of the team's most experienced men on the right. A club that loses both its goalkeepers for nothing cannot claim to be surprised, because the date has been written in the contracts for years.",
+    "Nobody is asking Zamalek to renew with everyone. What is needed is a short list of three names they cannot do without, and an honest meeting with them before the end of the month, even if the offer comes later. A clear word costs the club's treasury nothing, while silence could cost it half a team. Who would you choose first from this list?"],
+ l=["Who replaces Banza against Pyramids?","The wage crisis and the end-of-December deadline"], c=dict(h1="Nine Zamalek players<br>free from January",sub="Renewal talks have not started",tag="Zamalek")),
+"algiers-derby-usm-alger-mc-alger-tonight-zamalek-champions-league-rival-7pm": dict(
+ t="Algiers Derby Tonight: Zamalek's African Rivals Face 90 Minutes of Pressure Against USM Alger",
+ f=[("The match","USM Alger v MC Alger"),("Kick-off","7 pm Cairo time"),("Stadium","5 July 1962"),("The table","USMA third on 21, MCA fifth on 19")],
+ b=["USM Alger and MC Alger meet at 7 pm Cairo time this evening at the 5 July 1962 Stadium, in the capital derby postponed from round 11 of the Algerian league. USMA are third on 21 points and MCA fifth on 19, while JS Kabylie lead on 25.",
+    "The match matters to Zamalek fans too, because MC Alger are their closest chasers in Group B of the CAF Champions League, with six points to the Egyptian side's nine, after beating Club Africain in Rades with a goal from Zakaria Nabdaji.",
+    "The gap is only two points: a win takes MCA above their rivals and back into the title race, while a defeat leaves them a long way from the top before the end of the year. Moetamad Gamal should watch this one as a coach, not a spectator. Derbies reveal a team's nerves more than its plans, and a side that knows how to leave a full stadium with a result will be a hard opponent for Zamalek when they meet again."],
+ l=["Zamalek's African group table","Raja win the Casablanca derby"], c=dict(h1="USM Alger v MC Alger<br>in the Algiers derby",sub="Tonight, 7 pm Cairo time",tag="Algerian League")),
+}
