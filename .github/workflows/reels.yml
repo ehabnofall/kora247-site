@@ -4,7 +4,8 @@ on:
   workflow_dispatch:
     inputs:
       slot: { description: "morning | noon | evening", required: true, default: "noon" }
-      post: { description: "post to Facebook (yes/no)", required: false, default: "yes" }
+      post: { description: "yes = everywhere; rest = Instagram + YouTube + site only (Facebook already has it); no = nothing", required: false, default: "yes" }
+      now: { description: "render as if it were this Cairo time (ISO, e.g. 2026-12-25T16:05:00+02:00)", required: false, default: "" }
 permissions:
   contents: write
 concurrency:
@@ -14,6 +15,9 @@ jobs:
   reel:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:  # a stalled git transfer is aborted after 60 s instead of hanging until the job limit (25 Dec 2026, noon reel)
+      GIT_HTTP_LOW_SPEED_LIMIT: "1000"
+      GIT_HTTP_LOW_SPEED_TIME: "60"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -33,16 +37,17 @@ jobs:
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
           FACEBOOK_PAGE_TOKEN_2: ${{ secrets.FACEBOOK_PAGE_TOKEN_2 }}
           FACEBOOK_PAGE_TOKEN_3: ${{ secrets.FACEBOOK_PAGE_TOKEN_3 }}
+          NOW: ${{ github.event.inputs.now }}
         run: |
           if [ "${{ github.event.inputs.post }}" = "yes" ]; then P=--post; else P=; fi
-          python3 tools/reel/make_reel.py "${{ github.event.inputs.slot }}" $P --crests gen/club_logos
+          python3 tools/reel/make_reel.py "${{ github.event.inputs.slot }}" $P --crests gen/club_logos ${NOW:+--now "$NOW"}
       - name: Keep the latest reels on branch "reels" (one commit, force-pushed) + point the home page at the newest
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           S="${{ github.event.inputs.slot }}"; D=$(TZ=Africa/Cairo date +%F)
           ls reel-*.mp4 >/dev/null 2>&1 || { echo "no reel made"; exit 0; }
-          rm -rf /tmp/r; git clone -q --depth 1 -b reels "https://github.com/${{ github.repository }}.git" /tmp/r 2>/dev/null || mkdir -p /tmp/r
+          for i in 1 2 3; do rm -rf /tmp/r; timeout 300 git clone -q --depth 1 -b reels "https://github.com/${{ github.repository }}.git" /tmp/r && break; echo "clone try $i failed"; sleep 10; done; mkdir -p /tmp/r
           rm -rf /tmp/r/.git
           if [ "$S" = "matchday" ]; then
             NEW=""; CL=""
@@ -76,8 +81,8 @@ jobs:
             else bash tools/reel/tiktok_copy.sh "$NEW" /tmp/r/cover-latest.jpg /tmp/r/tiktok-latest.mp4 || true; fi
           fi
           ( cd /tmp/r && git init -q -b reels && git config user.name Kora247 && git config user.email noreply@kora247.online \
-            && git add . && git commit -q -m "reels $D $S" \
-            && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reels )
+            && git add . && git commit -q -m "reels $D $S" )
+          OK=; for i in 1 2 3; do timeout 400 git -C /tmp/r push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" reels && OK=1 && break; echo "push try $i failed"; sleep 10; done; [ -n "$OK" ]
           SHA=$(git -C /tmp/r rev-parse HEAD)
           # keep every video for good on branch "videos" + its own page on the site (videos/videos.json -> gen build)
           VID=""
@@ -89,13 +94,13 @@ jobs:
           echo "{\"sha\":\"$SHA\",\"slot\":\"$S\",\"date\":\"$D\",\"page\":\"$VID\"}" > assets/reel.json
           echo "MC_SHA=$SHA" >> $GITHUB_ENV; echo "MC_FILES=$MC" >> $GITHUB_ENV
       - name: Instagram Reel through the Instagram Graph API (free; needs IG_TOKEN)
-        if: ${{ github.event.inputs.post == 'yes' && env.MC_SHA != '' }}
+        if: ${{ github.event.inputs.post != 'no' && env.MC_SHA != '' }}
         continue-on-error: true
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: python3 tools/reel/ig_post.py "$MC_SHA" $MC_FILES
       - name: YouTube Short through our own YouTube Data API client (needs YT_* secrets)
-        if: ${{ github.event.inputs.post == 'yes' && env.MC_SHA != '' }}
+        if: ${{ github.event.inputs.post != 'no' && env.MC_SHA != '' }}
         continue-on-error: true
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -103,7 +108,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python3 tools/reel/yt_post.py "$MC_SHA" $MC_FILES
       - name: YouTube + Instagram + TikTok through Metricool (Facebook is posted above)
-        if: ${{ github.event.inputs.post == 'yes' && env.MC_SHA != '' }}
+        if: ${{ github.event.inputs.post != 'no' && env.MC_SHA != '' }}
         env:
           METRICOOL_TOKEN: ${{ secrets.METRICOOL_TOKEN }}
         run: python3 tools/reel/mc_post.py "$MC_SHA" $MC_FILES
