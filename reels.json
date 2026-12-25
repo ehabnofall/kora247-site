@@ -1,5 +1,34 @@
 [
 {
+"id": "fatouh-close-to-return-zamalek-pyramids-left-back-recovered-adductor",
+"title": "أول خبر سار قبل القمة.. أحمد فتوح يقترب من العودة لقيادة الجبهة اليسرى أمام بيراميدز",
+"h1": "فتوح يقترب<br>من العودة",
+"sub": "خبر سار للزمالك قبل بيراميدز",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"pyramids"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-25T20:41:54+02:00"
+},
+{
+"id": "al-wahda-beat-shabab-al-ahli-2-1-interim-coach-khecharem-jazira-lead-27-points",
+"title": "مدرب الرديف يفعلها في أول ليلة.. الوحدة يسقط شباب الأهلي في دبي والجزيرة يهرب بالصدارة",
+"h1": "الوحدة يسقط<br>شباب الأهلي 2-1",
+"sub": "مدرب الرديف يفوز في أول مباراة",
+"big": "",
+"tag": "الدوري الإماراتي",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-25T20:41:54+02:00"
+},
+{
 "id": "ahly-emam-ashour-permanent-sale-only-rejects-taawoun-loan-january",
 "title": "البيع أو البقاء.. الأهلي يرفض إعارة إمام عاشور إلى التعاون ويترك بابًا واحدًا مفتوحًا",
 "h1": "الأهلي يرفض إعارة<br>إمام عاشور",
@@ -585,34 +614,6 @@
 "club": "ahly",
 "hero": false,
 "section": "league",
-"time": "2026-12-24T22:44:21+02:00"
-},
-{
-"id": "raja-beat-wydad-3-2-casablanca-derby-amloud-stoppage-time-jabrane-missed-penalty",
-"title": "الوداد يهدر ركلة جزاء والرجاء يعاقبه في الوقت القاتل.. ديربي الدار البيضاء ينتهي 3-2",
-"h1": "الرجاء 3-2 الوداد<br>في الوقت القاتل",
-"sub": "العملود يحسم الديربي",
-"big": "",
-"tag": "الدوري المغربي",
-"clubs": [
-"raja"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-24T22:44:21+02:00"
-},
-{
-"id": "rami-rabia-scores-al-ain-beat-sharjah-2-1-uae-pro-league",
-"title": "رامي ربيعة هدافًا هذه المرة.. مدافع مصر يفتتح فوز العين على الشارقة",
-"h1": "ربيعة يسجل<br>والعين يفوز",
-"sub": "الشارقة 1-2 العين",
-"big": "",
-"tag": "المحترفون",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "pros",
 "time": "2026-12-24T22:44:21+02:00"
 }
 ]
