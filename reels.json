@@ -1,5 +1,36 @@
 [
 {
+"id": "zamalek-nine-players-free-to-sign-january-contracts-awad-fatouh-mansi-gaber",
+"title": "أسبوع واحد ويصبحون أحرارًا.. 9 لاعبين في الزمالك يملكون حق التوقيع لأي نادٍ من يناير",
+"h1": "9 لاعبين في الزمالك<br>أحرار من يناير",
+"sub": "ملف التجديد ما زال مغلقًا",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-25T11:42:33+02:00"
+},
+{
+"id": "algiers-derby-usm-alger-mc-alger-tonight-zamalek-champions-league-rival-7pm",
+"title": "ديربي الجزائر الليلة.. منافس الزمالك في أفريقيا تحت ضغط 90 دقيقة أمام اتحاد العاصمة",
+"h1": "اتحاد العاصمة والمولودية<br>في ديربي الجزائر",
+"sub": "الليلة 7 مساءً بتوقيت القاهرة",
+"big": "",
+"tag": "الدوري الجزائري",
+"clubs": [
+"usm-alger",
+"mc-alger"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-25T11:42:33+02:00"
+},
+{
 "id": "hossam-hassan-ittihad-scorer-third-booking-misses-ahly-monday-suspension",
 "title": "بطاقة أثناء التبديل قد تهدي الأهلي غيابًا ثمينًا.. حسام حسن مهدد بالإيقاف قبل لقاء الاتحاد",
 "h1": "هداف الاتحاد مهدد<br>بالغياب أمام الأهلي",
@@ -581,36 +612,6 @@
 "taawoun"
 ],
 "club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T17:04:36+02:00"
-},
-{
-"id": "zamalek-mandouh-nasr-keep-escalating-referees-only-want-justice-assiut-signed",
-"title": "«لا نطلب أكثر من العدل».. الزمالك يوقع عقد أسيوط ويتمسك بالتصعيد في ملف الحكام",
-"h1": "الزمالك: لا نطلب<br>أكثر من العدل",
-"sub": "المندوه ونصر: التصعيد مستمر",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T17:04:36+02:00"
-},
-{
-"id": "ceramica-cleopatra-new-shirt-first-appearance-against-ahly-tonight",
-"title": "بقميص جديد أمام الأهلي.. سيراميكا يغير مظهره في ليلة يحتاج فيها إلى تغيير الحظ",
-"h1": "قميص جديد<br>لسيراميكا أمام الأهلي",
-"sub": "الظهور الأول الليلة",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"ceramica"
-],
-"club": "",
 "hero": false,
 "section": "league",
 "time": "2026-12-24T17:04:36+02:00"
