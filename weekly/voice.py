@@ -40,8 +40,8 @@ def pieces(a,lines):
     return out
 def join(a,spans):  # spans of one line one after the other; pauses inside a line are cut to 0.42 s so the reading flows
     q=SR//50;out=[]
-    for x,y in spans:
-        c=a[max(0,int((x-.08)*SR)):int((y+.18)*SR)].copy();e=np.sqrt((c[:len(c)//q*q].reshape(-1,q)**2).mean(1));on=e>.012;i=0;r=[];last=0
+    for x,y,*gain in spans:  # optional third number = louder/quieter (a word he said too softly)
+        c=a[max(0,int((x-.08)*SR)):int((y+.18)*SR)].copy();c=np.clip(c*(gain[0] if gain else 1),-.95,.95);e=np.sqrt((c[:len(c)//q*q].reshape(-1,q)**2).mean(1));on=e>.012;i=0;r=[];last=0
         while i<len(on):
             if on[i]:i+=1;continue
             k=i

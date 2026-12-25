@@ -3,7 +3,7 @@ SR=44100
 import subprocess
 AF='highpass=f=80,afftdn=nf=-28,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=3,loudnorm=I=-16:TP=-1.5:LRA=7'
 for P in sys.argv[2:]:
-    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'/home/claude/vo/p{P}.wav','-af',AF,'-ac','1','-ar',str(SR),'/tmp/q.wav'],check=True)
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'/home/claude/gen/weekly/cache/voy/p{P}.wav','-af',AF,'-ac','1','-ar',str(SR),'/tmp/q.wav'],check=True)
     w=wave.open('/tmp/q.wav');a=np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(float)/32768
     q=SR//50;e=np.sqrt((a[:len(a)//q*q].reshape(-1,q)**2).mean(1));th=max(.006,np.percentile(e,95)*.07);on=e>th;seg=[];st=None;last=0;G=int(float(sys.argv[1])*50)
     for i,v in enumerate(on):
