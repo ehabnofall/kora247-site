@@ -1,5 +1,67 @@
 [
 {
+"id": "derby-county-friendlies-ahly-zamalek-million-dollars-each-pride-park-january-takeover",
+"title": "مليون دولار لكل قطب.. خطة لنقل الأهلي والزمالك إلى إنجلترا في يناير أمام ديربي كاونتي",
+"h1": "مليون دولار لكل نادٍ<br>أمام ديربي كاونتي",
+"sub": "خطة لوديتين في إنجلترا في يناير",
+"big": "",
+"tag": "الأهلي والزمالك",
+"clubs": [
+"ahly",
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-25T23:42:34+02:00"
+},
+{
+"id": "zamalek-abdel-nasser-mohamed-diagnosis-four-injuries-wensh-gaber-fatouh-banza-registration-ban",
+"title": "شدّان وإجهادان.. الزمالك يكشف التشخيص الكامل لأربعة لاعبين قبل ساعات من الحسم",
+"h1": "الزمالك يكشف تشخيص<br>أربعة مصابين",
+"sub": "الونش أقرب إلى الغياب وفتوح إلى العودة",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-25T23:42:34+02:00"
+},
+{
+"id": "mohanad-lasheen-ready-pyramids-zamalek-back-pain-rested-smouha-jurcic-decision",
+"title": "المتصدر يستعيد عقله في الوسط.. مهند لاشين جاهز لقمة الزمالك بعد راحة سموحة",
+"h1": "لاشين جاهز<br>لقمة الزمالك",
+"sub": "غاب عن سموحة بسبب آلام الظهر",
+"big": "",
+"tag": "بيراميدز",
+"clubs": [
+"pyramids",
+"zamalek"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-25T23:42:34+02:00"
+},
+{
+"id": "mourinho-tells-real-madrid-no-sales-january-endrick-alexander-arnold-carreras-vinicius",
+"title": "«لا تبيعوا أحدًا في يناير».. مورينيو يحذر إدارة ريال مدريد من سوق قد يكلفه الموسم",
+"h1": "مورينيو لإدارة الريال<br>لا بيع في يناير",
+"sub": "يخشى نقص البدائل في الهجوم",
+"big": "",
+"tag": "ريال مدريد",
+"clubs": [
+"real-madrid"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-25T23:42:34+02:00"
+},
+{
 "id": "koller-does-not-rule-out-ahly-return-no-offer-zurich-contract-qamsan-until-season-end",
 "title": "«لا يمكنني استبعاد العودة».. كولر يترك باب الأهلي مواربًا ويضع شرطًا اسمه زيورخ",
 "h1": "كولر: لا أستبعد<br>العودة إلى الأهلي",
@@ -553,68 +615,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-25T09:42:49+02:00"
-},
-{
-"id": "gerard-martin-one-match-ban-misses-catalan-derby-barcelona-espanyol-january-2",
-"title": "لم يغب عن أي مباراة ثم أوقفته بطاقة.. برشلونة يفقد جيرارد مارتن في ديربي كتالونيا",
-"h1": "جيرارد مارتن يغيب<br>عن ديربي كتالونيا",
-"sub": "إيقاف مباراة أمام إسبانيول",
-"big": "",
-"tag": "الدوري الإسباني",
-"clubs": [
-"barcelona",
-"espanyol"
-],
-"club": "barcelona",
-"hero": false,
-"section": "world",
-"time": "2026-12-25T09:42:49+02:00"
-},
-{
-"id": "ahly-pyramids-egyptian-super-cup-semifinal-regulations-holder-status-board-decides-invitation",
-"title": "حصل على صفة البطل واصطدم ببيراميدز.. السوبر المصري ينتظر كلمة مجلس الأهلي",
-"h1": "الأهلي وبيراميدز<br>في نصف نهائي السوبر",
-"sub": "والدعوة على طاولة مجلس الأهلي",
-"big": "",
-"tag": "السوبر المصري",
-"clubs": [
-"ahly",
-"pyramids"
-],
-"club": "ahly",
-"hero": true,
-"section": "cup",
-"time": "2026-12-25T08:43:24+02:00"
-},
-{
-"id": "emam-ashour-back-in-qamsan-plans-ittihad-monday-ahly-start-preparations-absentees",
-"title": "من خارج القائمة إلى طوق النجاة.. قمصان ينوي منح إمام عاشور فرصة بعد تعادل سيراميكا",
-"h1": "إمام عاشور يعود<br>إلى حسابات قمصان",
-"sub": "فرصة جديدة أمام الاتحاد",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ittihad"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-25T08:43:24+02:00"
-},
-{
-"id": "yasser-ibrahim-denies-insulting-bassam-misses-ittihad-suspension-is-it-fair",
-"title": "ياسر إبراهيم يغيب عن الاتحاد ويقسم: لم أسب بسام.. من يتحمل الخطأ الأكبر؟",
-"h1": "ياسر إبراهيم يغيب<br>ويقسم: لم أسب بسام",
-"sub": "من يتحمل الخطأ الأكبر؟",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-25T01:39:19+02:00"
 }
 ]
