@@ -1,5 +1,37 @@
 [
 {
+"id": "yassin-marei-starts-with-dari-ahly-ittihad-replace-yasser-ibrahim-ahead-of-hady-riad",
+"title": "من المدرج إلى التشكيل الأساسي.. ياسين مرعي يعوض ياسر إبراهيم أمام الاتحاد",
+"h1": "مرعي بديل<br>ياسر إبراهيم",
+"sub": "بجوار داري أمام الاتحاد",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ittihad"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-25T21:41:57+02:00"
+},
+{
+"id": "usm-alger-beat-mc-alger-2-0-derby-khaldi-boulaya-abdellaoui-red-zamalek-rival",
+"title": "سقوط ملاحق الزمالك في ديربي الجزائر.. اتحاد العاصمة ينهي عقدة سبع مباريات بثنائية",
+"h1": "اتحاد العاصمة يحسم<br>ديربي الجزائر 2-0",
+"sub": "منافس الزمالك يخسر ويفقد قائده",
+"big": "",
+"tag": "الدوري الجزائري",
+"clubs": [
+"usm-alger",
+"mc-alger"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-25T21:41:57+02:00"
+},
+{
 "id": "fatouh-close-to-return-zamalek-pyramids-left-back-recovered-adductor",
 "title": "أول خبر سار قبل القمة.. أحمد فتوح يقترب من العودة لقيادة الجبهة اليسرى أمام بيراميدز",
 "h1": "فتوح يقترب<br>من العودة",
@@ -583,37 +615,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-24T23:42:59+02:00"
-},
-{
-"id": "olise-bayern-munich-new-contract-2032-real-madrid-perez-mbappe-psg-interest",
-"title": "بايرن يغلق الباب بالمال.. عرض ضخم لأوليسيه حتى 2032 وريال مدريد يراقب",
-"h1": "بايرن يعرض على أوليسيه<br>عقدًا حتى 2032",
-"sub": "وريال مدريد يراقب",
-"big": "",
-"tag": "كرة عالمية",
-"clubs": [
-"bayern",
-"real-madrid"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-24T23:42:59+02:00"
-},
-{
-"id": "yasser-ibrahim-bassam-red-cards-after-final-whistle-ahly-ittihad-monday-defence-problem",
-"title": "الحمراء بعد الصافرة.. ياسر إبراهيم يغيب أمام الاتحاد بعد اشتباك مع حارس سيراميكا",
-"h1": "ياسر إبراهيم يغيب<br>أمام الاتحاد",
-"sub": "طرده مع بسام بعد صافرة النهاية",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ceramica"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T22:44:21+02:00"
 }
 ]
