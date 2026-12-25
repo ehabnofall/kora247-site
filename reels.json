@@ -1,5 +1,50 @@
 [
 {
+"id": "referee-nagy-report-yasser-ibrahim-bassam-disgraceful-conduct-three-match-ban-50-thousand",
+"title": "«سلوك مشين» في تقرير الحكم.. ياسر إبراهيم مهدد بالغياب ثلاث مباريات عن الأهلي",
+"h1": "ياسر إبراهيم مهدد<br>بالإيقاف 3 مباريات",
+"sub": "تقرير الحكم: سلوك مشين",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-25T16:42:27+02:00"
+},
+{
+"id": "karim-fouad-wants-ahly-loan-january-four-clubs-ceramica-masry-zed-national-bank",
+"title": "لا يريد البقاء على الدكة.. كريم فؤاد يطلب الإعارة من الأهلي وأربعة أندية تنتظر",
+"h1": "كريم فؤاد<br>يطلب الإعارة",
+"sub": "أربعة أندية تهتم بلاعب الأهلي",
+"big": "",
+"tag": "الانتقالات",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-25T16:42:27+02:00"
+},
+{
+"id": "turkish-cup-round-of-16-draw-trabzonspor-corum-salah-galatasaray-gaziantep-fenerbahce-kocaelispor",
+"title": "سجل صلاح في مرماه من قبل.. قرعة كأس تركيا تبتسم لطرابزون سبور في دور الستة عشر",
+"h1": "قرعة سهلة لصلاح<br>في كأس تركيا",
+"sub": "طرابزون سبور يواجه تشوروم في يناير",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"trabzonspor"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-25T16:42:27+02:00"
+},
+{
 "id": "zamalek-four-out-three-doubts-wensh-gaber-fatouh-pyramids-defence-puzzle",
 "title": "أربعة خارج الخدمة وثلاثة ينتظرون الطبيب.. من يحمي دفاع الزمالك أمام بيراميدز؟",
 "h1": "دفاع الزمالك في خطر<br>قبل القمة",
@@ -567,54 +612,6 @@
 "club": "ahly",
 "hero": false,
 "section": "league",
-"time": "2026-12-24T20:17:08+02:00"
-},
-{
-"id": "ittihad-beat-zed-2-0-floodlights-27-minutes-stoppage-fourth-place-wahid-toni",
-"title": "27 دقيقة في الظلام ثم هدفان.. الاتحاد يهزم زد ويخطف المركز الرابع من سيراميكا",
-"h1": "الاتحاد 2-0 زد<br>والرابع سكندري",
-"sub": "توقف 27 دقيقة بسبب الإضاءة",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"ittihad",
-"zed"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T20:17:08+02:00"
-},
-{
-"id": "premier-league-boxing-day-fixtures-tottenham-marmoush-bournemouth-hull-liverpool-newcastle-city",
-"title": "مرموش على موعد مع بورنموث والسيتي في اختبار نيوكاسل.. جدول «البوكسينج داي» بتوقيت القاهرة",
-"h1": "جدول البوكسينج داي<br>بتوقيت القاهرة",
-"sub": "مرموش وليفربول والسيتي وأرسنال",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"tottenham",
-"liverpool"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-24T20:17:08+02:00"
-},
-{
-"id": "roma-gasperini-lookman-atletico-madrid-january-loan-option-35-million",
-"title": "جاسبريني ينادي تلميذه القديم.. روما يخطط لاستعادة لوكمان من أتلتيكو مدريد",
-"h1": "روما يريد لوكمان<br>في يناير",
-"sub": "جاسبريني يطلب لاعبه السابق",
-"big": "",
-"tag": "الدوري الإيطالي",
-"clubs": [
-"roma",
-"atletico"
-],
-"club": "",
-"hero": false,
-"section": "world",
 "time": "2026-12-24T20:17:08+02:00"
 }
 ]
