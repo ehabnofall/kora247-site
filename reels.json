@@ -1,5 +1,52 @@
 [
 {
+"id": "zamalek-four-out-three-doubts-wensh-gaber-fatouh-pyramids-defence-puzzle",
+"title": "أربعة خارج الخدمة وثلاثة ينتظرون الطبيب.. من يحمي دفاع الزمالك أمام بيراميدز؟",
+"h1": "دفاع الزمالك في خطر<br>قبل القمة",
+"sub": "الونش وجابر وفتوح محل شك",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"pyramids"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-25T15:42:59+02:00"
+},
+{
+"id": "hamza-abdelkarim-wants-leave-barcelona-january-loan-ajax-playing-time-spanish-report",
+"title": "حمزة عبد الكريم يختار أن يلعب.. تقارير إسبانية: المهاجم المصري يريد الرحيل عن برشلونة إلى أياكس",
+"h1": "حمزة عبد الكريم<br>يريد أياكس",
+"sub": "تقارير إسبانية: طلب الرحيل في يناير",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"barcelona",
+"ajax"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-25T15:42:59+02:00"
+},
+{
+"id": "ismaily-18th-second-division-draw-team-fc-1-1-fifteen-points-relegation-zone",
+"title": "الدراويش في المركز 18 بدوري المحترفين.. تعادل جديد يقرب الإسماعيلي من هبوط ثانٍ",
+"h1": "الإسماعيلي في خطر<br>من جديد",
+"sub": "المركز 18 بعد تعادل على ملعبه",
+"big": "",
+"tag": "دوري المحترفين",
+"clubs": [
+"ismaily"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-25T15:42:59+02:00"
+},
+{
 "id": "qamsan-gradisar-not-our-player-benjdida-decision-in-his-hands-ahly-striker",
 "title": "«جراديشار ليس لاعبًا في صفوفنا».. قمصان يضع الكرة في ملعب بنجديدة قبل لقاء الاتحاد",
 "h1": "جراديشار أم بنجديدة؟<br>قمصان يجيب",
@@ -569,51 +616,5 @@
 "hero": false,
 "section": "world",
 "time": "2026-12-24T20:17:08+02:00"
-},
-{
-"id": "ahly-official-lineup-ceramica-attia-zizo-bench-akram-tawfik-shahat-start",
-"title": "عطية وزيزو على الدكة.. التشكيل الرسمي للأهلي أمام سيراميكا بأكرم توفيق والشحات",
-"h1": "التشكيل الرسمي للأهلي<br>أمام سيراميكا",
-"sub": "عطية وزيزو على مقاعد البدلاء",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ceramica"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T19:42:08+02:00"
-},
-{
-"id": "moetamad-gamal-denies-withdrawal-why-wait-until-we-lose-only-instructions",
-"title": "معتمد جمال يدافع عن نفسه: لو أردت الانسحاب فهل كنت سأنتظر حتى نخسر؟",
-"h1": "معتمد جمال: لماذا أنتظر<br>حتى نخسر ثم أنسحب؟",
-"sub": "المدرب يرد على اتهام التحريض",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T19:42:08+02:00"
-},
-{
-"id": "hisham-nasr-zamalek-new-year-harvest-debts-more-branches-football-company-october-land",
-"title": "هشام نصر: 2027 قد يكون عام الحصاد للزمالك.. وشركة الكرة ليست الحل الوحيد للديون",
-"h1": "هشام نصر: 2027<br>عام الحصاد",
-"sub": "الزمالك يبحث عن الخروج من الديون",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T19:42:08+02:00"
 }
 ]
