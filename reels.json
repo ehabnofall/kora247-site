@@ -1,5 +1,37 @@
 [
 {
+"id": "ahly-pyramids-egyptian-super-cup-semifinal-regulations-holder-status-board-decides-invitation",
+"title": "حصل على صفة البطل واصطدم ببيراميدز.. السوبر المصري ينتظر كلمة مجلس الأهلي",
+"h1": "الأهلي وبيراميدز<br>في نصف نهائي السوبر",
+"sub": "والدعوة على طاولة مجلس الأهلي",
+"big": "",
+"tag": "السوبر المصري",
+"clubs": [
+"ahly",
+"pyramids"
+],
+"club": "ahly",
+"hero": true,
+"section": "cup",
+"time": "2026-12-25T08:43:24+02:00"
+},
+{
+"id": "emam-ashour-back-in-qamsan-plans-ittihad-monday-ahly-start-preparations-absentees",
+"title": "من خارج القائمة إلى طوق النجاة.. قمصان ينوي منح إمام عاشور فرصة بعد تعادل سيراميكا",
+"h1": "إمام عاشور يعود<br>إلى حسابات قمصان",
+"sub": "فرصة جديدة أمام الاتحاد",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ittihad"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-25T08:43:24+02:00"
+},
+{
 "id": "yasser-ibrahim-denies-insulting-bassam-misses-ittihad-suspension-is-it-fair",
 "title": "ياسر إبراهيم يغيب عن الاتحاد ويقسم: لم أسب بسام.. من يتحمل الخطأ الأكبر؟",
 "h1": "ياسر إبراهيم يغيب<br>ويقسم: لم أسب بسام",
@@ -580,35 +612,5 @@
 "hero": false,
 "section": "world",
 "time": "2026-12-24T16:03:17+02:00"
-},
-{
-"id": "ahly-eleven-absentees-ceramica-eight-technical-reasons-ashour-bekrar-marei",
-"title": "فريق كامل خارج القائمة.. 11 غائبًا عن الأهلي أمام سيراميكا وثمانية منهم بقرار المدرب",
-"h1": "11 غائبًا عن الأهلي<br>و8 بقرار قمصان",
-"sub": "أمام سيراميكا الليلة",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T15:02:45+02:00"
-},
-{
-"id": "moetamad-gamal-keeps-nasser-mansi-zamalek-striker-stays-pyramids-chance",
-"title": "ناصر منسي باقٍ في الزمالك.. ومعتمد جمال يحتاجه الآن أكثر من أي وقت",
-"h1": "ناصر منسي<br>باقٍ في الزمالك",
-"sub": "فرصة أمام بيراميدز الأحد",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T15:02:45+02:00"
 }
 ]
