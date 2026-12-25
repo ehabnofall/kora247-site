@@ -1,5 +1,36 @@
 [
 {
+"id": "ahly-emam-ashour-permanent-sale-only-rejects-taawoun-loan-january",
+"title": "البيع أو البقاء.. الأهلي يرفض إعارة إمام عاشور إلى التعاون ويترك بابًا واحدًا مفتوحًا",
+"h1": "الأهلي يرفض إعارة<br>إمام عاشور",
+"sub": "البيع النهائي هو الباب الوحيد",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"taawoun"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-25T19:41:43+02:00"
+},
+{
+"id": "zamalek-fine-ahmed-sherif-250-thousand-red-card-talaea-second-fine-after-rwanda",
+"title": "الغرامة الثانية في شهرين.. الزمالك يعاقب أحمد شريف بـ250 ألف جنيه بعد طرده أمام الطلائع",
+"h1": "غرامة 250 ألف جنيه<br>على أحمد شريف",
+"sub": "الثانية هذا الموسم بعد واقعة رواندا",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-25T19:41:43+02:00"
+},
+{
 "id": "moetamad-gamal-three-matches-ban-decision-league-source-wensh-muscle-tear-pyramids",
 "title": "ضربتان في يوم واحد.. مصدر بالرابطة: إيقاف معتمد جمال 3 مباريات، والأشعة تُبعد الونش عن القمة",
 "h1": "إيقاف معتمد جمال<br>3 مباريات",
@@ -583,36 +614,5 @@
 "hero": false,
 "section": "pros",
 "time": "2026-12-24T22:44:21+02:00"
-},
-{
-"id": "trabzonspor-beat-sebat-4-1-turkish-cup-round-of-16-without-salah-malinovskyi-franculino",
-"title": "طرابزون سبور يفوز 4-1 دون صلاح ويبلغ دور الستة عشر.. والعين على فنربخشة",
-"h1": "طرابزون 4-1 سيبات<br>في غياب صلاح",
-"sub": "إلى دور الستة عشر من الكأس",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"trabzonspor"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-24T22:44:21+02:00"
-},
-{
-"id": "ahly-ceramica-2-2-analysis-ben-sharki-double-saves-qamsan-first-half-bassam-nine-saves",
-"title": "بن شرقي أنقذ ليلة أفسدها قمصان.. الأهلي يعود من بعيد أمام سيراميكا ويخسر نقطتين في سباق القمة",
-"h1": "الأهلي يعود من بعيد<br>أمام سيراميكا",
-"sub": "ثنائية بن شرقي تنقذ قمصان",
-"big": "2-2",
-"tag": "الأهلي",
-"clubs": [
-"ceramica",
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T22:04:24+02:00"
 }
 ]
