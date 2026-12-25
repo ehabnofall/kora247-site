@@ -1,5 +1,52 @@
 [
 {
+"id": "zamalek-attack-pyramids-ishu-or-hossam-ashraf-banza-replacement-sherif-suspended",
+"title": "إيشو أم حسام أشرف؟ الزمالك يبحث عن بديل بانزا قبل قمة بيراميدز",
+"h1": "إيشو أم حسام أشرف؟<br>من يعوض بانزا",
+"sub": "الزمالك يستعد لقمة بيراميدز الأحد",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"pyramids"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-25T09:42:49+02:00"
+},
+{
+"id": "qamsan-refuses-oqtay-abdullah-exit-january-wehdat-offer-emad-el-nahas",
+"title": "قمصان يغلق باب الرحيل أمام أقطاي عبد الله.. وعرض من مدرب الأهلي السابق ينتظر",
+"h1": "قمصان يرفض رحيل<br>أقطاي عبد الله",
+"sub": "رغم اهتمام الوحدات الأردني",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-25T09:42:49+02:00"
+},
+{
+"id": "gerard-martin-one-match-ban-misses-catalan-derby-barcelona-espanyol-january-2",
+"title": "لم يغب عن أي مباراة ثم أوقفته بطاقة.. برشلونة يفقد جيرارد مارتن في ديربي كتالونيا",
+"h1": "جيرارد مارتن يغيب<br>عن ديربي كتالونيا",
+"sub": "إيقاف مباراة أمام إسبانيول",
+"big": "",
+"tag": "الدوري الإسباني",
+"clubs": [
+"barcelona",
+"espanyol"
+],
+"club": "barcelona",
+"hero": false,
+"section": "world",
+"time": "2026-12-25T09:42:49+02:00"
+},
+{
 "id": "ahly-pyramids-egyptian-super-cup-semifinal-regulations-holder-status-board-decides-invitation",
 "title": "حصل على صفة البطل واصطدم ببيراميدز.. السوبر المصري ينتظر كلمة مجلس الأهلي",
 "h1": "الأهلي وبيراميدز<br>في نصف نهائي السوبر",
@@ -565,52 +612,6 @@
 "club": "ahly",
 "hero": false,
 "section": "league",
-"time": "2026-12-24T16:03:17+02:00"
-},
-{
-"id": "ibrahim-salah-zamalek-coach-talaea-press-conference-said-wensh-safwat-banza",
-"title": "إبراهيم صلاح يفتح دفتر ليلة الطلائع: ظلم كبير.. وشكرًا عبد الله السعيد",
-"h1": "إبراهيم صلاح:<br>تعرضنا لظلم كبير",
-"sub": "رسالة شكر لعبد الله السعيد",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T16:03:17+02:00"
-},
-{
-"id": "egyptian-super-cup-most-titles-ahly-16-zamalek-4-before-doha-january-27",
-"title": "16 لقبًا مقابل 4.. الأهلي ملك السوبر المصري قبل نسخة الدوحة",
-"h1": "الأهلي ملك السوبر<br>16 لقبًا مقابل 4",
-"sub": "قبل نسخة الدوحة في يناير",
-"big": "",
-"tag": "السوبر المصري",
-"clubs": [
-"ahly",
-"zamalek"
-],
-"club": "",
-"hero": false,
-"section": "cup",
-"time": "2026-12-24T16:03:17+02:00"
-},
-{
-"id": "uefa-fourth-european-club-competition-three-options-cup-winners-cup-return",
-"title": "كأس الكؤوس قد يعود من الذاكرة.. يويفا يدرس بطولة أوروبية رابعة بثلاثة أفكار",
-"h1": "يويفا يدرس<br>بطولة أوروبية رابعة",
-"sub": "وكأس الكؤوس بين المقترحات",
-"big": "",
-"tag": "كرة أوروبية",
-"clubs": [
-"fed-uefa"
-],
-"club": "",
-"hero": false,
-"section": "world",
 "time": "2026-12-24T16:03:17+02:00"
 }
 ]
