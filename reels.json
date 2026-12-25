@@ -1,5 +1,82 @@
 [
 {
+"id": "koller-does-not-rule-out-ahly-return-no-offer-zurich-contract-qamsan-until-season-end",
+"title": "«لا يمكنني استبعاد العودة».. كولر يترك باب الأهلي مواربًا ويضع شرطًا اسمه زيورخ",
+"h1": "كولر: لا أستبعد<br>العودة إلى الأهلي",
+"sub": "لا عرض رسميًا وعقده مع زيورخ عقبة",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-25T22:46:09+02:00"
+},
+{
+"id": "zamalek-board-saturday-hassan-moussa-executive-director-decision-hisham-nasr-chairs-labib-surgery",
+"title": "غدًا على طاولة المجلس.. الزمالك يحسم مصير مديره التنفيذي حسن موسى ورئيس النادي في غرفة العمليات",
+"h1": "مجلس الزمالك يحسم<br>مصير مديره التنفيذي",
+"sub": "اجتماع السبت برئاسة هشام نصر",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-25T22:46:09+02:00"
+},
+{
+"id": "ben-sharki-ahly-two-seasons-compromise-three-years-one-year-1-2-million-dollars-ceiling",
+"title": "ثلاث سنوات أم سنة واحدة؟ حل وسط على الطاولة قد ينهي أزمة بن شرقي مع الأهلي",
+"h1": "موسمان لبن شرقي<br>حل وسط في الأهلي",
+"sub": "خلاف وحيد على مدة العقد",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-25T22:46:09+02:00"
+},
+{
+"id": "mohamed-hany-left-adductor-fatigue-ahly-ittihad-monday-physio-gaballah",
+"title": "إنذار في الجبهة اليمنى.. محمد هاني يعاني من إجهاد في الضامة قبل ثلاثة أيام من لقاء الاتحاد",
+"h1": "إجهاد عضلي يهدد<br>محمد هاني",
+"sub": "قبل مواجهة الاتحاد يوم الاثنين",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ittihad"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-25T22:46:09+02:00"
+},
+{
+"id": "liverpool-hull-van-dijk-doubt-araujo-suspended-gomez-jacquet-unbeaten-home-record",
+"title": "قلعة لم يفز فيها أحد هذا الموسم.. ليفربول يذهب إلى هال وفان دايك بين الشك والغياب",
+"h1": "ليفربول في هال<br>وفان دايك مهدد بالغياب",
+"sub": "أراوخو موقوف وهال بلا هزيمة على ملعبه",
+"big": "",
+"tag": "الدوري الإنجليزي",
+"clubs": [
+"hull-city",
+"liverpool"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-25T22:46:09+02:00"
+},
+{
 "id": "yassin-marei-starts-with-dari-ahly-ittihad-replace-yasser-ibrahim-ahead-of-hady-riad",
 "title": "من المدرج إلى التشكيل الأساسي.. ياسين مرعي يعوض ياسر إبراهيم أمام الاتحاد",
 "h1": "مرعي بديل<br>ياسر إبراهيم",
@@ -539,81 +616,5 @@
 "hero": true,
 "section": "league",
 "time": "2026-12-25T01:39:19+02:00"
-},
-{
-"id": "zamalek-2027-harvest-hisham-nasr-debt-numbers-player-wages-december-deadline-next-step",
-"title": "هشام نصر يعد بعام الحصاد.. أربعة ملفات تحدد هل يعود الزمالك إلى منصات التتويج في 2027",
-"h1": "هل يكون 2027<br>عام حصاد الزمالك؟",
-"sub": "أربعة ملفات تحسم وعد هشام نصر",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-25T01:39:19+02:00"
-},
-{
-"id": "ahly-rotation-or-january-signings-qamsan-first-dropped-points-nine-lost-this-season",
-"title": "التدوير أم صفقات يناير؟ الأهلي يفقد أول نقطتين مع قمصان ويفتح باب الأسئلة",
-"h1": "التدوير أم يناير؟<br>أين مشكلة الأهلي",
-"sub": "أول نقطتين تضيعان مع قمصان",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-25T01:39:19+02:00"
-},
-{
-"id": "qamsan-apologises-ahly-fans-worst-half-ceramica-warned-players-rotation-every-four-days",
-"title": "قمصان يعتذر لجماهير الأهلي: لعبنا أسوأ أشواطنا.. وحذرت اللاعبين مما حدث",
-"h1": "قمصان يعتذر:<br>لعبنا أسوأ أشواطنا",
-"sub": "ويدافع عن سياسة التدوير",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T23:42:59+02:00"
-},
-{
-"id": "ceramica-fine-bassam-investigation-yasser-ibrahim-clash-apology-three-match-ban-rules",
-"title": "سيراميكا يحقق مع حارسه.. غرامة كبيرة على بسام بعد واقعة ياسر إبراهيم والعقوبة قد تصل إلى الإيقاف",
-"h1": "غرامة وتحقيق<br>مع محمد بسام",
-"sub": "سيراميكا يتحرك بعد واقعة ياسر إبراهيم",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"ceramica"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T23:42:59+02:00"
-},
-{
-"id": "emad-meteb-who-decided-gradisar-leave-ahly-current-official-not-coach-double",
-"title": "عماد متعب بعد ثنائية جراديشار: مسؤول حالي في الأهلي قرر رحيله وليس المدرب",
-"h1": "متعب: من قرر<br>رحيل جراديشار؟",
-"sub": "بعد ثنائيته في مرمى الأهلي",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ceramica"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T23:42:59+02:00"
 }
 ]
