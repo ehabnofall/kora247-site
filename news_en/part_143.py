@@ -1,0 +1,18 @@
+EN = {
+"ahly-emam-ashour-permanent-sale-only-rejects-taawoun-loan-january": dict(
+ t="Sell or Stay: Ahly Refuse to Loan Emam Ashour to Al Taawoun and Leave Only One Door Open",
+ f=[("Ahly's position","Permanent sale only"),("Rejected","A loan to Al Taawoun, Saudi Arabia"),("Contract ends","Summer 2030"),("Next match","Al Ittihad on Monday")],
+ b=["Al Ahly have set their condition on Emam Ashour: no loan, and an exit is possible only through a permanent sale. A club source said the board refused in the past few hours Al Taawoun's wish to borrow the player in January, while reports said Ashour himself leans towards leaving to get away from the pressure.",
+    "The midfielder's contract runs until the summer of 2030, and a few days ago the club set a price of six to seven million dollars for his exit. At the same time Samy Qamsan is preparing to bring him back into his plans against Al Ittihad on Monday evening, after leaving him out of the Ceramica match for technical reasons.",
+    "Refusing the loan is the right decision. There is no reason for Ahly to pay for their player to recover his level at another club, then receive him in the summer at a lower price and a year older. But a right decision needs a step to complete it: whoever insists on seven million must put the player on the pitch and not in the stands, because the market does not buy memories.",
+    "The ball is now with Ashour. One good match against the fourth-placed team could change the whole conversation, from a player looking for an exit to one everybody is looking for. If he goes in with his mind elsewhere, he will be the first loser in a deal that has not happened yet."],
+ l=["Ashour back in Qamsan's plans","The price of Ashour and Zizo"], c=dict(h1="Ahly refuse to loan<br>Emam Ashour",sub="A permanent sale is the only door",tag="Al Ahly")),
+"zamalek-fine-ahmed-sherif-250-thousand-red-card-talaea-second-fine-after-rwanda": dict(
+ t="Second Fine in Two Months: Zamalek Punish Ahmed Sherif With EGP 250,000 After His Red Card Against Talaea",
+ f=[("Player","Ahmed Sherif, 23"),("Fine","EGP 250,000"),("Reason","Two bookings and a red card v Talaea El Gaish"),("The bigger price","He misses Pyramids")],
+ b=["TV presenter Dina Selim said Zamalek have decided to fine striker Ahmed Sherif 250,000 Egyptian pounds under the internal rules, after he was sent off against Talaea El Gaish for two bookings, and that the football department strongly criticised him for making the match harder for his team-mates.",
+    "Zamalek played that match with ten men for about an hour before winning 1-0, and Sherif now misses Sunday evening's summit against Pyramids together with Shiko Banza, who is also suspended. It is not his first fine this season: he paid the same amount in October with Ahmed Fatouh and Mostafa El Zanary after they left the team camp in Rwanda.",
+    "Money alone does not educate a 23-year-old striker. The first fine did not prevent the second, perhaps because the message reached his bank account and not his head. What Sherif needs is a long talk with a coach who explains that a striker who gets two bookings in one half is not defending his team, he is punishing it.",
+    "Still, fairness means applying the principle to everyone. The player was not the only one sent off that night: the head coach also left with a red card, and the example in a dressing room starts at the top. If Zamalek want real discipline before the hardest part of the season, they should begin on the touchline before the pitch."],
+ l=["Moetamad Gamal's ban","Who leads Zamalek's attack?"], c=dict(h1="EGP 250,000 fine<br>for Ahmed Sherif",sub="His second this season after Rwanda",tag="Zamalek")),
+}
