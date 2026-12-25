@@ -1,0 +1,18 @@
+EN = {
+"fatouh-close-to-return-zamalek-pyramids-left-back-recovered-adductor": dict(
+ t="First Good News Before the Summit: Ahmed Fatouh Close to Returning to Zamalek's Left Side Against Pyramids",
+ f=[("Player","Ahmed Fatouh"),("Condition","Better after adductor pain"),("Still doubtful","Omar Gaber, tested on Saturday"),("Out","El Wensh, Banza and Sherif")],
+ b=["After a whole day of blows, Zamalek finally have news to enjoy. Ahmed Fatouh is close to making Sunday evening's match against Pyramids after recovering from the adductor pain that kept him out against Talaea El Gaish, and reports say he is near to leading the left side in the big match.",
+    "The right side is still waiting. Omar Gaber will have a medical test tomorrow, Saturday, and a club source described his chances as weak. Mahmoud Hamdy El Wensh misses the match through injury, and Shiko Banza and Ahmed Sherif through suspension.",
+    "Fatouh's return changes the shape of the team more than it changes a name on the list. Without him Zamalek attack from one side and are easy to close down; with him the cross has an address and Oday Dabbagh has someone to feed him. Against a defence that has conceded only four goals in 12 matches, Zamalek cannot afford to fly with one wing.",
+    "But enthusiasm needs brakes. An adductor injury comes back when it is rushed, and Fatouh has not played since the Young Africans match. The smart choice is to start him only if he is completely ready, with Mahmoud Bentayg prepared to take over in the second half, not to burn him in ninety minutes against the quickest wingers in the league. Who would you start on the left?"],
+ l=["El Zanary in for Omar Gaber","Gamal's ban and El Wensh's absence"], c=dict(h1="Fatouh close<br>to returning",sub="Good news for Zamalek before Pyramids",tag="Zamalek")),
+"al-wahda-beat-shabab-al-ahli-2-1-interim-coach-khecharem-jazira-lead-27-points": dict(
+ t="The Reserve Coach Does It on His First Night: Al Wahda Beat Shabab Al Ahli in Dubai and Al Jazira Run Away at the Top",
+ f=[("Result","Shabab Al Ahli 1-2 Al Wahda"),("Al Wahda's goals","Kruspzky 51, Benteke 70"),("Shabab Al Ahli's goal","Kauan Santos 81, penalty"),("Leaders","Al Jazira on 27 points")],
+ b=["Tunisian coach Jamel Khecharem did not need long to leave his mark. In his first match after Pericles Chamusca was dismissed, the interim coach from the reserve team led Al Wahda to a 2-1 win over Shabab Al Ahli at Rashid Stadium in round 12 of the UAE league.",
+    "Facundo Kruspzky opened the scoring in the 51st minute with a powerful shot from outside the area and Christian Benteke added the second in the 70th, before Kauan Santos pulled one back from the penalty spot in the 81st. Al Wahda moved up to 17 points in sixth, Shabab Al Ahli stayed on 22 in fourth, and Al Jazira pulled clear at the top on 27 points after beating Al Dhafra 2-0.",
+    "The win saved Al Wahda from three defeats in a row, something they have not known since the 2012-2013 season, but the shock of changing a coach is a short-lived medicine. One night shows that the players had more than they were giving, and that is a question for them before it is a compliment to Khecharem.",
+    "The story matters in Cairo too. Zamalek are still waiting for about one million dollars from Shabab Al Ahli as an instalment of the Juan Bezerra deal, and the Emirati club are now five points off the top. Results do not cancel obligations, but Zamalek will hope the transfer arrives before the mood in Dubai gets worse."],
+ l=["Rami Rabia with Al Ain","Ahmed Sherif's fine"], c=dict(h1="Al Wahda beat<br>Shabab Al Ahli 2-1",sub="Reserve coach wins his first match",tag="UAE league")),
+}
