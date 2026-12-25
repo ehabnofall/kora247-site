@@ -1,5 +1,36 @@
 [
 {
+"id": "mahmoud-bassiouny-referee-zamalek-pyramids-summit-instead-of-nagy-record-nine-wins",
+"title": "ناجي يبتعد وبسيوني يقترب.. من يدير قمة بيراميدز والزمالك وسط حرب البيانات؟",
+"h1": "بسيوني الأقرب<br>لإدارة القمة",
+"sub": "بيراميدز والزمالك مساء الأحد",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"pyramids",
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-25T13:41:41+02:00"
+},
+{
+"id": "official-richarlison-joins-trabzonspor-january-1-until-2029-eight-million-salah-fabinho",
+"title": "رسميًا.. ريتشارليسون زميل صلاح حتى 2029 مقابل 8 ملايين يورو تُدفع على 12 قسطًا",
+"h1": "رسميًا.. ريتشارليسون<br>زميلًا لمحمد صلاح",
+"sub": "عقد مع طرابزون حتى 2029",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"trabzonspor"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-25T13:41:41+02:00"
+},
+{
 "id": "el-khatib-health-update-walks-in-room-still-in-care-consul-haidar-december-25",
 "title": "خطوات داخل الغرفة تطمئن الملايين.. محمود الخطيب يمشي ومعنوياته ممتازة وموعد الخروج لم يُحدد",
 "h1": "تحسن مستمر<br>في حالة الخطيب",
@@ -583,37 +614,6 @@
 "club": "zamalek",
 "hero": false,
 "section": "league",
-"time": "2026-12-24T18:04:11+02:00"
-},
-{
-"id": "mohamed-ismail-zamalek-defender-we-were-not-good-talaea-all-matches-hard",
-"title": "صراحة نادرة بعد الفوز.. محمد إسماعيل: أداؤنا لم يكن الأفضل أمام الطلائع",
-"h1": "محمد إسماعيل:<br>لم نكن في أفضل حال",
-"sub": "اعتراف صريح بعد الفوز على الطلائع",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-24T18:04:11+02:00"
-},
-{
-"id": "luis-enrique-enjoys-watching-barcelona-return-difficult-wants-mourinho-real-madrid",
-"title": "إنريكي: أستمتع ببرشلونة أكثر من مواجهته.. وأتمنى لقاء ريال مدريد مع مورينيو",
-"h1": "إنريكي: أستمتع<br>بمشاهدة برشلونة",
-"sub": "ويتمنى مواجهة مورينيو",
-"big": "",
-"tag": "كرة عالمية",
-"clubs": [
-"psg",
-"barcelona"
-],
-"club": "",
-"hero": false,
-"section": "world",
 "time": "2026-12-24T18:04:11+02:00"
 }
 ]
