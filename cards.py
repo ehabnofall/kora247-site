@@ -104,7 +104,7 @@ h1{{position:absolute;right:56px;top:270px;width:520px;margin:0;color:#fff;font-
             def _face(k, box, hh):
                 f, bust = players_in.img(k)
                 if bust: return (f'<span style="position:relative;display:block;width:{box}px;height:{hh+40}px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 74%,transparent 98%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in"><img src="file://{f}" style="position:absolute;left:50%;top:0;height:{int(hh*1.12)}px;transform:translateX(-50%)"></span>')
-                return f'<img src="file://{f}" style="max-width:{box}px;height:{hh}px;object-fit:contain;{_sh}">'
+                return f'<img src="file://{f}" style="max-width:{box + (90 if box > 300 else 0)}px;max-height:{hh}px;margin:0 {-45 if box > 300 else 0}px;object-fit:contain;{_sh}">'
             _one = len(_pl) == 1
             _w = (430 if players_in.img(_pl[0])[1] else 340) if _one else 540
             _ml = 60 + _w + 30

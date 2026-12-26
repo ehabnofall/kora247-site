@@ -286,3 +286,8 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 19:06 UK: byline is «بقلم : BOBOS» everywhere (he changed his mind about the real name within minutes; never bring it back).
 - 26 Dec 21:34 Cairo: question post «هل يهاب الأهلي بيراميدز؟» on the 3 pages by his order (flash.py with "lead" + "nopush"). Before writing a story ALWAYS grep duplicates first (a second Hany story had to be removed at 21:43).
 - 26 Dec 19:47 UK: Zain is for PLAYER NAMES ONLY (name + number). Titles, scores, minutes, team names and all other banners stay CAIRO. The other match banners are not to be changed.
+
+## Player photos on news banners (BOBOS, 26 Dec 2026)
+- A story about a player whose photo we have shows HIS photo on the banner, WITHOUT name and number (the headline says it). Automatic: `players_in.py` looks for the player's name in the cardspec `h1` (max 2 players; results x-y keep the two crests). So write the player's name in h1.
+- When h1 does not name him, or for Bakrar («بقرار» is also an ordinary word): cardspec `players=['ahly/mounsef-bakrar']`. To switch it off: `noplayer=True`.
+- Common names (أحمد عيد، شريف…) count only when his club is in the story's clubs. New photos: add to site players.json; new spellings: ALIAS in players_in.py. ALWAYS look at the banner: right man?

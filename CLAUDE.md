@@ -356,3 +356,8 @@ This REPLACES the section structure in POST-MATCH ANALYSIS above: the analysis i
 - Any label/tag on any picture (news cards, match banners, line-ups, articles, question posts, anything new) = HIS OWN two buttons: site assets/btn/tag-long.png and tag-short.png (`banner._btn(label)` picks one). NEVER a flat red/green/yellow box again.
 - Fonts on pictures: Cairo everywhere. Zain ONLY for a player's name (+ number).
 - Question posts: kora247-site/tools/question.py makes the picture.
+
+## Player photos on news banners (BOBOS, 26 Dec 2026)
+- A story about a player whose photo we have shows HIS photo on the banner, WITHOUT name and number (the headline says it). Automatic: `players_in.py` looks for the player's name in the cardspec `h1` (max 2 players; results x-y keep the two crests). So write the player's name in h1.
+- When h1 does not name him, or for Bakrar («بقرار» is also an ordinary word): cardspec `players=['ahly/mounsef-bakrar']`. To switch it off: `noplayer=True`.
+- Common names (أحمد عيد، شريف…) count only when his club is in the story's clubs. New photos: add to site players.json; new spellings: ALIAS in players_in.py. ALWAYS look at the banner: right man?

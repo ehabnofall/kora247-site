@@ -49,7 +49,10 @@ for a in list(NEW) + list(articles.ARTICLES):
         css = EXTRA + (C.crest_css(int(ml.group(1))) if ml else '')
         base = C.page(inner, tag, date, extra_css=css)
         crest = re.search(r'(<div style="position:absolute;left:60px;top:140px;bottom:110px;.*?</div>)(?=<div class="wm">)', src, flags=re.S)
-        src = base.replace('<div class="wm">', (crest.group(1) if crest else '') + '<div class="wm">', 1)
+        if crest and crest.group(1).count('/assets/players/') == 2:   # two players: in English the first named is on the LEFT
+            src_b = re.sub(r'(<img[^>]*/assets/players/[^>]*>)(<img[^>]*/assets/players/[^>]*>)', r'\2\1', crest.group(1))
+        else: src_b = crest.group(1) if crest else ''
+        src = base.replace('<div class="wm">', src_b + '<div class="wm">', 1)
         src = src.replace('<html dir="rtl">', '<html dir="ltr">')
     out[a['card']] = src
     meta[a['card']] = (tag, date)
