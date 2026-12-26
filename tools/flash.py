@@ -1,7 +1,7 @@
 """FLASH POST: breaking news / official line-up on Facebook + site push within a minute, without the site build (BOBOS 24 Dec 2026: 20 minutes is too late).
 Local: python3 tools/flash.py file.json [dry|citest]   -> makes the picture locally for a look and dispatches flash.yml
 CI   : python3 tools/flash.py ci
-JSON : {"text": "...", "push": "short line", "url": "/live.html", "img": "assets/..jpg" (already on main; optional)}
+JSON : {"text": "...", "push": "short line", "url": "/live.html", "img": "assets/..jpg" (already on main; optional), "lead": "the words before the link", "nopush": true = Facebook only}
    or a line-up: {"lineup": {"fid": "1612317", "time": "20:00", "league": "الدوري المصري", "home": SIDE, "away": SIDE}}
    SIDE = {"team": "Al Ahly", "formation": "4-3-3", "rows": [["31 مصطفى شوبير"], ["36 كوكا", ...], ...]}  rows from goalkeeper to attack; in each row LEFT side of the team first (= left to right as in a normal line-up picture that attacks upwards)"""
 import base64, json, os, subprocess, sys, time
@@ -52,12 +52,13 @@ if __name__ == '__main__':
             if not subprocess.run(g + ['pull', '-q', '--rebase', 'origin', 'main']).returncode and not subprocess.run(['git', 'push', '-q', 'origin', 'HEAD:main']).returncode: break
     import fbpages
     bad = 0
+    if j.get('lead'): P.LEAD = '\n\n' + j['lead'] + ' '
     def go(n, f):
         global bad
         try: print(n, f(), flush=True)
         except Exception as e: bad = 1; print(n, 'FAILED', e, getattr(e, 'read', lambda: b'')()[:200], flush=True)
     go('main page', lambda: P.fb_send(os.environ['FACEBOOK_PAGE_TOKEN'].strip(), t, u, img, page=fbpages.MAIN))
-    go('site push', lambda: P.send(os.environ['ONESIGNAL_API_KEY'].strip(), p, u))
+    if not j.get('nopush'): go('site push', lambda: P.send(os.environ['ONESIGNAL_API_KEY'].strip(), p, u))
     if fid: go('site story', lambda: P.story({'id': fid, 'time': j['lineup']['time'], 'league': j['lineup'].get('league_en', 'Premier League')}, j['_spec']))
     for pid, tk in fbpages.extra():
         time.sleep(fbpages.STAGGER); go('page ' + pid, lambda: P.fb_send(tk, t, u, img, page=pid))

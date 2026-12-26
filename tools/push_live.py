@@ -65,6 +65,7 @@ def send(key, text, url):
         return r.status
 
 
+LEAD = "\n\nلحظة بلحظة 👇 "   # the line before the link (flash.py can change it)
 FB_PAGE_ID = "1467601473107029"  # Kora247.Online page (public id)
 
 
@@ -92,13 +93,13 @@ def _fb_send(token, text, url, image=None, page=None):
             with urllib.request.urlopen(urllib.request.Request("https://graph.facebook.com/v21.0/%s/photos" % (page or FB_PAGE_ID), data=body, method="POST",
                                         headers={"Content-Type": "multipart/form-data; boundary=" + bd}), timeout=60) as r:
                 ids.append(json.load(r)["id"])
-        d = {"message": text + "\n\nلحظة بلحظة 👇 " + url, "access_token": token}
+        d = {"message": text + LEAD + url, "access_token": token}
         d.update({"attached_media[%d]" % i: json.dumps({"media_fbid": x}) for i, x in enumerate(ids)})
         req = urllib.request.Request("https://graph.facebook.com/v21.0/%s/feed" % (page or FB_PAGE_ID), data=urllib.parse.urlencode(d).encode(), method="POST")
     elif image:
         bd = uuid.uuid4().hex
         parts = []
-        for k, v in (("caption", text + "\n\nلحظة بلحظة 👇 " + url), ("access_token", token)):
+        for k, v in (("caption", text + LEAD + url), ("access_token", token)):
             parts.append(("--%s\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n%s\r\n" % (bd, k, v)).encode())
         parts.append(("--%s\r\nContent-Disposition: form-data; name=\"source\"; filename=\"banner.png\"\r\nContent-Type: image/png\r\n\r\n" % bd).encode())
         parts.append(open(image, "rb").read())
@@ -106,7 +107,7 @@ def _fb_send(token, text, url, image=None, page=None):
         req = urllib.request.Request("https://graph.facebook.com/v21.0/%s/photos" % (page or FB_PAGE_ID), data=b"".join(parts), method="POST",
                                      headers={"Content-Type": "multipart/form-data; boundary=" + bd})
     else:
-        data = urllib.parse.urlencode({"message": text + "\n\nلحظة بلحظة 👇", "link": url, "access_token": token}).encode()
+        data = urllib.parse.urlencode({"message": text + LEAD.rstrip(), "link": url, "access_token": token}).encode()
         req = urllib.request.Request("https://graph.facebook.com/v21.0/%s/feed" % (page or FB_PAGE_ID), data=data, method="POST")
     with urllib.request.urlopen(req, timeout=60) as r:
         st = r.status
