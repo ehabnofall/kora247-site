@@ -17,7 +17,7 @@ body{{margin:0;width:1200px;height:675px;overflow:hidden;background:#0d0d0f;font
 .fade{{position:absolute;left:0;top:0;width:640px;height:675px;background:linear-gradient(90deg,rgba(13,13,15,0) 55%,#0d0d0f 98%)}}
 .glow{{position:absolute;right:-200px;top:-200px;width:800px;height:800px;background:radial-gradient(circle,rgba(217,15,15,.45),transparent 60%)}}
 .logo{{position:absolute;right:56px;top:40px;width:230px}}
-.tag{{position:absolute;right:56px;top:170px;background:linear-gradient(#ff2a2a,#b00);color:#fff;font-weight:900;font-size:28px;padding:6px 22px;border-radius:12px}}
+.tag{{position:absolute;right:56px;top:170px;color:#fff;font-weight:900;font-size:28px;border:solid transparent;border-image:url(file://{SITE}/assets/btn/tag-short.png) 0 92 fill/0 1.05em/0 stretch;border-width:0 1.05em;padding:.3em .45em;line-height:1.4;text-shadow:0 2px 3px rgba(0,0,0,.45)}}
 h1{{position:absolute;right:56px;top:250px;width:520px;margin:0;color:#fff;font-size:62px;line-height:1.35;font-weight:900;text-shadow:0 4px 14px #000}}
 .sub{{position:absolute;right:56px;bottom:90px;color:#ff8a8a;font-weight:900;font-size:30px}}
 .mark{{position:absolute;left:50%;top:50%;width:900px;transform:translate(-50%,-50%) rotate(-12deg);opacity:.14;pointer-events:none}}
