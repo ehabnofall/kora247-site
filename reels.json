@@ -1,5 +1,52 @@
 [
 {
+"id": "ahly-seven-reasons-super-cup-withdrawal-var-recordings-unpaid-dues-fa-million-fine-ban",
+"title": "أموال متأخرة وتسجيلات لم تُسمع ولائحة بلا مواعيد.. هكذا يفسر الأهلي انسحابه من السوبر والاتحاد يلوّح بمليون جنيه",
+"h1": "لماذا انسحب الأهلي؟<br>الأسباب تخرج للعلن",
+"sub": "واتحاد الكرة يلوّح بمليون جنيه",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "cup",
+"time": "2026-12-26T21:40:40+02:00"
+},
+{
+"id": "hull-1-1-liverpool-egan-cancels-mac-allister-isak-miss-boxing-day-gomez-controversy",
+"title": "قلعة هال لا تسقط.. إيجان يخطف التعادل من ليفربول وإيزاك يهدر هدية البوكسينج داي",
+"h1": "هال 1-1 ليفربول<br>إيجان يخطف التعادل",
+"sub": "إيزاك يهدر فرصة لا تضيع",
+"big": "",
+"tag": "الدوري الإنجليزي",
+"clubs": [
+"hull-city",
+"liverpool"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-26T21:40:40+02:00"
+},
+{
+"id": "mohamed-hany-out-ahly-ittihad-doctors-advice-akram-tawfik-karim-fouad-ahmed-eid-race",
+"title": "الطبيب يقول لا وثلاثة يتنافسون على مكانه.. محمد هاني خارج مباراة الاتحاد وقمصان يبحث عن ظهير",
+"h1": "هاني يغيب عن الاتحاد<br>من يلعب ظهيرًا؟",
+"sub": "توفيق وفؤاد وعيد في السباق",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ittihad"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T21:40:40+02:00"
+},
+{
 "id": "omar-gaber-in-fatouh-out-zamalek-squad-pyramids-final-training-adductor-twist",
 "title": "واحد يعود وواحد يسقط في الساعة الأخيرة.. عمر جابر في قائمة الزمالك للقمة وفتوح خارجها",
 "h1": "جابر يعود وفتوح يغيب<br>عن قمة بيراميدز",
@@ -575,51 +622,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-26T10:42:53+02:00"
-},
-{
-"id": "ahmed-soliman-referee-targeted-zamalek-players-ben-sharki-zizo-ashour-left-for-money",
-"title": "تصريحات تشعل ليلة القمة.. أحمد سليمان: التحكيم استهدف لاعبينا والثلاثي رحل إلى الأهلي من أجل المال",
-"h1": "أحمد سليمان يهاجم<br>التحكيم قبل القمة",
-"sub": "«الثلاثي رحل إلى الأهلي من أجل المال»",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-26T10:42:53+02:00"
-},
-{
-"id": "newcastle-man-city-boxing-day-haaland-one-goal-ten-games-maresca-away-form-arsenal-gap",
-"title": "الشباك التي تعانده.. هدف واحد في عشر مباريات لهالاند أمام نيوكاسل والسيتي يطارد أرسنال الليلة",
-"h1": "هالاند يواجه<br>عقدة نيوكاسل",
-"sub": "السيتي يطارد أرسنال الليلة",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"newcastle",
-"man-city"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-26T10:42:53+02:00"
-},
-{
-"id": "dabbagh-al-shamal-qatar-verbal-approach-zamalek-two-million-dollars-price-january",
-"title": "مليونا دولار ثمن المهاجم الوحيد.. الزمالك يفتح باب الرحيل أمام الدباغ قبل ساعات من القمة",
-"h1": "مليونا دولار<br>ثمن رحيل الدباغ",
-"sub": "الشمال القطري يستفسر والزمالك يحدد السعر",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-26T09:42:00+02:00"
 }
 ]
