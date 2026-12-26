@@ -1,5 +1,67 @@
 [
 {
+"id": "ahly-fly-hurghada-to-morocco-january-6-private-jet-gouna-raja-confederation",
+"title": "من الملعب إلى الطائرة.. الأهلي يفكر في اختصار الطريق إلى الرجاء برحلة مباشرة من الغردقة",
+"h1": "الأهلي إلى المغرب<br>يوم 6 يناير",
+"sub": "رحلة مباشرة من الغردقة على الطاولة",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"raja",
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "cup",
+"time": "2026-12-26T12:42:43+02:00"
+},
+{
+"id": "fatouh-winger-plan-moetamad-gamal-banza-replacement-pyramids-wensh-gaber-out",
+"title": "ظهير في ثوب جناح.. الفكرة التي أعدها معتمد جمال لتعويض بانزا يهددها جسد فتوح",
+"h1": "فتوح جناحًا؟<br>فكرة تنتظر الطبيب",
+"sub": "خطة معتمد جمال لتعويض بانزا",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T12:42:43+02:00"
+},
+{
+"id": "ahmed-sherif-apologises-zamalek-teammates-accepts-fine-wishes-to-play-pyramids",
+"title": "وقف أمام زملائه وقال «أخطأت».. أحمد شريف يعتذر ويتقبل الغرامة قبل القمة التي يتمنى لعبها",
+"h1": "أحمد شريف يعتذر<br>لزملائه في الزمالك",
+"sub": "يتقبل العقوبة ويغيب عن القمة",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T12:42:43+02:00"
+},
+{
+"id": "psv-deny-ibrahim-adel-interest-rumours-man-replacement-23-goals-nordsjaelland",
+"title": "«مجرد شائعات».. آيندهوفن يغلق باب إبراهيم عادل بعد يوم واحد من فتحه",
+"h1": "آيندهوفن ينفي<br>ضم إبراهيم عادل",
+"sub": "«مجرد شائعات» والأرقام تتكلم",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"psv-eindhoven",
+"nordsjaelland"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-26T12:42:43+02:00"
+},
+{
 "id": "zamalek-final-training-pyramids-closed-camp-squad-announcement-gaber-wensh-decision",
 "title": "الرابعة عصرًا تُكشف الأوراق.. مران أخير ومعسكر مغلق والزمالك ينتظر كلمة الطبيب قبل قائمة القمة",
 "h1": "مران أخير ومعسكر<br>قبل قمة بيراميدز",
@@ -554,65 +616,5 @@
 "hero": true,
 "section": "league",
 "time": "2026-12-25T17:42:02+02:00"
-},
-{
-"id": "ahly-sambou-sissoko-cukaricki-mali-midfielder-january-meeting-transfers-orlando-pirates",
-"title": "مالي من الدوري الصربي على طاولة الأهلي.. سامبو سيسوكو في يناير أم مجانًا في الصيف؟",
-"h1": "الأهلي يستفسر<br>عن سامبو سيسوكو",
-"sub": "لاعب وسط مالي في الدوري الصربي",
-"big": "",
-"tag": "الانتقالات",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-25T17:42:02+02:00"
-},
-{
-"id": "raphinha-target-more-than-30-goals-messi-another-world-champions-league-dream-2027",
-"title": "«ميسي من عالم آخر».. رافينيا يخفي رقمه السري ويحلم بدوري الأبطال مع برشلونة",
-"h1": "رافينيا: ميسي<br>من عالم آخر",
-"sub": "هدفه أكثر من 30 وحلمه دوري الأبطال",
-"big": "",
-"tag": "الدوري الإسباني",
-"clubs": [
-"barcelona"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-25T17:42:02+02:00"
-},
-{
-"id": "referee-nagy-report-yasser-ibrahim-bassam-disgraceful-conduct-three-match-ban-50-thousand",
-"title": "«سلوك مشين» في تقرير الحكم.. ياسر إبراهيم مهدد بالغياب ثلاث مباريات عن الأهلي",
-"h1": "ياسر إبراهيم مهدد<br>بالإيقاف 3 مباريات",
-"sub": "تقرير الحكم: سلوك مشين",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-25T16:42:27+02:00"
-},
-{
-"id": "karim-fouad-wants-ahly-loan-january-four-clubs-ceramica-masry-zed-national-bank",
-"title": "لا يريد البقاء على الدكة.. كريم فؤاد يطلب الإعارة من الأهلي وأربعة أندية تنتظر",
-"h1": "كريم فؤاد<br>يطلب الإعارة",
-"sub": "أربعة أندية تهتم بلاعب الأهلي",
-"big": "",
-"tag": "الانتقالات",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-25T16:42:27+02:00"
 }
 ]
