@@ -33,7 +33,7 @@ def page(home, away, gh, ga, minute, scorer, team, photo=None, bust=False, detai
     else:
         pic = B._crest(team).replace('class="cr"', 'class="big"')
         col = "#5a5f69" if own else "#d90f0f"
-    label = "هدف عكسي" if own else "جووول!"
+    label = "هدف عكسي" if own else "جوووووووووووووول!"
     note = "ركلة جزاء" if detail == "Penalty" else ""
     e = html.escape
     row = lambda n, g, hit: '<div class="r%s"><span class="c">%s</span><span class="n">%s</span><b>%s</b></div>' % (" hit" if hit else "", B._crest(n).replace('class="cr"', 'class="cr" style="filter:brightness(0) invert(1)"' if n == "توتنهام" else 'class="cr"'), e(n), g)
@@ -44,24 +44,24 @@ def page(home, away, gh, ga, minute, scorer, team, photo=None, bust=False, detai
 .stripe{position:absolute;left:-120px;bottom:-60px;width:700px;height:110px;background:#d90f0f;transform:rotate(-12deg);opacity:.9;box-shadow:0 0 40px rgba(255,30,30,.7)}
 .mark{position:absolute;left:34%%;top:54%%;width:760px;transform:translate(-50%%,-50%%) rotate(-12deg);opacity:.08}
 .logo{position:absolute;left:36px;top:26px;width:240px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
-.frame{position:absolute;right:60px;top:60px;width:400px;height:510px;border-radius:34px;overflow:hidden;border:6px solid #fff;background:radial-gradient(circle at 50%% 38%%,%s 0%%,#101014 115%%);box-shadow:0 14px 50px rgba(0,0,0,.65)}
-.face{position:absolute;left:50%%;top:34px;height:385px;transform:translateX(-50%%);filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))}
-.bust{position:absolute;left:50%%;top:24px;height:470px;transform:translateX(-50%%);filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))}
-.big{position:absolute;left:50%%;top:75px;width:250px;height:250px;object-fit:contain;transform:translateX(-50%%);filter:drop-shadow(0 8px 18px rgba(0,0,0,.6))%s}
-.plate{position:absolute;left:0;right:0;bottom:0;padding:10px 14px 14px;background:rgba(10,10,12,.93);border-top:5px solid %s;text-align:center;font-weight:900;font-size:%dpx;line-height:1.35;white-space:nowrap}
-.left{position:absolute;left:60px;top:150px;width:620px}
-.tag{font-weight:900;font-size:84px;line-height:1.15;color:%s;text-shadow:0 4px 18px rgba(0,0,0,.7)}
+.glow{position:absolute;right:-60px;top:-40px;width:640px;height:720px;background:radial-gradient(closest-side,%s 0%%,transparent 100%%);opacity:.75}
+.face{position:absolute;right:270px;top:28px;height:470px;transform:translateX(50%%);-webkit-mask-image:linear-gradient(#000 84%%,transparent 99%%);filter:drop-shadow(0 10px 22px rgba(0,0,0,.6))}
+.bust{position:absolute;right:270px;bottom:0;height:575px;transform:translateX(56%%);-webkit-mask-image:linear-gradient(#000 60%%,transparent 92%%);filter:drop-shadow(0 10px 22px rgba(0,0,0,.6))}
+.big{position:absolute;right:270px;top:110px;width:300px;height:300px;object-fit:contain;transform:translateX(50%%);filter:drop-shadow(0 8px 18px rgba(0,0,0,.6))%s}
+.name{position:absolute;right:0;width:540px;bottom:34px;text-align:center;font-weight:900;font-size:%dpx;line-height:1.3;white-space:nowrap;text-shadow:0 3px 14px #000,0 0 30px #000}
+.left{position:absolute;left:60px;top:150px;width:620px;z-index:3}
+.tag{font-weight:900;font-size:%dpx;height:100px;line-height:100px;white-space:nowrap;color:%s;text-shadow:0 0 26px rgba(255,40,40,.8),0 4px 14px #000}
 .min{font-size:36px;font-weight:700;color:#eee;margin:2px 0 20px}
 .r{display:flex;align-items:center;gap:22px;height:92px;padding:0 24px 0 28px;border-radius:18px;background:rgba(255,255,255,.07);margin-top:14px;font-weight:900;font-size:38px}
 .r.hit{background:rgba(255,255,255,.17);border:3px solid rgba(255,255,255,.85)}
 .r .c{width:70px;text-align:center}.cr{width:66px;height:66px;object-fit:contain;display:block;margin:auto}.r .n{flex:1}.r b{font-family:CairoL,Cairo;font-size:62px;line-height:1}
 .wm{position:absolute;left:44px;bottom:20px;font-family:CairoL,Cairo;font-weight:900;font-size:28px;text-shadow:0 2px 6px #000}
 </style></head><body><div class="card"><img class="mark" src="%s"><div class="stripe"></div><img class="logo" src="%s">
-<div class="frame">%s<div class="plate">%s</div></div>
+<div class="glow"></div>%s<div class="name">%s</div>
 <div class="left"><div class="tag">%s</div><div class="min">%s</div>%s%s</div><div class="wm">kora247.online</div></div></body></html>""" % (
         f("cairo-arabic-700-normal.woff2"), f("cairo-arabic-900-normal.woff2"), f("cairo-latin-900-normal.woff2"),
-        col, " grayscale(.35)" if own else "", col, 42 if len(scorer or team) < 15 else 34 if len(scorer or team) < 21 else 28,
-        "#cfd3da" if own else "#fff", logo, logo, pic, e(scorer or team), label,
+        col, " grayscale(.35)" if own else "", 62 if len(scorer or team) < 15 else 50 if len(scorer or team) < 21 else 40,
+        84 if own else 61, "#cfd3da" if own else "#fff", logo, logo, pic, e(scorer or team), label,
         " • ".join(x for x in ("الدقيقة %s" % minute if minute else "", note) if x), row(home, gh, team == home), row(away, ga, team == away))
 
 
