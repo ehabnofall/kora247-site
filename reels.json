@@ -1,5 +1,66 @@
 [
 {
+"id": "qamsan-january-requests-two-defenders-number-six-ahly-eight-names-exit-list",
+"title": "مدافعان ولاعب ارتكاز.. قمصان يضع طلباته على مكتب الإدارة وثمانية أسماء مهددة بالخروج",
+"h1": "قمصان يطلب مدافعين<br>ولاعب ارتكاز",
+"sub": "وثمانية أسماء مهددة بالخروج في يناير",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-26T08:43:14+02:00"
+},
+{
+"id": "zamalek-board-meeting-postponed-sunday-hassan-moussa-members-anger-labib-surgery-day",
+"title": "القرار يُؤجل والغضب لا ينتظر.. اجتماع الزمالك بشأن المدير التنفيذي ينتقل إلى الأحد",
+"h1": "تأجيل اجتماع<br>مجلس الزمالك",
+"sub": "مصير المدير التنفيذي ينتظر الأحد",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T08:43:14+02:00"
+},
+{
+"id": "mostafa-mohamed-zamalek-move-to-bring-him-back-gaziantep-alanya-konyaspor",
+"title": "هل يعود الابن إلى بيته؟ الزمالك يتحرك نحو مصطفى محمد وناديان تركيان يسبقانه إلى الباب",
+"h1": "الزمالك يتحرك<br>نحو مصطفى محمد",
+"sub": "كونيا سبور يستغني وناديان ينافسان",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T08:43:14+02:00"
+},
+{
+"id": "zamalek-pyramids-head-to-head-26-matches-12-wins-3-losses-11-draws-summit",
+"title": "12 فوزًا مقابل ثلاثة.. التاريخ أبيض بين الزمالك وبيراميدز، لكن الجدول يقول شيئًا آخر",
+"h1": "12 فوزًا مقابل 3<br>تاريخ القمة أبيض",
+"sub": "26 مواجهة بين الزمالك وبيراميدز",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"pyramids",
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T08:43:14+02:00"
+},
+{
 "id": "derby-county-friendlies-ahly-zamalek-million-dollars-each-pride-park-january-takeover",
 "title": "مليون دولار لكل قطب.. خطة لنقل الأهلي والزمالك إلى إنجلترا في يناير أمام ديربي كاونتي",
 "h1": "مليون دولار لكل نادٍ<br>أمام ديربي كاونتي",
@@ -552,68 +613,5 @@
 "hero": false,
 "section": "world",
 "time": "2026-12-25T11:42:33+02:00"
-},
-{
-"id": "hossam-hassan-ittihad-scorer-third-booking-misses-ahly-monday-suspension",
-"title": "بطاقة أثناء التبديل قد تهدي الأهلي غيابًا ثمينًا.. حسام حسن مهدد بالإيقاف قبل لقاء الاتحاد",
-"h1": "هداف الاتحاد مهدد<br>بالغياب أمام الأهلي",
-"sub": "إنذار ثالث لحسام حسن",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"ahly",
-"ittihad"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-25T10:41:59+02:00"
-},
-{
-"id": "biggest-market-value-rises-2026-diomande-olise-yamal-marmoush-kulusevski-falls",
-"title": "ديوماندي يقفز 75 مليون يورو ومرموش يفقد 20.. من كسب ومن خسر في سوق 2026؟",
-"h1": "ديوماندي يصعد<br>ومرموش يتراجع",
-"sub": "الرابحون والخاسرون في سوق 2026",
-"big": "",
-"tag": "كرة عالمية",
-"clubs": [
-"real-madrid",
-"tottenham"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-25T10:41:59+02:00"
-},
-{
-"id": "zamalek-attack-pyramids-ishu-or-hossam-ashraf-banza-replacement-sherif-suspended",
-"title": "إيشو أم حسام أشرف؟ الزمالك يبحث عن بديل بانزا قبل قمة بيراميدز",
-"h1": "إيشو أم حسام أشرف؟<br>من يعوض بانزا",
-"sub": "الزمالك يستعد لقمة بيراميدز الأحد",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"pyramids"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-25T09:42:49+02:00"
-},
-{
-"id": "qamsan-refuses-oqtay-abdullah-exit-january-wehdat-offer-emad-el-nahas",
-"title": "قمصان يغلق باب الرحيل أمام أقطاي عبد الله.. وعرض من مدرب الأهلي السابق ينتظر",
-"h1": "قمصان يرفض رحيل<br>أقطاي عبد الله",
-"sub": "رغم اهتمام الوحدات الأردني",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-25T09:42:49+02:00"
 }
 ]
