@@ -259,3 +259,5 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - bot/bot.src.js -> `python3 bot/make_bot.py` -> kora247-site/assets/bot.js (club names filled in). Answers only from our own files (live/data.json + kora-live, live/tables.json, search.json): BOBOS wants NO outside AI, no key, no cost.
 - Mascot animations assets/bot/bot-{idle,talk,wave,sleep}.webp + bot.webp, cut from BOBOS's own blue-background video (bot/key_video.py).
 - app.py runs make_bot.py and puts the script tag on every page with a <header>. Not at the bottom of the screen: he said it is crowded there.
+- The mascot plays the whole performance of BOBOS's video in a loop (wave, blink, talk, wave, sleep), also when the phone has Reduce Motion on: he asked for movement. Buttons inside the chat (full table, all matches, refresh) answer inside the chat and never leave the page; only a story opens its page, and the conversation is kept (sessionStorage).
+- English mode: same script; English question words are mapped to the Arabic keywords (ENW), stories from search-en.json (built by make_bot.py from en-news + lang-en.json).
