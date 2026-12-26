@@ -362,3 +362,5 @@ This REPLACES the section structure in POST-MATCH ANALYSIS above: the analysis i
 - When h1 does not name him, or for Bakrar («بقرار» is also an ordinary word): cardspec `players=['ahly/mounsef-bakrar']`. To switch it off: `noplayer=True`.
 - Common names (أحمد عيد، شريف…) count only when his club is in the story's clubs. New photos: add to site players.json; new spellings: ALIAS in players_in.py. ALWAYS look at the banner: right man?
 - On these photo banners the crests stand BIG under the headline, never small and never touching the stripes (BOBOS, 26 Dec 2026).
+
+- **Order of today's matches (BOBOS, 26 Dec 2026):** the strip under the menu and live.html always show: playing now FIRST, then still to come by kick-off time, then postponed, finished matches at the END. Right to left in Arabic, left to right in English. Never sort them by importance only.

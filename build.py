@@ -111,7 +111,12 @@ def _pick_live(fx):
         w = [x for x in (f.get("home"), f.get("away")) if x in _WATCH]
         return (-100 + _WATCH.index(w[0])) if w else _LORDER.index(f["league_id"])
     sel = [f for f in fx if f.get("home") and (f.get("league_id") in _LORDER or f.get("home") in _WATCH or f.get("away") in _WATCH)]
-    return sorted(sel, key=lambda f: (rank(f), f.get("time", "")))[:10]
+    top = sorted(sel, key=lambda f: (_mphase(f) == 0 and -1 or 0, rank(f), f.get("time", "")))[:14]
+    return sorted(top, key=lambda f: (_mphase(f), f.get("time", ""), rank(f)))
+def _mphase(f):
+    """0 = playing now, 1 = still to come, 2 = postponed, 3 = finished (BOBOS 26 Dec 2026: whoever opens the site sees the running or next match FIRST, finished ones go to the end)"""
+    st = f.get("status") or "NS"
+    return 0 if st in ("1H", "2H", "ET", "BT", "P", "LIVE", "INT", "HT", "SUSP") else 3 if st in ("FT", "AET", "PEN", "AWD", "WO") else 2 if st in ("PST", "CANC", "ABD") else 1
 def _mcard(f):
     a, b = _arn(f["home"]), _arn(f["away"])
     st = f.get("status", "NS"); live = st in ("1H", "2H", "ET", "BT", "P", "LIVE", "INT", "HT"); done = st in ("FT", "AET", "PEN")
@@ -133,8 +138,12 @@ function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'
 function tl(n){var s=CR[n]||CR[AN[n]];return (s?'<img src="/assets/clubs/'+s+'.png" alt="" width="22" height="22" style="width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-left:6px">':'')+e(n);}
 function rank(f){var w=[f.home,f.away].filter(function(x){return W.indexOf(x)>=0;});return w.length?-100+W.indexOf(w[0]):LO.indexOf(f.league_id);}
 function draw(d){var nm=EN?{}:Object.assign({},d.names||{},AN),fx=(d.fixtures||[]).filter(function(f){return f.home&&(LO.indexOf(f.league_id)>=0||W.indexOf(f.home)>=0||W.indexOf(f.away)>=0);});
- fx.sort(function(a,b){return rank(a)-rank(b)||String(a.time).localeCompare(String(b.time));});fx=fx.slice(0,10);
- var LV=['1H','2H','ET','BT','P','LIVE','INT','HT'],DN=['FT','AET','PEN'];
+ var LV=['1H','2H','ET','BT','P','LIVE','INT','HT','SUSP'],DN=['FT','AET','PEN','AWD','WO'];
+ // order: playing now, then still to come by time, then postponed, finished at the END (BOBOS 26 Dec 2026)
+ function ph(f){var s=f.status||'NS';return LV.indexOf(s)>=0?0:DN.indexOf(s)>=0?3:['PST','CANC','ABD'].indexOf(s)>=0?2:1;}
+ function tm(a,b){return String(a.time).localeCompare(String(b.time));}
+ fx.sort(function(a,b){return (ph(a)?1:0)-(ph(b)?1:0)||rank(a)-rank(b)||tm(a,b);});fx=fx.slice(0,14);
+ fx.sort(function(a,b){return ph(a)-ph(b)||tm(a,b)||rank(a)-rank(b);});
  if(!fx.length){box.innerHTML='<div style="color:#b5b5b5;font-weight:700;padding:8px 4px">'+(EN?'No big matches today':'لا توجد مباريات مهمة اليوم')+'</div>';return;}
  box.innerHTML=fx.map(function(f){var st=f.status||'NS',lv=LV.indexOf(st)>=0,dn=DN.indexOf(st)>=0,sc=lv||dn;
   var stt=lv?'<span class="k247-dot"></span>'+(st==='HT'?(EN?'HT':'استراحة'):(f.elapsed||'')+'′'):(dn?(EN?'FT':'انتهت'):(['PST','CANC','ABD'].indexOf(st)>=0?(EN?'Postponed':'مؤجلة'):(EN?'Starts ':'تبدأ ')+e(f.time)));
