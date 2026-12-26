@@ -2,7 +2,8 @@
 import json, sys, os
 SITE = '/home/claude/kora247-site'
 sys.path.insert(0, SITE + '/tools'); os.chdir(SITE)
-from wa_text import ar, LCOMP
+from wa_text import ar, LCOMP, FIX
+from banner import CREST
 T = json.load(open('live/tables.json'))['leagues']; D = json.load(open('live/data.json'))
 teams = [r['team'] for r in D['egypt_table']] + [r['team'] for l in T.values() for r in l['rows']]
 names = {t: ar(t) for t in teams}
@@ -31,7 +32,9 @@ for e in json.load(open('search.json')):
     x = ' '.join(v for k, v in t.items() if k != e['t'] and v not in P.values() and 'December 2026' != v[-13:])
     idx.append({'u': e['u'], 't': T_, 'g': P.get(e['g'], e['g']), 'd': day(e['d']), 'x': x[:1100]})
 json.dump(idx, open('search-en.json', 'w'), ensure_ascii=False); print('search-en', len(idx))
+crest = {t: (FIX[t][1] if t in FIX else CREST.get(ar(t))) for t in teams}
+crest = {t: c for t, c in crest.items() if c and os.path.exists(f'assets/clubs/{c}.png')}; print('no crest:', [t for t in teams if t not in crest])
 s = open('/home/claude/gen/bot/bot.src.js').read()
 J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
-s = s.replace('__NAMESEN__', J(namesen)).replace('__COMPEN__', J(ENL)).replace('__NAMES__', J(names)).replace('__COMP__', J(LCOMP))
+s = s.replace('__CR__', J(crest)).replace('__NAMESEN__', J(namesen)).replace('__COMPEN__', J(ENL)).replace('__NAMES__', J(names)).replace('__COMP__', J(LCOMP))
 open('assets/bot.js', 'w').write(s); print('bot.js', len(s))
