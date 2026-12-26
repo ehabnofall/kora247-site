@@ -263,3 +263,4 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - English mode: same script; English question words are mapped to the Arabic keywords (ENW), stories from search-en.json (built by make_bot.py from en-news + lang-en.json).
 - League tables in the chat = board(): an HTML copy of the WhatsApp table picture (crests, all rows), crest glows green/red/grey while the club plays, refreshed every 30 s in an open chat. BOBOS asked for it.
 - The «اسألني!» bubble is drawn INTO the animation (bot-ar.webp / bot-en.webp, bot/bubble.py + loop_video.py): BOBOS wants it only while he stands, gone while he lies down/sleeps.
+- bot/test_bot.py = 40 real questions with the answer they must give; publish.sh runs it when the bot code changed and stops if one is wrong. Add a question there every time BOBOS reports a wrong answer. The newest story wins among equally exact ones.
