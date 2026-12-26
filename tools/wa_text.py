@@ -127,9 +127,57 @@ def pictures():
         now = [f for f in d.get("fixtures", []) if f.get("league_id") == int(lid or 233) and f.get("status") in LIVE]
         on = "".join(f"\n🟢 {ar(f['home'])} {f.get('gh') or 0} - {f.get('ga') or 0} {ar(f['away'])} ({'استراحة' if f['status'] == 'HT' else 'د ' + str(f.get('elapsed') or '')})" for f in now)
         res["tables"][key]["cap"] = f"🏆 *جدول {title}*\nآخر تحديث: {str(d.get('updated') or '')[:16]} بتوقيت القاهرة{chr(10) + chr(10) + 'بيلعبوا دلوقتي:' + on if on else ''}\n\nالجدول كامل:\nhttps://kora247.online/tables.html#{key}\n\nابعته لصاحبك:\nhttps://kora247.online/share.html"
+# the next round of the Egyptian League (BOBOS, 26 Dec 2026): text + picture (tools/round_img.py), for WhatsApp and the site bot
+_D = ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"]
+_M = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+def the_round():
+    import datetime
+    r = d.get("egypt_round") or {}; now = {f["id"]: f for f in d.get("fixtures", []) if f.get("id")}
+    ms = [dict(m, **{k: now[m["id"]].get(k) for k in ("status", "elapsed", "gh", "ga") if m["id"] in now}) for m in r.get("matches") or []]
+    if not ms: return None
+    days, out = [], [f"📅 *مواعيد مباريات الجولة {r.get('num') or 'القادمة'}*", "الدوري المصري، بتوقيت القاهرة"]
+    for m in ms:
+        t = datetime.date.fromisoformat(m["date"]); lab = f"{_D[t.weekday()]} {t.day} {_M[t.month - 1]}"
+        if not days or days[-1][0] != lab: days.append((lab, [])); out.append(f"\n*{lab}*")
+        h, a, st = ar(m["home"]), ar(m["away"]), m.get("status") or "NS"; hh, mm = map(int, m["time"].split(":")); k = f"{hh % 12 or 12}:{mm:02d} {'م' if hh > 11 else 'ص'}"
+        c = [x if x and os.path.exists(f"{ROOT}/assets/clubs/{x}.png") else None for x in (_crest(m["home"]), _crest(m["away"]))]
+        x = dict(h=h, a=a, hc=c[0], ac=c[1], mid=k, sub="", col="#b5b5b5")
+        if st in LIVE or st in DONE:      # written right to left: the home team's goals come out on the right, beside its name
+            x.update(mid=f"{m.get('gh') or 0} - {m.get('ga') or 0}", sub="مباشر" if st in LIVE else "انتهت", col="#22e55c" if st in LIVE else "#ff5c5c")
+            out.append(f"{'🟢' if st in LIVE else '🔴'} {h} {m.get('gh') or 0} - {m.get('ga') or 0} {a} ({('استراحة' if st == 'HT' else 'د ' + str(m.get('elapsed') or '')) if st in LIVE else 'انتهت'})")
+        elif st in ("PST", "CANC", "ABD"): x.update(mid="مؤجلة"); out.append(f"⚪ {h} × {a} (مؤجلة)")
+        else: out.append(f"🕒 {k}  {h} × {a}")
+        days[-1][1].append(x)
+    return {"num": r.get("num"), "text": "\n".join(out) + "\n\nكل المواعيد والنتائج:\nhttps://kora247.online/league.html#fixtures", "days": days}
+def _crest(t):
+    from banner import CREST
+    return FIX[t][1] if t in FIX else CREST.get(ar(t))
+def round_picture(r):
+    import glob, hashlib
+    import round_img
+    h = hashlib.md5(json.dumps([1, r["num"], r["days"]], ensure_ascii=False).encode()).hexdigest()[:10]; rel = f"live/wa/round-{h}.jpg"; f = os.path.join(ROOT, rel)
+    if not os.path.exists(f):
+        os.makedirs(os.path.dirname(f), exist_ok=True)
+        png = round_img.make(r["num"] or "القادمة", r["days"], "/tmp/wa-round.png")
+        if not png: return
+        from PIL import Image
+        Image.open(png).convert("RGB").save(f, quality=88, optimize=True)
+        for o in sorted(glob.glob(os.path.join(ROOT, "live/wa/round-*.jpg")), key=os.path.getmtime)[:-3]: os.remove(o)
+        print("round picture", rel)
+    r["img"] = "https://raw.githubusercontent.com/ehabnofall/kora247-site/main/" + rel
+    r["cap"] = f"📅 *مواعيد مباريات الجولة {r['num'] or 'القادمة'}* من الدوري المصري، بتوقيت القاهرة\n\nكل المواعيد والنتائج:\nhttps://kora247.online/league.html#fixtures"
+
 try:
     pictures()
 except Exception as e:
     print("table pictures failed:", e)
+try:
+    _r = the_round()
+    if _r:
+        try: round_picture(_r)
+        except Exception as e: print("round picture failed:", e)
+        _r.pop("days"); res["round"] = _r
+except Exception as e:
+    print("round failed:", e)
 json.dump(res, open(os.path.join(ROOT, "live/wa.json"), "w", encoding="utf-8"), ensure_ascii=False)
 print("wa.json ok", len(res["tables"]), "tables")
