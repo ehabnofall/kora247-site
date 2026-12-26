@@ -1,5 +1,66 @@
 [
 {
+"id": "dabbagh-al-shamal-qatar-verbal-approach-zamalek-two-million-dollars-price-january",
+"title": "مليونا دولار ثمن المهاجم الوحيد.. الزمالك يفتح باب الرحيل أمام الدباغ قبل ساعات من القمة",
+"h1": "مليونا دولار<br>ثمن رحيل الدباغ",
+"sub": "الشمال القطري يستفسر والزمالك يحدد السعر",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-26T09:42:00+02:00"
+},
+{
+"id": "emam-ashour-taawoun-one-million-loan-offer-ahly-48-hours-permanent-sale-player-changes-mind",
+"title": "48 ساعة على الساعة.. التعاون يصل إلى المليون والأهلي يرد: نبيع إمام عاشور ولا نعيره",
+"h1": "مهلة 48 ساعة<br>لصفقة إمام عاشور",
+"sub": "التعاون يعرض مليون دولار للإعارة",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"taawoun"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T09:42:00+02:00"
+},
+{
+"id": "mohamed-abdelmoneim-ahly-return-twice-official-remark-pyramids-libyan-offer-nice-2028",
+"title": "جملة واحدة أغلقت الباب.. محمد عبد المنعم يحكي لماذا لم يعد إلى الأهلي مرتين",
+"h1": "عبد المنعم يحكي<br>قصة عدم العودة",
+"sub": "الأهلي طلبه مرتين وجملة أحزنته",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "pros",
+"time": "2026-12-26T09:42:00+02:00"
+},
+{
+"id": "moncef-bakrar-rijeka-loan-offer-450-thousand-ahly-asks-million-plus-two-million-option",
+"title": "أول عرض رسمي لبقرار.. رييكا يدفع 450 ألفًا والأهلي يطلب أكثر من الضعف",
+"h1": "رييكا يقدم عرضًا<br>رسميًا لضم بقرار",
+"sub": "الأهلي يطلب مليون دولار للإعارة",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T09:42:00+02:00"
+},
+{
 "id": "qamsan-january-requests-two-defenders-number-six-ahly-eight-names-exit-list",
 "title": "مدافعان ولاعب ارتكاز.. قمصان يضع طلباته على مكتب الإدارة وثمانية أسماء مهددة بالخروج",
 "h1": "قمصان يطلب مدافعين<br>ولاعب ارتكاز",
@@ -551,67 +612,5 @@
 "hero": false,
 "section": "world",
 "time": "2026-12-25T13:41:41+02:00"
-},
-{
-"id": "el-khatib-health-update-walks-in-room-still-in-care-consul-haidar-december-25",
-"title": "خطوات داخل الغرفة تطمئن الملايين.. محمود الخطيب يمشي ومعنوياته ممتازة وموعد الخروج لم يُحدد",
-"h1": "تحسن مستمر<br>في حالة الخطيب",
-"sub": "يمشي داخل غرفته ومعنوياته ممتازة",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-25T12:42:31+02:00"
-},
-{
-"id": "de-zerbi-backs-solanke-no-new-striker-marmoush-chance-tottenham-bournemouth-boxing-day",
-"title": "دي زيربي يدافع عن سولانكي ويرفض مهاجمًا جديدًا.. أين مرموش من حسابات توتنهام أمام بورنموث؟",
-"h1": "هل يبدأ مرموش<br>أمام بورنموث؟",
-"sub": "دي زيربي يدافع عن سولانكي",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"tottenham",
-"bournemouth"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-25T12:42:31+02:00"
-},
-{
-"id": "zamalek-nine-players-free-to-sign-january-contracts-awad-fatouh-mansi-gaber",
-"title": "أسبوع واحد ويصبحون أحرارًا.. 9 لاعبين في الزمالك يملكون حق التوقيع لأي نادٍ من يناير",
-"h1": "9 لاعبين في الزمالك<br>أحرار من يناير",
-"sub": "ملف التجديد ما زال مغلقًا",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-25T11:42:33+02:00"
-},
-{
-"id": "algiers-derby-usm-alger-mc-alger-tonight-zamalek-champions-league-rival-7pm",
-"title": "ديربي الجزائر الليلة.. منافس الزمالك في أفريقيا تحت ضغط 90 دقيقة أمام اتحاد العاصمة",
-"h1": "اتحاد العاصمة والمولودية<br>في ديربي الجزائر",
-"sub": "الليلة 7 مساءً بتوقيت القاهرة",
-"big": "",
-"tag": "الدوري الجزائري",
-"clubs": [
-"usm-alger",
-"mc-alger"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-25T11:42:33+02:00"
 }
 ]
