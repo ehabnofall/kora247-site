@@ -270,10 +270,12 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 26 Dec 17:05 UK: ad v4 = his own CapCut shake on the clean clip + fixed captions (ad2.html, r2.py, fx3.py). Sent, waits for his yes.
 - 26 Dec 19:07-19:25 Cairo: BOT AD v4 PUBLISHED EVERYWHERE by MAIN on his order: reels on the 3 Kora247 pages + Instagram, YouTube Short NM25mC2P_4Q + 16:9 261kF8AbQ4o, TikTok 7723662874572229910; 30 s stories with swipe-up link on Really ?, Kora247.Online (+Instagram), Kora247 Online, Kora247Online, and without clickable link on his profile, BOBOS Official, BOBOS FM. Do NOT post it again. Facebook stories accept max 30 s (Business Suite): use a cut version. AI-made realistic picture: AI label on (YouTube via "ai":true in the json, TikTok isAigc, facebook.com story toggle).
 
-## Player photos + goal card (26 Dec 19:50 Cairo) — WAITING for BOBOS's approval
+## Player photos + goal card — APPROVED by BOBOS 26 Dec 20:24 Cairo («زي الفل») and WIRED in push_live.py
 - BOBOS sent face sheets (Ahly 36, Pyramids 33, Zamalek 33) + Salah (Trabzonspor) + Marmoush (Tottenham). Cut to site assets/players/<club>/*.webp, map assets/players/players.json (API-Football id -> photo; ids checked against squads.yml). A Barcelona player's photo has no name yet: ask him.
 - tools/goal_card.py = goal picture with the scorer's photo (crest when no photo; grey "own goal" version without photo). NOT wired: after his OK, push_live.goals() must pass player id + team + detail, photo by goal_card.find(), ordinary banner as fallback. Target: Pyramids–Zamalek Sun 27 Dec 20:00.
 - push_live PLAYER_TEAMS still has Liverpool/Man City: Salah is at Trabzonspor and Marmoush at Tottenham -> add both (exact API names) when wiring.
 - Later, each as a sample first: line-up pictures with faces, small photo on player news banners, photo in the bot.
 - v2 after his note (17:58 UK): NO frame round the photo, and the word is «جوووووووووووووول!». Samples sent, waiting for his OK.
 - v3 (18:00 UK): he disliked the red glow on the chin -> no fade on heads, dark floor under the head, light halo round the hair removed (gen/players: cut.py, clean.py, samples.py).
+- WIRED: push_live.goals() -> goal_card (photo by API player id inside the scoring club only). Scorer missing in the API: phones at once, Facebook waits up to 4 min for the name so the photo is there. Own goal: gaining club worked out from the score. Shootout penalties are not posted as goals. PLAYER_TEAMS = Trabzonspor, Tottenham, Egypt. Test without sending: gen/players/test_goals.py.
+- BOBOS is making the player names in a nice font (Ahly first; number before the name): cut them like the photos and use them on the card.
