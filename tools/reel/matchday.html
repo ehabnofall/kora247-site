@@ -5,6 +5,7 @@
 @font-face{font-family:C;src:url(../../assets/fonts/cairo-latin-900-normal.woff2);font-weight:900}
 @font-face{font-family:C;src:url(../../assets/fonts/cairo-arabic-700-normal.woff2);font-weight:700}
 @font-face{font-family:C;src:url(../../assets/fonts/cairo-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Z;src:url(../../assets/fonts/zain/Zain-ExtraBold.ttf);font-weight:800}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:C,sans-serif;color:#fff}
 #stage{position:absolute;inset:0;overflow:hidden}
@@ -56,6 +57,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 #s4t{top:380px;font-size:110px}
 #s4t2{top:530px;font-size:56px;font-weight:700;color:#ffb3b3}
 .imp{left:80px;right:80px;border-right:14px solid #ff3b3b;background:linear-gradient(270deg,rgba(255,40,40,.22),rgba(255,255,255,.05));border-radius:24px;padding:34px 40px;font-weight:900;font-size:62px;line-height:1.35;text-align:right}
+/* S7 who makes the difference (BOBOS 27 Dec 2026): player photos, names in Zain, a question to the followers */
+#s7t{top:275px;font-size:116px}
+.team{left:50px;right:50px;height:545px;border-radius:44px;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:2px solid rgba(255,255,255,.18);display:flex;align-items:center;padding:0 26px 0 14px}
+.team .cr{flex:none;width:140px;height:165px;object-fit:contain;filter:drop-shadow(0 14px 26px rgba(0,0,0,.6))}
+.team .pl{flex:1 1 0;min-width:0;text-align:center}
+.team .pl img{height:345px;max-width:240px;object-fit:contain;object-position:bottom;display:block;margin:0 auto;filter:drop-shadow(0 16px 26px rgba(0,0,0,.65))}
+.team .pl b{display:block;font-family:Z;font-weight:800;font-size:58px;line-height:1.15;margin-top:18px;white-space:nowrap;text-shadow:0 4px 14px rgba(0,0,0,.7)}
+#s7a{top:1618px;left:50%}
 /* S5 clock */
 #clock{left:50%;top:380px;width:420px;height:420px;margin-left:-210px}
 #s5a{top:830px;font-size:180px;line-height:1}
@@ -103,6 +112,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
  <div id="s4t2" class="abs center"><span class="fit"></span></div>
  <div id="imps"></div>
 </div>
+<div id="S7" class="abs sc" style="inset:0">
+ <div id="s7t" class="abs big center">من يصنع <span style="color:#ff4747">الفارق؟</span></div>
+ <div id="teams"></div>
+ <div id="s7a" class="abs pill">اكتب اسمه في التعليقات</div>
+</div>
 <div id="S5" class="abs sc" style="inset:0">
  <svg id="clock" class="abs" viewBox="0 0 420 420"><circle cx="210" cy="210" r="190" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="18"/>
  <circle id="arc" cx="210" cy="210" r="190" fill="none" stroke="#ff3b3b" stroke-width="18" stroke-linecap="round" stroke-dasharray="1194" stroke-dashoffset="1194" transform="rotate(-90 210 210)"/>
@@ -148,16 +162,21 @@ TB.slice(0,4).forEach((r,i)=>{const d=document.createElement('div');d.className=
  d.innerHTML=`<span class="pos">${esc(r.pos||i+1)}</span>${r.crest?`<img src="${r.crest}">`:''}<span class="nm">${esc(r.n)}</span><span class="pts"><span class="pv">0</span></span><i class="bar"></i>`;$('rows').appendChild(d);});
 const IMP=D.importance||[]; $('s4t2').firstChild.textContent=D.club_name?`ماذا تعني المباراة ${D.club_name.startsWith('ال')?'لل'+D.club_name.slice(2):'لـ'+D.club_name}؟`:'';
 IMP.slice(0,3).forEach((s,i)=>{const d=document.createElement('div');d.className='abs imp';d.style.top=(680+i*290)+'px';d.textContent=s;$('imps').appendChild(d);});
+const PT=D.players||[]; PT.forEach((t,i)=>{const d=document.createElement('div');d.className='abs team';d.style.top=(450+i*570)+'px';
+ d.innerHTML=(t.crest?`<img class="cr" src="${t.crest}">`:'')+t.list.map(x=>`<div class="pl"><img src="${x.img}"><b>${esc(x.n)}</b></div>`).join('');$('teams').appendChild(d);});
 $('s5a').innerHTML=`<span class="t1" style="display:inline-block">${esc(D.time_l1)}</span><br><span style="color:#ff4747;font-size:120px">${esc(D.time_l2||'')}</span>`;
 $('s5b').firstChild.textContent=D.venue||'';
 $('s5q').innerHTML=(D.question||[]).map(w=>`<span class="${w.hl?'hl':''}">${esc(w.w)}</span>`).join('');
 // scenes (beat-aligned lengths)
-const L=[['S1',2.4],['S2',3.84]]; if(TB.length)L.push(['S3',4.32]); if(IMP.length)L.push(['S4',3.84]); L.push(['S5',3.84],['S6',2.88]);
+const L=[['S1',2.4],['S2',3.84]]; if(TB.length)L.push(['S3',4.32]); if(IMP.length)L.push(['S4',3.84]); if(PT.length)L.push(['S7',4.8]); L.push(['S5',3.84],['S6',2.88]);
 let acc=0; const SEG={}; L.forEach(([k,d])=>{SEG[k]=[acc,acc+d];acc+=d}); window.TOTAL=acc; window.SEGS=L.map(([k])=>SEG[k]);
 L.forEach(()=>{const s=document.createElement('i');s.innerHTML='<b></b>';$('top').appendChild(s)});
 function fit(){document.querySelectorAll('.fit').forEach(sp=>{const host=sp.parentElement;let fs=parseFloat(getComputedStyle(host).fontSize);
   while(sp.getBoundingClientRect().width>990&&fs>30){fs-=4;host.style.fontSize=fs+'px';}});
  const sub=$('s2sub');let f=44;while(sub.getBoundingClientRect().width>1010&&f>26){f-=2;sub.querySelectorAll('.chip').forEach(c=>c.style.fontSize=f+'px');}
+ document.querySelectorAll('.row .nm').forEach(e=>{let f=64;while(e.scrollWidth>e.clientWidth&&f>38){f-=2;e.style.fontSize=f+'px';}});
+ document.querySelectorAll('.pl b').forEach(e=>{let f=58;const w=e.parentElement.clientWidth-6;e.style.display='inline-block';while(e.offsetWidth>w&&f>34){f-=2;e.style.fontSize=f+'px';}e.style.display='block';});
+ {const bs=[...document.querySelectorAll('.pl b')],mn=Math.min(58,...bs.map(e=>parseFloat(getComputedStyle(e).fontSize)));bs.forEach(e=>e.style.fontSize=mn+'px');}
  document.querySelectorAll('.imp').forEach(e=>{let f=62;while(e.scrollHeight>250&&f>36){f-=3;e.style.fontSize=f+'px';}});
  const s5=$('s5a'),t1=s5.querySelector('.t1');let g=180;s5.style.fontSize=g+'px';while(t1.getBoundingClientRect().width>990&&g>90){g-=6;s5.style.fontSize=g+'px';}}
 window.fit=fit;
@@ -167,7 +186,7 @@ function render(t){
  $('grain').style.backgroundPosition=`${(Math.sin(t*97)*300)|0}px ${(Math.cos(t*61)*500)|0}px`;
  [...$('top').children].forEach((s,i)=>{s.firstChild.style.transform=`scaleX(${p(t,SEGS[i][0],SEGS[i][1])})`});
  let fl=0; $('wipeP').style.opacity=0;
- ['S1','S2','S3','S4','S5','S6'].forEach(k=>{$(k).style.opacity=(SEG[k]&&t>=SEG[k][0]-.05&&t<=SEG[k][1]+.05)?1:0});
+ ['S1','S2','S3','S4','S7','S5','S6'].forEach(k=>{$(k).style.opacity=(SEG[k]&&t>=SEG[k][0]-.05&&t<=SEG[k][1]+.05)?1:0});
  const sc=k=>SEG[k]&&t>=SEG[k][0]-.05&&t<=SEG[k][1]+.05;
  if(sc('S1')){const [a,b]=SEG.S1,lt=t-a,out=eio(p(t,b-.4,b));
   T($('s1tag'),{base:'translateX(-50%) ',o:p(lt,.15,.3),y:(1-back(p(lt,.15,.6)))*-160,x:out*-1100});
@@ -198,6 +217,12 @@ function render(t){
   $('s4t2').style.clipPath=wipeIn(eo(p(lt,.4,.8)));$('s4t2').style.opacity=1-out;
   [...$('imps').children].forEach((e,i)=>{const st=.7+i*.45,k=back(p(lt,st,st+.45));T(e,{o:p(lt,st,st+.12)*(1-out),x:(1-k)*-700,y:out*120});});
   if(lt>.1&&lt<.35)fl=Math.max(fl,(1-p(lt,.1,.35))*.4);}
+ if(sc('S7')){const [a,b]=SEG.S7,lt=t-a,out=ei(p(t,b-.35,b));
+  T($('s7t'),{o:p(lt,.1,.25)*(1-out),s:1.5-.5*eo(p(lt,.1,.5)),b:(1-eo(p(lt,.1,.45)))*18});
+  [...$('teams').children].forEach((d,i)=>{const k=eo(p(lt,.3+i*.35,.8+i*.35));T(d,{o:p(lt,.3+i*.35,.45+i*.35)*(1-out),x:(1-k)*(i?-1100:1100)});
+   [...d.querySelectorAll('.pl')].forEach((e,j)=>{const st=.6+i*.35+j*.18,q=back(p(lt,st,st+.45));e.style.opacity=p(lt,st,st+.12);e.style.transform=`translateY(${(1-q)*160}px) scale(${.7+.3*q+.012*Math.sin(t*3+j*2+i)})`;});});
+  T($('s7a'),{base:'translateX(-50%) ',o:p(lt,2.0,2.15)*(1-out),y:(1-back(p(lt,2.0,2.45)))*140,s:1+.03*Math.max(0,Math.sin((lt-2.6)*7))*(lt>2.6?1:0)});
+  if(lt<.25)fl=Math.max(fl,(1-p(lt,0,.25))*.5);}
  if(sc('S5')){const [a,b]=SEG.S5,lt=t-a,out=ei(p(t,b-.35,b));
   const kc=back(p(lt,.1,.6)); T($('clock'),{o:p(lt,.1,.25)*(1-out),s:kc,r:(1-kc)*-90});
   const ka=eio(p(lt,.25,1.15)); $('arc').setAttribute('stroke-dashoffset',1194*(1-ka*(D.clock_h||6)/12));

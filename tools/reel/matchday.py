@@ -7,6 +7,7 @@ matchday.json format:
   "round": "الجولة الثالثة • دور المجموعات", "kickoff": "18:00", "venue": "استاد القاهرة",
   "status": ["الأهلي على القمة", "بالعلامة الكاملة"], "chips": ["6 نقاط", "فوزان من فوزين"],
   "table_title": "ترتيب المجموعة", "table": [["الأهلي", 6], ["الرجاء المغربي", 3], ...],
+  "players": ["pyramids/mostafa-fathi", ... 3 for each team, home team first: photos in assets/players, only men in the squad; adds the scene "who makes the difference?"],
   "importance": ["...", "..."], "question": "هل يقترب الأهلي من ربع النهائي؟", "hashtags": ["#الأهلي", "#الرجاء"]}]}"""
 import json, os, sys, datetime as dt
 import make_reel as M
@@ -82,7 +83,11 @@ def build(m, crest_dir, today):
     for i, r in enumerate(m.get('table') or []):
         n, pts = r[0], r[1]; pos = r[2] if len(r) > 2 else i + 1
         table.append(dict(n=n, p=pts, pos=pos, hl=(n == ar or n.startswith(ar)), crest=crest(n)))
-    return dict(comp=m['comp'], kicker='الليلة' if int(m['kickoff'][:2]) >= 17 else 'اليوم', round=m.get('round', ''),
+    P = json.load(open(os.path.join(M.ROOT, 'assets/players/players.json'), encoding='utf-8')); teams = {}
+    for k in m.get('players') or []:
+        c, n = k.split('/'); f = os.path.join(M.ROOT, 'assets/players', k + '.webp')
+        if n in P.get(c, {}) and os.path.exists(f): teams.setdefault(c, dict(crest='file://' + os.path.join(crest_dir, c + '.png'), list=[]))['list'].append(dict(n=P[c][n]['ar'], img='file://' + f))
+    return dict(players=list(teams.values()) if len(teams) == 2 else [], comp=m['comp'], kicker='الليلة' if int(m['kickoff'][:2]) >= 17 else 'اليوم', round=m.get('round', ''),
                 home=m['home'], away=m['away'], home_crest=crest(m['home']), away_crest=crest(m['away']),
                 club_crest=crest(ar), club_name=ar, status=(m.get('status') or [ar, ''])[:2] + [''] * (2 - len(m.get('status') or [ar, ''])),
                 chips=m.get('chips') or [], table_title=m.get('table_title', ''), table=table, importance=m.get('importance') or [],
@@ -112,7 +117,7 @@ def main(args):
         tags = ' '.join(m.get('hashtags') or []) or CLUBS[m['club']][2]
         comp_tag = '#' + data['comp'].replace(' ', '_') if data['comp'] else ''
         cap = (f'{data["kicker"]}.. {m["home"]} × {m["away"]} ⚽\n{data["comp"]} • {data["time_l1"]} {data["time_l2"]}'
-               + (f' • {m["venue"]}' if m.get('venue') else '') + '\n\nكل التفاصيل والنتائج لحظة بلحظة 👇\nhttps://kora247.online\n\n'
+               + (f' • {m["venue"]}' if m.get('venue') else '') + ('\n\nمن يصنع الفارق؟ اكتبوا اسمه في التعليقات ✍️' if data['players'] else '') + '\n\nكل التفاصيل والنتائج لحظة بلحظة 👇\nhttps://kora247.online\n\n'
                + f'{tags} {comp_tag} #Kora247')
         M.meta(out, cap, f'{m["home"]} ضد {m["away"]} {data["kicker"]} | Kora247')
         if '--post' in args and os.environ.get('FACEBOOK_PAGE_TOKEN'):
