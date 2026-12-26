@@ -28,6 +28,12 @@ def _crest(name):
     return ""
 
 
+def _btn(label, icon=""):
+    """BOBOS's own red buttons (gold rim), the same as on the news cards: long, or short for a small word. Never a flat box."""
+    short = len(label) + (3 if icon else 0) <= 8
+    return "file://%s/assets/btn/tag-%s.png" % (ROOT, "short" if short else "long"), 92 if short else 76
+
+
 def page(kind, home, away, gh, ga, minute=None, scorer=None):
     label, icon, color = KINDS[kind]
     f = lambda n: "file://%s/assets/fonts/%s" % (ROOT, n)
@@ -48,7 +54,7 @@ background:radial-gradient(900px 500px at 85%% 10%%,rgba(217,15,15,.5),transpare
 .stripe{position:absolute;left:-120px;bottom:-60px;width:700px;height:110px;background:#d90f0f;transform:rotate(-12deg);opacity:.9;box-shadow:0 0 40px rgba(255,30,30,.7)}
 .mark{position:absolute;left:50%%;top:52%%;width:800px;transform:translate(-50%%,-50%%) rotate(-12deg);opacity:.08}
 .logo{position:absolute;left:36px;top:26px;width:240px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
-.tag{position:absolute;right:50px;top:40px;background:%s;border-bottom:4px solid rgba(0,0,0,.45);padding:8px 30px;border-radius:14px;font-weight:900;font-size:42px;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.tag{position:absolute;right:44px;top:34px;font-weight:900;font-size:42px;border:solid transparent;border-image:url(%s) 0 %d fill/0 1.05em/0 stretch;border-width:0 1.05em;padding:.3em .45em;line-height:1.4;text-shadow:0 2px 3px rgba(0,0,0,.45);white-space:nowrap}
 .teams{position:absolute;left:60px;right:60px;top:170px;height:260px;display:flex;align-items:center;justify-content:space-between;direction:ltr}
 .tm{width:400px;text-align:center}
 .cr{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 6px 16px rgba(0,0,0,.6))}
@@ -61,7 +67,7 @@ background:radial-gradient(900px 500px at 85%% 10%%,rgba(217,15,15,.5),transpare
 <div class="teams"><div class="tm">%s<div class="nm">%s</div></div><div class="sc">%s</div><div class="tm">%s<div class="nm">%s</div></div></div>
 <div class="sub">%s</div><div class="wm">kora247.online</div></div></body></html>""" % (
         f("cairo-arabic-700-normal.woff2"), f("cairo-arabic-900-normal.woff2"), f("cairo-latin-900-normal.woff2"),
-        color, logo, logo, icon, label,
+        *_btn(label, icon), logo, logo, icon, label,
         _crest(home), html.escape(home), "%s - %s" % (sc_h, sc_a), _crest(away), html.escape(away), sub)
 
 

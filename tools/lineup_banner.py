@@ -85,7 +85,7 @@ def page(spec):
 .card{position:relative;width:%(W)dpx;height:%(H)dpx;overflow:hidden;font-family:Cairo,CairoL,sans-serif;color:#fff;
 background:radial-gradient(800px 420px at 85%% 0%%,rgba(217,15,15,.55),transparent 60%%),linear-gradient(160deg,#0b0b0d,#18181b 60%%,#2a0606)}
 .logo{position:absolute;left:34px;top:26px;width:220px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
-.tag{position:absolute;right:40px;top:34px;background:#d90f0f;border-bottom:4px solid rgba(0,0,0,.45);padding:6px 28px;border-radius:14px;font-weight:900;font-size:44px}
+.tag{position:absolute;right:40px;top:30px;font-weight:900;font-size:42px;border:solid transparent;border-image:url(%(btn)s) 0 76 fill/0 1.05em/0 stretch;border-width:0 1.05em;padding:.3em .45em;line-height:1.4;text-shadow:0 2px 3px rgba(0,0,0,.45);white-space:nowrap}
 .info{position:absolute;right:40px;top:120px;font-size:30px;font-weight:700;color:#ddd}
 .pitch{position:absolute;left:%(PL)dpx;top:%(PT)dpx;width:%(PW)dpx;height:%(PH)dpx;border-radius:18px;overflow:hidden;
 background:repeating-linear-gradient(0deg,#1d7a3a 0 68px,#1a6f35 68px 136px);box-shadow:0 10px 40px rgba(0,0,0,.6);border:4px solid rgba(255,255,255,.55)}
@@ -108,7 +108,7 @@ background:repeating-linear-gradient(0deg,#1d7a3a 0 68px,#1a6f35 68px 136px);box
 <div class="tb" style="top:%(hbtop)dpx;z-index:2"><img src="%(hcr)s"><b>%(hn)s</b><span>%(hf)s</span></div>
 <div class="wm">kora247.online</div></div></body></html>""" % dict(
         f7=f("cairo-arabic-700-normal.woff2"), f9=f("cairo-arabic-900-normal.woff2"), fl=f("cairo-latin-900-normal.woff2"),
-        W=W, H=H, PL=PL, PT=PT, PW=PR - PL, PH=PB - PT, logo=logo, info=html.escape(spec.get("info", "")),
+        W=W, H=H, PL=PL, PT=PT, PW=PR - PL, PH=PB - PT, logo=logo, btn="file://%s/assets/btn/tag-long.png" % ROOT, info=html.escape(spec.get("info", "")),
         hc=h.get("color", "#d90f0f"), htc=h.get("text", "#fff"), ac=a.get("color", "#111"), atc=a.get("text", "#fff"),
         acr=_crest(a["ar"]), an=html.escape(a["ar"]), af=a["formation"], hcr=_crest(h["ar"]), hn=html.escape(h["ar"]), hf=h["formation"],
         hbtop=PB + 10, adots=_side(a, False), hdots=_side(h, True))
