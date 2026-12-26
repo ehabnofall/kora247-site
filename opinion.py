@@ -44,14 +44,16 @@ for o in OPINIONS:
         if head:
             secs += f'<h2 style="margin: 10px 0 0; font-size: 24px; font-weight: 900; color: #ff7a7a">{E(head)}</h2>'
         secs += f'<p style="margin: 0; line-height: 2.1; font-size: 19px; color: #e8e8e8">{E(text)}</p>'
+    _by = f'<div style="display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800"><span style="width: 6px; height: 26px; background: #d90f0f; border-radius: 3px"></span>بقلم: {E(o["author"])}</div>'
     page_html = f'''<main style="max-width: 820px; margin: 0 auto; padding: 28px 18px; display: flex; flex-direction: column; gap: 18px">
 <span style="color: #ff5c5c; font-weight: 800; font-size: 14px">مقالات • {E(o["date_ar"])}</span>
 <h1 style="margin: 0; font-size: 34px; line-height: 1.5; font-weight: 900">{E(o["title"])}</h1>
 <div style="color: #bdbdbd; font-size: 18px; font-weight: 700">{E(o["kicker"])}</div>
-<div style="display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800"><span style="width: 6px; height: 26px; background: #d90f0f; border-radius: 3px"></span>بقلم: {E(o["author"])}</div>
+{_by if o["author"] != "Kora247" else ""}
 <img src="assets/maqalat/{o["id"]}.jpg" alt="{E(o["title"])}" style="width: 100%; height: auto; border-radius: 16px; display: block; box-shadow: 0 8px 22px rgba(0,0,0,.6)">
 {share_bar(URL, o["title"])}
 {secs}
+{BYLINE if o["author"] == "Kora247" else ""}
 {share_bar(URL, o["title"])}
 <a href="maqalat.html" class="b3d" style="align-self: flex-start; padding: 10px 18px; border-radius: 10px; font-weight: 800">كل المقالات</a>
 </main>

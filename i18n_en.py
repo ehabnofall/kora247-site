@@ -262,3 +262,5 @@ STR.update({"حصيلة يوم الأحد 20 ديسمبر 2026 في فيديو �
 
 STR.update({"كل الكورة على واتساب":"All football on WhatsApp","مواعيد المباريات وجداول الدوريات وآخر الأخبار، مجانًا":"Match times, league tables and the latest news, free","شاهد الفيديو":"Watch the video","إغلاق":"Close"})
 STR.update({"ابعته لصاحبك":"Share with a friend"})
+
+STR.update({"بقلم : ايهاب نوفل":"By: Ehab Nofal"})
