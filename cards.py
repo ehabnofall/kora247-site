@@ -1,8 +1,9 @@
-import sys, html
+import sys, html, re
 sys.path.insert(0, '/home/claude/gen')
 from data import *
 from playwright.sync_api import sync_playwright
 from clubs import clubs_in, slug_of, SRC as CLUB_SRC
+import players_in
 
 SITE = '/home/claude/kora247-site'
 FONT = f'''@font-face{{font-family:Cairo;font-weight:400;src:url(file://{SITE}/assets/fonts/cairo-arabic-400-normal.woff2)}}
@@ -97,8 +98,24 @@ h1{{position:absolute;right:56px;top:270px;width:520px;margin:0;color:#fff;font-
             _sz = 330 if len(_cl) == 1 else 250
             _imgs = ''.join(f'<img src="file://{CLUB_SRC}/{c}.png" style="width:{_sz}px;height:{_sz}px;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(0,0,0,.8)) drop-shadow(0 0 22px rgba(255,255,255,.18))">' for c in _cl)
             _extra = (f'<div style="position:absolute;left:60px;top:140px;bottom:110px;width:{_sz*len(_cl)+30*(len(_cl)-1)}px;display:flex;gap:30px;align-items:center;justify-content:center">{_imgs}</div>')
+        _pl, _ml = players_in.of(_a, _cl), 0
+        if _pl:   # the player's photo (BOBOS 26 Dec 2026), no name and no number under it; the crests become small badges beside him
+            _sh = 'filter:drop-shadow(0 10px 26px rgba(0,0,0,.75))'
+            def _face(k, box, hh):
+                f, bust = players_in.img(k)
+                if bust: return (f'<span style="position:relative;display:block;width:{box}px;height:{hh+40}px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 74%,transparent 98%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in"><img src="file://{f}" style="position:absolute;left:50%;top:0;height:{int(hh*1.12)}px;transform:translateX(-50%)"></span>')
+                return f'<img src="file://{f}" style="max-width:{box}px;height:{hh}px;object-fit:contain;{_sh}">'
+            _one = len(_pl) == 1
+            _w = (430 if players_in.img(_pl[0])[1] else 340) if _one else 540
+            _ml = 60 + _w + 30
+            _imgs = ''.join(_face(k, _w if _one else 260, 405 if _one else 330) for k in _pl)
+            _bd = ''.join(f'<img src="file://{CLUB_SRC}/{c}.png" style="width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.8))">' for c in _cl)
+            _extra = (f'<div style="position:absolute;left:60px;top:140px;bottom:110px;width:{_w}px;display:flex;gap:20px;align-items:center;justify-content:center">{_imgs}'
+                      f'<span style="position:absolute;left:{_w+6}px;bottom:6px;display:flex;gap:14px">{_bd}</span></div>')
         _pg = page(inner, cs.get('tag', _a['tag']), cs.get('date', _a.get('date_ar', DATE_AR)),
-                   extra_css=crest_css(60 + (330 if len(_cl) == 1 else 530) + 30) if _cl else '')
+                   extra_css=crest_css(_ml or 60 + (330 if len(_cl) == 1 else 530) + 30) if _cl or _pl else '')
+        # Tottenham's crest is dark blue: white on our dark cards
+        _extra = re.sub(r'(tottenham\.png" style="[^"]*?filter:)', r'\1brightness(0) invert(1) ', _extra)
         cards[_a['card']] = _pg.replace('<div class="wm">', _extra + '<div class="wm">', 1)
 # table card (portrait), full columns
 def gd(x): return f'<span dir="ltr">{"+" if x>0 else ""}{x}</span>'
