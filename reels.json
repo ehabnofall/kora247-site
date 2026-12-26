@@ -1,5 +1,68 @@
 [
 {
+"id": "zamalek-expected-lineup-pyramids-summit-soliman-bentayg-saeed-dabbagh-ishu-ashraf",
+"title": "أحد عشر لاعبًا وخمس علامات استفهام.. تشكيل الزمالك المتوقع أمام بيراميدز بعد عاصفة الغيابات",
+"h1": "تشكيل الزمالك المتوقع<br>أمام بيراميدز",
+"sub": "إيشو وحسام أشرف حول الدباغ",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"pyramids"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-26T13:41:59+02:00"
+},
+{
+"id": "ben-sharki-top-scorer-zamalek-pyramids-meetings-four-goals-now-ahly-player",
+"title": "هداف القمة لن يلعبها.. بن شرقي يتصدر هدافي الزمالك وبيراميدز وهو يرتدي قميص الأهلي",
+"h1": "بن شرقي هداف<br>قمة لن يلعبها",
+"sub": "4 أهداف في مواجهات الزمالك وبيراميدز",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"pyramids",
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T13:41:59+02:00"
+},
+{
+"id": "pyramids-marei-samy-return-suspension-zamalek-lasheen-karti-final-test",
+"title": "المتصدر يستعيد جداره.. مرعي وسامي يعودان إلى بيراميدز ولاشين والكرتي أمام الاختبار الأخير",
+"h1": "مرعي وسامي يعودان<br>إلى دفاع بيراميدز",
+"sub": "لاشين والكرتي ينتظران الحسم",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"pyramids"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T13:41:59+02:00"
+},
+{
+"id": "ronaldo-eight-goals-from-1000-nassr-rest-al-wasl-hilal-derby-january-1",
+"title": "ثمانية أهداف تفصله عن الخلود.. رونالدو قد يستريح غدًا كي يبدأ عام الألف من ديربي الهلال",
+"h1": "رونالدو على بُعد<br>8 أهداف من الألف",
+"sub": "راحة محتملة قبل ديربي الهلال",
+"big": "",
+"tag": "الدوري السعودي",
+"clubs": [
+"hilal",
+"nassr"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-26T13:41:59+02:00"
+},
+{
 "id": "ahly-fly-hurghada-to-morocco-january-6-private-jet-gouna-raja-confederation",
 "title": "من الملعب إلى الطائرة.. الأهلي يفكر في اختصار الطريق إلى الرجاء برحلة مباشرة من الغردقة",
 "h1": "الأهلي إلى المغرب<br>يوم 6 يناير",
@@ -554,67 +617,5 @@
 "hero": true,
 "section": "league",
 "time": "2026-12-25T18:42:34+02:00"
-},
-{
-"id": "women-league-round-15-ahly-7-0-pyramids-masar-4-0-enppi-zamalek-late-win-national-bank",
-"title": "سباعية للأهلي وهدف قاتل للزمالك.. فارق الأهداف وحده يفصل الأحمر عن مسار في دوري السيدات",
-"h1": "سباعية للأهلي<br>وفوز قاتل للزمالك",
-"sub": "دوري السيدات، الجولة 15",
-"big": "",
-"tag": "الكرة النسائية",
-"clubs": [
-"ahly",
-"zamalek"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-25T18:42:34+02:00"
-},
-{
-"id": "hussein-labib-zamalek-president-surgery-after-health-setback-missed-assiut-signing",
-"title": "غاب عن توقيع عقد أسيوط لهذا السبب.. حسين لبيب يستعد لجراحة بعد وعكة صحية",
-"h1": "حسين لبيب<br>يستعد لجراحة",
-"sub": "تمنيات بالشفاء لرئيس الزمالك",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-25T18:42:34+02:00"
-},
-{
-"id": "saka-ahead-of-schedule-arsenal-13-matches-out-crystal-palace-mateta-chilwell-nwaneri-recall",
-"title": "غاب 13 مباراة ويعود أسرع من المتوقع.. أرتيتا يطمئن جماهير أرسنال على ساكا قبل كريستال بالاس",
-"h1": "ساكا يعود<br>أسرع من المتوقع",
-"sub": "أرتيتا: لن نتعجل عودته",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"arsenal"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-25T18:42:34+02:00"
-},
-{
-"id": "zanary-zamalek-exit-list-to-replace-omar-gaber-pyramids-80-percent-out",
-"title": "من قائمة البيع إلى قمة بيراميدز.. هل ينقذ مصطفى الزناري الجبهة اليمنى للزمالك؟",
-"h1": "الزناري من قائمة البيع<br>إلى القمة",
-"sub": "البديل المطروح لعمر جابر أمام بيراميدز",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"pyramids"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-25T17:42:02+02:00"
 }
 ]
