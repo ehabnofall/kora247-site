@@ -285,3 +285,4 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 26 Dec 19:02 UK: byline at the end of every story/article by his order (BYLINE in build.py).
 - 19:06 UK: byline is «بقلم : BOBOS» everywhere (he changed his mind about the real name within minutes; never bring it back).
 - 26 Dec 21:34 Cairo: question post «هل يهاب الأهلي بيراميدز؟» on the 3 pages by his order (flash.py with "lead" + "nopush"). Before writing a story ALWAYS grep duplicates first (a second Hany story had to be removed at 21:43).
+- 26 Dec 19:47 UK: Zain is for PLAYER NAMES ONLY (name + number). Titles, scores, minutes, team names and all other banners stay CAIRO. The other match banners are not to be changed.
