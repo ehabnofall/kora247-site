@@ -292,7 +292,11 @@ function load(){(window.K247L?K247L.get():fetch('/live/data.json?t='+Date.now())
  var box=document.getElementById('live-box'),tb=document.getElementById('live-table'),up=document.getElementById('live-up');
  up.textContent=d.updated?('آخر تحديث: '+d.updated+' بتوقيت القاهرة'):'جارٍ تجهيز البيانات…';
  var g={};(d.fixtures||[]).forEach(function(f){if(TOP[f.league_id]){(g[f.league_id]=g[f.league_id]||[]).push(f);}});
- var h='';ORDER.forEach(function(id){if(!g[id])return;h+='<div style="background:#17171a;border:1px solid #2a2a2e;border-radius:14px;overflow:hidden"><div style="background:#d90f0f;color:#fff;font-weight:900;padding:10px 14px">'+TOP[id]+'</div>'+g[id].map(row).join('')+'</div>';});
+ function ph(f){return LIVE[f.status]?0:/^(FT|AET|PEN|AWD|WO)$/.test(f.status)?3:/^(PST|CANC|ABD)$/.test(f.status)?2:1;}
+ function mp(id){return Math.min.apply(null,g[id].map(ph));}
+ var OD=ORDER.filter(function(id){return g[id];});OD.forEach(function(id){g[id].sort(function(a,b){return ph(a)-ph(b)||String(a.time).localeCompare(String(b.time));});});
+ OD=OD.map(function(id,i){return [mp(id),i,id];}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1];}).map(function(x){return x[2];});
+ var h='';OD.forEach(function(id){h+='<div style="background:#17171a;border:1px solid #2a2a2e;border-radius:14px;overflow:hidden"><div style="background:#d90f0f;color:#fff;font-weight:900;padding:10px 14px">'+TOP[id]+'</div>'+g[id].map(row).join('')+'</div>';});
  box.innerHTML=h||'<p style="color:#bdbdbd;font-size:17px">لا توجد مباريات للبطولات الكبرى اليوم.</p>';
  PL={};(d.fixtures||[]).forEach(function(f){if(f.league_id===233&&LIVE[f.status]){PL[n(f.home)]=1;PL[n(f.away)]=1;}});
  var t=(d.egypt_table&&d.egypt_table.length)?d.egypt_table:OWN;
