@@ -1,5 +1,67 @@
 [
 {
+"id": "gradisar-ahly-return-january-depends-on-bakrar-exit-ceramica-loan-no-clause",
+"title": "لا يعود أحد قبل أن يرحل الآخر.. مفتاح جراديشار في يد منصف بقرار",
+"h1": "عودة جراديشار<br>في يد منصف بقرار",
+"sub": "لا بند يسمح باستعادته في يناير",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ceramica",
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-26T14:42:53+02:00"
+},
+{
+"id": "ahly-egyptian-super-cup-doha-late-january-unpaid-dues-prize-money-schedule",
+"title": "نلعب في الدوحة ولكن أين حساب المرة الماضية؟ الأهلي يقترب من السوبر المصري بشرط مالي",
+"h1": "الأهلي يقترب<br>من سوبر الدوحة",
+"sub": "المستحقات المتأخرة قبل الموافقة",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T14:42:53+02:00"
+},
+{
+"id": "official-bassiouny-referee-pyramids-zamalek-tarek-magdy-var-crew-announced",
+"title": "رسميًا.. صافرة القمة لبسيوني وشاشة الفيديو لطارق مجدي، والضغط على الاثنين",
+"h1": "رسميًا: بسيوني<br>يدير القمة",
+"sub": "طارق مجدي حكمًا لتقنية الفيديو",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"pyramids",
+"zamalek"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T14:42:53+02:00"
+},
+{
+"id": "trabzonspor-not-upset-salah-holiday-photo-rumours-no-threat-super-cup-fenerbahce",
+"title": "صورة عائلية تصنع أزمة من لا شيء.. طرابزون سبور لم يغضب من صلاح ولم يهدده بالاستبعاد",
+"h1": "لا أزمة بين صلاح<br>وطرابزون سبور",
+"sub": "النادي لم يهدد ولم ينزعج",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"trabzonspor"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-26T14:42:53+02:00"
+},
+{
 "id": "zamalek-expected-lineup-pyramids-summit-soliman-bentayg-saeed-dabbagh-ishu-ashraf",
 "title": "أحد عشر لاعبًا وخمس علامات استفهام.. تشكيل الزمالك المتوقع أمام بيراميدز بعد عاصفة الغيابات",
 "h1": "تشكيل الزمالك المتوقع<br>أمام بيراميدز",
@@ -558,64 +620,5 @@
 "hero": true,
 "section": "league",
 "time": "2026-12-25T20:41:54+02:00"
-},
-{
-"id": "al-wahda-beat-shabab-al-ahli-2-1-interim-coach-khecharem-jazira-lead-27-points",
-"title": "مدرب الرديف يفعلها في أول ليلة.. الوحدة يسقط شباب الأهلي في دبي والجزيرة يهرب بالصدارة",
-"h1": "الوحدة يسقط<br>شباب الأهلي 2-1",
-"sub": "مدرب الرديف يفوز في أول مباراة",
-"big": "",
-"tag": "الدوري الإماراتي",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-25T20:41:54+02:00"
-},
-{
-"id": "ahly-emam-ashour-permanent-sale-only-rejects-taawoun-loan-january",
-"title": "البيع أو البقاء.. الأهلي يرفض إعارة إمام عاشور إلى التعاون ويترك بابًا واحدًا مفتوحًا",
-"h1": "الأهلي يرفض إعارة<br>إمام عاشور",
-"sub": "البيع النهائي هو الباب الوحيد",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"taawoun"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-25T19:41:43+02:00"
-},
-{
-"id": "zamalek-fine-ahmed-sherif-250-thousand-red-card-talaea-second-fine-after-rwanda",
-"title": "الغرامة الثانية في شهرين.. الزمالك يعاقب أحمد شريف بـ250 ألف جنيه بعد طرده أمام الطلائع",
-"h1": "غرامة 250 ألف جنيه<br>على أحمد شريف",
-"sub": "الثانية هذا الموسم بعد واقعة رواندا",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-25T19:41:43+02:00"
-},
-{
-"id": "moetamad-gamal-three-matches-ban-decision-league-source-wensh-muscle-tear-pyramids",
-"title": "ضربتان في يوم واحد.. مصدر بالرابطة: إيقاف معتمد جمال 3 مباريات، والأشعة تُبعد الونش عن القمة",
-"h1": "إيقاف معتمد جمال<br>3 مباريات",
-"sub": "بحسب مصدر، والونش خارج القمة",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-25T18:42:34+02:00"
 }
 ]
