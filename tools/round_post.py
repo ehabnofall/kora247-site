@@ -1,0 +1,77 @@
+"""The day before a round of the Egyptian League starts (BOBOS, 26 Dec 2026): the round picture + the league table, both fresh, side by side in one
+post on the 3 Facebook pages, and as two stories on the 3 pages + Instagram. (The personal profile has no API: a news run posts it in the Mac Chrome.)
+  python3 tools/round_post.py check   -> called by the live job through tools/reel/check.py: starts round_post.yml once, on the eve from 19:00 Cairo
+  python3 tools/round_post.py prepare -> writes live/wa/story-round.jpg + story-table.jpg (1080x1920) and marks the round in live/round_post.json
+  python3 tools/round_post.py post <sha of that commit>
+"""
+import datetime as dt, json, os, subprocess, sys, time, urllib.request
+H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, 'reel')]; os.chdir(os.path.join(H, '..'))
+ST = 'live/round_post.json'; NOW = dt.datetime.now(dt.timezone(dt.timedelta(hours=2)))
+D = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد']
+load = lambda p, z: json.load(open(p, encoding='utf-8')) if os.path.exists(p) else z
+
+def info():
+    r = load('live/data.json', {}).get('egypt_round') or {}; ms = sorted(r.get('matches') or [], key=lambda m: (m['date'], m['time']))
+    return r.get('num'), ms, (f"{r.get('num')}-{ms[0]['date']}" if ms else None)
+
+def due():
+    n, ms, key = info()
+    return bool(ms) and dt.date.fromisoformat(ms[0]['date']) - NOW.date() == dt.timedelta(days=1) and NOW.hour >= 19 and key not in load(ST, {}).get('done', {})
+
+def text():
+    import push_live as P
+    n, ms, _ = info(); out = [f'📅 مواعيد مباريات الجولة {n} من الدوري المصري، ومعها جدول الترتيب قبل انطلاقها غدًا.', '']
+    big = [m for m in ms if {m['home'], m['away']} & {'Al Ahly', 'Zamalek SC'}]
+    for m in big:
+        t = dt.date.fromisoformat(m['date']); h, mi = map(int, m['time'].split(':'))
+        out.append(f"⚽ {P.ar(m['home'])} × {P.ar(m['away'])}: {D[t.weekday()]} {h % 12 or 12}:{mi:02d} {'مساءً' if h > 11 else 'صباحًا'}")
+    return '\n'.join(out + ['', 'ما توقعاتكم لنتائج الجولة؟ اكتبوها في التعليقات.', '', '#الدوري_المصري #الأهلي #الزمالك'])
+
+def pics():
+    w = load('live/wa.json', {}); return ['live/wa/' + x['img'].rsplit('/', 1)[1] for x in (w['round'], w['tables']['egypt'])]
+
+def story(src, out):
+    from PIL import Image, ImageDraw, ImageFilter
+    im = Image.open(src).convert('RGB'); bg = Image.linear_gradient('L').resize((1080, 1920)); bg = Image.composite(Image.new('RGB', bg.size, '#3a0709'), Image.new('RGB', bg.size, '#0b0b0d'), bg)
+    g = Image.new('L', (270, 480)); ImageDraw.Draw(g).ellipse((15, -110, 255, 110), fill=150); bg.paste('#b10d14', (0, 0), g.filter(ImageFilter.GaussianBlur(40)).resize(bg.size))
+    k = min(1040 / im.width, 1640 / im.height); im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
+    m = Image.new('L', im.size); ImageDraw.Draw(m).rounded_rectangle((0, 0, im.width - 1, im.height - 1), 34, fill=255)
+    bg.paste(im, ((1080 - im.width) // 2, (1920 - im.height) // 2), m); bg.save(out, quality=92)
+
+if __name__ == '__main__':
+    a = sys.argv[1]
+    if a == 'check':
+        if due():
+            r = subprocess.run(['gh', 'workflow', 'run', 'round_post.yml'], capture_output=True, text=True); print('round post trigger', r.returncode, r.stderr[:200])
+    elif a == 'text': print(text(), pics())
+    elif a == 'prepare':
+        if not due() and os.environ.get('FORCE') != 'true': print('nothing due'); sys.exit()
+        n, ms, key = info(); s = load(ST, {'done': {}})
+        if key in s['done']: sys.exit('already posted: ' + key)
+        for p, o in zip(pics(), ('story-round', 'story-table')): story(p, f'live/wa/{o}.jpg')
+        for i, p in enumerate(pics()): __import__('shutil').copy(p, f'/tmp/p{i}.jpg')
+        s['done'][key] = NOW.strftime('%Y-%m-%d %H:%M'); s['profile'] = key; json.dump(s, open(ST, 'w', encoding='utf-8'), ensure_ascii=False); open('/tmp/go', 'w').write(key)
+    elif a == 'post':
+        import fbpages, ig_post as I, push_live as P
+        sha = sys.argv[2]; t = text(); im = ['/tmp/p0.jpg', '/tmp/p1.jpg']; bad = 0; P.LEAD = '\n\nكل المواعيد والنتائج 👇 '; S = ['live/wa/story-round.jpg', 'live/wa/story-table.jpg']
+        def go(n, f):
+            global bad
+            try: print(n, f(), flush=True)
+            except (Exception, SystemExit) as e: bad = 1; print(n, 'FAILED', e, getattr(e, 'read', lambda: b'')()[:200], flush=True)
+        raw = lambda f: f'https://raw.githubusercontent.com/{I.REPO}/{sha}/{f}'
+        def fbstory(pg, tk, f):
+            p = I.call(pg + '/photos', dict(url=raw(f), published='false', access_token=tk), post=True)['id']
+            return I.call(pg + '/photo_stories', dict(photo_id=p, access_token=tk), post=True)
+        def igstory(f):
+            tk = os.environ['IG_TOKEN'].strip(); ig = I.call(I.PAGE, dict(fields='instagram_business_account', access_token=tk))['instagram_business_account']['id']
+            c = I.call(f'{ig}/media', dict(media_type='STORIES', image_url=raw(f), access_token=tk), post=True)['id']
+            for _ in range(20):
+                if I.call(c, dict(fields='status_code', access_token=tk)).get('status_code') == 'FINISHED': break
+                time.sleep(4)
+            return I.call(f'{ig}/media_publish', dict(creation_id=c, access_token=tk), post=True)
+        for i, (pg, tk) in enumerate([(fbpages.MAIN, os.environ['FACEBOOK_PAGE_TOKEN'].strip())] + fbpages.extra()):
+            if i: time.sleep(60)
+            go('post ' + pg, lambda: P.fb_send(tk, t, P.SITE + '/league.html', im, page=pg))
+            for f in S: go('story ' + pg + ' ' + f[14:], lambda: fbstory(pg, tk, f))
+        for f in S: go('story instagram ' + f[14:], lambda: igstory(f))
+        sys.exit(bad)

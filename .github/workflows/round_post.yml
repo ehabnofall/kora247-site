@@ -1,0 +1,34 @@
+name: round_post
+# The eve of every Egyptian League round: tools/round_post.py (never re-run a finished run: it would post again)
+on:
+  workflow_dispatch:
+    inputs:
+      force: { description: "true = post now although it is not the eve evening", required: false, default: "false" }
+permissions:
+  contents: write
+concurrency: { group: round-post, cancel-in-progress: false }
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, sparse-checkout: "tools\nlive\nassets", fetch-depth: 1 }
+      - env:
+          FORCE: ${{ github.event.inputs.force }}
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          FACEBOOK_PAGE_TOKEN_2: ${{ secrets.FACEBOOK_PAGE_TOKEN_2 }}
+          FACEBOOK_PAGE_TOKEN_3: ${{ secrets.FACEBOOK_PAGE_TOKEN_3 }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: |
+          python3 -c "import PIL" 2>/dev/null || pip install -q pillow --break-system-packages
+          python3 tools/wa_text.py || true      # fresh pictures of this minute
+          python3 tools/round_post.py prepare
+          [ -f /tmp/go ] || exit 0
+          git config user.name Kora247; git config user.email noreply@kora247.online
+          git add live/round_post.json live/wa/story-round.jpg live/wa/story-table.jpg
+          git commit -qm "Round post: marked before posting"
+          git checkout -q -- . && git clean -fdq live
+          ok=; for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && ok=1 && break; sleep 3; done
+          [ -n "$ok" ] || { echo "could not save the mark: nothing posted"; exit 1; }
+          python3 tools/round_post.py post $(git rev-parse HEAD)

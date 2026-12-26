@@ -26,3 +26,6 @@ for slot, (a, b) in WINDOWS.items():
         if r.returncode == 0:
             trig.setdefault(day, []).append(slot)
 json.dump(st, open(P, 'w'), ensure_ascii=False)
+try:      # the eve of a league round: matches + table on the pages and stories (tools/round_post.py)
+    r = subprocess.run(['python3', 'tools/round_post.py', 'check'], capture_output=True, text=True, timeout=60); print(r.stdout.strip() or r.stderr.strip()[-200:])
+except Exception as e: print('round_post check', e)
