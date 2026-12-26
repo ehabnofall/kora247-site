@@ -1,5 +1,66 @@
 [
 {
+"id": "official-ahly-withdraw-egyptian-super-cup-doha-board-unanimous-holders-refuse-invitation",
+"title": "رسميًا.. الأهلي يرفض الدفاع عن لقبه ويعتذر عن السوبر المصري في الدوحة بالإجماع",
+"h1": "الأهلي يعتذر رسميًا<br>عن السوبر المصري",
+"sub": "قرار بالإجماع وحامل اللقب لن يسافر",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "cup",
+"time": "2026-12-26T19:51:24+02:00"
+},
+{
+"id": "zamalek-appeal-moetamad-gamal-ban-taha-ezzat-wrong-door-fa-appeals-committee-justice-post",
+"title": "«العدل أساس الملك».. معتمد جمال يرد بثلاث كلمات والزمالك يتظلم، لكن هل طرق الباب الصحيح؟",
+"h1": "الزمالك يتظلم<br>ضد إيقاف معتمد جمال",
+"sub": "ولجنة المسابقات ترسله إلى باب آخر",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T19:51:24+02:00"
+},
+{
+"id": "dabbagh-muscle-fatigue-zamalek-pyramids-not-fully-fit-wants-to-play-last-test",
+"title": "يريد أن يلعب وعضلاته تطلب الراحة.. عدي الدباغ يقلق الزمالك قبل ساعات من قمة بيراميدز",
+"h1": "إجهاد عضلي يقلق<br>الزمالك على الدباغ",
+"sub": "فحص أخير قبل قمة بيراميدز",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"pyramids"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T19:51:24+02:00"
+},
+{
+"id": "bakrar-asks-ahly-guaranteed-minutes-or-leave-january-algerian-belgian-clubs-watching",
+"title": "ضمانات باللعب أو باب الخروج.. منصف بقرار يضع الأهلي أمام اختيارين قبل يناير",
+"h1": "بقرار للأهلي:<br>ألعب أو أرحل",
+"sub": "يطلب حسم موقفه قبل يناير",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T19:51:24+02:00"
+},
+{
 "id": "zizo-mahmoud-salah-ahly-midfield-idea-ittihad-saey-suspended-ashour-undecided-ali-mahmoud-criticised",
 "title": "جناح ومهاجم شاب لإنقاذ الوسط.. قمصان يدرس زيزو ومحمود صلاح مكان الساعي وعاشور أمام الاتحاد",
 "h1": "زيزو في الوسط؟<br>قمصان يبحث عن حل",
@@ -559,66 +620,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-26T09:42:00+02:00"
-},
-{
-"id": "qamsan-january-requests-two-defenders-number-six-ahly-eight-names-exit-list",
-"title": "مدافعان ولاعب ارتكاز.. قمصان يضع طلباته على مكتب الإدارة وثمانية أسماء مهددة بالخروج",
-"h1": "قمصان يطلب مدافعين<br>ولاعب ارتكاز",
-"sub": "وثمانية أسماء مهددة بالخروج في يناير",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-26T08:43:14+02:00"
-},
-{
-"id": "zamalek-board-meeting-postponed-sunday-hassan-moussa-members-anger-labib-surgery-day",
-"title": "القرار يُؤجل والغضب لا ينتظر.. اجتماع الزمالك بشأن المدير التنفيذي ينتقل إلى الأحد",
-"h1": "تأجيل اجتماع<br>مجلس الزمالك",
-"sub": "مصير المدير التنفيذي ينتظر الأحد",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-26T08:43:14+02:00"
-},
-{
-"id": "mostafa-mohamed-zamalek-move-to-bring-him-back-gaziantep-alanya-konyaspor",
-"title": "هل يعود الابن إلى بيته؟ الزمالك يتحرك نحو مصطفى محمد وناديان تركيان يسبقانه إلى الباب",
-"h1": "الزمالك يتحرك<br>نحو مصطفى محمد",
-"sub": "كونيا سبور يستغني وناديان ينافسان",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-26T08:43:14+02:00"
-},
-{
-"id": "zamalek-pyramids-head-to-head-26-matches-12-wins-3-losses-11-draws-summit",
-"title": "12 فوزًا مقابل ثلاثة.. التاريخ أبيض بين الزمالك وبيراميدز، لكن الجدول يقول شيئًا آخر",
-"h1": "12 فوزًا مقابل 3<br>تاريخ القمة أبيض",
-"sub": "26 مواجهة بين الزمالك وبيراميدز",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"pyramids",
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-26T08:43:14+02:00"
 }
 ]
