@@ -350,3 +350,4 @@ This REPLACES the section structure in POST-MATCH ANALYSIS above: the analysis i
 3. When one item has a fault (missing link, cut head), check all its brothers at once and fix them in the same go.
 4. Write a decision of his in HANDOVER.md the moment he says it, and read that list again before the final message: is every request in his message answered?
 5. Speed: collect his small changes and publish once; do not publish four times for four small edits. Tell him at once if something will take long.
+6. Quote marks «» in a headline, banner or text only around words the person really said, word for word. A summary of what he said goes without quote marks (26 Dec 2026: two headlines had to be corrected).
