@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       force: { description: "true = post now although it is not the eve evening", required: false, default: "false" }
+      redo: { description: "only repeat failed page stories, e.g. 1467601473107029:table", required: false, default: "" }
 permissions:
   contents: write
 concurrency: { group: round-post, cancel-in-progress: false }
@@ -15,12 +16,14 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: main, sparse-checkout: "tools\nlive\nassets", fetch-depth: 1 }
       - env:
+          REDO: ${{ github.event.inputs.redo }}
           FORCE: ${{ github.event.inputs.force }}
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
           FACEBOOK_PAGE_TOKEN_2: ${{ secrets.FACEBOOK_PAGE_TOKEN_2 }}
           FACEBOOK_PAGE_TOKEN_3: ${{ secrets.FACEBOOK_PAGE_TOKEN_3 }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: |
+          if [ -n "$REDO" ]; then python3 tools/round_post.py post $(git rev-parse HEAD); exit $?; fi
           python3 -c "import PIL" 2>/dev/null || pip install -q pillow --break-system-packages
           python3 tools/wa_text.py || true      # fresh pictures of this minute
           python3 tools/round_post.py prepare

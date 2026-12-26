@@ -4,7 +4,7 @@ post on the 3 Facebook pages, and as two stories on the 3 pages + Instagram. (Th
   python3 tools/round_post.py prepare -> writes live/wa/story-round.jpg + story-table.jpg (1080x1920) and marks the round in live/round_post.json
   python3 tools/round_post.py post <sha of that commit>
 """
-import datetime as dt, json, os, subprocess, sys, time, urllib.request
+import datetime as dt, json, os, subprocess, sys, time, urllib.error, urllib.request
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, 'reel')]; os.chdir(os.path.join(H, '..'))
 ST = 'live/round_post.json'; NOW = dt.datetime.now(dt.timezone(dt.timedelta(hours=2)))
 D = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد']
@@ -60,7 +60,16 @@ if __name__ == '__main__':
             except (Exception, SystemExit) as e: bad = 1; print(n, 'FAILED', e, getattr(e, 'read', lambda: b'')()[:200], flush=True)
         raw = lambda f: f'https://raw.githubusercontent.com/{I.REPO}/{sha}/{f}'
         def fbstory(pg, tk, f):
-            p = I.call(pg + '/photos', dict(url=raw(f), published='false', access_token=tk), post=True)['id']
+            import uuid          # the file itself, not its address: Facebook sometimes fails to fetch the address (26 Dec 2026)
+            for n in range(4):
+                bd = uuid.uuid4().hex; part = lambda k, v: f'--{bd}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'
+                body = (part('published', 'false') + part('access_token', tk) + f'--{bd}\r\nContent-Disposition: form-data; name="source"; filename="s.jpg"\r\nContent-Type: image/jpeg\r\n\r\n').encode() + open(f, 'rb').read() + f'\r\n--{bd}--\r\n'.encode()
+                try:
+                    with urllib.request.urlopen(urllib.request.Request(I.G + pg + '/photos', data=body, method='POST', headers={'Content-Type': 'multipart/form-data; boundary=' + bd}), timeout=90) as r: p = json.load(r)['id']
+                    break
+                except urllib.error.HTTPError:
+                    if n == 3: raise
+                    time.sleep(15)
             return I.call(pg + '/photo_stories', dict(photo_id=p, access_token=tk), post=True)
         def igstory(f):
             tk = os.environ['IG_TOKEN'].strip(); ig = I.call(I.PAGE, dict(fields='instagram_business_account', access_token=tk))['instagram_business_account']['id']
@@ -69,7 +78,12 @@ if __name__ == '__main__':
                 if I.call(c, dict(fields='status_code', access_token=tk)).get('status_code') == 'FINISHED': break
                 time.sleep(4)
             return I.call(f'{ig}/media_publish', dict(creation_id=c, access_token=tk), post=True)
-        for i, (pg, tk) in enumerate([(fbpages.MAIN, os.environ['FACEBOOK_PAGE_TOKEN'].strip())] + fbpages.extra()):
+        pages = [(fbpages.MAIN, os.environ['FACEBOOK_PAGE_TOKEN'].strip())] + fbpages.extra(); redo = os.environ.get('REDO', '').strip()
+        if redo:      # "page:round,page:table" = only these page stories (one that failed)
+            for x in redo.split(','):
+                pg, w = x.strip().split(':'); go('redo story ' + x, lambda: fbstory(pg, dict(pages)[pg], f'live/wa/story-{w}.jpg'))
+            sys.exit(bad)
+        for i, (pg, tk) in enumerate(pages):
             if i: time.sleep(60)
             go('post ' + pg, lambda: P.fb_send(tk, t, P.SITE + '/league.html', im, page=pg))
             for f in S: go('story ' + pg + ' ' + f[14:], lambda: fbstory(pg, tk, f))
