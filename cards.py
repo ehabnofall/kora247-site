@@ -109,9 +109,11 @@ h1{{position:absolute;right:56px;top:270px;width:520px;margin:0;color:#fff;font-
             _w = (430 if players_in.img(_pl[0])[1] else 340) if _one else 540
             _ml = 60 + _w + 30
             _imgs = ''.join(_face(k, _w if _one else 260, 405 if _one else 330) for k in _pl)
-            _bd = ''.join(f'<img src="file://{CLUB_SRC}/{c}.png" style="width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.8))">' for c in _cl)
-            _extra = (f'<div style="position:absolute;left:60px;top:140px;bottom:110px;width:{_w}px;display:flex;gap:20px;align-items:center;justify-content:center">{_imgs}'
-                      f'<span style="position:absolute;left:{_w+6}px;bottom:6px;display:flex;gap:14px">{_bd}</span></div>')
+            # crests big under the headline, away from the stripes (BOBOS 26 Dec 2026)
+            _bd = ''.join(f'<img src="file://{CLUB_SRC}/{c}.png" style="height:100%;max-width:200px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.8))">' for c in _cl)
+            _bd = re.sub(r'(tottenham\.png" style="[^"]*?filter:)', r'\1brightness(0) invert(1) ', _bd)
+            if _bd: inner += f'<div class="pcr">{_bd}</div><style>.card .main{{bottom:44px}}.pcr{{display:flex;gap:34px;flex:0 1 185px;min-height:0;margin-top:22px;justify-content:flex-start;align-items:center}}</style>'
+            _extra = f'<div style="position:absolute;left:60px;top:140px;bottom:110px;width:{_w}px;display:flex;gap:20px;align-items:center;justify-content:center">{_imgs}</div>'
         _pg = page(inner, cs.get('tag', _a['tag']), cs.get('date', _a.get('date_ar', DATE_AR)),
                    extra_css=crest_css(_ml or 60 + (330 if len(_cl) == 1 else 530) + 30) if _cl or _pl else '')
         # Tottenham's crest is dark blue: white on our dark cards

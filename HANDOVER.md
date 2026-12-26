@@ -291,3 +291,4 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - A story about a player whose photo we have shows HIS photo on the banner, WITHOUT name and number (the headline says it). Automatic: `players_in.py` looks for the player's name in the cardspec `h1` (max 2 players; results x-y keep the two crests). So write the player's name in h1.
 - When h1 does not name him, or for Bakrar («بقرار» is also an ordinary word): cardspec `players=['ahly/mounsef-bakrar']`. To switch it off: `noplayer=True`.
 - Common names (أحمد عيد، شريف…) count only when his club is in the story's clubs. New photos: add to site players.json; new spellings: ALIAS in players_in.py. ALWAYS look at the banner: right man?
+- On these photo banners the crests stand BIG under the headline, never small and never touching the stripes (BOBOS, 26 Dec 2026).

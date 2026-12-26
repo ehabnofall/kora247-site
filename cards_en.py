@@ -47,6 +47,8 @@ for a in list(NEW) + list(articles.ARTICLES):
             inner = (f'<div class="big">{big}</div>') + f'<h1>{h1}</h1>' + (f'<div class="sub">{E(sub)}</div>' if sub else '')
         ml = re.search(r'\.main\{left:(\d+)px', src)
         css = EXTRA + (C.crest_css(int(ml.group(1))) if ml else '')
+        _pcr = re.search(r'<div class="pcr">.*?</style>', src, flags=re.S)   # crests under the headline (player photo cards)
+        if _pcr: inner += _pcr.group(0) + '<style>.pcr{margin-left:%dpx}</style>' % max(0, 650 - int(ml.group(1)))   # clear of the stripes on the left
         base = C.page(inner, tag, date, extra_css=css)
         crest = re.search(r'(<div style="position:absolute;left:60px;top:140px;bottom:110px;.*?</div>)(?=<div class="wm">)', src, flags=re.S)
         if crest and crest.group(1).count('/assets/players/') == 2:   # two players: in English the first named is on the LEFT
