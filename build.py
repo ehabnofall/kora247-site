@@ -100,6 +100,10 @@ try:
 except Exception:
     _LD = {"fixtures": [], "names": {}}
 import ar_names as _anm
+import re as _nre
+# live.html's own list has the big European clubs (Liverpool, Barcelona...) that ar_names leaves out: the strip needs them as well
+_BIG = dict(_nre.findall(r"'((?:[^'\\\\]|\\\\.)+)':'([\u0600-\u06ff][^']*)'", next(l for l in open('/home/claude/gen/live.py', encoding='utf-8') if 'var AR={' in l)))
+for _k, _v in _BIG.items(): _anm.ALL.setdefault(_k.replace("\\'", "'"), _v)
 _NAMES = dict(_LD.get("names", {})); _NAMES.update(_anm.ALL)
 def _arn(x): return _NAMES.get(x, x)
 _CRESTS = {}
