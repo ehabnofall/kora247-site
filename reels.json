@@ -1,5 +1,51 @@
 [
 {
+"id": "fatouh-ready-pyramids-recovers-muscle-fatigue-zamalek-final-test-before-squad",
+"title": "من خارج الحسابات إلى قلب الخطة.. أحمد فتوح جاهز لقمة بيراميدز والقائمة تنتظر الفحص الأخير",
+"h1": "فتوح جاهز<br>لقمة بيراميدز",
+"sub": "فحص أخير قبل إعلان القائمة",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-26T15:42:14+02:00"
+},
+{
+"id": "qamsan-warns-ahly-players-missed-chance-pyramids-slip-ittihad-ashour-decision-two-sessions",
+"title": "«أهدرنا هدية المتصدر».. قمصان يواجه لاعبيه بالحقيقة وإمام عاشور أمام اختبارين",
+"h1": "قمصان للاعبيه:<br>أهدرنا هدية المتصدر",
+"sub": "قرار عاشور بعد مرانين",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T15:42:14+02:00"
+},
+{
+"id": "qamsan-moetamad-gamal-receive-caf-pro-licence-26-coaches-gamal-top-of-class",
+"title": "مدرب الزمالك يتفوق على مدرب الأهلي.. في الفصل هذه المرة: الاثنان يتسلمان رخصة «برو» الأفريقية",
+"h1": "قمصان وجمال يتسلمان<br>رخصة «برو»",
+"sub": "مدرب الزمالك الأول على الدورة",
+"big": "",
+"tag": "الأهلي والزمالك",
+"clubs": [
+"ahly",
+"zamalek"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T15:42:14+02:00"
+},
+{
 "id": "gradisar-ahly-return-january-depends-on-bakrar-exit-ceramica-loan-no-clause",
 "title": "لا يعود أحد قبل أن يرحل الآخر.. مفتاح جراديشار في يد منصف بقرار",
 "h1": "عودة جراديشار<br>في يد منصف بقرار",
@@ -572,53 +618,5 @@
 "hero": false,
 "section": "world",
 "time": "2026-12-25T22:46:09+02:00"
-},
-{
-"id": "yassin-marei-starts-with-dari-ahly-ittihad-replace-yasser-ibrahim-ahead-of-hady-riad",
-"title": "من المدرج إلى التشكيل الأساسي.. ياسين مرعي يعوض ياسر إبراهيم أمام الاتحاد",
-"h1": "مرعي بديل<br>ياسر إبراهيم",
-"sub": "بجوار داري أمام الاتحاد",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ittihad"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-25T21:41:57+02:00"
-},
-{
-"id": "usm-alger-beat-mc-alger-2-0-derby-khaldi-boulaya-abdellaoui-red-zamalek-rival",
-"title": "سقوط ملاحق الزمالك في ديربي الجزائر.. اتحاد العاصمة ينهي عقدة سبع مباريات بثنائية",
-"h1": "اتحاد العاصمة يحسم<br>ديربي الجزائر 2-0",
-"sub": "منافس الزمالك يخسر ويفقد قائده",
-"big": "",
-"tag": "الدوري الجزائري",
-"clubs": [
-"usm-alger",
-"mc-alger"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-25T21:41:57+02:00"
-},
-{
-"id": "fatouh-close-to-return-zamalek-pyramids-left-back-recovered-adductor",
-"title": "أول خبر سار قبل القمة.. أحمد فتوح يقترب من العودة لقيادة الجبهة اليسرى أمام بيراميدز",
-"h1": "فتوح يقترب<br>من العودة",
-"sub": "خبر سار للزمالك قبل بيراميدز",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"pyramids"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-25T20:41:54+02:00"
 }
 ]
