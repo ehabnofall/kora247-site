@@ -266,3 +266,5 @@ STR.update({"ابعته لصاحبك":"Share with a friend"})
 STR.update({"بقلم : BOBOS":"By: BOBOS"})
 
 STR.setdefault("الميركاتو الشتوي", "Transfers"); STR.setdefault("دوري الأبطال", "Champions League"); STR.setdefault("بيراميدز", "Pyramids")
+
+STR.update({"كل التواريخ":"All dates","أخبار الدوري المصري":"Egyptian League news","أخبار كأس مصر":"Egypt Cup news","أخبار كأس الرابطة":"League Cup news","أخبار المحترفين المصريين":"Egyptians abroad: news","أخبار منتخب مصر":"Egypt national team news","أخبار أفريقيا والعالم":"Africa and world news"})

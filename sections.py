@@ -1,5 +1,6 @@
 # Executed at the end of build.py (shares its globals): home strip + section pages.
 
+import re
 def strip_item(a):
     return f'''<a href="news/{a["id"]}.html" class="card-a" style="display: flex; gap: 14px; align-items: center; background: #18181b; border-radius: 12px; overflow: hidden; padding: 8px; border: 1px solid #26262b">
 <img src="assets/news/{a["card"]}-{D}.jpg" alt="" loading="lazy" style="width: 168px; max-width: 38%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; flex: 0 0 auto; display: block">
@@ -29,6 +30,46 @@ def strip(ids):
 
 def box(title, inner):
     return f'<section style="display: flex; flex-direction: column; gap: 14px">{h2(title)}{inner}</section>'
+
+# ---- news archive by date (BOBOS, 26 Dec 2026): every news tab shows the last 10 stories, then "المزيد من الأخبار" opens a page of DATE buttons,
+#      and a date opens only that day's stories. One page for all news (akhbar.html) and one for each tab (akhbar-<tab>.html).
+LAST = 10
+MORE = lambda page: f'<a href="{page}" class="b3d kx kx-more" style="align-self: center; padding: 12px 32px; border-radius: 999px; font-weight: 900; font-size: 17px; margin-top: 6px">المزيد من الأخبار ←</a>'
+DAYS_CSS = """<style>.dgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.dgr a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-radius:14px;font-weight:900;font-size:17px;line-height:1.4}
+.dgr a b{background:rgba(0,0,0,.35);border-radius:999px;padding:1px 10px;font-size:14px}
+.dgr a[data-today]{outline:3px solid #ffd166;outline-offset:2px}
+.dday{display:flex;flex-direction:column;gap:10px}.dday[hidden],.dgr[hidden],.dbk[hidden]{display:none}
+.dday h2{margin:0;color:#ff7a7a;font-weight:900;font-size:22px}
+.di{display:flex;gap:14px;align-items:center;background:#18181b;border-radius:12px;overflow:hidden;padding:8px;border:1px solid #26262b}
+.di img{width:168px;max-width:38%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:0 0 auto;display:block}
+.di div{display:flex;flex-direction:column;gap:6px;min-width:0}.di i{font-style:normal;color:#ff5c5c;font-size:13px;font-weight:800}.di span{font-size:17px;font-weight:800;line-height:1.6}
+.dbk{align-self:flex-start;padding:10px 18px;border-radius:12px;font-weight:900;font-size:16px}
+@media(max-width:520px){.dgr{grid-template-columns:1fr 1fr;gap:10px}.dgr a{padding:12px;font-size:15px}.di span{font-size:15px}}</style>"""
+DAYS_JS = """<script>(function(){var g=document.querySelector('.dgr'),bs=document.querySelectorAll('.dbk'),L=document.querySelectorAll('.dday');
+var t=new Date(Date.now()+2*36e5).toISOString().slice(0,10),a=document.querySelector('.dgr a[href="#'+t+'"]');if(a)a.setAttribute('data-today','');
+function go(first){var h=(location.hash||'').slice(1),d=/^\\d{4}-\\d\\d-\\d\\d$/.test(h)&&document.getElementById('d'+h);g.hidden=!!d;bs.forEach(function(b){b.hidden=!d;});L.forEach(function(x){x.hidden=x!==d;});
+if(!first||d){var m=document.querySelector('main');window.scrollTo(0,m.getBoundingClientRect().top+window.pageYOffset-8);}}
+bs.forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();location.hash='';go();});});
+window.addEventListener('hashchange',function(){go();});go(true);})();</script>"""
+def days_page(ids, pre=''):
+    days = {}
+    for i in ids:
+        a = BYID[i]; iso = a.get('date_iso') or DEF_ISO
+        days.setdefault(iso, (a.get('date_ar') or DEF_AR, []))[1].append(a)
+    ks = sorted(days, reverse=True)
+    short = lambda ar: re.sub(r'\s*20\d\d$', '', ar)
+    grid = ''.join(f'<a class="b3d" href="#{k}"><span>{E(short(days[k][0]))}</span><b>{len(days[k][1])}</b></a>' for k in ks)
+    back = '<a href="#" class="b3d dbk" hidden>كل التواريخ</a>'
+    one = lambda a: (f'<a href="news/{a["id"]}.html" class="card-a di"><img src="assets/news/{a["card"]}-{D}.jpg" alt="" loading="lazy"><div><i>{E(a["tag"])}</i><span>{E(a["title"])}</span></div></a>')
+    blocks = ''.join(f'<section class="dday" id="d{k}" hidden><h2>أخبار {E(days[k][0])}</h2>{"".join(one(a) for a in days[k][1])}</section>' for k in ks)
+    return pre + DAYS_CSS + f'<div class="dgr">{grid}</div>' + back + blocks + back + DAYS_JS
+def news_box(title, tab, ids, name, active):
+    """the last 10 stories + the button; writes akhbar-<tab>.html"""
+    more = len(ids) > LAST
+    if more:
+        open(f'{SITE}/akhbar-{tab}.html', 'w', encoding='utf-8').write(page_shell(active, f'{name} | Kora247', f'{name} على Kora247 مرتبة حسب التاريخ: اختر اليوم لقراءة أخباره.', name, days_page(ids)))
+    return box(title, strip(ids[:LAST]) + (MORE(f'akhbar-{tab}.html') if more else ''))
 
 TH = 'padding: 10px 8px; text-align: right; color: #b5b5b5; font-weight: 700; white-space: nowrap'
 TD = 'padding: 10px 8px; border-top: 1px solid #2a2a2e'
@@ -129,16 +170,16 @@ home_html = home_html.replace('<h2 class="eg-rtitle" style="margin: 0; font-size
     '<h2 class="eg-rtitle" style="margin: 0; font-size: 20px; font-weight: 900">' + EL.round_title() + '</h2>\n' + r11_side + '\n<a href="league.html#fixtures" class="b3d kx kx-fixtures" style="align-self: flex-start; padding: 8px 16px; border-radius: 10px; font-weight: 800; font-size: 14px">كل المواعيد والنتائج ←</a>\n', 1)
 open(f'{SITE}/index.html', 'w', encoding='utf-8').write(home_html)
 
-# ---- full news archive (button "المزيد من الأخبار"): every story, newest day first; old akhbar.html#id links still redirect ----
+# ---- full news archive (button "المزيد من الأخبار"): date buttons, then that day's stories (days_page); old akhbar.html#id links still redirect ----
 _all_ids = [a['id'] for a in NEWEST] + [i for i in BYID if i not in {a['id'] for a in NEWEST}]
 _old_js = '<script>var m=' + json.dumps(OLD) + ';var h=(location.hash||"").slice(1);if(m[h])location.replace("news/"+m[h]+".html");</script>'
-open(f'{SITE}/akhbar.html', 'w', encoding='utf-8').write(page_shell('الرئيسية', 'كل الأخبار | Kora247', 'أرشيف كامل لأخبار الكرة المصرية على Kora247، الأحدث أولًا.', 'كل الأخبار', _old_js + strip(_all_ids)))
+open(f'{SITE}/akhbar.html', 'w', encoding='utf-8').write(page_shell('الرئيسية', 'كل الأخبار | Kora247', 'أرشيف كامل لأخبار الكرة المصرية على Kora247، الأحدث أولًا.', 'كل الأخبار', days_page(_all_ids, _old_js)))
 
 # ---------------- league ----------------
 import egypt_live as EL
 EL.write_js()
 _tp = EL.table_round()
-league_inner = (EL.CSS + box('أخبار الدوري', strip(sec_ids("league", ["pyramids-petrojet", "ghazl-ahly", "zamalek-masry", "zed-asyut", "abuqir-smouha", "results"])))
+league_inner = (EL.CSS + news_box('أخبار الدوري', 'league', sec_ids("league", ["pyramids-petrojet", "ghazl-ahly", "zamalek-masry", "zed-asyut", "abuqir-smouha", "results"]), 'أخبار الدوري المصري', 'الدوري المصري')
     + f'<div id="fixtures" style="scroll-margin-top: 16px"><section style="display: flex; flex-direction: column; gap: 14px">'
     + f'<h2 class="eg-rtitle" style="margin: 0; font-size: 24px; font-weight: 900; border-right: 6px solid #d90f0f; padding-right: 12px">{EL.round_title()}</h2>'
     + f'<div id="eg-round">{EL.round_html()}</div></section></div>'
@@ -169,7 +210,7 @@ sf = tie('الفائز من المواجهة الأولى', '—', 'الفائز
 final = tie('يتحدد لاحقًا', '—', 'يتحدد لاحقًا', '')
 bracket = f'<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch">{col("دور الـ16", r16)}{col("ربع النهائي", qf)}{col("نصف النهائي", sf)}{col("النهائي", final)}</div>'
 r32 = table(["المباراة", "النتيجة", "ملاحظة"], [[vs(h, a), sc(s), E(n)] for h, s, a, n in CUP_R32])
-cup_inner = (box('أخبار الكأس', strip(sec_ids("cup", ["egypt-cup-status"]))) + box('خريطة الأدوار الإقصائية', bracket)
+cup_inner = (news_box('أخبار الكأس', 'cup', sec_ids("cup", ["egypt-cup-status"]), 'أخبار كأس مصر', 'كأس مصر') + box('خريطة الأدوار الإقصائية', bracket)
              + box('من نتائج دور الـ32', r32))
 open(f'{SITE}/cup.html', 'w', encoding='utf-8').write(page_shell('كأس مصر', 'كأس مصر 2026-2027 | Kora247', 'أخبار كأس مصر ونتائج دور الـ16 وخريطة الأدوار الإقصائية.', 'كأس مصر', cup_inner))
 
@@ -177,20 +218,20 @@ open(f'{SITE}/cup.html', 'w', encoding='utf-8').write(page_shell('كأس مصر'
 groups = '<div class="grid2" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px">' + ''.join(
     f'<div style="display: flex; flex-direction: column; gap: 8px"><div style="font-weight: 900; font-size: 18px">{E(g)}</div>' + table(["#", "الفريق", "النقاط"], [[str(i), f'<strong>{E(t)}</strong>', f'<strong>{p}</strong>'] for i, (t, p) in enumerate(rows, 1)]) + '</div>'
     for g, rows in LC_GROUPS) + '</div>'
-lc_inner = box('أخبار البطولة', strip(sec_ids("leaguecup", ["league-cup-status"]))) + box('ترتيب المجموعات بعد الجولة الثالثة', groups + '<div style="color: #9a9a9a; font-size: 14px">يتأهل صاحبا المركزين الأول والثاني من كل مجموعة إلى ربع النهائي.</div>')
+lc_inner = news_box('أخبار البطولة', 'league-cup', sec_ids("leaguecup", ["league-cup-status"]), 'أخبار كأس الرابطة', 'كأس الرابطة') + box('ترتيب المجموعات بعد الجولة الثالثة', groups + '<div style="color: #9a9a9a; font-size: 14px">يتأهل صاحبا المركزين الأول والثاني من كل مجموعة إلى ربع النهائي.</div>')
 open(f'{SITE}/league-cup.html', 'w', encoding='utf-8').write(page_shell('كأس الرابطة', 'كأس عاصمة مصر 2026-2027 | Kora247', 'أخبار كأس عاصمة مصر وترتيب المجموعات.', 'كأس الرابطة – كأس عاصمة مصر', lc_inner))
 
 # ---------------- Pros ----------------
-open(f'{SITE}/pros.html', 'w', encoding='utf-8').write(page_shell('المحترفين', 'المحترفون المصريون | Kora247', 'أخبار اللاعبين المصريين المحترفين في الخارج.', 'المحترفون المصريون', box('آخر الأخبار', strip(sec_ids("pros", ["salah-trabzon", "marmoush", "africa-rank"])))))
+open(f'{SITE}/pros.html', 'w', encoding='utf-8').write(page_shell('المحترفين', 'المحترفون المصريون | Kora247', 'أخبار اللاعبين المصريين المحترفين في الخارج.', 'المحترفون المصريون', news_box('آخر الأخبار', 'pros', sec_ids("pros", ["salah-trabzon", "marmoush", "africa-rank"]), 'أخبار المحترفين المصريين', 'المحترفين')))
 
 # ---------------- National teams ----------------
 ntt = table(["#", "المنتخب", "لعب", "النقاط"], [[str(i), f'<strong>{E(t)}</strong>', str(p), f'<strong>{pt}</strong>'] for i, (t, p, pt) in enumerate(NT_TABLE, 1)])
 ntr = table(["الجولة", "المباراة", "النتيجة", "المكان"], [[E(r), vs(h, a), sc(s), E(pl)] for r, h, s, a, pl in NT_RESULTS], wide=True)
 ntn = table(["الجولة", "المباراة", "الموعد"], [[E(r), vs(h, a), E(d)] for r, h, a, d in NT_NEXT])
 nt_inner = (box('المنتخب الأول – تصفيات كأس الأمم الأفريقية 2027', '<div style="color: #b5b5b5">المجموعة الثانية • المدير الفني: علي ماهر • يتأهل أول منتخبين</div>' + ntt)
-            + box('المباريات المقبلة', ntn) + box('نتائج المنتخب في التصفيات', ntr) + box('أخبار المنتخب', strip(sec_ids("national", ["egypt-afcon-qual"]))))
+            + box('المباريات المقبلة', ntn) + box('نتائج المنتخب في التصفيات', ntr) + news_box('أخبار المنتخب', 'national', sec_ids("national", ["egypt-afcon-qual"]), 'أخبار منتخب مصر', 'المنتخبات'))
 open(f'{SITE}/national.html', 'w', encoding='utf-8').write(page_shell('المنتخبات', 'منتخبات مصر | Kora247', 'منتخب مصر في تصفيات كأس الأمم الأفريقية 2027: الترتيب والنتائج والمباريات المقبلة.', 'منتخبات مصر', nt_inner))
 
 # ---------------- Africa & World ----------------
-open(f'{SITE}/world.html', 'w', encoding='utf-8').write(page_shell('أفريقيا والعالم', 'أفريقيا والعالم | Kora247', 'أخبار الأندية والمنتخبات العالمية الأكثر شعبية في مصر.', 'أفريقيا والعالم', box('آخر الأخبار', strip(sec_ids("world", ["real-arsenal", "barca-city"])))))
+open(f'{SITE}/world.html', 'w', encoding='utf-8').write(page_shell('أفريقيا والعالم', 'أفريقيا والعالم | Kora247', 'أخبار الأندية والمنتخبات العالمية الأكثر شعبية في مصر.', 'أفريقيا والعالم', news_box('آخر الأخبار', 'world', sec_ids("world", ["real-arsenal", "barca-city"]), 'أخبار أفريقيا والعالم', 'أفريقيا والعالم')))
 print('sections built')

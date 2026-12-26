@@ -110,8 +110,7 @@ for a in _rss_items:
 rss += '</channel>\n</rss>\n'
 open(f'{SITE}/feed.xml', 'w', encoding='utf-8').write(rss)
 # akhbar.html (all stories) must be crawlable so Google follows its links; noindex,follow keeps the list page itself out of results
-_ak = f'{SITE}/akhbar.html'
-if os.path.exists(_ak):
+for _ak in glob.glob(f'{SITE}/akhbar*.html'):
     _s = open(_ak, encoding='utf-8').read()
     _s = re.sub(r'<meta name="robots"[^>]*>', '', _s)
     _s = _s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, follow">', 1)
