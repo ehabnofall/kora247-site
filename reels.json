@@ -1,5 +1,52 @@
 [
 {
+"id": "omar-gaber-in-fatouh-out-zamalek-squad-pyramids-final-training-adductor-twist",
+"title": "واحد يعود وواحد يسقط في الساعة الأخيرة.. عمر جابر في قائمة الزمالك للقمة وفتوح خارجها",
+"h1": "جابر يعود وفتوح يغيب<br>عن قمة بيراميدز",
+"sub": "المران الأخير يغير قائمة الزمالك",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"pyramids"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-26T20:41:47+02:00"
+},
+{
+"id": "pyramids-28-man-squad-zamalek-walid-el-karti-back-osama-galal-missing-mokwena",
+"title": "28 لاعبًا والكرتي بينهم.. موكوينا يفتح مخزن بيراميدز كاملًا قبل ليلة الزمالك",
+"h1": "28 لاعبًا في قائمة<br>بيراميدز للقمة",
+"sub": "الكرتي يعود وأسامة جلال يغيب",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"pyramids",
+"zamalek"
+],
+"club": "pyramids",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T20:41:47+02:00"
+},
+{
+"id": "ceramica-closest-replace-ahly-egyptian-super-cup-qatar-condition-no-rule-penalty-unclear",
+"title": "مقعد الأهلي الفارغ يبحث عن صاحب.. سيراميكا الأقرب إلى السوبر وقطر قد تعيد حساباتها",
+"h1": "سيراميكا الأقرب لمقعد<br>الأهلي في السوبر",
+"sub": "ولائحة بلا جواب واضح",
+"big": "",
+"tag": "السوبر المصري",
+"clubs": [
+"ceramica"
+],
+"club": "",
+"hero": false,
+"section": "cup",
+"time": "2026-12-26T20:41:47+02:00"
+},
+{
 "id": "official-ahly-withdraw-egyptian-super-cup-doha-board-unanimous-holders-refuse-invitation",
 "title": "رسميًا.. الأهلي يرفض الدفاع عن لقبه ويعتذر عن السوبر المصري في الدوحة بالإجماع",
 "h1": "الأهلي يعتذر رسميًا<br>عن السوبر المصري",
@@ -572,52 +619,6 @@
 ],
 "club": "zamalek",
 "hero": true,
-"section": "league",
-"time": "2026-12-26T09:42:00+02:00"
-},
-{
-"id": "emam-ashour-taawoun-one-million-loan-offer-ahly-48-hours-permanent-sale-player-changes-mind",
-"title": "48 ساعة على الساعة.. التعاون يصل إلى المليون والأهلي يرد: نبيع إمام عاشور ولا نعيره",
-"h1": "مهلة 48 ساعة<br>لصفقة إمام عاشور",
-"sub": "التعاون يعرض مليون دولار للإعارة",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"taawoun"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-26T09:42:00+02:00"
-},
-{
-"id": "mohamed-abdelmoneim-ahly-return-twice-official-remark-pyramids-libyan-offer-nice-2028",
-"title": "جملة واحدة أغلقت الباب.. محمد عبد المنعم يحكي لماذا لم يعد إلى الأهلي مرتين",
-"h1": "عبد المنعم يحكي<br>قصة عدم العودة",
-"sub": "الأهلي طلبه مرتين وجملة أحزنته",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "pros",
-"time": "2026-12-26T09:42:00+02:00"
-},
-{
-"id": "moncef-bakrar-rijeka-loan-offer-450-thousand-ahly-asks-million-plus-two-million-option",
-"title": "أول عرض رسمي لبقرار.. رييكا يدفع 450 ألفًا والأهلي يطلب أكثر من الضعف",
-"h1": "رييكا يقدم عرضًا<br>رسميًا لضم بقرار",
-"sub": "الأهلي يطلب مليون دولار للإعارة",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
 "section": "league",
 "time": "2026-12-26T09:42:00+02:00"
 }
