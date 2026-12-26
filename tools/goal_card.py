@@ -48,8 +48,9 @@ def page(home, away, gh, ga, minute, scorer, team, photo=None, bust=False, detai
     return """<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
 @font-face{font-family:Cairo;font-weight:700;src:url(%s)}@font-face{font-family:Cairo;font-weight:900;src:url(%s)}@font-face{font-family:CairoL;font-weight:900;src:url(%s)}
 @font-face{font-family:Zain;font-weight:900;src:url(ZAINF)}@font-face{font-family:Zain;font-weight:700;src:url(ZAINB)}
+/* Zain = player names only; everything else stays Cairo (BOBOS 26 Dec 19:47) */
 *{box-sizing:border-box;margin:0}html,body{width:1200px;height:630px;overflow:hidden}
-.card{position:relative;width:1200px;height:630px;overflow:hidden;font-family:Zain,Cairo,sans-serif;color:#fff;background:radial-gradient(900px 500px at 85%% 10%%,rgba(217,15,15,.5),transparent 60%%),linear-gradient(135deg,#0b0b0d 0%%,#18181b 55%%,#2a0606 100%%)}
+.card{position:relative;width:1200px;height:630px;overflow:hidden;font-family:Cairo,CairoL,sans-serif;color:#fff;background:radial-gradient(900px 500px at 85%% 10%%,rgba(217,15,15,.5),transparent 60%%),linear-gradient(135deg,#0b0b0d 0%%,#18181b 55%%,#2a0606 100%%)}
 .stripe{position:absolute;left:-120px;bottom:-60px;width:700px;height:110px;background:#d90f0f;transform:rotate(-12deg);opacity:.9;box-shadow:0 0 40px rgba(255,30,30,.7)}
 .mark{position:absolute;left:34%%;top:54%%;width:760px;transform:translate(-50%%,-50%%) rotate(-12deg);opacity:.08}
 .logo{position:absolute;left:36px;top:26px;width:240px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
@@ -59,20 +60,20 @@ def page(home, away, gh, ga, minute, scorer, team, photo=None, bust=False, detai
 .bust{position:absolute;right:270px;bottom:0;height:575px;transform:translateX(56%%);filter:drop-shadow(0 10px 22px rgba(0,0,0,.6))}
 .big{position:absolute;right:270px;top:110px;width:300px;height:300px;object-fit:contain;transform:translateX(50%%);filter:drop-shadow(0 8px 18px rgba(0,0,0,.6))%s}
 .name i{font-style:normal;display:inline-block;background:#d90f0f;border-radius:14px;padding:0 18px;margin-left:16px;text-shadow:none}
-.name{position:absolute;z-index:3;right:0;width:540px;bottom:34px;text-align:center;font-weight:900;font-size:%dpx;line-height:1.3;white-space:nowrap;text-shadow:0 3px 14px #000,0 0 30px #000}
+.name{font-family:Zain,Cairo;position:absolute;z-index:3;right:0;width:540px;bottom:34px;text-align:center;font-weight:900;font-size:%dpx;line-height:1.3;white-space:nowrap;text-shadow:0 3px 14px #000,0 0 30px #000}
 .left{position:absolute;left:60px;top:150px;width:620px;z-index:3}
 .tag{font-weight:900;font-size:%dpx;height:100px;line-height:100px;white-space:nowrap;color:%s;text-shadow:0 0 26px rgba(255,40,40,.8),0 4px 14px #000}
 .min{font-size:36px;font-weight:700;color:#eee;margin:2px 0 20px}
 .r{display:flex;align-items:center;gap:22px;height:92px;padding:0 24px 0 28px;border-radius:18px;background:rgba(255,255,255,.07);margin-top:14px;font-weight:900;font-size:38px}
 .r.hit{background:rgba(255,255,255,.17);border:3px solid rgba(255,255,255,.85)}
-.r .c{width:70px;text-align:center}.cr{width:66px;height:66px;object-fit:contain;display:block;margin:auto}.r .n{flex:1}.r b{font-size:72px;line-height:1}
+.r .c{width:70px;text-align:center}.cr{width:66px;height:66px;object-fit:contain;display:block;margin:auto}.r .n{flex:1}.r b{font-family:CairoL,Cairo;font-size:62px;line-height:1}
 .wm{position:absolute;left:44px;bottom:20px;font-family:CairoL,Cairo;font-weight:900;font-size:28px;text-shadow:0 2px 6px #000}
 </style></head><body><div class="card"><img class="mark" src="%s"><div class="stripe"></div><img class="logo" src="%s">
-<div class="glow"></div>%s<div class="name">%s</div>
+<div class="glow"></div>%s<div class="name"%s>%s</div>
 <div class="left"><div class="tag">%s</div><div class="min">%s</div>%s%s</div><div class="wm">kora247.online</div></div></body></html>""".replace("ZAINF", f("zain/Zain-Black.ttf")).replace("ZAINB", f("zain/Zain-Bold.ttf")) % (
         f("cairo-arabic-700-normal.woff2"), f("cairo-arabic-900-normal.woff2"), f("cairo-latin-900-normal.woff2"),
         col, " grayscale(.35)" if own else "", _fit(scorer or team, no and scorer and not own),
-        84 if own else 61, "#cfd3da" if own else "#fff", logo, logo, (pic + '<div class="floor"></div>') if bust and photo and not own else ('<div class="floor"></div>' + pic), (('<i>%s</i>' % no) if no and scorer and not own else "") + e(scorer or team), label,
+        84 if own else 61, "#cfd3da" if own else "#fff", logo, logo, (pic + '<div class="floor"></div>') if bust and photo and not own else ('<div class="floor"></div>' + pic), ' style="font-family:Cairo"' if not scorer else "", (('<i>%s</i>' % no) if no and scorer and not own else "") + e(scorer or team), label,
         " • ".join(x for x in ("الدقيقة %s" % minute if minute else "", note) if x), row(home, gh, team == home), row(away, ga, team == away))
 
 
