@@ -1,5 +1,68 @@
 [
 {
+"id": "mohamed-hany-out-ahly-ittihad-saey-third-booking-yasser-red-card-three-absentees-monday",
+"title": "ثلاثة مقاعد شاغرة قبل الاتحاد.. هاني ينضم إلى الساعي وياسر إبراهيم وقمصان يعيد بناء فريقه في يومين",
+"h1": "هاني خارج مباراة<br>الاتحاد السكندري",
+"sub": "ثلاثة غيابات تضرب الأهلي",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ittihad"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-26T10:42:53+02:00"
+},
+{
+"id": "mansi-hossam-ashraf-return-zamalek-squad-pyramids-ibrahim-salah-bench-moetamad-stands",
+"title": "من خارج القائمة إلى قلب القمة.. معتمد جمال يستدعي منسي وحسام أشرف لإنقاذ هجوم الزمالك",
+"h1": "منسي وحسام أشرف<br>يعودان لقمة بيراميدز",
+"sub": "غيابات الهجوم تعيد الثنائي إلى القائمة",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"pyramids"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T10:42:53+02:00"
+},
+{
+"id": "ahmed-soliman-referee-targeted-zamalek-players-ben-sharki-zizo-ashour-left-for-money",
+"title": "تصريحات تشعل ليلة القمة.. أحمد سليمان: التحكيم استهدف لاعبينا والثلاثي رحل إلى الأهلي من أجل المال",
+"h1": "أحمد سليمان يهاجم<br>التحكيم قبل القمة",
+"sub": "«الثلاثي رحل إلى الأهلي من أجل المال»",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T10:42:53+02:00"
+},
+{
+"id": "newcastle-man-city-boxing-day-haaland-one-goal-ten-games-maresca-away-form-arsenal-gap",
+"title": "الشباك التي تعانده.. هدف واحد في عشر مباريات لهالاند أمام نيوكاسل والسيتي يطارد أرسنال الليلة",
+"h1": "هالاند يواجه<br>عقدة نيوكاسل",
+"sub": "السيتي يطارد أرسنال الليلة",
+"big": "",
+"tag": "الدوري الإنجليزي",
+"clubs": [
+"newcastle",
+"man-city"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-26T10:42:53+02:00"
+},
+{
 "id": "dabbagh-al-shamal-qatar-verbal-approach-zamalek-two-million-dollars-price-january",
 "title": "مليونا دولار ثمن المهاجم الوحيد.. الزمالك يفتح باب الرحيل أمام الدباغ قبل ساعات من القمة",
 "h1": "مليونا دولار<br>ثمن رحيل الدباغ",
@@ -550,67 +613,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-25T15:42:59+02:00"
-},
-{
-"id": "qamsan-gradisar-not-our-player-benjdida-decision-in-his-hands-ahly-striker",
-"title": "«جراديشار ليس لاعبًا في صفوفنا».. قمصان يضع الكرة في ملعب بنجديدة قبل لقاء الاتحاد",
-"h1": "جراديشار أم بنجديدة؟<br>قمصان يجيب",
-"sub": "القرار في يد المهاجم المغربي",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-25T14:41:53+02:00"
-},
-{
-"id": "vinicius-january-loan-real-madrid-open-arsenal-revive-interest-contract-2032",
-"title": "جدد حتى 2032 ثم فقد مكانه.. تقارير: ريال مدريد لا يمانع إعارة فينيسيوس وأرسنال يراقب",
-"h1": "فينيسيوس على باب<br>الإعارة في يناير؟",
-"sub": "أرسنال يراقب وفق تقارير إنجليزية",
-"big": "",
-"tag": "ريال مدريد",
-"clubs": [
-"real-madrid",
-"arsenal"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-25T14:41:53+02:00"
-},
-{
-"id": "mahmoud-bassiouny-referee-zamalek-pyramids-summit-instead-of-nagy-record-nine-wins",
-"title": "ناجي يبتعد وبسيوني يقترب.. من يدير قمة بيراميدز والزمالك وسط حرب البيانات؟",
-"h1": "بسيوني الأقرب<br>لإدارة القمة",
-"sub": "بيراميدز والزمالك مساء الأحد",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"pyramids",
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-25T13:41:41+02:00"
-},
-{
-"id": "official-richarlison-joins-trabzonspor-january-1-until-2029-eight-million-salah-fabinho",
-"title": "رسميًا.. ريتشارليسون زميل صلاح حتى 2029 مقابل 8 ملايين يورو تُدفع على 12 قسطًا",
-"h1": "رسميًا.. ريتشارليسون<br>زميلًا لمحمد صلاح",
-"sub": "عقد مع طرابزون حتى 2029",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"trabzonspor"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-25T13:41:41+02:00"
 }
 ]
