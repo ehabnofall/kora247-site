@@ -90,8 +90,8 @@ function answer(raw){var q=norm(raw),l=league(q),c=clubs(q.replace(/(^| )(ال|�
  }).then(function(x){return x||NO;});}
 window.K247BOT_ANSWER=answer;
 // ---- look
-var css='#kb{position:fixed;right:6px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:9998;width:92px;height:94px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 5px 9px rgba(0,0,0,.5))}#kb img{width:100%;height:100%;object-fit:contain;display:block}'
-+'#kbt{position:fixed;right:96px;bottom:calc(118px + env(safe-area-inset-bottom));z-index:9998;background:#fff;color:#141416;font-weight:800;font-size:14px;line-height:1.5;padding:7px 12px;border-radius:14px 14px 2px 14px;box-shadow:0 5px 14px rgba(0,0,0,.45);direction:rtl;max-width:190px;cursor:pointer;font-family:Cairo,Tahoma,sans-serif}'
+var css='#kb{position:relative;z-index:6;flex:0 0 auto;width:128px;height:130px;margin-inline-start:auto;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}#kb img{width:100%;height:100%;object-fit:contain;display:block}#kb.off{visibility:hidden}'
++'#kbt{position:absolute;bottom:calc(100% - 6px);left:50%;transform:translateX(-50%);background:#fff;color:#141416;font:800 14px/1.5 Cairo,Tahoma,sans-serif;padding:3px 12px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.45);white-space:nowrap}'
 +'#kp{position:fixed;right:12px;bottom:12px;z-index:10001;width:370px;height:min(600px,calc(100vh - 24px));display:none;flex-direction:column;background:#141417;border:1px solid #3a3a40;border-radius:16px;overflow:hidden;box-shadow:0 14px 44px rgba(0,0,0,.7);direction:rtl;text-align:right;color:#fff;font-family:Cairo,Tahoma,sans-serif}#kp.on{display:flex}'
 +'#kp *{box-sizing:border-box}#kp header{display:flex;align-items:center;gap:10px;background:#b30c0c;padding:6px 12px;flex:0 0 auto}#kp header img{width:62px;height:64px;object-fit:contain}#kp header b{font-size:18px;display:block;line-height:1.35}#kp header span{font-size:13px;line-height:1.4;display:block}#kx{margin-inline-start:auto;width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.28);color:#fff;font-size:26px;line-height:1;cursor:pointer;flex:0 0 auto}'
 +'#kl{flex:1;overflow-y:auto;padding:12px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#kl .m{max-width:88%;width:fit-content;padding:10px 13px;border-radius:14px;margin:0 0 10px;font-size:16px;line-height:1.75;overflow-wrap:anywhere}#kl .b{background:#26262b;border-start-start-radius:3px}#kl .u{background:#d90f0f;margin-inline-start:auto;border-start-end-radius:3px;font-weight:700}#kl p{margin:6px 0 0}#kl .h{font-weight:900;color:#ff8f8f;margin:6px 0 2px}'
@@ -99,7 +99,7 @@ var css='#kb{position:fixed;right:6px;bottom:calc(64px + env(safe-area-inset-bot
 +'#kl .st{display:block;color:#fff;text-decoration:none;font-weight:800;padding:9px 0;border-top:1px solid #3a3a40;margin-top:6px;line-height:1.6}#kl .st small{display:block;margin:0;font-weight:400}#kl .go{display:inline-block;margin-top:9px;background:#fff;color:#b30c0c;font-weight:900;text-decoration:none;padding:6px 14px;border-radius:9px}'
 +'#kq{display:flex;gap:7px;overflow-x:auto;padding:8px 12px;flex:0 0 auto;scrollbar-width:none}#kq::-webkit-scrollbar{display:none}#kq button{flex:0 0 auto;border:1px solid #d90f0f;background:#1d1d21;color:#fff;font:inherit;font-weight:800;font-size:14px;padding:8px 13px;border-radius:18px;cursor:pointer}'
 +'#kf{display:flex;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));background:#0d0d0f;flex:0 0 auto}#ki{flex:1;min-width:0;height:46px;border:1px solid #4a4a52;border-radius:12px;background:#fff;color:#141416;font:inherit;font-size:16px;padding:0 13px}#kf button{height:46px;padding:0 17px;border:0;border-radius:12px;background:#d90f0f;color:#fff;font:inherit;font-weight:900;font-size:16px;cursor:pointer}'
-+'@media(max-width:560px){#kp{right:0;left:0;bottom:0;width:auto;height:82vh;height:82dvh;border-radius:16px 16px 0 0}#kb{width:84px;height:86px}#kbt{right:88px}}@media print{#kb,#kbt{display:none}}';
++'@media(max-width:560px){#kp{right:0;left:0;bottom:0;width:auto;height:82vh;height:82dvh;border-radius:16px 16px 0 0}}@media(max-width:700px){#kb{position:absolute;inset-inline-end:14px;bottom:4px;width:100px;height:102px;margin:0}}@media print{#kb,#kbt{display:none}}';
 function el(t,p,h){var e=document.createElement(t);for(var k in p)e[k]=p[k];if(h)e.innerHTML=h;return e;}
 var still=false;try{still=matchMedia('(prefers-reduced-motion:reduce)').matches;}catch(e){}
 function src(n){return A+(still?'bot':n)+'.webp'+V;}
@@ -107,18 +107,18 @@ function start(){
  document.head.appendChild(el('style',{textContent:css}));
  var b=el('button',{id:'kb',type:'button'},'<img alt="" src="'+A+'bot.webp'+V+'">');b.setAttribute('aria-label','اسأل بوت كورة 247');
  var p=el('div',{id:'kp'},'<header><img alt="" src="'+A+'bot.webp'+V+'"><div><b>بوت كورة 247</b><span>بجاوبك من أخبار ونتايج موقعنا</span></div><button id="kx" type="button" aria-label="قفل">×</button></header><div id="kl" aria-live="polite"></div><div id="kq"></div><form id="kf"><input id="ki" maxlength="140" autocomplete="off" placeholder="اكتب سؤالك عن الكورة" aria-label="سؤالك"><button>اسأل</button></form>');
- p.setAttribute('role','dialog');p.setAttribute('aria-label','بوت كورة 247');document.body.appendChild(b);document.body.appendChild(p);
+ p.setAttribute('role','dialog');p.setAttribute('aria-label','بوت كورة 247');var lg=document.querySelector('header .stage'),hb=lg&&lg.parentNode;if(!hb)return;hb.style.position='relative';hb.insertBefore(b,lg.nextSibling);document.body.appendChild(p);
  var bi=b.firstChild,hi=p.querySelector('header img'),log=p.querySelector('#kl'),inp=p.querySelector('#ki'),tip,tm,open=false,busy=false;
  function set(i,n){var s=src(n);if(i.getAttribute('src')!==s)i.src=s;}
  function nap(){clearTimeout(tm);if(!open)tm=setTimeout(function(){set(bi,'bot-sleep');},25000);}
  setTimeout(function(){set(bi,'bot-wave');var seen;try{seen=sessionStorage.getItem('kbot');sessionStorage.setItem('kbot','1');}catch(e){}
-  if(!seen){tip=el('div',{id:'kbt'},'اسألني عن أي حاجة في الكورة!');tip.onclick=show;document.body.appendChild(tip);setTimeout(function(){if(tip)tip.remove();tip=null;},7000);}
+  if(!seen){tip=el('span',{id:'kbt'},'اسألني!');b.appendChild(tip);setTimeout(function(){if(tip)tip.remove();tip=null;},7000);}
   setTimeout(function(){if(!open)set(bi,'bot-idle');nap();},4200);},1800);
  function say(h,me){var m=el('div',{className:'m '+(me?'u':'b')});if(me)m.textContent=h;else m.innerHTML=h;log.appendChild(m);if(me)log.scrollTop=log.scrollHeight;else log.scrollTop=Math.max(0,m.offsetTop-log.offsetTop-60);return m;}
  function ask(q){q=String(q).trim();if(!q||busy)return;busy=true;say(q,1);var w=say('...');set(hi,'bot-talk');
   answer(q).catch(function(){return'حصلت مشكلة في الاتصال. جرب تاني بعد شوية.';}).then(function(h){w.remove();say(h);busy=false;setTimeout(function(){if(!busy)set(hi,'bot-idle');},3500);});}
- function show(){open=true;clearTimeout(tm);if(tip){tip.remove();tip=null;}p.className='on';b.style.display='none';set(hi,'bot-wave');setTimeout(function(){if(!busy)set(hi,'bot-idle');},3000);if(!log.firstChild)say('أهلاً! أنا بوت كورة 247. اسألني عن ماتش أو نتيجة أو ترتيب أو لاعب، وأنا هدورلك في موقعنا.');if(matchMedia('(pointer:fine)').matches)inp.focus();}
- function hide(){open=false;p.className='';b.style.display='';set(bi,'bot-idle');nap();}
+ function show(){open=true;clearTimeout(tm);if(tip){tip.remove();tip=null;}p.className='on';b.className='off';set(hi,'bot-wave');setTimeout(function(){if(!busy)set(hi,'bot-idle');},3000);if(!log.firstChild)say('أهلاً! أنا بوت كورة 247. اسألني عن ماتش أو نتيجة أو ترتيب أو لاعب، وأنا هدورلك في موقعنا.');if(matchMedia('(pointer:fine)').matches)inp.focus();}
+ function hide(){open=false;p.className='';b.className='';set(bi,'bot-idle');nap();}
  b.onclick=show;p.querySelector('#kx').onclick=hide;document.addEventListener('keydown',function(e){if(open&&e.key==='Escape')hide();});
  ['مباريات النهارده','ترتيب الدوري المصري','ماتش الأهلي الجاي','ماتش الزمالك الجاي','آخر الأخبار'].forEach(function(t){var x=el('button',{type:'button',textContent:t});x.onclick=function(){ask(t);};p.querySelector('#kq').appendChild(x);});
  p.querySelector('#kf').onsubmit=function(e){e.preventDefault();var v=inp.value;inp.value='';ask(v);};
