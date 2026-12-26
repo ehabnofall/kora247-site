@@ -1,5 +1,52 @@
 [
 {
+"id": "ahly-final-touches-foreign-holding-midfielder-european-league-qamsan-approves-unnamed",
+"title": "أجنبي من أوروبا وقمصان وافق.. الأهلي يضع اللمسات الأخيرة على لاعب ارتكاز ويخفي اسمه",
+"h1": "ارتكاز أجنبي<br>على أبواب الأهلي",
+"sub": "من دوري أوروبي وبموافقة قمصان",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-27T00:00:03+02:00"
+},
+{
+"id": "newcastle-1-2-man-city-haaland-doku-donnarumma-second-gift-three-points-behind-arsenal",
+"title": "دوناروما يهدي ودوكو يصلح.. مانشستر سيتي يهزم نيوكاسل 2-1 ويضغط على أرسنال",
+"h1": "السيتي يهزم نيوكاسل<br>ويقترب من أرسنال",
+"sub": "هدية دوناروما يصلحها دوكو",
+"big": "",
+"tag": "الدوري الإنجليزي",
+"clubs": [
+"newcastle",
+"man-city"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-27T00:00:03+02:00"
+},
+{
+"id": "ahly-saturday-training-four-teams-mini-games-qamsan-lecture-ittihad-goalkeepers-hany-physio",
+"title": "محاضرة ثم أربعة فرق في ملعب واحد.. ماذا جهز قمصان للأهلي قبل ليلة الاتحاد؟",
+"h1": "أربعة فرق في ملعب واحد<br>قمصان يرفع الإيقاع",
+"sub": "الأهلي يستعد للاتحاد السكندري",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ittihad"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-27T00:00:03+02:00"
+},
+{
 "id": "three-options-save-egyptian-super-cup-one-match-zamalek-pyramids-format-change-zamalek-anger",
 "title": "ثلاثة أبواب لإنقاذ السوبر وواحد منها يغضب الزمالك.. هل تصبح البطولة مباراة واحدة أمام بيراميدز؟",
 "h1": "سوبر من مباراة واحدة؟<br>حل يغضب الزمالك",
@@ -572,53 +619,6 @@
 "club": "zamalek",
 "hero": true,
 "section": "league",
-"time": "2026-12-26T11:42:33+02:00"
-},
-{
-"id": "ahmed-eid-right-back-ahly-ittihad-instead-of-hany-from-exit-list-qamsan-session",
-"title": "من باب الخروج إلى التشكيل الأساسي.. قمصان يجهز أحمد عيد ليحمل مكان محمد هاني أمام الاتحاد",
-"h1": "أحمد عيد يعوض<br>محمد هاني",
-"sub": "قمصان يجهز بديله أمام الاتحاد",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-26T11:42:33+02:00"
-},
-{
-"id": "which-result-helps-ahly-pyramids-zamalek-summit-gap-seven-five-four-points",
-"title": "لمن يهتف جمهور الأهلي مساء الأحد؟ ثلاث نتائج للقمة وثلاثة أرقام مختلفة في سباق الصدارة",
-"h1": "أي نتيجة تخدم<br>الأهلي في القمة؟",
-"sub": "7 أو 5 أو 4 نقاط: حسابات الصدارة",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"pyramids",
-"zamalek"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-26T11:42:33+02:00"
-},
-{
-"id": "marmoush-expected-start-tottenham-bournemouth-solanke-rest-de-zerbi-boxing-day",
-"title": "بعد ثلاث مباريات من الدكة.. مرموش أقرب إلى قيادة هجوم توتنهام أمام بورنموث عصر اليوم",
-"h1": "مرموش أقرب للبداية<br>أمام بورنموث",
-"sub": "توتنهام يبحث عن فوزه الأول في ديسمبر",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"tottenham",
-"bournemouth"
-],
-"club": "",
-"hero": false,
-"section": "pros",
 "time": "2026-12-26T11:42:33+02:00"
 }
 ]
