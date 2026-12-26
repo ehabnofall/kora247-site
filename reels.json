@@ -1,5 +1,52 @@
 [
 {
+"id": "official-round-12-sanctions-moetamad-gamal-three-matches-zamalek-fans-two-matches-350-thousand",
+"title": "رسميًا قبل القمة بيوم.. الزمالك يدفع 350 ألفًا ويخسر مدربه ثلاث مباريات وجماهيره مباراتين",
+"h1": "رسميًا: 3 مباريات<br>لمعتمد جمال",
+"sub": "والجماهير خارج مباراتين",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-26T17:42:51+02:00"
+},
+{
+"id": "official-yasser-ibrahim-three-matches-yasser-radwan-ahly-fans-one-match-bassam-arthur-round-12",
+"title": "دقيقة غضب بثلاث مباريات.. الرابطة توقف ياسر إبراهيم وياسر رضوان وتعاقب بسام وآرثر من سيراميكا",
+"h1": "3 مباريات لياسر إبراهيم<br>وياسر رضوان",
+"sub": "وعقوبة مماثلة لحارس سيراميكا",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ceramica"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T17:42:51+02:00"
+},
+{
+"id": "marwan-attia-returns-ahly-lineup-ittihad-rested-ceramica-qamsan-midfield",
+"title": "لعب كل مباراة منذ كأس العالم ثم استراح مرة واحدة.. مروان عطية يعود إلى قلب الأهلي أمام الاتحاد",
+"h1": "مروان عطية يعود<br>إلى وسط الأهلي",
+"sub": "أمام الاتحاد مساء الاثنين",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ittihad"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T17:42:51+02:00"
+},
+{
 "id": "hamdy-moussa-masar-defender-close-to-ahly-return-january-released-before",
 "title": "خرج من الباب الخلفي ويعود من الأمامي.. حمدي موسى أقرب المدافعين إلى الأهلي في يناير",
 "h1": "حمدي موسى يقترب<br>من العودة إلى الأهلي",
@@ -572,50 +619,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-25T23:42:34+02:00"
-},
-{
-"id": "mourinho-tells-real-madrid-no-sales-january-endrick-alexander-arnold-carreras-vinicius",
-"title": "«لا تبيعوا أحدًا في يناير».. مورينيو يحذر إدارة ريال مدريد من سوق قد يكلفه الموسم",
-"h1": "مورينيو لإدارة الريال<br>لا بيع في يناير",
-"sub": "يخشى نقص البدائل في الهجوم",
-"big": "",
-"tag": "ريال مدريد",
-"clubs": [
-"real-madrid"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-25T23:42:34+02:00"
-},
-{
-"id": "koller-does-not-rule-out-ahly-return-no-offer-zurich-contract-qamsan-until-season-end",
-"title": "«لا يمكنني استبعاد العودة».. كولر يترك باب الأهلي مواربًا ويضع شرطًا اسمه زيورخ",
-"h1": "كولر: لا أستبعد<br>العودة إلى الأهلي",
-"sub": "لا عرض رسميًا وعقده مع زيورخ عقبة",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-25T22:46:09+02:00"
-},
-{
-"id": "zamalek-board-saturday-hassan-moussa-executive-director-decision-hisham-nasr-chairs-labib-surgery",
-"title": "غدًا على طاولة المجلس.. الزمالك يحسم مصير مديره التنفيذي حسن موسى ورئيس النادي في غرفة العمليات",
-"h1": "مجلس الزمالك يحسم<br>مصير مديره التنفيذي",
-"sub": "اجتماع السبت برئاسة هشام نصر",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-25T22:46:09+02:00"
 }
 ]
