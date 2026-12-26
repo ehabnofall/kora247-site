@@ -264,3 +264,5 @@ STR.update({"كل الكورة على واتساب":"All football on WhatsApp","
 STR.update({"ابعته لصاحبك":"Share with a friend"})
 
 STR.update({"بقلم : BOBOS":"By: BOBOS"})
+
+STR.setdefault("الميركاتو الشتوي", "Transfers"); STR.setdefault("دوري الأبطال", "Champions League"); STR.setdefault("بيراميدز", "Pyramids")
