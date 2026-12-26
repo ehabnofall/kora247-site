@@ -146,7 +146,7 @@ var D=['الأحد','الاثنين','الثلاثاء','الأربعاء','ال
 var LV=['1H','2H','HT','ET','BT','P','LIVE','INT'],DN=['FT','AET','PEN','AWD','WO'],PS=['PST','CANC','ABD','SUSP'];
 function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 var EN=false;try{EN=localStorage.getItem('k247lang')==='en'||/[?&]lang=en/.test(location.search);}catch(e){}
-var NM={};function ar(t){return EN?t:(AN[t]||NM[t]||t);}
+var NM={};var EX={'Masr':'ZED FC','Future FC':'Modern Sport FC','El Geish':'Talaea El Gaish','AL Masry':'Al Masry'};function ar(t){return EN?(EX[t]||t):(AN[t]||NM[t]||t);}
 var DE=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ME=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function cr(n){var s=CR[n]||CR[AN[n]]||CR[NM[n]];return s?'<img src="/assets/clubs/'+s+'.png" alt="">':'';}
 function day(iso){var p=iso.split('-'),d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));return EN?DE[d.getUTCDay()]+' '+d.getUTCDate()+' '+ME[d.getUTCMonth()]:D[d.getUTCDay()]+' '+d.getUTCDate()+' '+M[d.getUTCMonth()];}
@@ -178,4 +178,4 @@ def write_js():
     open(f'{SITE}/assets/egypt-live.js', 'w', encoding='utf-8').write(js)
 
 
-SCRIPT = '<script src="/assets/live-core.js?v=1" defer></script><script src="/assets/egypt-live.js?v=4" defer></script>'
+SCRIPT = '<script src="/assets/live-core.js?v=1" defer></script><script src="/assets/egypt-live.js?v=5" defer></script><script src="/assets/share-img.js?v=1" defer></script>'

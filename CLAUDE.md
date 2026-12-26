@@ -364,3 +364,5 @@ This REPLACES the section structure in POST-MATCH ANALYSIS above: the analysis i
 - On these photo banners the crests stand BIG under the headline, never small and never touching the stripes (BOBOS, 26 Dec 2026).
 
 - **Order of today's matches (BOBOS, 26 Dec 2026):** the strip under the menu and live.html always show: playing now FIRST, then still to come by kick-off time, then postponed, then the finished ones from the LATEST to finish back to the first (the first match that finished is the LAST in the row). Right to left in Arabic, left to right in English. Never sort them by importance only.
+
+- **"شارك الصورة" button (BOBOS, 26 Dec 2026):** assets/share-img.js, beside «مباريات الجولة» on league.html (draws the round as a branded, watermarked 1080-wide picture in the browser, live scores included) and beside the table title on league.html and table.html (sends the WhatsApp bot's table picture). Phones/tablets open the share sheet; computers download. The picture is prepared BEFORE the tap, otherwise iPhone/iPad refuse the share sheet.
