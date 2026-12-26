@@ -27,7 +27,7 @@ def upload(path, title, description, tags):
     meta = {
         "snippet": {"title": title[:100], "description": description[:4900], "tags": tags,
                     "categoryId": "17", "defaultLanguage": "ar"},       # 17 = Sports
-        "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
+        "status": {"privacyStatus": "public", **({"containsSyntheticMedia": True} if os.environ.get("YT_AI") else {}), "selfDeclaredMadeForKids": False,
                    "containsSyntheticMedia": False},
     }
     size = os.path.getsize(path)

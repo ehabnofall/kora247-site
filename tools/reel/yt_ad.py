@@ -6,6 +6,7 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import yt_upload
 f = sys.argv[1]; m = json.load(open(f + '.json', encoding='utf-8'))
 tall, wide = f[:-4] + '-cover.jpg', f[:-4] + '-cover-wide.jpg'
+if m.get('ai'): os.environ['YT_AI'] = '1'  # AI-made picture: YouTube wants it declared
 title, desc = m['title'][:85], m['caption']; tags = ["Kora247", "الكرة المصرية", "الأهلي", "الزمالك", "الدوري المصري"]
 bad = 0
 
