@@ -1,0 +1,432 @@
+{
+"ahly": {
+"mohamed-el-shenawy": {
+"ar": "محمد الشناوي",
+"id": 16797
+},
+"hamza-alaa": {
+"ar": "حمزة علاء",
+"id": 331017
+},
+"mostafa-shobeir": {
+"ar": "مصطفى شوبير",
+"id": 269174
+},
+"ibrahim-el-asyouti": {
+"ar": "إبراهيم الأسيوطي",
+"id": null
+},
+"yassin-marei": {
+"ar": "ياسين مرعي",
+"id": 270653
+},
+"achraf-dari": {
+"ar": "أشرف داري",
+"id": 36540
+},
+"hady-riad": {
+"ar": "هادي رياض",
+"id": 119874
+},
+"yasser-ibrahim": {
+"ar": "ياسر إبراهيم",
+"id": 16804
+},
+"karim-el-debes": {
+"ar": "كريم الدبيس",
+"id": 270355
+},
+"youssef-belammari": {
+"ar": "يوسف بلعمري",
+"id": null
+},
+"ahmed-eid": {
+"ar": "أحمد عيد",
+"id": 190576
+},
+"tawfik-mohamed": {
+"ar": "توفيق محمد",
+"id": 498004
+},
+"amr-el-gazzar": {
+"ar": "عمرو الجزار",
+"id": 498398
+},
+"karim-fouad": {
+"ar": "كريم فؤاد",
+"id": 17331
+},
+"mohamed-hany": {
+"ar": "محمد هاني",
+"id": 2654
+},
+"ahmed-nabil-koka": {
+"ar": "أحمد نبيل كوكا",
+"id": 292695
+},
+"taher-mohamed-taher": {
+"ar": "طاهر محمد طاهر",
+"id": 16937
+},
+"ahmed-reda": {
+"ar": "أحمد رضا",
+"id": 339657
+},
+"akram-tawfik": {
+"ar": "أكرم توفيق",
+"id": 17047
+},
+"marwan-attia": {
+"ar": "مروان عطية",
+"id": 190575
+},
+"omar-el-saey": {
+"ar": "عمر الساعي",
+"id": 384478
+},
+"afsha": {
+"ar": "أفشة",
+"id": 16843
+},
+"ali-mahmoud": {
+"ar": "علي محمود",
+"id": 508432
+},
+"emam-ashour": {
+"ar": "إمام عاشور",
+"id": 17269
+},
+"kabaka": {
+"ar": "كباكا",
+"id": null
+},
+"reda-slim": {
+"ar": "رضا سليم",
+"id": null
+},
+"soufiane-benjdida": {
+"ar": "سفيان بن جديدة",
+"id": 325317
+},
+"mounsef-bakrar": {
+"ar": "منصف بقرار",
+"id": 296333
+},
+"hussein-el-shahat": {
+"ar": "حسين الشحات",
+"id": 16811
+},
+"achraf-bencharki": {
+"ar": "أشرف بن شرقي",
+"id": 20666
+},
+"zizo": {
+"ar": "زيزو",
+"id": 16871
+},
+"aktay-abdallah": {
+"ar": "أقطاي عبد الله",
+"id": 628633
+},
+"mohamed-raafat": {
+"ar": "محمد رأفت",
+"id": 550545
+},
+"mohamed-abdallah": {
+"ar": "محمد عبد الله",
+"id": 546978
+},
+"omar-moawad": {
+"ar": "عمر معوض",
+"id": 565674
+},
+"mahmoud-salah": {
+"ar": "محمود صلاح",
+"id": 550434
+}
+},
+"pyramids": {
+"ahmed-el-shenawy": {
+"ar": "أحمد الشناوي",
+"id": 2648
+},
+"ziad-haitham": {
+"ar": "زياد هيثم",
+"id": 614459
+},
+"mahmoud-gad": {
+"ar": "محمود جاد",
+"id": 550446
+},
+"hazem-gamal": {
+"ar": "حازم جمال",
+"id": 628636
+},
+"mahmoud-marei": {
+"ar": "محمود مرعي",
+"id": 17129
+},
+"ahmed-samy": {
+"ar": "أحمد سامي",
+"id": 17166
+},
+"osama-galal": {
+"ar": "أسامة جلال",
+"id": 16951
+},
+"ahmed-tawfik": {
+"ar": "أحمد توفيق",
+"id": 17014
+},
+"mohamed-chibi": {
+"ar": "محمد الشيبي",
+"id": 194572
+},
+"mohamed-hamdi": {
+"ar": "محمد حمدي",
+"id": 550397
+},
+"khaled-awad": {
+"ar": "خالد عوض",
+"id": 328399
+},
+"karim-hafez": {
+"ar": "كريم حافظ",
+"id": 2656
+},
+"eyad-el-askalany": {
+"ar": "إياد العسقلاني",
+"id": 394601
+},
+"samuel-amosan": {
+"ar": "صامويل أموسان",
+"id": null
+},
+"hamed-hamdan": {
+"ar": "حامد حمدان",
+"id": 542841
+},
+"mahmoud-saber": {
+"ar": "محمود صابر",
+"id": 69196
+},
+"ahmed-abdelkader": {
+"ar": "أحمد عبد القادر",
+"id": 295536
+},
+"mohanad-lasheen": {
+"ar": "مهند لاشين",
+"id": 16841
+},
+"walid-el-karti": {
+"ar": "وليد الكرتي",
+"id": 2714
+},
+"nasser-maher": {
+"ar": "ناصر ماهر",
+"id": 16808
+},
+"ahmed-atef-otta": {
+"ar": "أحمد عاطف قطة",
+"id": 393210
+},
+"ewerton": {
+"ar": "إيفرتون",
+"id": 66257
+},
+"ahmed-fawzi": {
+"ar": "أحمد فوزي",
+"id": 352377
+},
+"hassan-tarek": {
+"ar": "حسن طارق",
+"id": null
+},
+"youssef-obama": {
+"ar": "يوسف أوباما",
+"id": 16869
+},
+"mostafa-fathi": {
+"ar": "مصطفى فتحي",
+"id": 16862
+},
+"nadhir-benbouali": {
+"ar": "نذير بن بوعلي",
+"id": 292924
+},
+"mahmoud-zalaka": {
+"ar": "محمود زلاكة",
+"id": 390210
+},
+"abdelrahman-magdi": {
+"ar": "عبد الرحمن مجدي",
+"id": 2665
+},
+"odeh-fakhouri": {
+"ar": "عودة فاخوري",
+"id": 492980
+},
+"mohamed-el-gabbas": {
+"ar": "محمد الجباس",
+"id": 17150
+},
+"mostafa-zico": {
+"ar": "مصطفى زيكو",
+"id": 395075
+},
+"mesho": {
+"ar": "ميشو",
+"id": 677553
+}
+},
+"zamalek": {
+"mohamed-sobhi": {
+"ar": "محمد صبحي",
+"id": 17190
+},
+"al-mahdi-soliman": {
+"ar": "المهدي سليمان",
+"id": 16831
+},
+"mahmoud-el-shenawy": {
+"ar": "محمود الشناوي",
+"id": 473303
+},
+"mohamed-awad": {
+"ar": "محمد عواد",
+"id": 44474
+},
+"ahmed-hossam": {
+"ar": "أحمد حسام",
+"id": 318315
+},
+"mahmoud-bentayg": {
+"ar": "محمود بنتايج",
+"id": 293130
+},
+"omar-gaber": {
+"ar": "عمر جابر",
+"id": 2652
+},
+"ahmed-esho": {
+"ar": "أحمد إيشو",
+"id": 550437
+},
+"ahmed-fatouh": {
+"ar": "أحمد فتوح",
+"id": 2649
+},
+"mostafa-el-zenary": {
+"ar": "مصطفى الزناري",
+"id": 64006
+},
+"mohamed-ismail": {
+"ar": "محمد إسماعيل",
+"id": 152766
+},
+"mahmoud-hamdi-el-wensh": {
+"ar": "محمود حمدي الونش",
+"id": 16858
+},
+"el-sayed-osama": {
+"ar": "السيد أسامة",
+"id": 630663
+},
+"mohamed-ibrahim": {
+"ar": "محمد إبراهيم",
+"id": null
+},
+"mohamed-farag": {
+"ar": "محمد فرج",
+"id": 630659
+},
+"ahmed-khodary": {
+"ar": "أحمد خضري",
+"id": 634482
+},
+"mahmoud-gehad": {
+"ar": "محمود جهاد",
+"id": 343173
+},
+"ahmed-rabie": {
+"ar": "أحمد ربيع",
+"id": 457004
+},
+"mohamed-shehata": {
+"ar": "محمد شحاتة",
+"id": 182021
+},
+"adam-kaied": {
+"ar": "آدم كايد",
+"id": 306952
+},
+"abdalla-el-said": {
+"ar": "عبد الله السعيد",
+"id": 16838
+},
+"mohamed-el-sayed": {
+"ar": "محمد السيد",
+"id": 472952
+},
+"youssef-wael": {
+"ar": "يوسف وائل",
+"id": 628345
+},
+"mohamed-hamad": {
+"ar": "محمد حمد",
+"id": 606729
+},
+"ahmed-safwat": {
+"ar": "أحمد صفوت",
+"id": 628352
+},
+"hossam-ashraf": {
+"ar": "حسام أشرف",
+"id": 269277
+},
+"naser-mansy": {
+"ar": "ناصر منسي",
+"id": 16848
+},
+"ahmed-jafeli": {
+"ar": "أحمد الجفالي",
+"id": 391201
+},
+"ahmed-sherif": {
+"ar": "أحمد شريف",
+"id": 269951
+},
+"chico-banza": {
+"ar": "شيكو بانزا",
+"id": 3328
+},
+"moaz-ibrahim": {
+"ar": "معاذ إبراهيم",
+"id": 694704
+},
+"amr-nasser": {
+"ar": "عمرو ناصر",
+"id": null
+},
+"oday-dabbagh": {
+"ar": "عدي الدباغ",
+"id": 53918
+}
+},
+"trabzonspor": {
+"mohamed-salah": {
+"ar": "محمد صلاح",
+"id": 306,
+"en": "Salah",
+"bust": 1
+}
+},
+"tottenham": {
+"omar-marmoush": {
+"ar": "عمر مرموش",
+"id": null,
+"en": "Marmoush",
+"bust": 1
+}
+}
+}
