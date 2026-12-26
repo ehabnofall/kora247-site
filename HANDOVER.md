@@ -276,3 +276,4 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - push_live PLAYER_TEAMS still has Liverpool/Man City: Salah is at Trabzonspor and Marmoush at Tottenham -> add both (exact API names) when wiring.
 - Later, each as a sample first: line-up pictures with faces, small photo on player news banners, photo in the bot.
 - v2 after his note (17:58 UK): NO frame round the photo, and the word is «جوووووووووووووول!». Samples sent, waiting for his OK.
+- v3 (18:00 UK): he disliked the red glow on the chin -> no fade on heads, dark floor under the head, light halo round the hair removed (gen/players: cut.py, clean.py, samples.py).
