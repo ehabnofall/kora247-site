@@ -275,3 +275,4 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - tools/goal_card.py = goal picture with the scorer's photo (crest when no photo; grey "own goal" version without photo). NOT wired: after his OK, push_live.goals() must pass player id + team + detail, photo by goal_card.find(), ordinary banner as fallback. Target: Pyramids–Zamalek Sun 27 Dec 20:00.
 - push_live PLAYER_TEAMS still has Liverpool/Man City: Salah is at Trabzonspor and Marmoush at Tottenham -> add both (exact API names) when wiring.
 - Later, each as a sample first: line-up pictures with faces, small photo on player news banners, photo in the bot.
+- v2 after his note (17:58 UK): NO frame round the photo, and the word is «جوووووووووووووول!». Samples sent, waiting for his OK.
