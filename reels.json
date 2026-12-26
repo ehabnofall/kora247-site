@@ -1,5 +1,68 @@
 [
 {
+"id": "zamalek-final-training-pyramids-closed-camp-squad-announcement-gaber-wensh-decision",
+"title": "الرابعة عصرًا تُكشف الأوراق.. مران أخير ومعسكر مغلق والزمالك ينتظر كلمة الطبيب قبل قائمة القمة",
+"h1": "مران أخير ومعسكر<br>قبل قمة بيراميدز",
+"sub": "الزمالك يعلن قائمته بعد مران اليوم",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"pyramids"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-26T11:42:33+02:00"
+},
+{
+"id": "ahmed-eid-right-back-ahly-ittihad-instead-of-hany-from-exit-list-qamsan-session",
+"title": "من باب الخروج إلى التشكيل الأساسي.. قمصان يجهز أحمد عيد ليحمل مكان محمد هاني أمام الاتحاد",
+"h1": "أحمد عيد يعوض<br>محمد هاني",
+"sub": "قمصان يجهز بديله أمام الاتحاد",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T11:42:33+02:00"
+},
+{
+"id": "which-result-helps-ahly-pyramids-zamalek-summit-gap-seven-five-four-points",
+"title": "لمن يهتف جمهور الأهلي مساء الأحد؟ ثلاث نتائج للقمة وثلاثة أرقام مختلفة في سباق الصدارة",
+"h1": "أي نتيجة تخدم<br>الأهلي في القمة؟",
+"sub": "7 أو 5 أو 4 نقاط: حسابات الصدارة",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"pyramids",
+"zamalek"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T11:42:33+02:00"
+},
+{
+"id": "marmoush-expected-start-tottenham-bournemouth-solanke-rest-de-zerbi-boxing-day",
+"title": "بعد ثلاث مباريات من الدكة.. مرموش أقرب إلى قيادة هجوم توتنهام أمام بورنموث عصر اليوم",
+"h1": "مرموش أقرب للبداية<br>أمام بورنموث",
+"sub": "توتنهام يبحث عن فوزه الأول في ديسمبر",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"tottenham",
+"bournemouth"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-26T11:42:33+02:00"
+},
+{
 "id": "mohamed-hany-out-ahly-ittihad-saey-third-booking-yasser-red-card-three-absentees-monday",
 "title": "ثلاثة مقاعد شاغرة قبل الاتحاد.. هاني ينضم إلى الساعي وياسر إبراهيم وقمصان يعيد بناء فريقه في يومين",
 "h1": "هاني خارج مباراة<br>الاتحاد السكندري",
@@ -551,67 +614,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-25T16:42:27+02:00"
-},
-{
-"id": "turkish-cup-round-of-16-draw-trabzonspor-corum-salah-galatasaray-gaziantep-fenerbahce-kocaelispor",
-"title": "سجل صلاح في مرماه من قبل.. قرعة كأس تركيا تبتسم لطرابزون سبور في دور الستة عشر",
-"h1": "قرعة سهلة لصلاح<br>في كأس تركيا",
-"sub": "طرابزون سبور يواجه تشوروم في يناير",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"trabzonspor"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-25T16:42:27+02:00"
-},
-{
-"id": "zamalek-four-out-three-doubts-wensh-gaber-fatouh-pyramids-defence-puzzle",
-"title": "أربعة خارج الخدمة وثلاثة ينتظرون الطبيب.. من يحمي دفاع الزمالك أمام بيراميدز؟",
-"h1": "دفاع الزمالك في خطر<br>قبل القمة",
-"sub": "الونش وجابر وفتوح محل شك",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"pyramids"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-25T15:42:59+02:00"
-},
-{
-"id": "hamza-abdelkarim-wants-leave-barcelona-january-loan-ajax-playing-time-spanish-report",
-"title": "حمزة عبد الكريم يختار أن يلعب.. تقارير إسبانية: المهاجم المصري يريد الرحيل عن برشلونة إلى أياكس",
-"h1": "حمزة عبد الكريم<br>يريد أياكس",
-"sub": "تقارير إسبانية: طلب الرحيل في يناير",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"barcelona",
-"ajax"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-25T15:42:59+02:00"
-},
-{
-"id": "ismaily-18th-second-division-draw-team-fc-1-1-fifteen-points-relegation-zone",
-"title": "الدراويش في المركز 18 بدوري المحترفين.. تعادل جديد يقرب الإسماعيلي من هبوط ثانٍ",
-"h1": "الإسماعيلي في خطر<br>من جديد",
-"sub": "المركز 18 بعد تعادل على ملعبه",
-"big": "",
-"tag": "دوري المحترفين",
-"clubs": [
-"ismaily"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-25T15:42:59+02:00"
 }
 ]
