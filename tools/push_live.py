@@ -15,7 +15,7 @@ DONE = {"FT", "AET", "PEN"}
 WATCH_TEAMS = {"Al Ahly", "Zamalek SC", "Zamalek", "Egypt"}
 PLAYER_RE = re.compile(r"\bM(ohamed|\.)?\s*Salah\b|\bMarmoush\b", re.I)
 # teams whose matches we also read goal events for, only to catch Salah / Marmoush goals
-PLAYER_TEAMS = {"Liverpool", "Manchester City", "Egypt"}
+PLAYER_TEAMS = {"Trabzonspor", "Tottenham", "Egypt"}
 
 AR = {
     "Al Ahly": "الأهلي", "Zamalek SC": "الزمالك", "Zamalek": "الزمالك", "Egypt": "منتخب مصر",
@@ -246,9 +246,12 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
     fx, done = state.setdefault("fx", {}), set(state.setdefault("done", []))
     sent = []
 
-    def push(text, ev=None):
-        """ev = (kind, home_en, away_en, gh, ga, minute, scorer): every watched moment goes to Facebook with a banner."""
-        sent.append(text)
+    def push(text, ev=None, card=None, quiet=False):
+        """ev = (kind, home_en, away_en, gh, ga, minute, scorer): every watched moment goes to Facebook with a banner.
+        card = {team, photo, bust, detail, name}: goal picture with the scorer's photo (goal_card.py), ordinary banner if it fails.
+        quiet = Facebook only (the phone push already went out before the scorer was known)."""
+        if not quiet:
+            sent.append(text)
         if ev and fb_token:
             try:
                 img = None
@@ -258,21 +261,35 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
                         import banner as _b
                         bf = _b.make
                     k, h, a, gh_, ga_, mn, sc = ev
-                    img = bf(k, ar(h), ar(a), gh_, ga_, mn, sc)
+                    if card and banner_fn is None:
+                        try:
+                            import goal_card as _g
+                            img = _g.make(ar(h), ar(a), gh_, ga_, mn, card["name"], ar(card["team"]), photo=card["photo"], bust=card["bust"], detail=card["detail"])
+                        except Exception as e:
+                            print("goal card failed:", e)
+                    img = img or bf(k, ar(h), ar(a), gh_, ga_, mn, sc)
                 except Exception as e:  # no banner is fine: post the text alone
                     print("banner failed:", e)
                 fb_post(fb_token, text, SITE + "/live.html", img)
             except Exception as e:  # Facebook problems (expired token...) must never stop pushes or data
                 print("facebook post failed:", e)
-        if key:
+        if key and not quiet:
             try:
                 post(key, text, SITE + "/live.html")
             except Exception as e:  # a failed push must never stop the data update
                 print("push failed:", e)
 
+    def goal_post(f, e, gh, ga, card, quiet=False):
+        p, el, d = e.get("player") or {}, (e.get("time") or {}).get("elapsed"), e.get("detail")
+        name = card["name"] if card else pname(p.get("name")) or ""
+        extra = " (ركلة جزاء)" if d == "Penalty" else " (هدف عكسي)" if d == "Own Goal" else ""
+        push("⚽ جووول! %s %s-%s %s%s%s د%s" % (ar(f["home"]), gh, ga, ar(f["away"]), " • " + name if name else "", extra, el),
+             ("goal", f["home"], f["away"], gh, ga, el, name), card, quiet)
+
     def goals(f, cur, events, seeded, watched):
         home, away = f["home"], f["away"]
         seen = set(cur.get("ev", []))
+        late = dict(cur.get("late", {}))   # goals already pushed to phones whose Facebook post waits for the scorer: key -> [time, gh, ga]
         gkey = lambda e: "%s:%s:%s:%s" % ((e.get("time") or {}).get("elapsed"), (e.get("time") or {}).get("extra") or 0, (e.get("player") or {}).get("id"), e.get("detail"))
         now_keys = {gkey(e) for e in events if e.get("type") == "Goal" and e.get("detail") != "Missed Penalty"}
         # the API often gives a goal first without a scorer or a minute off, then corrects it: same goal, never a second post
@@ -281,23 +298,55 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
             old = next((g for g in sorted(gone) if abs(int(g.split(":")[0]) - int(n.split(":")[0])) <= 2), None)
             if old:
                 gone.discard(old); seen.discard(old); seen.add(n)
+                if old in late:
+                    late[n] = late.pop(old)
+
+        def scorer_card(e):
+            """who scored, for which club, and the photo. Own goal: the club that gained it is worked out from the score."""
+            t_ = (e.get("team") or {}).get("name")
+            det, pl = e.get("detail") or "", e.get("player") or {}
+            if det == "Own Goal":
+                gl = [((x.get("team") or {}).get("name"), x.get("detail")) for x in events if x.get("type") == "Goal" and x.get("detail") != "Missed Penalty"]
+                other = {home: away, away: home}
+                cnt = lambda swap: tuple(sum((other.get(a) if swap and d == "Own Goal" else a) == c for a, d in gl) for c in (home, away))
+                now = (f["gh"] or 0, f["ga"] or 0)
+                if cnt(False) != now and cnt(True) == now:
+                    t_ = other.get(t_)
+                elif cnt(False) != now:
+                    return None
+            if t_ not in (home, away):
+                return None
+            hit = None
+            if det != "Own Goal":
+                try:
+                    import goal_card as _g
+                    hit = _g.find(t_, pl.get("id"), pl.get("name"))
+                except Exception as x:
+                    print("photo lookup failed:", x)
+            return {"team": t_, "photo": hit and hit[1], "bust": bool(hit and hit[2]), "detail": det, "name": hit[0] if hit else pname(pl.get("name")) or ""}
+
         for e in events:
-            if e.get("type") != "Goal" or e.get("detail") == "Missed Penalty":
+            if e.get("type") != "Goal" or e.get("detail") == "Missed Penalty" or "shootout" in (e.get("comments") or "").lower():
                 continue
             t = e.get("time", {})
             p = e.get("player") or {}
             k = "%s:%s:%s:%s" % (t.get("elapsed"), t.get("extra") or 0, p.get("id"), e.get("detail"))
             if k in seen:
+                if k in late and (p.get("id") or p.get("name") or time.time() - late[k][0] > 240):   # the scorer's name arrived (or 4 minutes passed)
+                    _, gh0, ga0 = late.pop(k)
+                    goal_post(f, e, gh0, ga0, scorer_card(e), quiet=True)
                 continue
             seen.add(k)
             if not seeded:  # goals that were already in the match when we first saw it
                 continue
             star = bool(PLAYER_RE.search(p.get("name") or ""))
             if watched or star:
-                extra = " (ركلة جزاء)" if e.get("detail") == "Penalty" else " (هدف عكسي)" if e.get("detail") == "Own Goal" else ""
-                who = (" • " + pname(p["name"])) if p.get("name") else ""
-                push("⚽ جووول! %s %s-%s %s%s%s د%s" % (ar(home), f["gh"] or 0, f["ga"] or 0, ar(away), who, extra, t.get("elapsed")),
-                     ("goal", home, away, f["gh"] or 0, f["ga"] or 0, t.get("elapsed"), pname(p.get("name"))))
+                if not (p.get("id") or p.get("name")) and fb_token:   # no scorer yet: phones now, Facebook waits for the name and the photo
+                    late[k] = [time.time(), f["gh"] or 0, f["ga"] or 0]
+                    push("⚽ جووول! %s %s-%s %s د%s" % (ar(home), f["gh"] or 0, f["ga"] or 0, ar(away), t.get("elapsed")))
+                else:
+                    goal_post(f, e, f["gh"] or 0, f["ga"] or 0, scorer_card(e))
+        cur["late"] = {k: v for k, v in late.items() if k in seen}
         cur["ev"] = sorted(seen)
         cur["seeded"] = True
 
