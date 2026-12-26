@@ -255,7 +255,7 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - +447541303580: Meta said wait 27 h (4th code of the day) = Sunday 27 Dec after 10:00 UK. pets4palsuk, app Kora247 Bot 5, "Add new number". SIM stays in his phone.
 - 26 Dec 2026, WhatsApp display names: ALL nine numbers show "Kora247" (BOBOS ordered it; Meta approved at once). How: WhatsApp Manager > number > Profile > Display name > Edit > Submit, then kora-wa-setup ?phone=ID re-registers so the name goes live. Check: kora-wa-setup ?names=1 (read only). 384 + 385 belong to business 1275916930549915 (phone ids 1541074079084927 / 1531375286730864), Pokanda business 794677306102588. For 580 give the name Kora247 from the start.
 
-## SITE BOT (26 Dec 2026, TEST PAGE ONLY until BOBOS approves the look)
+## SITE BOT (26 Dec 2026, LIVE on every page; BOBOS chose the place: in the header, left under the logo)
 - bot/bot.src.js -> `python3 bot/make_bot.py` -> kora247-site/assets/bot.js (club names filled in). Answers only from our own files (live/data.json + kora-live, live/tables.json, search.json): BOBOS wants NO outside AI, no key, no cost.
 - Mascot animations assets/bot/bot-{idle,talk,wave,sleep}.webp + bot.webp, cut from BOBOS's own blue-background video (bot/key_video.py).
-- Test page: kora247-site/bot-test.html (noindex, copy of the home page + the script). When he approves: add the script tag to every page (app.py, next to WABTN), delete bot-test.html, then make the English version (bot hides itself in English mode now).
+- app.py runs make_bot.py and puts the script tag on every page with a <header>. Not at the bottom of the screen: he said it is crowded there.

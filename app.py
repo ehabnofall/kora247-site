@@ -318,6 +318,11 @@ WABTN = ('<a id="k247-wa" href="https://wa.me/447348548385?text=%D8%A7%D8%A8%D8%
   'if(en){var i=a.querySelector("img");i.src="/assets/wa-en.png?v=1";i.alt="Kora247 on WhatsApp";a.style.right="auto";a.style.left="10px";'
   'setTimeout(function(){if(document.getElementById("k247-refresh"))a.style.bottom="calc(74px + env(safe-area-inset-bottom))";},300);}})();</script>\n')
 
+# site bot (bot/bot.src.js), approved by BOBOS 26 Dec: stands in the header, every page
+import subprocess as _sp, hashlib as _hl
+_sp.run(['python3', f'{os.path.dirname(os.path.abspath(__file__))}/bot/make_bot.py'], check=True)
+BOTTAG = '<script src="/assets/bot.js?v=%s" defer></script>\n' % _hl.md5(open(f'{SITE}/assets/bot.js', 'rb').read()).hexdigest()[:8]
+
 # BOBOS 24 Dec: the WhatsApp ad stands in a fixed card on the home page, right under the social icons (tap the picture = plays with sound)
 for _n in ('wa-ad.mp4', 'wa-ad.jpg'):
     _sh.copy(f'{os.path.dirname(os.path.abspath(__file__))}/{_n}', f'{SITE}/assets/{_n}')
@@ -391,7 +396,8 @@ def inject_app():
         s = s.replace('<a href="about.html" style="color: #cfcfcf">من نحن</a>', APPLINK + '<a href="about.html" style="color: #cfcfcf">من نحن</a>', 1)
     s = re.sub(r'<a id="k247-wa".*?</script>\n', '', s, flags=re.S)
     if '</body>' in s:
-        s = s.replace('</body>', WABTN + '</body>', 1)
+        s = re.sub(r'<script src="/assets/bot\.js[^>]*></script>\n', '', s)
+        s = s.replace('</body>', WABTN + (BOTTAG if '<header' in s else '') + '</body>', 1)
     s = _defer_old_video(s)
     open(f, 'w', encoding='utf-8').write(s)
   print('app tags added')
