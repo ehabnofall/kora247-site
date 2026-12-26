@@ -343,3 +343,10 @@ This REPLACES the section structure in POST-MATCH ANALYSIS above: the analysis i
 - Player names in Arabic: kora247-site/tools/names_ar.json (every word in the Egyptian league squads) + players_ar.py for special names. New signings: run squads.yml and add missing words. After a new CAF/foreign opponent, check its names.
 - publish.sh now draws only new/changed banners (cards_hash.json): about 1-2 minutes instead of 15. FORCE_CARDS=1 after changing logo/crests/look of banners. QA_ALL=1 checks every banner. DRYRUN=1 builds and checks without publishing.
 
+
+## BEFORE SAYING "DONE" (BOBOS, 26 Dec 2026: slow, mistakes, forgets, does not check before saying finished)
+1. Check the WHOLE result, not samples: every frame of an animation, every one of the numbers/pages/leagues, phone AND desktop, Arabic AND English, on the live site after the deploy.
+2. Never state something about his screen, Meta, WhatsApp or a video as a fact without checking it first. Not checked = say "not checked yet".
+3. When one item has a fault (missing link, cut head), check all its brothers at once and fix them in the same go.
+4. Write a decision of his in HANDOVER.md the moment he says it, and read that list again before the final message: is every request in his message answered?
+5. Speed: collect his small changes and publish once; do not publish four times for four small edits. Tell him at once if something will take long.
