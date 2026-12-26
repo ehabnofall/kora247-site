@@ -31,6 +31,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 .crests{left:0;right:0;top:450px;height:560px;display:flex;justify-content:center;align-items:center;gap:40px}
 .crests img{max-height:520px;max-width:440px;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
 .crests.two img{max-height:380px;max-width:330px}
+/* the Tottenham crest is dark blue: white on our dark background */
+.crests img[src*="tottenham"]{filter:brightness(0) invert(1) drop-shadow(0 30px 60px rgba(0,0,0,.6))}
 .vs{font-weight:900;font-size:150px;direction:ltr;text-shadow:0 10px 40px rgba(0,0,0,.6)}
 .vs.x{font-size:110px;color:#ff4747}
 .glow{left:50%;top:730px;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),rgba(255,40,40,.22) 35%,transparent 65%)}
