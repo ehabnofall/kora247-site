@@ -20,7 +20,7 @@ def due():
 
 def text():
     import push_live as P
-    n, ms, _ = info(); out = [f'📅 مواعيد مباريات الجولة {n} من الدوري المصري، ومعها جدول الترتيب قبل انطلاقها غدًا.', '']
+    n, ms, _ = info(); day = 'اليوم' if ms[0]['date'] == NOW.date().isoformat() else 'غدًا'; out = [f'📅 مواعيد مباريات الجولة {n} من الدوري المصري، ومعها جدول الترتيب قبل انطلاقها {day}.', '']
     big = [m for m in ms if {m['home'], m['away']} & {'Al Ahly', 'Zamalek SC'}]
     for m in big:
         t = dt.date.fromisoformat(m['date']); h, mi = map(int, m['time'].split(':'))
@@ -51,6 +51,21 @@ if __name__ == '__main__':
         for p, o in zip(pics(), ('story-round', 'story-table')): story(p, f'live/wa/{o}.jpg')
         for i, p in enumerate(pics()): story(p, f'/tmp/p{i}.jpg', 2160, 2060)     # 1:2, the shape Facebook gives two pictures side by side: nothing is cut off
         s['done'][key] = NOW.strftime('%Y-%m-%d %H:%M'); s['profile'] = key; json.dump(s, open(ST, 'w', encoding='utf-8'), ensure_ascii=False); open('/tmp/go', 'w').write(key)
+    elif a == 'repost':      # BOBOS's order only: takes this round's post down on each page (exactly one, by its first words) and posts it again; no stories
+        import fbpages, ig_post as I, push_live as P
+        P.LEAD = '\n\nكل المواعيد والنتائج 👇 '; n, ms, _ = info(); head = f'📅 مواعيد مباريات الجولة {n} '; bad = 0
+        for i, p in enumerate(pics()): story(p, f'/tmp/p{i}.jpg', 2160, 2060)
+        find = lambda pg, tk: [x for x in I.call(pg + '/published_posts', dict(fields='id,message,created_time', limit=50, access_token=tk)).get('data', []) if (x.get('message') or '').startswith(head)]
+        for pg, tk in [(fbpages.MAIN, os.environ['FACEBOOK_PAGE_TOKEN'].strip())] + fbpages.extra():
+            try:
+                old = find(pg, tk); print(pg, 'found', [(x['id'], x['created_time']) for x in old], flush=True)
+                if len(old) != 1: raise RuntimeError('not exactly one old post: nothing touched')
+                with urllib.request.urlopen(urllib.request.Request(I.G + old[0]['id'] + '?access_token=' + tk, method='DELETE'), timeout=60) as r: print(pg, 'deleted', json.load(r).get('success'), flush=True)
+                time.sleep(5); print(pg, 'post', P.fb_send(tk, text(), P.SITE + '/league.html', ['/tmp/p0.jpg', '/tmp/p1.jpg'], page=pg), flush=True)
+                time.sleep(20); print(pg, 'now', [(x['id'], x['created_time']) for x in find(pg, tk)], flush=True)
+            except urllib.error.HTTPError as e: bad = 1; er = json.load(e).get('error', {}); print(pg, 'FAILED', er.get('code'), (er.get('message') or '')[:160], flush=True)
+            except (Exception, SystemExit) as e: bad = 1; print(pg, 'FAILED', str(e)[:200], flush=True)
+        sys.exit(bad)
     elif a == 'post':
         import fbpages, ig_post as I, push_live as P
         sha = sys.argv[2]; t = text(); im = ['/tmp/p0.jpg', '/tmp/p1.jpg']; bad = 0; P.LEAD = '\n\nكل المواعيد والنتائج 👇 '; S = ['live/wa/story-round.jpg', 'live/wa/story-table.jpg']
