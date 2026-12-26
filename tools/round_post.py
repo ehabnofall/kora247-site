@@ -30,13 +30,13 @@ def text():
 def pics():
     w = load('live/wa.json', {}); return ['live/wa/' + x['img'].rsplit('/', 1)[1] for x in (w['round'], w['tables']['egypt'])]
 
-def story(src, out):
+def story(src, out, H=1920, room=1640):
     from PIL import Image, ImageDraw, ImageFilter
-    im = Image.open(src).convert('RGB'); bg = Image.linear_gradient('L').resize((1080, 1920)); bg = Image.composite(Image.new('RGB', bg.size, '#3a0709'), Image.new('RGB', bg.size, '#0b0b0d'), bg)
+    im = Image.open(src).convert('RGB'); bg = Image.linear_gradient('L').resize((1080, H)); bg = Image.composite(Image.new('RGB', bg.size, '#3a0709'), Image.new('RGB', bg.size, '#0b0b0d'), bg)
     g = Image.new('L', (270, 480)); ImageDraw.Draw(g).ellipse((15, -110, 255, 110), fill=150); bg.paste('#b10d14', (0, 0), g.filter(ImageFilter.GaussianBlur(40)).resize(bg.size))
-    k = min(1040 / im.width, 1640 / im.height); im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
+    k = min(1040 / im.width, room / im.height); im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
     m = Image.new('L', im.size); ImageDraw.Draw(m).rounded_rectangle((0, 0, im.width - 1, im.height - 1), 34, fill=255)
-    bg.paste(im, ((1080 - im.width) // 2, (1920 - im.height) // 2), m); bg.save(out, quality=92)
+    bg.paste(im, ((1080 - im.width) // 2, (H - im.height) // 2), m); bg.save(out, quality=92)
 
 if __name__ == '__main__':
     a = sys.argv[1]
@@ -49,7 +49,7 @@ if __name__ == '__main__':
         n, ms, key = info(); s = load(ST, {'done': {}})
         if key in s['done']: sys.exit('already posted: ' + key)
         for p, o in zip(pics(), ('story-round', 'story-table')): story(p, f'live/wa/{o}.jpg')
-        for i, p in enumerate(pics()): __import__('shutil').copy(p, f'/tmp/p{i}.jpg')
+        for i, p in enumerate(pics()): story(p, f'/tmp/p{i}.jpg', 2160, 2060)     # 1:2, the shape Facebook gives two pictures side by side: nothing is cut off
         s['done'][key] = NOW.strftime('%Y-%m-%d %H:%M'); s['profile'] = key; json.dump(s, open(ST, 'w', encoding='utf-8'), ensure_ascii=False); open('/tmp/go', 'w').write(key)
     elif a == 'post':
         import fbpages, ig_post as I, push_live as P
