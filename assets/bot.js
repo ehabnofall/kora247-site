@@ -113,24 +113,23 @@ var css='#kb{position:relative;z-index:6;flex:0 0 auto;width:128px;height:130px;
 +'@media(max-width:560px){#kp{right:0;left:0;bottom:0;width:auto;height:82vh;height:82dvh;border-radius:16px 16px 0 0}}@media(max-width:700px){#kb{position:absolute;inset-inline-end:14px;bottom:4px;width:100px;height:102px;margin:0}}@media print{#kb,#kbt{display:none}}';
 function el(t,p,h){var e=document.createElement(t);for(var k in p)e[k]=p[k];if(h)e.innerHTML=h;return e;}
 function src(n){return A+n+'.webp'+V;}
-var SHOW=[['bot-wave',4000],['bot-idle',4200],['bot-talk',3700],['bot-wave',4000],['bot-sleep',11200]];
 function start(){
  document.head.appendChild(el('style',{textContent:css}));
  var b=el('button',{id:'kb',type:'button'},'<img alt="" src="'+A+'bot.webp'+V+'">');b.setAttribute('aria-label',S('اسأل بوت كورة 247','Ask the Kora247 bot'));
  var p=el('div',{id:'kp'},'<header><img alt="" src="'+A+'bot.webp'+V+'"><div><b>'+S('بوت كورة 247','Kora247 Bot')+'</b><span>'+S('بجاوبك من أخبار ونتايج موقعنا','Answers from our own news and results')+'</span></div><button id="kx" type="button" aria-label="'+S('قفل','Close')+'">×</button></header><div id="kl" aria-live="polite"></div><div id="kq"></div><form id="kf"><input id="ki" maxlength="140" autocomplete="off" placeholder="'+S('اكتب سؤالك عن الكورة','Type your question')+'" aria-label="'+S('سؤالك','Your question')+'"><button>'+S('اسأل','Ask')+'</button></form>');
  p.setAttribute('role','dialog');p.setAttribute('aria-label',S('بوت كورة 247','Kora247 Bot'));if(en){p.style.direction='ltr';p.style.textAlign='left';}var lg=document.querySelector('header .stage'),hb=lg&&lg.parentNode;if(!hb)return;hb.style.position='relative';hb.insertBefore(b,lg.nextSibling);document.body.appendChild(p);
- var bi=b.firstChild,hi=p.querySelector('header img'),log=p.querySelector('#kl'),inp=p.querySelector('#ki'),tip,tm,open=false,busy=false;
+ var bi=b.firstChild,hi=p.querySelector('header img'),log=p.querySelector('#kl'),inp=p.querySelector('#ki'),tip,open=false,busy=false;
  function set(i,n){var s=src(n);if(i.getAttribute('src')!==s)i.src=s;}
- var k=0;function nap(){clearTimeout(tm);if(open)return;var x=SHOW[k++%SHOW.length];set(bi,x[0]);tm=setTimeout(nap,x[1]);}
- ['bot-wave','bot-idle','bot-talk','bot-sleep'].forEach(function(n){(new Image()).src=src(n);});
- setTimeout(function(){k=0;nap();var seen;try{seen=sessionStorage.getItem('kbot');sessionStorage.setItem('kbot','1');}catch(e){}
+ // BOBOS's looped video (26 Dec): stands, laughs, points, sleeps, gets up again, without a jump
+ function nap(){var i=new Image();i.onload=function(){set(bi,'bot-loop');};i.src=src('bot-loop');}
+ setTimeout(function(){nap();var seen;try{seen=sessionStorage.getItem('kbot');sessionStorage.setItem('kbot','1');}catch(e){}
   if(!seen){tip=el('span',{id:'kbt'},S('اسألني!','Ask me!'));b.appendChild(tip);setTimeout(function(){if(tip)tip.remove();tip=null;},7000);}},600);
  function say(h,me){var m=el('div',{className:'m '+(me?'u':'b')});if(me)m.textContent=h;else m.innerHTML=h;log.appendChild(m);if(me)log.scrollTop=log.scrollHeight;else log.scrollTop=Math.max(0,m.offsetTop-log.offsetTop-60);return m;}
  var last='';function keep(){try{sessionStorage.setItem(en?'kbotlog-en':'kbotlog',log.innerHTML.slice(-60000));sessionStorage.setItem('kbotq',last);}catch(e){}}
  function ask(q,c){q=String(q).trim();if(!q||busy)return;busy=true;if(!c)last=q;say(q,1);var w=say('...');set(hi,'bot-talk');
   (c?command(c):answer(q)).catch(function(){return S('حصلت مشكلة في الاتصال. جرب تاني بعد شوية.','Connection problem. Please try again in a moment.');}).then(function(h){w.remove();say(h);keep();busy=false;setTimeout(function(){if(!busy)set(hi,'bot-idle');},3500);});}
- function show(){open=true;clearTimeout(tm);if(tip){tip.remove();tip=null;}p.className='on';b.className='off';set(hi,'bot-wave');setTimeout(function(){if(!busy)set(hi,'bot-idle');},3000);if(!log.firstChild)try{log.innerHTML=sessionStorage.getItem(en?'kbotlog-en':'kbotlog')||'';last=sessionStorage.getItem('kbotq')||'';log.scrollTop=log.scrollHeight;}catch(e){}if(!log.firstChild)say(S('أهلاً! أنا بوت كورة 247. اسألني عن ماتش أو نتيجة أو ترتيب أو لاعب، وأنا هدورلك في موقعنا.','Hello! I am the Kora247 bot. Ask me about a match, a result, a table or a player and I will look it up on our site.'));if(matchMedia('(pointer:fine)').matches)inp.focus();}
- function hide(){open=false;p.className='';b.className='';k=0;nap();}
+ function show(){open=true;if(tip){tip.remove();tip=null;}p.className='on';b.className='off';set(hi,'bot-wave');setTimeout(function(){if(!busy)set(hi,'bot-idle');},3000);if(!log.firstChild)try{log.innerHTML=sessionStorage.getItem(en?'kbotlog-en':'kbotlog')||'';last=sessionStorage.getItem('kbotq')||'';log.scrollTop=log.scrollHeight;}catch(e){}if(!log.firstChild)say(S('أهلاً! أنا بوت كورة 247. اسألني عن ماتش أو نتيجة أو ترتيب أو لاعب، وأنا هدورلك في موقعنا.','Hello! I am the Kora247 bot. Ask me about a match, a result, a table or a player and I will look it up on our site.'));if(matchMedia('(pointer:fine)').matches)inp.focus();}
+ function hide(){open=false;p.className='';b.className='';}
  log.onclick=function(e){var x=e.target.closest&&e.target.closest('button.go');if(!x)return;var c=x.getAttribute('data-c');if(c==='again')ask(last);else ask(x.textContent,c);};
  b.onclick=show;p.querySelector('#kx').onclick=hide;document.addEventListener('keydown',function(e){if(open&&e.key==='Escape')hide();});
  (en?['Matches today','Egyptian League table','Next Ahly match','Next Zamalek match','Latest news']:['مباريات النهارده','ترتيب الدوري المصري','ماتش الأهلي الجاي','ماتش الزمالك الجاي','آخر الأخبار']).forEach(function(t){var x=el('button',{type:'button',textContent:t});x.onclick=function(){ask(t);};p.querySelector('#kq').appendChild(x);});
