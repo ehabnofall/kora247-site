@@ -2,12 +2,12 @@
 Facts age: when a story changes, update the expected words."""
 import subprocess, sys, time
 from playwright.sync_api import sync_playwright
-AR = [("محمد هاني","تأكد غياب محمد هاني"),("مين حكم ماتش الزمالك وبيراميدز","بسيوني"),("نتيجة الأهلي وسيراميكا","2-2"),("الأهلي عمل ايه مع سيراميكا","2-2"),("آخر نتيجة للزمالك","1-0"),
+AR = [("محمد هاني","العضلة الضامة"),("مين حكم ماتش الزمالك وبيراميدز","بسيوني"),("نتيجة الأهلي وسيراميكا","2-2"),("الأهلي عمل ايه مع سيراميكا","2-2"),("آخر نتيجة للزمالك","1-0"),
  ("إمام عاشور هيمشي؟","عاشور"),("الونش هيلعب؟","بمزق"),("مين هداف الدوري","ممدوح"),("بن شرقي جدد؟","شرقي"),("مصطفى محمد","كونيا سبور"),("محمد عبد المنعم","نيس"),("الدباغ","مليونا دولار"),
  ("الزمالك كام نقطة","ورصيده"),("الفرق بين الأهلي وبيراميدز","الفرق"),("ترتيب الدوري المصري","بيراميدز"),("ترتيب الدوري السعودي","الهلال"),("مين متصدر الدوري الإنجليزي","متصدر"),
  ("مباريات النهارده","النهارده"),("ماتشات بكره","بكره"),("ماتش الأهلي الجاي","الأهلي"),("آخر الأخبار","آخر الأخبار عندنا"),("اخبار الزمالك","آخر أخبار الزمالك"),("ليفربول","ليفربول"),
  ("ازيك","أهلاً بيك"),("شكرا","العفو"),("انت مين","أنا بوت"),("سعر الدولار النهارده","مش لاقي"),("اعمل كشري ازاي","مش لاقي"),("الطقس بكره","مش لاقي"),("asdf","مش لاقي")]
-EN = [("Mohamed Hany","will miss"),("who is the referee of Zamalek Pyramids","Bassiouny"),("Ahly Ceramica score","2-2"),("Next Ahly match","Al Ahly"),("premier league table","Arsenal"),("How many points does Zamalek have?","points"),
+EN = [("Mohamed Hany","adductor"),("who is the referee of Zamalek Pyramids","Bassiouny"),("Ahly Ceramica score","2-2"),("Next Ahly match","Al Ahly"),("premier league table","Arsenal"),("How many points does Zamalek have?","points"),
  ("Ashour","Ashour"),("Haaland","Haaland"),("hi","Welcome"),("weather today","could not find")]
 srv = subprocess.Popen(['python3','-m','http.server','8799','-d','/home/claude/kora247-site'],stderr=subprocess.DEVNULL,stdout=subprocess.DEVNULL); time.sleep(1); bad = 0
 try:
