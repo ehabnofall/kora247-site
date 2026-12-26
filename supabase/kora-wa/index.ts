@@ -1,6 +1,6 @@
 // Kora247 WhatsApp bot (owner BOBOS, Dec 2026).
 // The user writes first (e.g. «ابدأ»); the bot answers from https://kora247.online/live/wa.json
-// (today's matches, 8 league tables, last 3 news — built by tools/wa_text.py in the live job).
+// (today's matches, the next Egyptian League round, 8 league tables, last 3 news — built by tools/wa_text.py in the live job).
 // Max 6 replies per sender per Cairo day (= 3 full requests); the last allowed reply says so.
 // Works for any number of business numbers: the reply goes out from the number that received the message.
 //
@@ -57,14 +57,16 @@ async function validSignature(raw: string, header: string | null): Promise<boole
 // Menu rows: id, title (≤24 chars), and the number a user can type instead
 const LEAGUES: [string, string][] = [
   ["egypt", "جدول الدوري المصري"], ["pl", "جدول الدوري الإنجليزي"], ["laliga", "جدول الدوري الإسباني"],
-  ["seriea", "جدول الدوري الإيطالي"], ["bundes", "جدول الدوري الألماني"], ["ligue1", "جدول الدوري الفرنسي"],
-  ["saudi", "جدول الدوري السعودي"], ["turkey", "جدول الدوري التركي"],
+  ["seriea", "جدول الدوري الإيطالي"], ["bundes", "جدول الدوري الألماني"],
+  ["saudi", "جدول الدوري السعودي"], ["turkey", "جدول الدوري التركي"], ["ligue1", "جدول الدوري الفرنسي"],
 ];
-const ROWS: [string, string][] = [["m", "⚽ مباريات النهارده"], ["n", "📰 آخر الأخبار"],
+const ROWS: [string, string][] = [["m", "⚽ مباريات النهارده"], ["r", "📅 مواعيد الجولة القادمة"], ["n", "📰 آخر الأخبار"],
   ...LEAGUES.map(([k, t]) => ["t_" + k, t] as [string, string])];
+// WhatsApp lists hold 10 rows at most: the 11th choice (French league) is left out of the list and stays available by number and by name
+const LIST_ROWS = ROWS.filter(([id]) => id !== "t_ligue1").slice(0, 10);
 
 const MENU_TEXT = "أهلاً بيك في Kora247 ⚽\nاختار من القائمة، أو ابعت رقم الاختيار\nبالعربي أو بالإنجليزي، مثلاً ١ أو 1:\n" +
-  ROWS.map(([, t], i) => `${i + 1}. ${t.replace(/^[⚽📰]\s/u, "")}`).join("\n");
+  ROWS.map(([, t], i) => `${i + 1}. ${t.replace(/^[⚽📰📅]\s/u, "").replace("مواعيد الجولة", "مواعيد مباريات الجولة")}`).join("\n");
 
 const LAST_NOTE = "\n\n👋 ده آخر رد النهارده، نكمّل بكرة إن شاء الله.\nكل الأخبار على مدار الساعة:\nhttps://kora247.online";
 
@@ -80,6 +82,8 @@ function choice(msg: any): string | null {
     .replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
   const n = parseInt(t, 10);
   if (String(n) === t && n >= 1 && n <= ROWS.length) return ROWS[n - 1][0];
+  if (/الفرنسي/.test(t)) return "t_ligue1";
+  if (/جول[ةه]|(مباري|ماتش|مواعيد).*(الجاي|القادم|المقبل)/.test(t)) return "r";
   if (/مباري|ماتش|مواعيد/.test(t)) return "m";
   if (/خبر|أخبار|اخبار/.test(t)) return "n";
   return null;   // anything else (ابدأ, hi, ...) -> menu
@@ -119,7 +123,7 @@ function menu(to: string, last: boolean) {
       footer: { text: "kora247.online" },
       action: {
         button: "القائمة",
-        sections: [{ title: "Kora247", rows: ROWS.map(([id, title]) => ({ id, title })) }],
+        sections: [{ title: "Kora247", rows: LIST_ROWS.map(([id, title]) => ({ id, title })) }],
       },
     },
   };
@@ -137,6 +141,7 @@ async function data(): Promise<any> {
 async function answer(id: string): Promise<string> {
   const d = await data();
   if (id === "m") return d.matches;
+  if (id === "r") return d.round?.text ?? "مواعيد الجولة القادمة لسه ما اتحددتش.\nhttps://kora247.online/league.html";
   if (id === "n") return d.news;
   if (id.startsWith("t_")) {
     const t = d.tables?.[id.slice(2)];
@@ -183,8 +188,8 @@ Deno.serve(async (req) => {
         try {
           if (!id) { await send(phoneId, menu(from, last)); continue; }
           // league table: a picture (tools/table_img.py) with a short caption; the text below stays as the fallback
-          if (id.startsWith("t_")) {
-            const t = (await data()).tables?.[id.slice(2)];
+          if (id === "r" || id.startsWith("t_")) {
+            const d = await data(), t = id === "r" ? d.round : d.tables?.[id.slice(2)];   // the round: tools/round_img.py
             if (t?.img && t?.cap && await send(phoneId, { messaging_product: "whatsapp", to: from, type: "image",
               image: { link: t.img, caption: (t.cap + (last ? LAST_NOTE : "")).slice(0, 1000) } })) continue;
           }
