@@ -1,5 +1,5 @@
 name: squads
-# Names of all players of a league (for tools/names_ar.json: Arabic spelling on line-ups). Prints only names.
+# Names of all players of a league (for tools/names_ar.json: Arabic spelling on line-ups). Prints number, name, player id (ids are used by assets/players/players.json).
 on:
   workflow_dispatch:
     inputs:
@@ -17,5 +17,5 @@ jobs:
               time.sleep(.3);return json.load(urllib.request.urlopen(urllib.request.Request('https://v3.football.api-sports.io/'+p,headers={'x-apisports-key':os.environ['KEY'].strip()}),timeout=30))['response']
           for t in g(f"teams?league={int(os.environ['L'])}&season={int(os.environ['S'])}"):
               r=g(f"players/squads?team={t['team']['id']}")
-              print('SQ',t['team']['name'],'|',json.dumps([[p['number'],p['name']] for p in (r[0]['players'] if r else [])],ensure_ascii=False))
+              print('SQ',t['team']['name'],'|',json.dumps([[p['number'],p['name'],p['id']] for p in (r[0]['players'] if r else [])],ensure_ascii=False))
           PY
