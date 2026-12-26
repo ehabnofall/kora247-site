@@ -264,7 +264,7 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
                     if card and banner_fn is None:
                         try:
                             import goal_card as _g
-                            img = _g.make(ar(h), ar(a), gh_, ga_, mn, card["name"], ar(card["team"]), photo=card["photo"], bust=card["bust"], detail=card["detail"])
+                            img = _g.make(ar(h), ar(a), gh_, ga_, mn, card["name"], ar(card["team"]), photo=card["photo"], bust=card["bust"], detail=card["detail"], no=card.get("no"))
                         except Exception as e:
                             print("goal card failed:", e)
                     img = img or bf(k, ar(h), ar(a), gh_, ga_, mn, sc)
@@ -323,7 +323,7 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
                     hit = _g.find(t_, pl.get("id"), pl.get("name"))
                 except Exception as x:
                     print("photo lookup failed:", x)
-            return {"team": t_, "photo": hit and hit[1], "bust": bool(hit and hit[2]), "detail": det, "name": hit[0] if hit else pname(pl.get("name")) or ""}
+            return {"team": t_, "photo": hit and hit[1], "bust": bool(hit and hit[2]), "no": hit and hit[3], "detail": det, "name": hit[0] if hit else pname(pl.get("name")) or ""}
 
         for e in events:
             if e.get("type") != "Goal" or e.get("detail") == "Missed Penalty" or "shootout" in (e.get("comments") or "").lower():
