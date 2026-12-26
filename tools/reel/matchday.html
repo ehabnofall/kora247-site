@@ -63,7 +63,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 .team .cr{flex:none;width:140px;height:165px;object-fit:contain;filter:drop-shadow(0 14px 26px rgba(0,0,0,.6))}
 .team .pl{flex:1 1 0;min-width:0;text-align:center}
 .team .pl img{height:345px;max-width:240px;object-fit:contain;object-position:bottom;display:block;margin:0 auto;filter:drop-shadow(0 16px 26px rgba(0,0,0,.65))}
-.team .pl b{display:block;font-family:Z;font-weight:800;font-size:58px;line-height:1.15;margin-top:18px;white-space:nowrap;text-shadow:0 4px 14px rgba(0,0,0,.7)}
+.team .pl b{display:block;font-family:Z;font-weight:800;font-size:58px;line-height:1.02;margin-top:14px;white-space:nowrap;text-shadow:0 4px 14px rgba(0,0,0,.7)}
 #s7a{top:1618px;left:50%}
 /* S5 clock */
 #clock{left:50%;top:380px;width:420px;height:420px;margin-left:-210px}
@@ -163,7 +163,7 @@ TB.slice(0,4).forEach((r,i)=>{const d=document.createElement('div');d.className=
 const IMP=D.importance||[]; $('s4t2').firstChild.textContent=D.club_name?`ماذا تعني المباراة ${D.club_name.startsWith('ال')?'لل'+D.club_name.slice(2):'لـ'+D.club_name}؟`:'';
 IMP.slice(0,3).forEach((s,i)=>{const d=document.createElement('div');d.className='abs imp';d.style.top=(680+i*290)+'px';d.textContent=s;$('imps').appendChild(d);});
 const PT=D.players||[]; PT.forEach((t,i)=>{const d=document.createElement('div');d.className='abs team';d.style.top=(450+i*570)+'px';
- d.innerHTML=(t.crest?`<img class="cr" src="${t.crest}">`:'')+t.list.map(x=>`<div class="pl"><img src="${x.img}"><b>${esc(x.n)}</b></div>`).join('');$('teams').appendChild(d);});
+ d.innerHTML=(t.crest?`<img class="cr" src="${t.crest}">`:'')+t.list.map(x=>`<div class="pl"><img src="${x.img}"><b>${esc(x.n).replace(/ (\S+)$/,'<br>$1')}</b></div>`).join('');$('teams').appendChild(d);});
 $('s5a').innerHTML=`<span class="t1" style="display:inline-block">${esc(D.time_l1)}</span><br><span style="color:#ff4747;font-size:120px">${esc(D.time_l2||'')}</span>`;
 $('s5b').firstChild.textContent=D.venue||'';
 $('s5q').innerHTML=(D.question||[]).map(w=>`<span class="${w.hl?'hl':''}">${esc(w.w)}</span>`).join('');
