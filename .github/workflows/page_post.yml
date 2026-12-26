@@ -1,0 +1,21 @@
+name: page_post
+# One picture post on the 3 Kora247 pages, by BOBOS's order only: tools/page_post.py
+on:
+  workflow_dispatch:
+    inputs:
+      name: { description: "file name in tools/posts, without .jpg", required: true }
+permissions:
+  contents: read
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, sparse-checkout: "tools", fetch-depth: 1 }
+      - env:
+          NAME: ${{ github.event.inputs.name }}
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          FACEBOOK_PAGE_TOKEN_2: ${{ secrets.FACEBOOK_PAGE_TOKEN_2 }}
+          FACEBOOK_PAGE_TOKEN_3: ${{ secrets.FACEBOOK_PAGE_TOKEN_3 }}
+        run: python3 tools/page_post.py "$NAME"
