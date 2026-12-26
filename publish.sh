@@ -30,6 +30,8 @@ EOF
 python3 build.py
 # QA GATE 2: built site (broken images/links/og:image)
 python3 qa.py site || { echo 'QA FAILED on the built site: nothing was published'; exit 1; }
+# QA GATE 2b: the site bot still answers right (only when its code changed)
+if ! git diff --quiet HEAD -- bot/bot.src.js bot/make_bot.py; then python3 bot/test_bot.py 2>/dev/null | grep -v '^OK' | tee /tmp/bot_test.txt; grep -q 'BOT TEST OK' /tmp/bot_test.txt || { echo 'BOT TEST FAILED: nothing was published'; exit 1; }; fi
 [ -z "$DRYRUN" ] || { echo "DRY RUN: built and checked, nothing published"; exit 0; }
 MSG="${1:-Kora247 news update}"
 cd "$SITE"
