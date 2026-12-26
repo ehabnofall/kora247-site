@@ -284,3 +284,4 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 18:55 UK: BOBOS loves Zain («الفونت الاولاني روعه») -> goal card with Zain + number badge is LIVE in push_live. Nikasha rejected for reading (hard to read). Asked him about moving the other match banners (whistles, man of the match) to Zain: waiting.
 - 26 Dec 19:02 UK: byline at the end of every story/article by his order (BYLINE in build.py).
 - 19:06 UK: byline is «بقلم : BOBOS» everywhere (he changed his mind about the real name within minutes; never bring it back).
+- 26 Dec 21:34 Cairo: question post «هل يهاب الأهلي بيراميدز؟» on the 3 pages by his order (flash.py with "lead" + "nopush"). Before writing a story ALWAYS grep duplicates first (a second Hany story had to be removed at 21:43).
