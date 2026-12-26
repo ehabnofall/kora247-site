@@ -44,11 +44,12 @@ def page(home, away, gh, ga, minute, scorer, team, photo=None, bust=False, detai
 .stripe{position:absolute;left:-120px;bottom:-60px;width:700px;height:110px;background:#d90f0f;transform:rotate(-12deg);opacity:.9;box-shadow:0 0 40px rgba(255,30,30,.7)}
 .mark{position:absolute;left:34%%;top:54%%;width:760px;transform:translate(-50%%,-50%%) rotate(-12deg);opacity:.08}
 .logo{position:absolute;left:36px;top:26px;width:240px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
-.glow{position:absolute;right:-60px;top:-40px;width:640px;height:720px;background:radial-gradient(closest-side,%s 0%%,transparent 100%%);opacity:.75}
-.face{position:absolute;right:270px;top:28px;height:470px;transform:translateX(50%%);-webkit-mask-image:linear-gradient(#000 84%%,transparent 99%%);filter:drop-shadow(0 10px 22px rgba(0,0,0,.6))}
-.bust{position:absolute;right:270px;bottom:0;height:575px;transform:translateX(56%%);-webkit-mask-image:linear-gradient(#000 60%%,transparent 92%%);filter:drop-shadow(0 10px 22px rgba(0,0,0,.6))}
+.glow{position:absolute;right:-60px;top:-160px;width:660px;height:600px;background:radial-gradient(closest-side,%s 0%%,transparent 100%%);opacity:.7}
+.floor{position:absolute;right:0;bottom:0;width:640px;height:300px;background:linear-gradient(transparent,#0d0a0c 62%%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%%)}
+.face{position:absolute;right:270px;top:30px;height:468px;z-index:2;transform:translateX(50%%);filter:drop-shadow(0 10px 22px rgba(0,0,0,.6))}
+.bust{position:absolute;right:270px;bottom:0;height:575px;transform:translateX(56%%);filter:drop-shadow(0 10px 22px rgba(0,0,0,.6))}
 .big{position:absolute;right:270px;top:110px;width:300px;height:300px;object-fit:contain;transform:translateX(50%%);filter:drop-shadow(0 8px 18px rgba(0,0,0,.6))%s}
-.name{position:absolute;right:0;width:540px;bottom:34px;text-align:center;font-weight:900;font-size:%dpx;line-height:1.3;white-space:nowrap;text-shadow:0 3px 14px #000,0 0 30px #000}
+.name{position:absolute;z-index:3;right:0;width:540px;bottom:34px;text-align:center;font-weight:900;font-size:%dpx;line-height:1.3;white-space:nowrap;text-shadow:0 3px 14px #000,0 0 30px #000}
 .left{position:absolute;left:60px;top:150px;width:620px;z-index:3}
 .tag{font-weight:900;font-size:%dpx;height:100px;line-height:100px;white-space:nowrap;color:%s;text-shadow:0 0 26px rgba(255,40,40,.8),0 4px 14px #000}
 .min{font-size:36px;font-weight:700;color:#eee;margin:2px 0 20px}
@@ -61,7 +62,7 @@ def page(home, away, gh, ga, minute, scorer, team, photo=None, bust=False, detai
 <div class="left"><div class="tag">%s</div><div class="min">%s</div>%s%s</div><div class="wm">kora247.online</div></div></body></html>""" % (
         f("cairo-arabic-700-normal.woff2"), f("cairo-arabic-900-normal.woff2"), f("cairo-latin-900-normal.woff2"),
         col, " grayscale(.35)" if own else "", 62 if len(scorer or team) < 15 else 50 if len(scorer or team) < 21 else 40,
-        84 if own else 61, "#cfd3da" if own else "#fff", logo, logo, pic, e(scorer or team), label,
+        84 if own else 61, "#cfd3da" if own else "#fff", logo, logo, (pic + '<div class="floor"></div>') if bust and photo and not own else ('<div class="floor"></div>' + pic), e(scorer or team), label,
         " • ".join(x for x in ("الدقيقة %s" % minute if minute else "", note) if x), row(home, gh, team == home), row(away, ga, team == away))
 
 
