@@ -233,7 +233,7 @@ ICONS = {
  'tg': '<path d="M3.5 11.2l16-6.2c.8-.3 1.5.2 1.2 1.4l-2.7 12.8c-.2.9-.8 1.1-1.5.7l-4.2-3.1-2 1.9c-.2.2-.4.4-.9.4l.3-4.3 7.8-7c.3-.3-.1-.5-.5-.2l-9.6 6-4.1-1.3c-.9-.3-.9-.9.2-1.1z" fill="#fff"/>',
  'link': '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
 }
-BYLINE = '<div style="display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; font-size: 18px"><span style="width: 6px; height: 26px; background: #d90f0f; border-radius: 3px"></span><span>بقلم : ايهاب نوفل</span></div>'   # end of every story (his order, 26 Dec 19:02 UK)
+BYLINE = '<div style="display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; font-size: 18px"><span style="width: 6px; height: 26px; background: #d90f0f; border-radius: 3px"></span><span>بقلم : BOBOS</span></div>'   # end of every story (his order, 26 Dec 19:06 UK)
 def share_bar(url, title):
     from urllib.parse import quote
     u, t = quote(url, safe=''), quote(title, safe='')
