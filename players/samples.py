@@ -10,3 +10,4 @@ s('goal-marmoush',"Tottenham",None,"O. Marmoush","توتنهام","برايتو�
 s('goal-salah',"Trabzonspor",None,"Mohamed Salah","طرابزون سبور","فنربخشة",2,1,71,"طرابزون سبور")
 s('goal-no-photo',"Al Ittihad",1,"اسم اللاعب","الأهلي","الاتحاد السكندري",1,1,55,"الاتحاد السكندري")
 s('goal-own-goal',"Al Ittihad",1,"اسم اللاعب","الأهلي","الاتحاد السكندري",2,1,90,"الأهلي","Own Goal")
+s('goal-zico',"Pyramids FC",395075,"x","بيراميدز","الزمالك",2,1,75,"بيراميدز")
