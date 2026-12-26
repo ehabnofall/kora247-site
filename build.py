@@ -116,7 +116,8 @@ def _pick_live(fx):
         return (-100 + _WATCH.index(w[0])) if w else _LORDER.index(f["league_id"])
     sel = [f for f in fx if f.get("home") and (f.get("league_id") in _LORDER or f.get("home") in _WATCH or f.get("away") in _WATCH)]
     top = sorted(sel, key=lambda f: (_mphase(f) == 0 and -1 or 0, rank(f), f.get("time", "")))[:14]
-    return sorted(top, key=lambda f: (_mphase(f), f.get("time", ""), rank(f)))
+    mins = lambda f: int((f.get("time") or "0:0").split(":")[0]) * 60 + int((f.get("time") or "0:0").split(":")[1])
+    return sorted(top, key=lambda f: (_mphase(f), -mins(f) if _mphase(f) == 3 else mins(f), rank(f)))   # finished: the latest first, the first one that finished is LAST
 def _mphase(f):
     """0 = playing now, 1 = still to come, 2 = postponed, 3 = finished (BOBOS 26 Dec 2026: whoever opens the site sees the running or next match FIRST, finished ones go to the end)"""
     st = f.get("status") or "NS"
@@ -147,7 +148,7 @@ function draw(d){var nm=EN?{}:Object.assign({},d.names||{},AN),fx=(d.fixtures||[
  function ph(f){var s=f.status||'NS';return LV.indexOf(s)>=0?0:DN.indexOf(s)>=0?3:['PST','CANC','ABD'].indexOf(s)>=0?2:1;}
  function tm(a,b){return String(a.time).localeCompare(String(b.time));}
  fx.sort(function(a,b){return (ph(a)?1:0)-(ph(b)?1:0)||rank(a)-rank(b)||tm(a,b);});fx=fx.slice(0,14);
- fx.sort(function(a,b){return ph(a)-ph(b)||tm(a,b)||rank(a)-rank(b);});
+ fx.sort(function(a,b){return ph(a)-ph(b)||(ph(a)===3?tm(b,a):tm(a,b))||rank(a)-rank(b);});
  if(!fx.length){box.innerHTML='<div style="color:#b5b5b5;font-weight:700;padding:8px 4px">'+(EN?'No big matches today':'لا توجد مباريات مهمة اليوم')+'</div>';return;}
  box.innerHTML=fx.map(function(f){var st=f.status||'NS',lv=LV.indexOf(st)>=0,dn=DN.indexOf(st)>=0,sc=lv||dn;
   var stt=lv?'<span class="k247-dot"></span>'+(st==='HT'?(EN?'HT':'استراحة'):(f.elapsed||'')+'′'):(dn?(EN?'FT':'انتهت'):(['PST','CANC','ABD'].indexOf(st)>=0?(EN?'Postponed':'مؤجلة'):(EN?'Starts ':'تبدأ ')+e(f.time)));
