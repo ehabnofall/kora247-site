@@ -31,22 +31,6 @@
 "time": "2026-12-26T21:40:40+02:00"
 },
 {
-"id": "mohamed-hany-out-ahly-ittihad-doctors-advice-akram-tawfik-karim-fouad-ahmed-eid-race",
-"title": "الطبيب يقول لا وثلاثة يتنافسون على مكانه.. محمد هاني خارج مباراة الاتحاد وقمصان يبحث عن ظهير",
-"h1": "هاني يغيب عن الاتحاد<br>من يلعب ظهيرًا؟",
-"sub": "توفيق وفؤاد وعيد في السباق",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ittihad"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-26T21:40:40+02:00"
-},
-{
 "id": "omar-gaber-in-fatouh-out-zamalek-squad-pyramids-final-training-adductor-twist",
 "title": "واحد يعود وواحد يسقط في الساعة الأخيرة.. عمر جابر في قائمة الزمالك للقمة وفتوح خارجها",
 "h1": "جابر يعود وفتوح يغيب<br>عن قمة بيراميدز",
@@ -617,6 +601,21 @@
 "clubs": [
 "zamalek",
 "pyramids"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-26T10:42:53+02:00"
+},
+{
+"id": "ahmed-soliman-referee-targeted-zamalek-players-ben-sharki-zizo-ashour-left-for-money",
+"title": "تصريحات تشعل ليلة القمة.. أحمد سليمان: التحكيم استهدف لاعبينا والثلاثي رحل إلى الأهلي من أجل المال",
+"h1": "أحمد سليمان يهاجم<br>التحكيم قبل القمة",
+"sub": "«الثلاثي رحل إلى الأهلي من أجل المال»",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
 ],
 "club": "zamalek",
 "hero": false,
