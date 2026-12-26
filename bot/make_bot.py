@@ -29,7 +29,9 @@ for e in json.load(open('search.json')):
     t = json.load(open(f))['s']
     T_ = t.get(e['t']) or P.get(e['t'])
     if not T_: continue
-    x = ' '.join(v for k, v in t.items() if k != e['t'] and v not in P.values() and 'December 2026' != v[-13:])
+    v_ = [v for k, v in t.items() if k != e['t'] and v not in P.values() and 'December 2026' != v[-13:]]
+    n_ = next((i for i, v in enumerate(v_) if len(v) > 110), 0)
+    x = ' '.join(v_[:n_]) + ' ¦ ' + ' '.join(v_[n_:])
     idx.append({'u': e['u'], 't': T_, 'g': P.get(e['g'], e['g']), 'd': day(e['d']), 'x': x[:1100]})
 json.dump(idx, open('search-en.json', 'w'), ensure_ascii=False); print('search-en', len(idx))
 crest = {t: (FIX[t][1] if t in FIX else CREST.get(ar(t))) for t in teams}

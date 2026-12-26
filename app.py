@@ -50,7 +50,7 @@ def _txt(a):
   b = a.get('body') or []
   b = ' '.join(x if isinstance(x, str) else '' for x in b)
   f = ' '.join(f'{k} {v}' for k, v in (a.get('facts') or []))
-  return (f + ' ' + b)[:600]
+  return (f + ' ¦ ' + b)[:1000]   # ¦ = end of the fact box (the site bot quotes only the text after it)
 _idx = []
 for a in list(reversed(NEW)) + ARTICLES + ART2:
   if os.path.exists(f"{SITE}/news/{a['id']}.html"):
