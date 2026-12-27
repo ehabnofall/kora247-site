@@ -1,0 +1,137 @@
+"""Match pages (BOBOS 27 Dec 2026): events + numbers of every match we cover, newest first.
+live/matches/<fixture id>.json = one match; live/matches/index.json = the list (date, teams, score). The site page is /match.html?id=<id>, the list /matches.html.
+save(raw) is used by the live job (push_live.py) while a watched match is on; CLI: --ids 1,2 (back-fill)  --dates 2026-12-12 (only prints the day's matches)."""
+import json, os, sys, time, urllib.request
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+DIR = os.path.join(ROOT, "live", "matches")
+KEEP = {"Ball Possession": "pos", "expected_goals": "xg", "Total Shots": "sh", "Shots on Goal": "on", "Shots insidebox": "in", "Corner Kicks": "co", "Passes accurate": "pa",
+        "Fouls": "fo", "Offsides": "of", "Goalkeeper Saves": "sv", "Yellow Cards": "yc", "Red Cards": "rc"}
+
+
+def get(path):
+    r = urllib.request.Request("https://v3.football.api-sports.io/" + path, headers={"x-apisports-key": os.environ["API_FOOTBALL_KEY"].strip()})
+    with urllib.request.urlopen(r, timeout=40) as f:
+        return json.load(f)
+
+
+def _num(v):
+    if v is None:
+        return None
+    v = str(v).strip("% ")
+    try:
+        return float(v) if "." in v else int(v)
+    except ValueError:
+        return None
+
+
+def _stats(rows, home, key="statistics"):
+    """{key: [home, away]} ; a missing number of one team = 0 when the other one has it"""
+    s = {}
+    for t in rows or []:
+        i = 0 if (t.get("team") or {}).get("name") == home else 1
+        for x in t.get(key) or []:
+            k = KEEP.get(x.get("type"))
+            if k and _num(x.get("value")) is not None:
+                s.setdefault(k, [0, 0])[i] = _num(x["value"])
+    if "pos" in s and not 98 <= sum(s["pos"]) <= 102:
+        s.pop("pos")
+    if "xg" in s and not any(s["xg"]):
+        s.pop("xg")
+    return s
+
+
+def compact(r, half=None):
+    """r = one item of /fixtures?id= ; half = /fixtures/statistics?half=true response"""
+    from push_live import pname, ar, _kit
+    h, a = r["teams"]["home"], r["teams"]["away"]
+    fx = r["fixture"]
+    ev = []
+    for e in r.get("events") or []:
+        t, d = e.get("type"), e.get("detail") or ""
+        if t == "Goal" and "shootout" in (e.get("comments") or "").lower():
+            continue
+        k = ("miss" if d == "Missed Penalty" else "own" if d == "Own Goal" else "pen" if d == "Penalty" else "goal") if t == "Goal" else \
+            ("red" if "Red" in d or "Second" in d else "yel") if t == "Card" else "sub" if t == "subst" else "var" if t == "Var" else None
+        if not k:
+            continue
+        p, q = (e.get("player") or {}).get("name"), (e.get("assist") or {}).get("name")
+        x = {"m": e["time"]["elapsed"], "x": e["time"].get("extra") or 0, "s": 0 if e["team"]["name"] == h["name"] else 1, "k": k, "p": pname(p) or "", "pe": p or ""}
+        if q and k in ("goal", "sub"):
+            x["q"], x["qe"] = pname(q) or "", q
+        if k == "var":
+            x["d"] = d
+        ev.append(x)
+    kits = [_kit(h["name"], None, False)["body"], _kit(a["name"], None, False)["body"]]
+    form = [None, None]
+    for t in r.get("lineups") or []:
+        i = 0 if t["team"]["name"] == h["name"] else 1
+        form[i] = t.get("formation")
+        c = ((t["team"].get("colors") or {}).get("player") or {}).get("primary")
+        if c:
+            kits[i] = "#" + c.lstrip("#")
+    try:
+        m = json.load(open(os.path.join(ROOT, "tools", "lineup_manual.json"), encoding="utf-8")).get(str(fx["id"]), {}).get("kits") or {}
+        kits = [m.get(h["name"], kits[0]), m.get(a["name"], kits[1])]
+    except Exception:
+        pass
+    top = []
+    for t in r.get("players") or []:
+        i = 0 if t["team"]["name"] == h["name"] else 1
+        for p in t["players"]:
+            g = p["statistics"][0]["games"]
+            if g.get("rating") and (g.get("minutes") or 0) >= 20:
+                top.append([float(g["rating"]), i, pname(p["player"]["name"]) or p["player"]["name"], p["player"]["name"]])
+    top.sort(key=lambda x: -x[0])
+    best = [next(({"n": x[2], "ne": x[3], "r": round(x[0], 1)} for x in top if x[1] == i), None) for i in (0, 1)]
+    sc = r.get("score") or {}
+    o = {"id": fx["id"], "ts": fx["timestamp"], "st": fx["status"]["short"], "el": fx["status"].get("elapsed"), "lid": r["league"]["id"], "lg": r["league"]["name"], "ct": r["league"].get("country"), "rd": r["league"].get("round"),
+         "h": h["name"], "a": a["name"], "ha": ar(h["name"]), "aa": ar(a["name"]), "hi": h["id"], "ai": a["id"], "gh": r["goals"]["home"], "ga": r["goals"]["away"],
+         "ht": [(sc.get("halftime") or {}).get("home"), (sc.get("halftime") or {}).get("away")], "ph": [(sc.get("penalty") or {}).get("home"), (sc.get("penalty") or {}).get("away")],
+         "ref": fx.get("referee"), "ven": (fx.get("venue") or {}).get("name"), "f": form, "kit": kits, "ev": ev, "s": _stats(r.get("statistics"), h["name"]), "best": best}
+    if half:
+        o["s1"], o["s2"] = _stats(half, h["name"], "statistics_1h"), _stats(half, h["name"], "statistics_2h")
+    return o
+
+
+def store(o):
+    os.makedirs(DIR, exist_ok=True)
+    p = os.path.join(DIR, "%s.json" % o["id"])
+    json.dump(o, open(p, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    ip = os.path.join(DIR, "index.json")
+    try:
+        ix = json.load(open(ip, encoding="utf-8"))
+    except Exception:
+        ix = []
+    row = {k: o[k] for k in ("id", "ts", "st", "el", "lid", "lg", "ct", "h", "a", "ha", "aa", "gh", "ga", "ph")}
+    ix = [x for x in ix if x["id"] != o["id"]] + [row]
+    ix.sort(key=lambda x: -x["ts"])
+    json.dump(ix, open(ip, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+
+def fetch(fid, getter=None):
+    g = getter or get
+    r = (g("fixtures?id=%s" % fid).get("response") or [None])[0]
+    if not r:
+        print("no fixture", fid); return None
+    half = None
+    try:
+        half = g("fixtures/statistics?fixture=%s&half=true" % fid).get("response")
+    except Exception as e:
+        print("half stats failed", fid, e)
+    o = compact(r, half); store(o); return o
+
+
+if __name__ == "__main__":
+    a = dict(zip(sys.argv[1::2], sys.argv[2::2]))
+    TOP = {233, 714, 895, 12, 20, 39, 140, 135, 78, 61, 307, 203, 2, 3, 848, 6, 1, 29, 10, 45, 48, 81, 143, 137, 66, 206, 504, 542, 15, 17}
+    for d in filter(None, a.get("--dates", "").split(",")):
+        for f in get("fixtures?date=%s&timezone=Africa/Cairo" % d).get("response", []):
+            if f["league"]["id"] in TOP or f["league"]["country"] == "Egypt" or "Egypt" in (f["teams"]["home"]["name"], f["teams"]["away"]["name"]) or {f["teams"]["home"]["name"], f["teams"]["away"]["name"]} & {"Al Ahly", "Zamalek SC", "Trabzonspor", "Tottenham", "Pyramids FC", "Barcelona"}:
+                print("DAY", json.dumps({"id": f["fixture"]["id"], "date": d, "time": f["fixture"]["date"][11:16], "status": f["fixture"]["status"]["short"], "league_id": f["league"]["id"], "league": f["league"]["name"], "home": f["teams"]["home"]["name"], "away": f["teams"]["away"]["name"], "gh": f["goals"]["home"], "ga": f["goals"]["away"]}))
+    for i in filter(None, a.get("--ids", "").replace(" ", "").split(",")):
+        try:
+            o = fetch(i); print("MATCH", i, o and (o["h"], o["gh"], o["ga"], o["a"], o["st"], len(o["ev"]), sorted(o["s"])))
+        except Exception as e:
+            print("FAILED", i, repr(e))
+        time.sleep(.4)

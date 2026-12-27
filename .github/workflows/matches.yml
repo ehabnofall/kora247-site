@@ -1,0 +1,30 @@
+name: match-pages
+# Match pages (BOBOS 27 Dec 2026): events + numbers of every match we covered -> live/matches/<id>.json + index.json (tools/match_data.py)
+on:
+  workflow_dispatch:
+    inputs:
+      ids: { description: "fixture ids, comma separated (empty with dates = only list the days)", required: false, default: "" }
+      dates: { description: "days to list in the log, comma separated YYYY-MM-DD", required: false, default: "" }
+permissions:
+  contents: write
+concurrency:
+  group: match-pages
+  cancel-in-progress: false
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          IDS: ${{ github.event.inputs.ids }}
+          DATES: ${{ github.event.inputs.dates }}
+        run: |
+          python3 tools/match_data.py --dates "$DATES" --ids "$IDS"
+          git config user.name "Kora247"; git config user.email "noreply@kora247.online"
+          git add live/matches 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Match pages data"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
