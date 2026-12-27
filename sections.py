@@ -38,7 +38,7 @@ MORE = lambda page: f'<a href="{page}" class="b3d kx kx-more" style="align-self:
 DAYS_CSS = """<style>.dgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 .dgr a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-radius:14px;font-weight:900;font-size:17px;line-height:1.4}
 .dgr a b{background:rgba(0,0,0,.35);border-radius:999px;padding:1px 10px;font-size:14px}
-.dgr a[data-today]{outline:3px solid #ffd166;outline-offset:2px}
+.dgr a[data-today]{filter:brightness(1.18) saturate(1.1);font-size:1.08em!important}
 .dday{display:flex;flex-direction:column;gap:10px}.dday[hidden],.dgr[hidden],.dbk[hidden]{display:none}
 .dday h2{margin:0;color:#ff7a7a;font-weight:900;font-size:22px}
 .di{display:flex;gap:14px;align-items:center;background:#18181b;border-radius:12px;overflow:hidden;padding:8px;border:1px solid #26262b}
