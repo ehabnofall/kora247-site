@@ -344,3 +344,5 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 27 Dec 17:25 (UK): the "international tournaments" button no longer carries the European star ball (BOBOS order): his globe on his empty buttons, made by intl_btn.py (red/black, ar/en, ?v=4). Use intl_btn.py as the model for any new menu button.
 
 - 27 Dec 17:45 (UK): official line-up Pyramids v Zamalek flashed (3 pages + story official-lineup-1612324) from BOBOS pictures; flash.py now takes "kit" and "gk" colours. SITE PUSH IS BROKEN: OneSignal answers 401 (secret ONESIGNAL_API_KEY in GitHub is no longer valid); BOBOS must make a new App API key in OneSignal and paste it himself in the GitHub secret.
+
+- 27 Dec 17:46 (UK) BOBOS ORDER, to do AFTER tonight's match (ends ~22:00 Cairo): (1) open the OneSignal key page + GitHub secret page for him, step by step; (2) add LIKE and DISLIKE buttons to every news story and article, Arabic + English; (3) then the league logos on the tables page (flags?).
