@@ -247,6 +247,25 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
     fx, done = state.setdefault("fx", {}), set(state.setdefault("done", []))
     sent = []
 
+    _ps = {}
+
+    def possession(h, a):
+        """ball possession (home, away) in per cent from the API, or None (then the picture simply has no possession). BOBOS 27 Dec 2026."""
+        if (h, a) not in _ps:
+            _ps[h, a] = None
+            try:
+                fid = next(f["id"] for f in fixtures if (f["home"], f["away"]) == (h, a))
+                v = {}
+                for t in get("fixtures/statistics?fixture=%s" % fid).get("response", []):
+                    for x in t.get("statistics") or []:
+                        if x.get("type") == "Ball Possession" and x.get("value"):
+                            v[(t.get("team") or {}).get("name")] = int(str(x["value"]).strip("% "))
+                if h in v and a in v and 98 <= v[h] + v[a] <= 102 and min(v[h], v[a]) > 0:
+                    _ps[h, a] = (v[h], 100 - v[h])
+            except Exception as e:
+                print("possession failed:", e)
+        return _ps[h, a]
+
     def push(text, ev=None, card=None, quiet=False):
         """ev = (kind, home_en, away_en, gh, ga, minute, scorer): every watched moment goes to Facebook with a banner.
         card = {team, photo, bust, detail, name}: goal picture with the scorer's photo (goal_card.py), ordinary banner if it fails.
@@ -262,13 +281,14 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
                         import banner as _b
                         bf = _b.make
                     k, h, a, gh_, ga_, mn, sc = ev
+                    kw = {"poss": possession(h, a)} if k in ("goal", "ht", "h2", "ft") and banner_fn is None else {}
                     if card and banner_fn is None:
                         try:
                             import goal_card as _g
-                            img = _g.make(ar(h), ar(a), gh_, ga_, mn, card["name"], ar(card["team"]), photo=card["photo"], bust=card["bust"], detail=card["detail"], no=card.get("no"))
+                            img = _g.make(ar(h), ar(a), gh_, ga_, mn, card["name"], ar(card["team"]), photo=card["photo"], bust=card["bust"], detail=card["detail"], no=card.get("no"), **kw)
                         except Exception as e:
                             print("goal card failed:", e)
-                    img = img or bf(k, ar(h), ar(a), gh_, ga_, mn, sc)
+                    img = img or bf(k, ar(h), ar(a), gh_, ga_, mn, sc, **kw)
                 except Exception as e:  # no banner is fine: post the text alone
                     print("banner failed:", e)
                 fb_post(fb_token, text, SITE + "/live.html", img)
