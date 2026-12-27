@@ -1,5 +1,37 @@
 [
 {
+"id": "official-ahly-squad-ittihad-emam-ashour-yassin-marei-dabis-moawad-in-hany-yasser-saaey-abdallah-out-23-players",
+"title": "رسميًا.. أربعة يدخلون وأربعة يخرجون: قائمة الأهلي أمام الاتحاد تعيد إمام عاشور وتكشف ثغرة واحدة",
+"h1": "قائمة الأهلي الرسمية<br>أمام الاتحاد",
+"sub": "عاشور يعود وهاني وياسر خارجها",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ittihad"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-27T19:47:01+02:00"
+},
+{
+"id": "omar-gaber-starts-mansy-bench-zamalek-six-survivors-april-win-pyramids-seven-changes-smouha-official",
+"title": "جابر يقلب التوقعات ومنسي يجلس.. ستة ناجين من ليلة أبريل يبدأون مع الزمالك أمام بيراميدز",
+"h1": "جابر يبدأ<br>ومنسي على الدكة",
+"sub": "6 لاعبين من فوز أبريل",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"zamalek",
+"pyramids"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-27T19:47:01+02:00"
+},
+{
 "id": "official-lineup-1612324",
 "title": "حسام أشرف يقود الهجوم.. التشكيل الرسمي للزمالك أمام بيراميدز",
 "h1": "التشكيل الرسمي للزمالك<br>أمام بيراميدز",
@@ -588,35 +620,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-26T20:41:47+02:00"
-},
-{
-"id": "ceramica-closest-replace-ahly-egyptian-super-cup-qatar-condition-no-rule-penalty-unclear",
-"title": "مقعد الأهلي الفارغ يبحث عن صاحب.. سيراميكا الأقرب إلى السوبر وقطر قد تعيد حساباتها",
-"h1": "سيراميكا الأقرب لمقعد<br>الأهلي في السوبر",
-"sub": "ولائحة بلا جواب واضح",
-"big": "",
-"tag": "السوبر المصري",
-"clubs": [
-"ceramica"
-],
-"club": "",
-"hero": false,
-"section": "cup",
-"time": "2026-12-26T20:41:47+02:00"
-},
-{
-"id": "official-ahly-withdraw-egyptian-super-cup-doha-board-unanimous-holders-refuse-invitation",
-"title": "رسميًا.. الأهلي يرفض الدفاع عن لقبه ويعتذر عن السوبر المصري في الدوحة بالإجماع",
-"h1": "الأهلي يعتذر رسميًا<br>عن السوبر المصري",
-"sub": "قرار بالإجماع وحامل اللقب لن يسافر",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "cup",
-"time": "2026-12-26T19:51:24+02:00"
 }
 ]
