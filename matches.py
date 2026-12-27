@@ -131,6 +131,6 @@ if(one){var id=(location.search.match(/[?&]id=(\d+)/)||[])[1],part='s',last='';
 })();
 </script>'''
 JS_M = JS_M.replace('__CLUBS__', _json.dumps(_CL, ensure_ascii=False), 1).replace('__KITS__', _json.dumps(_kits()), 1).replace('__LINKS__', _json.dumps(_story_links()), 1)
-open(f'{SITE}/matches.html', 'w', encoding='utf-8').write(nav_href(page_shell('__none__', 'نتائج وأرقام كل المباريات | Kora247', 'كل المباريات التي غطاها Kora247 مرتبة من الأحدث إلى الأقدم: النتيجة والأهداف والبطاقات والاستحواذ والتسديدات لكل مباراة.', 'كل المباريات', CSS_M + '<div class="km" id="km-list"></div>' + JS_M), 'live.html'))
-open(f'{SITE}/match.html', 'w', encoding='utf-8').write(nav_href(page_shell('__none__', 'أحداث وأرقام المباراة | Kora247', 'أحداث المباراة بالدقيقة والاستحواذ والتسديدات والركنيات وأعلى اللاعبين تقييمًا.', 'أحداث وأرقام المباراة', CSS_M + '<div class="km" id="km-one" style="max-width:720px;margin:0 auto"></div>' + JS_M), 'live.html'))
+open(f'{SITE}/matches.html', 'w', encoding='utf-8').write(nav_href(page_shell('__none__', 'نتائج وأرقام كل المباريات | Kora247', 'كل المباريات التي غطاها Kora247 مرتبة من الأحدث إلى الأقدم: النتيجة والأهداف والبطاقات والاستحواذ والتسديدات لكل مباراة.', 'كل المباريات', CSS_M + '<div class="km" id="km-list"></div>' + JS_M), 'matches.html'))
+open(f'{SITE}/match.html', 'w', encoding='utf-8').write(nav_href(page_shell('__none__', 'أحداث وأرقام المباراة | Kora247', 'أحداث المباراة بالدقيقة والاستحواذ والتسديدات والركنيات وأعلى اللاعبين تقييمًا.', 'أحداث وأرقام المباراة', CSS_M + '<div class="km" id="km-one" style="max-width:720px;margin:0 auto"></div>' + JS_M), 'matches.html'))
 print('match pages built', len(_story_links()), 'stories linked')

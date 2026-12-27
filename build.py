@@ -65,6 +65,10 @@ HEAD = HEAD.replace('<a href="#live" class="b3d"', '<a href="index.html#live" cl
 _intl_a = '<a href="intl.html" class="n3d" style="padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 16px">البطولات الدولية</a>'
 if _intl_a in HEAD and 'href="tables.html"' not in HEAD:
     HEAD = HEAD.replace(_intl_a, _intl_a + _intl_a.replace('intl.html', 'tables.html').replace('البطولات الدولية', 'جداول الدوريات الكبرى'), 1)
+# BOBOS 27 Dec 21:37 (Cairo): a button for the match pages in the menu, right after the league tables (stats_btn.py)
+if 'href="matches.html"' not in HEAD:
+    _tb_a = _intl_a.replace('intl.html', 'tables.html').replace('البطولات الدولية', 'جداول الدوريات الكبرى')
+    HEAD = HEAD.replace(_tb_a, _tb_a + _intl_a.replace('intl.html', 'matches.html').replace('البطولات الدولية', 'أرقام المباريات'), 1)
 
 import shutil as _sh
 _sh.copytree('/home/claude/gen/navbtn', f'{SITE}/assets/navbtn', dirs_exist_ok=True)

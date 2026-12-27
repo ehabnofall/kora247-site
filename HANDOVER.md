@@ -364,3 +364,5 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 27 Dec 21:30 (Cairo): the EVENING reel has a scene with the statistics of the day's Ahly/Zamalek/Egypt/Pyramids match(es) (make_reel.matches_today, reel.html .mt), 5.6 s each, bars in the shirt colours.
 
 - 27 Dec 21:30 (Cairo): the live job had hung in a git conflict (it and matches.yml both wrote live/matches/*.json) from 21:14 to 21:29. Fix: tools/live_sync.sh (pull/push that rescues itself; the job's own live files win). Do not dispatch matches.yml for a match that is being played.
+
+- 27 Dec 21:40 (Cairo): BOBOS could not find the match pages from the home page -> menu button «أرقام المباريات» (stats_btn.py on his blank buttons, navbtn/stats-*.webp, after the league tables). RULE: every new page gets a visible way in from the HOME page before saying it is ready.
