@@ -7,10 +7,10 @@ BG = {**dict.fromkeys(('#0d0d0f', '#0f0f11', '#050506', '#0b0b0d'), '#f3f4f6'),
       **dict.fromkeys(('#18181b', '#141416', '#141417', '#17171a', '#1b1b1f', '#19191c', '#1a1a1e', '#1a1a1d', '#16161a', '#151518', '#1c1c20', '#1c1c1f', '#121214', '#111113', '#101012'), '#ffffff'),
       **dict.fromkeys(('#1d1d21', '#1f1f24', '#222226', '#2a2a2e', '#26262b', '#2b2b30', '#202024', '#232327', '#242428', '#333', '#2e2e33', '#3a3a40', '#303036'), '#eceef2'),
       '#221012': '#fdecec', '#2a1215': '#fdecec', '#102216': '#e6f6ec'}
-LINE = {**dict.fromkeys(('#222', '#26262b', '#2a2a2e', '#2c2c32', '#2e2e33', '#33333a', '#333', '#3a3a40', '#1f1f24', '#222226'), '#e2e4e9'),
+LINE = {**dict.fromkeys(('#222', '#26262a', '#26262b', '#2a2a2e', '#2c2c32', '#2e2e33', '#33333a', '#333', '#3a3a40', '#1f1f24', '#222226'), '#e2e4e9'),
         **dict.fromkeys(('#4a4a52', '#55555c', '#555', '#5f5f5f', '#44444b', '#666'), '#c5cad4')}
 INK = {**dict.fromkeys(('#f2f2f2', '#e6e6e6', '#e0e0e0', '#e8e8e8', '#eee', '#eeeeee', '#f5f5f5', '#ededed'), '#17181c'),
-       **dict.fromkeys(('#d6d6d6', '#cfcfcf', '#ddd', '#c3c8d0', '#ccc', '#d0d0d0'), '#33363f'),
+       **dict.fromkeys(('#d8d8d8', '#d6d6d6', '#cfcfcf', '#ddd', '#c3c8d0', '#ccc', '#d0d0d0'), '#33363f'),
        **dict.fromkeys(('#bdbdbd', '#b5b5b5', '#9a9a9a', '#8a8a8a', '#777', '#999', '#aaa', '#a0a0a0', '#888', '#9a9aa2', '#b0b0b0'), '#5a606d'),
        **dict.fromkeys(('#ff7a7a', '#ff5c5c', '#ff6b6b', '#f87171', '#ff8f8f', '#ff3b3b', '#ff5a5a', '#ff4747', '#ff9a9a'), '#c40d0d'),
        **dict.fromkeys(('#4ade80', '#22e55c', '#35c766', '#34d399'), '#0f7a37'),
@@ -47,12 +47,15 @@ def run(SITE):
         f = f'{SITE}/assets/{js}'; s = open(f, encoding='utf-8').read()
         if not s.startswith('/*light*/'): s = '/*light*/' + light(s); open(f, 'w', encoding='utf-8').write(s)
         v[js] = hashlib.md5(s.encode()).hexdigest()[:8]
-    n = 0
+    f = f'{SITE}/app.js'; s = open(f, encoding='utf-8').read()          # search results, visitor line
+    if not s.startswith('/*light*/'): s = '/*light*/' + light(s); open(f, 'w', encoding='utf-8').write(s)
+    app = hashlib.md5(s.encode()).hexdigest()[:8]; n = 0
     for f in glob.glob(f'{SITE}/*.html') + [x for d in ('news', 'maqalat', 'videos', 'live') for x in glob.glob(f'{SITE}/{d}/*.html')] + [f'{SITE}/assets/manual-tpl.html']:
         s = open(f, encoding='utf-8').read()
         if '<!--light-->' in s or os.path.basename(f).startswith(('google', 'relay')): continue
         s = light(s)
         for js, h in v.items(): s = re.sub(r'(assets/%s)(\?v=[\w.]+)?' % re.escape(js), r'\1?v=' + h, s)
+        s = re.sub(r'(src="/app\.js)\?v=\w+', r'\1?v=' + app, s)
         s = s.replace('</head>', '<!--light--></head>', 1); open(f, 'w', encoding='utf-8').write(s); n += 1
     print('light theme:', n, 'pages')
 if __name__ == '__main__':
