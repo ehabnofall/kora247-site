@@ -229,33 +229,6 @@ nav a[href^="index.html"]{background-image:url("/assets/navbtn/home-red.webp?v=3
 <div id="k247-visitor" style="display: none; text-align: center; background: var(--kb0d0d0f,#f3f4f6); color: var(--ktff7a7a,#c40d0d); font-weight: 800; font-size: clamp(11px, 3.3vw, 15px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 8px 10px; border-bottom: 1px solid var(--kl222,#e2e4e9)"></div>
 <div id="k247-social" style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:var(--kb141417,#ffffff);border-bottom:1px solid var(--kl222,#e2e4e9);padding:8px 10px"><span style="color:var(--ktffffff,#17181c);font-weight:800;font-size:clamp(13px,3.6vw,16px)">يمكنكم أيضًا متابعتنا على</span><span style="display:inline-flex;gap:8px"><a href="https://www.facebook.com/kora247online" target="_blank" rel="noopener" aria-label="Facebook" style="width:34px;height:34px;border-radius:50%;background:#1877F2;display:inline-flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#fff" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></a><a href="https://www.youtube.com/@kora247online" target="_blank" rel="noopener" aria-label="YouTube" style="width:34px;height:34px;border-radius:50%;background:#FF0000;display:inline-flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#fff" d="M9 7.5v9l7.5-4.5z"/></svg></a><a href="https://www.instagram.com/kora247_online" target="_blank" rel="noopener" aria-label="Instagram" style="width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%);display:inline-flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="#fff"/></svg></a><a href="https://www.tiktok.com/@kora247.online" target="_blank" rel="noopener" aria-label="TikTok" style="width:34px;height:34px;border-radius:50%;background:#000;border:1px solid var(--kl333,#e2e4e9);display:inline-flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#25F4EE" d="M15.5 3c.3 2.3 1.8 3.9 4 4.1v3a7 7 0 0 1-4-1.3V15a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.1a2.8 2.8 0 1 0 2 2.7V3z" transform="translate(-0.8,-0.6)"/><path fill="#FE2C55" d="M15.5 3c.3 2.3 1.8 3.9 4 4.1v3a7 7 0 0 1-4-1.3V15a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.1a2.8 2.8 0 1 0 2 2.7V3z" transform="translate(0.8,0.6)"/><path fill="#fff" d="M15.5 3c.3 2.3 1.8 3.9 4 4.1v3a7 7 0 0 1-4-1.3V15a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.1a2.8 2.8 0 1 0 2 2.7V3z"/></svg></a></span></div>
 </header>
-<script>/* BOBOS 22 Dec: Christmas snow around the logo (for our Christian brothers and sisters). Ends by itself on 8 Jan 2027 (BOBOS). */
-(function(){if(Date.now()>=Date.UTC(2027,0,7,22,0,0))return; /* 8 Jan 2027 00:00 Cairo */
-var h=document.querySelector('header');if(!h||document.getElementById('k-snow'))return;
-if(getComputedStyle(h).position==='static')h.style.position='relative';
-var c=document.createElement('canvas');c.id='k-snow';c.setAttribute('aria-hidden','true');
-c.style.cssText='position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:1';h.insertBefore(c,h.firstChild);
-[].forEach.call(h.children,function(e){if(e!==c&&getComputedStyle(e).position==='static'){e.style.position='relative';e.style.zIndex='2';}});
-var x=c.getContext('2d'),W,H,D=Math.min(2,window.devicePixelRatio||1),F=[],N;
-/* the snow area = the banner above the buttons (logo + search) */
-function zone(){var n=h.querySelector('nav');var t=h.getBoundingClientRect().top;return n?Math.max(120,n.getBoundingClientRect().top-t):h.clientHeight;}
-function size(){W=h.clientWidth;H=zone();c.style.height=H+'px';c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);
- N=Math.round(Math.min(28,W/26));while(F.length<N)F.push(mk(true));F.length=N;}
-function mk(any){var big=Math.random()<.55;return{x:Math.random()*W,y:any?Math.random()*H:-14,big:big,r:big?5+Math.random()*7:1.6+Math.random()*2,
- s:big?.2+Math.random()*.25:.25+Math.random()*.3,w:Math.random()*6.28,a:Math.random()*6.28,va:(Math.random()-.5)*.012,o:.75+Math.random()*.25};}
-/* white look (BOBOS 27 Dec): blue flakes like the emoji; dark look: white flakes as before */
-var L=true,SK=false;function flakeBlue(f){var r=f.r*1.45,k,j,b,l;x.save();x.translate(f.x,f.y);x.rotate(f.a);x.lineCap='round';x.lineWidth=Math.max(1.5,r/5.5);x.shadowBlur=0;
- var g=x.createLinearGradient(0,-r,0,r);g.addColorStop(0,'#5cc3ff');g.addColorStop(1,'#1583dc');x.strokeStyle=g;x.globalAlpha=f.o;x.beginPath();
- for(k=0;k<6;k++){x.moveTo(0,0);x.lineTo(0,-r);for(j=0;j<2;j++){b=r*(j?.68:.36);l=r*(j?.26:.2);x.moveTo(0,-b);x.lineTo(-l,-b-l);x.moveTo(0,-b);x.lineTo(l,-b-l);}x.rotate(Math.PI/3);}
- x.stroke();x.restore();}
-function flake(f){if(L)return flakeBlue(f);x.save();x.translate(f.x,f.y);x.rotate(f.a);x.strokeStyle='rgba(255,255,255,'+f.o+')';x.lineCap='round';
- x.lineWidth=Math.max(1.1,f.r/5);x.shadowColor=SK?'rgba(10,50,110,.75)':'rgba(200,230,255,.9)';x.shadowBlur=SK?4:6;x.beginPath();
- for(var k=0;k<6;k++){x.moveTo(0,0);x.lineTo(0,-f.r);var b=f.r*.55,l=f.r*.32;x.moveTo(0,-b);x.lineTo(-l,-b-l);x.moveTo(0,-b);x.lineTo(l,-b-l);x.rotate(Math.PI/3);}
- x.stroke();x.restore();}
-function dot(f){x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);if(L){x.shadowBlur=0;x.fillStyle='rgba(64,170,240,'+f.o+')';}else{x.fillStyle='rgba(255,255,255,'+f.o+')';x.shadowColor=SK?'rgba(10,50,110,.7)':'rgba(255,255,255,.9)';x.shadowBlur=SK?3:f.r*2;}x.fill();}
-var last=0;function tick(t){requestAnimationFrame(tick);if(t-last<30||document.hidden)return;last=t;SK=!!window.K247_SKYON;L=!SK&&document.documentElement.getAttribute('data-theme')!=='dark';x.clearRect(0,0,W,H);
- for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.s;f.w+=.007;f.x+=Math.sin(f.w)*.2;f.a+=f.va;if(f.y>H+14||f.x<-14||f.x>W+14)F[i]=f=mk(false);(f.big?flake:dot)(f);}}
-size();addEventListener('resize',size);setTimeout(size,800);requestAnimationFrame(tick);})();</script>
 
 <main style="max-width: 1000px; margin: 0 auto; padding: 28px 18px; display: flex; flex-direction: column; gap: 30px">
 <h1 style="margin: 0; font-size: 30px; font-weight: 900; border-right: 6px solid #d90f0f; padding-right: 12px">كأس الإنتركونتيننتال</h1>
