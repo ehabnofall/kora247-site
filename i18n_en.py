@@ -262,6 +262,7 @@ STR.update({"حصيلة يوم الأحد 20 ديسمبر 2026 في فيديو �
 
 STR.update({"كل الكورة على واتساب":"All football on WhatsApp","مواعيد المباريات وجداول الدوريات وآخر الأخبار، مجانًا":"Match times, league tables and the latest news, free","شاهد الفيديو":"Watch the video","إغلاق":"Close"})
 STR.update({"ابعته لصاحبك":"Share with a friend"})
+STR.update({"إيه رأيك في الخبر؟":"What do you think of this story?","إيه رأيك في المقال؟":"What do you think of this article?","عجبني":"Like","ماعجبنيش":"Dislike"})
 
 STR.update({"بقلم : BOBOS":"By: BOBOS"})
 

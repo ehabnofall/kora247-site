@@ -374,3 +374,5 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 27 Dec 23:02 (Cairo) BOBOS: EVERY Short on the channel, ads and special videos too, has a cover in the SAME look (cover.py "line 1/line 2" "pill"), with a strong HOOK that makes people open it; a person's video carries his picture (5th argument = photo, text "white/red" on one line). Done: bot, WhatsApp, 24/7, crazy week, Mounir.
 
 - 27 Dec 23:15 (Cairo) BOBOS: the Mounir Short KEEPS its title "21 December 2026" (the day he died). Never change it, never ask again.
+
+- 27 Dec 23:36 (Cairo): LIKE / DISLIKE live on every story and article (build.py like_box + LIKE_JS, opinion.py; id "maqal-..." for articles). Server: Supabase function kora-vote, table kora_votes. One vote per browser, a second tap takes it back. LESSON: he had asked for them already; do not wait for approval twice when an order is clear.

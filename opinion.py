@@ -54,13 +54,14 @@ for o in OPINIONS:
 {share_bar(URL, o["title"])}
 {secs}
 {BYLINE if o["author"] == "Kora247" else ""}
+{like_box("maqal-" + o["id"], "المقال")}
 {share_bar(URL, o["title"])}
 <a href="maqalat.html" class="b3d" style="align-self: flex-start; padding: 10px 18px; border-radius: 10px; font-weight: 800">كل المقالات</a>
 </main>
 '''
     desc = o['body'][0][1][:155]
     hd = set_title(nav_active(AHEAD, 'مقالات'), o['title'] + ' | Kora247', desc).replace('<meta property="og:image" content="https://kora247.online/assets/logo.png">', f'<meta property="og:image" content="https://kora247.online/assets/maqalat/{o["id"]}.jpg">\n<meta property="og:url" content="{URL}">\n<meta property="og:type" content="article">\n<meta property="og:description" content="{E(desc)}">\n<meta name="twitter:card" content="summary_large_image">')
-    open(f'{SITE}/maqalat/{o["id"]}.html', 'w', encoding='utf-8').write(hd + page_html + FOOT.replace('</body>', SHARE_JS + '</body>'))
+    open(f'{SITE}/maqalat/{o["id"]}.html', 'w', encoding='utf-8').write(hd + page_html + FOOT.replace('</body>', LIKE_JS + SHARE_JS + '</body>'))
 
 def _op_item(o):
     return f'''<a href="maqalat/{o["id"]}.html" class="card-a" title="{E(o["title"])}" style="border-radius: 12px; overflow: hidden; display: block; box-shadow: 0 6px 16px rgba(0,0,0,.5)">

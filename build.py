@@ -252,6 +252,24 @@ ICONS = {
  'link': '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
 }
 BYLINE = '<div style="display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; font-size: 18px"><span style="width: 6px; height: 26px; background: #d90f0f; border-radius: 3px"></span><span>بقلم : BOBOS</span></div>'   # end of every story (his order, 26 Dec 19:06 UK)
+# LIKE / DISLIKE (BOBOS 27 Dec 2026): on every story and article, above the last share buttons. Counts: Supabase function kora-vote (one vote per visitor, a second tap takes it back).
+LIKE_UP = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M2 10.5h4V21H2zM8 21h9.2c1 0 1.9-.7 2.1-1.7l1.6-7A2 2 0 0 0 19 9.8h-5l.8-4.2C15 4.2 14 3 12.7 3L8 10z" fill="#ffffff"/></svg>'
+def like_box(sid, what='الخبر'):
+    return (f'<div class="k247-like" data-id="{sid}"><strong>إيه رأيك في {what}؟</strong><div class="kl-r">'
+            f'<button type="button" class="kl-b kl-u" data-v="1" aria-pressed="false">{LIKE_UP}<span>عجبني</span><b>0</b></button>'
+            f'<button type="button" class="kl-b kl-d" data-v="-1" aria-pressed="false"><i>{LIKE_UP}</i><span>ماعجبنيش</span><b>0</b></button></div></div>')
+LIKE_JS = r"""<style>.k247-like{border:2px solid #2a2a2e;border-radius:18px;padding:16px 12px;text-align:center;width:100%;max-width:460px;align-self:center;box-sizing:border-box}.k247-like strong{display:block;font-size:19px;font-weight:900;margin-bottom:12px}
+.kl-r{display:flex;gap:10px;justify-content:center}.kl-b{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:3px solid transparent;border-radius:99px;padding:9px 8px;font:900 18px/1.3 Cairo,sans-serif;color:hsl(0 0% 100%)!important;cursor:pointer;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.3);transition:transform .12s,opacity .2s}.kl-b span,.kl-b b{color:hsl(0 0% 100%)!important}.kl-b i{display:flex;transform:rotate(180deg)}
+.kl-u{background:#13823e}.kl-d{background:#c81018}.kl-b:active{transform:scale(.95)}.kl-b.on{border-color:#ffc93c}.k247-like.voted .kl-b:not(.on){opacity:.72}@media(max-width:360px){.kl-b{font-size:16px;gap:5px}}</style>
+<script>(function(){var B=document.querySelectorAll('.k247-like');if(!B.length)return;var U='https://jhgowslwawyoiqevhivz.supabase.co/functions/v1/kora-vote';
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}return v;}
+var me=ls('k247voter');if(!me){me=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,function(){return (Math.random()*16|0).toString(16);});ls('k247voter',me);}
+B.forEach(function(b){var id=b.dataset.id,mine=+(ls('k247v:'+id)||0),n={up:0,down:0},busy=false,bs=b.querySelectorAll('.kl-b');
+function paint(){bs.forEach(function(x){var v=+x.dataset.v,on=v===mine;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);x.querySelector('b').textContent=v>0?n.up:n.down;});b.classList.toggle('voted',!!mine);}
+paint();fetch(U+'?id='+encodeURIComponent(id)).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&!busy){n=j;paint();}}).catch(function(){});
+bs.forEach(function(x){x.addEventListener('click',function(){if(busy)return;busy=true;var old=mine,o={up:n.up,down:n.down},v=+x.dataset.v;mine=mine===v?0:v;if(old>0)n.up--;if(old<0)n.down--;if(mine>0)n.up++;if(mine<0)n.down++;n.up=Math.max(0,n.up);n.down=Math.max(0,n.down);paint();
+fetch(U,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:id,voter:me,v:mine})}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){n=j;ls('k247v:'+id,String(mine));busy=false;paint();}).catch(function(){mine=old;n=o;busy=false;paint();});});});});})();</script>
+"""
 def share_bar(url, title):
     from urllib.parse import quote
     u, t = quote(url, safe=''), quote(title, safe='')
@@ -312,13 +330,14 @@ for a in ALL:
 {BYLINE}
 {lin}
 {links}
+{like_box(a["id"])}
 {share_bar(URL, a["title"])}
 <a href="index.html" class="b3d" style="align-self: flex-start; padding: 10px 18px; border-radius: 10px; font-weight: 800">العودة إلى الرئيسية</a>
 </main>
 '''
     desc = a['body'][0][:155]
     hd = set_title(AHEAD, a['title'] + ' | Kora247', desc).replace('<meta property="og:image" content="https://kora247.online/assets/logo.png">', f'<meta property="og:image" content="https://kora247.online/assets/news/{a["card"]}-{D}.jpg">\n<meta property="og:url" content="{URL}">\n<meta property="og:type" content="article">\n<meta property="og:description" content="{E(desc)}">\n<meta name="twitter:card" content="summary_large_image">')
-    open(f'{SITE}/news/{a["id"]}.html', 'w', encoding='utf-8').write(hd + page_html + FOOT.replace('</body>', SHARE_JS + '</body>'))
+    open(f'{SITE}/news/{a["id"]}.html', 'w', encoding='utf-8').write(hd + page_html + FOOT.replace('</body>', LIKE_JS + SHARE_JS + '</body>'))
 
 # old links from Facebook (akhbar.html#id) -> new pages
 OLD = {"pyramids": "pyramids-petrojet", "ahly": "ghazl-ahly", "zamalek": "zamalek-masry", "zed-abuqir": "zed-asyut", "results": "results", "marmoush": "marmoush", "africa-rank": "africa-rank", "mohtarfeen": "mohtarfeen"}
@@ -356,12 +375,13 @@ _tpl_main = f'''<main style="max-width: 860px; margin: 0 auto; padding: 28px 18p
 {share_bar(_U, '__TITLE__')}
 __BODY__
 {BYLINE}
+{like_box('__ID__')}
 {share_bar(_U, '__TITLE__')}
 <a href="index.html" class="b3d" style="align-self: flex-start; padding: 10px 18px; border-radius: 10px; font-weight: 800">العودة إلى الرئيسية</a>
 </main>
 '''.replace('text=__TITLE__', 'text=__TITLEQ__')
 _tpl_hd = set_title(AHEAD, '__TITLE__ | Kora247', '__DESC__').replace('<meta property="og:image" content="https://kora247.online/assets/logo.png">', f'<meta property="og:image" content="https://kora247.online/assets/news/__ID__.jpg">\n<meta property="og:url" content="{_U}">\n<meta property="og:type" content="article">\n<meta property="og:description" content="__DESC__">\n<meta name="twitter:card" content="summary_large_image">')
-open(f'{SITE}/assets/manual-tpl.html', 'w', encoding='utf-8').write(_tpl_hd + _tpl_main + FOOT.replace('</body>', SHARE_JS + '</body>'))
+open(f'{SITE}/assets/manual-tpl.html', 'w', encoding='utf-8').write(_tpl_hd + _tpl_main + FOOT.replace('</body>', LIKE_JS + SHARE_JS + '</body>'))
 import shutil as _sh2; _sh2.copy('/home/claude/gen/k247-post.html', f'{SITE}/k247-post.html')
 if not os.path.exists(f'{SITE}/manual.json'): open(f'{SITE}/manual.json', 'w').write('[]')
 
