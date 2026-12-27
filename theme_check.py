@@ -1,4 +1,4 @@
-"""Text that is hard to read (contrast under 4.2) or dark boxes left on the white look. python3 theme_check.py [site dir] [page ...]"""
+"""Text that is hard to read (contrast under 4.2) or dark boxes left on the white look. LOOK=dark checks the dark look. python3 theme_check.py [site dir] [page ...]"""
 import sys, subprocess, time, collections
 from playwright.sync_api import sync_playwright
 S = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/kora247-site'
@@ -18,9 +18,9 @@ try:
         for q in ('', '?lang=en'):
             seen = collections.defaultdict(list)
             for f in PG:
-                g = b.new_page(viewport={'width': 430, 'height': 900}); g.route('**/*', lambda r: r.continue_() if '127.0.0.1' in r.request.url or r.request.url.startswith('data:') else r.abort())
+                g = b.new_page(viewport={'width': 430, 'height': 900}); g.add_init_script("localStorage.setItem('k247theme','%s')" % os.environ.get('LOOK', '')); g.route('**/*', lambda r: r.continue_() if '127.0.0.1' in r.request.url or r.request.url.startswith('data:') else r.abort())
                 g.goto(f'http://127.0.0.1:8822/{f}{q}', wait_until='load'); g.wait_for_timeout(900)
-                for x in set(g.evaluate(JS)): seen[x[:x.find('>') + 1 if '>' in x else 80]].append((f, x)); 
+                for x in {y for y in g.evaluate(JS) if y.startswith('TEXT') or not os.environ.get('LOOK')}: seen[x[:x.find('>') + 1 if '>' in x else 80]].append((f, x)); 
                 g.close()
             for k, v in sorted(seen.items(), key=lambda z: -len(z[1])): bad += 1; print(q or 'ar', len(v), v[0][1], '|', ', '.join(sorted({a for a, _ in v}))[:90])
         b.close()

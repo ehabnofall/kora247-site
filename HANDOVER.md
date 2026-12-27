@@ -321,3 +321,6 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - NEWS RUNS: **2 STRONG stories per run, not 3-4.** Longer (5-6 real paragraphs instead of 4), with our own numbers, comparison or opinion that other sites do not have. Hourly times stay :40.
 - About 10 indexing requests a day in Search Console, unique articles first (maqalat, league/table pages, our own analysis), not quick news.
 - Do NOT apply for AdSense while so few pages are indexed.
+
+## Two looks (27 Dec, BOBOS: «ماشي خليها الاتنين بس»)
+- White (default) + dark, chosen by the visitor with the sun/moon button inside the search box; kept in localStorage k247theme. Code ready in theme.py behind env K247_DUAL (default '0' = off). Picture sent to BOBOS 27 Dec 16:20 Cairo; GO LIVE ONLY AFTER HIS YES: change the default to '1', publish, then `python3 theme_check.py` and `LOOK=dark python3 theme_check.py`.
