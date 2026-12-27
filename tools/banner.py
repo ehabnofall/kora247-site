@@ -34,7 +34,7 @@ def _btn(label, icon=""):
     return "file://%s/assets/btn/tag-%s.png" % (ROOT, "short" if short else "long"), 92 if short else 76
 
 
-def page(kind, home, away, gh, ga, minute=None, scorer=None, poss=None):
+def page(kind, home, away, gh, ga, minute=None, scorer=None, poss=None, shirts=("#e9ebf0", "#5a5f69")):
     label, icon, color = KINDS[kind]
     f = lambda n: "file://%s/assets/fonts/%s" % (ROOT, n)
     logo = "file://%s/assets/logo-clear.png" % ROOT
@@ -42,7 +42,7 @@ def page(kind, home, away, gh, ga, minute=None, scorer=None, poss=None):
     if kind in ("goal", "motm"):
         sub = html.escape(((scorer + " • ") if scorer else "") + ("الدقيقة %s" % minute if minute else "")).strip(" •")
     if poss:   # possession bar: the home team stands on the left, like its crest
-        sub = ('<div>%s</div>' % sub if sub else "") + '<div class="ps"><div class="pl">%s</div><b>%d%%</b><i><u style="width:%d%%"></u></i><b>%d%%</b></div>' % ("استحواذ الشوط الأول" if kind == "h2" else "الاستحواذ", poss[0], poss[0], poss[1])
+        sub = ('<div>%s</div>' % sub if sub else "") + '<div class="ps"><div class="pl">%s</div><b>%d%%</b><i style="background:%s"><u style="width:%d%%;background:%s"></u></i><b>%d%%</b></div>' % ("استحواذ الشوط الأول" if kind == "h2" else "الاستحواذ", poss[0], shirts[1], poss[0], shirts[0], poss[1])
     score = "%s - %s" % (ga if False else gh if gh is not None else 0, ga if ga is not None else 0)
     # the score is kept LTR: home goals on the right team's side is handled by visual order below
     sc_h, sc_a = (gh if gh is not None else 0), (ga if ga is not None else 0)
@@ -65,7 +65,7 @@ background:radial-gradient(900px 500px at 85%% 10%%,rgba(217,15,15,.5),transpare
 .sub{position:absolute;left:60px;right:60px;top:460px;text-align:center;font-size:40px;font-weight:700;color:#eee}
 .ps{position:relative;display:flex;align-items:center;justify-content:center;gap:20px;direction:ltr;margin-top:26px}.sub>div:first-child:not(.ps){line-height:1.2}.sub>div+.ps{margin-top:44px}.sub>div+.ps i{width:400px}
 .ps b{font-family:CairoL,Cairo;font-weight:900;font-size:44px;line-height:1;width:120px;color:#fff}.ps b:first-of-type{text-align:right}.ps b:last-of-type{text-align:left}
-.ps i{width:520px;height:22px;border-radius:11px;background:#e9ebf0;overflow:hidden;box-shadow:0 0 0 3px rgba(255,255,255,.18)}.ps u{display:block;height:100%%;background:linear-gradient(180deg,#ff3b3b,#c40d0d);border-right:4px solid #0b0b0d}
+.ps i{width:520px;height:26px;border-radius:13px;overflow:hidden;box-shadow:0 0 0 3px #fff}.ps u{display:block;height:100%%;border-right:4px solid #fff}
 .ps .pl{position:absolute;left:0;right:0;top:-34px;text-align:center;font-size:26px;font-weight:700;line-height:1;color:#cfd3da;direction:rtl}
 .wm{position:absolute;left:44px;bottom:24px;font-family:CairoL,Cairo;font-weight:900;font-size:28px;text-shadow:0 2px 6px #000}
 </style></head><body><div class="card"><img class="mark" src="%s"><div class="stripe"></div><img class="logo" src="%s">
@@ -84,14 +84,14 @@ def chrome_bin():
     return None
 
 
-def make(kind, home, away, gh, ga, minute=None, scorer=None, poss=None):
+def make(kind, home, away, gh, ga, minute=None, scorer=None, poss=None, shirts=("#e9ebf0", "#5a5f69")):
     """Returns the path of a PNG, or None."""
     b = chrome_bin()
     if not b or kind not in KINDS:
         return None
     d = tempfile.mkdtemp(prefix="banner")
     src, out = os.path.join(d, "b.html"), os.path.join(d, "b.png")
-    open(src, "w", encoding="utf-8").write(page(kind, home, away, gh, ga, minute, scorer, poss))
+    open(src, "w", encoding="utf-8").write(page(kind, home, away, gh, ga, minute, scorer, poss, shirts))
     try:
         subprocess.run([b, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
                         "--allow-file-access-from-files", "--force-device-scale-factor=1",

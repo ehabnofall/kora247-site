@@ -45,7 +45,7 @@ if __name__ == '__main__':
     if fid:  # tell the live job first, so it never posts the same line-up again
         m = json.load(open(MAN, encoding='utf-8')) if os.path.exists(MAN) else {}
         if m.get(fid) or fid in json.load(open(P.STATE)).get('lu', []): sys.exit('this line-up is already posted')
-        m[fid] = {'posted': True}; json.dump(m, open(MAN, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        m[fid] = {'posted': True, 'kits': {j['lineup'][k]['team']: j['_spec'][k]['kit']['body'] for k in ('home', 'away')}}; json.dump(m, open(MAN, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         g = ['git', '-c', 'user.name=Kora247', '-c', 'user.email=noreply@kora247.online']
         subprocess.run(g + ['commit', '-qm', 'Line-up posted by flash', MAN], check=True)
         for _ in range(4):

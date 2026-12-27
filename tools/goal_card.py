@@ -29,7 +29,7 @@ def _fit(t, badge):
     return int(min(66, (500 - 52) / (w + 1.15) if badge else 500 / w))
 
 
-def page(home, away, gh, ga, minute, scorer, team, photo=None, bust=False, detail="", no=None, poss=None):
+def page(home, away, gh, ga, minute, scorer, team, photo=None, bust=False, detail="", no=None, poss=None, shirts=("#e9ebf0", "#5a5f69")):
     """home/away/team = Arabic names for the text; team = the club the goal counts for. detail: '' | 'Penalty' | 'Own Goal'."""
     f = lambda n: "file://%s/assets/fonts/%s" % (ROOT, n)
     logo = "file://%s/assets/logo-clear.png" % ROOT
@@ -44,7 +44,7 @@ def page(home, away, gh, ga, minute, scorer, team, photo=None, bust=False, detai
     label = "هدف عكسي" if own else "جوووووووووووووول!"
     note = "ركلة جزاء" if detail == "Penalty" else ""
     e = html.escape
-    row = lambda n, g, hit, ps=None: '<div class="r%s"><span class="c">%s</span><span class="n">%s</span><b>%s</b></div>' % (" hit" if hit else "", B._crest(n).replace('class="cr"', 'class="cr" style="filter:brightness(0) invert(1)"' if n == "توتنهام" else 'class="cr"'), e(n) + ('<small>الاستحواذ <em>%d%%</em><i><u style="width:%d%%"></u></i></small>' % (ps, ps) if ps else ""), g)
+    row = lambda n, g, hit, ps=None, sh=None: '<div class="r%s"><span class="c">%s</span><span class="n">%s</span><b>%s</b></div>' % (" hit" if hit else "", B._crest(n).replace('class="cr"', 'class="cr" style="filter:brightness(0) invert(1)"' if n == "توتنهام" else 'class="cr"'), e(n) + ('<small>الاستحواذ <em>%d%%</em><i><u style="width:%d%%;background:%s"></u></i></small>' % (ps, ps, sh) if ps else ""), g)
     return """<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
 @font-face{font-family:Cairo;font-weight:700;src:url(%s)}@font-face{font-family:Cairo;font-weight:900;src:url(%s)}@font-face{font-family:CairoL;font-weight:900;src:url(%s)}
 @font-face{font-family:Zain;font-weight:900;src:url(ZAINF)}@font-face{font-family:Zain;font-weight:700;src:url(ZAINB)}
@@ -67,7 +67,7 @@ def page(home, away, gh, ga, minute, scorer, team, photo=None, bust=False, detai
 .r{display:flex;align-items:center;gap:22px;height:92px;padding:0 24px 0 28px;border-radius:18px;background:rgba(255,255,255,.07);margin-top:14px;font-weight:900;font-size:38px}
 .r.hit{background:rgba(255,255,255,.17);border:3px solid rgba(255,255,255,.85)}
 .r .c{width:70px;text-align:center}.cr{width:66px;height:66px;object-fit:contain;display:block;margin:auto}.r .n{flex:1}.r b{font-family:CairoL,Cairo;font-size:62px;line-height:1}
-.r small{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700;line-height:1;color:#cfd3da;margin-top:3px}.r small em{font-style:normal;font-family:CairoL,Cairo;font-weight:900;font-size:25px;color:#fff;direction:ltr}.r small i{flex:1;height:9px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden}.r small u{display:block;height:100%%;border-radius:5px;background:#ff3b3b}.r .n{line-height:1.15}
+.r small{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700;line-height:1;color:#cfd3da;margin-top:3px}.r small em{font-style:normal;font-family:CairoL,Cairo;font-weight:900;font-size:25px;color:#fff;direction:ltr}.r small i{flex:1;height:13px;border-radius:7px;background:rgba(255,255,255,.16);overflow:hidden}.r small u{display:block;box-sizing:border-box;height:100%%;border-radius:7px;border:2px solid #fff}.r .n{line-height:1.15}
 .wm{position:absolute;left:44px;bottom:20px;font-family:CairoL,Cairo;font-weight:900;font-size:28px;text-shadow:0 2px 6px #000}
 </style></head><body><div class="card"><img class="mark" src="%s"><div class="stripe"></div><img class="logo" src="%s">
 <div class="glow"></div>%s<div class="name"%s>%s</div>
@@ -75,7 +75,7 @@ def page(home, away, gh, ga, minute, scorer, team, photo=None, bust=False, detai
         f("cairo-arabic-700-normal.woff2"), f("cairo-arabic-900-normal.woff2"), f("cairo-latin-900-normal.woff2"),
         col, " grayscale(.35)" if own else "", _fit(scorer or team, no and scorer and not own),
         84 if own else 61, "#cfd3da" if own else "#fff", logo, logo, (pic + '<div class="floor"></div>') if bust and photo and not own else ('<div class="floor"></div>' + pic), ' style="font-family:Cairo"' if not scorer else "", (('<i>%s</i>' % no) if no and scorer and not own else "") + e(scorer or team), label,
-        " • ".join(x for x in ("الدقيقة %s" % minute if minute else "", note) if x), row(home, gh, team == home, poss and poss[0]), row(away, ga, team == away, poss and poss[1]))
+        " • ".join(x for x in ("الدقيقة %s" % minute if minute else "", note) if x), row(home, gh, team == home, poss and poss[0], shirts[0]), row(away, ga, team == away, poss and poss[1], shirts[1]))
 
 
 def make(*a, **k):

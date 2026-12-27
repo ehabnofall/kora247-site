@@ -129,7 +129,8 @@ LEAGUE_AR = {"CAF Confederation Cup": "كأس الكونفدرالية الأف�
              "Premier League": "الدوري المصري", "Egypt Cup": "كأس مصر", "League Cup": "كأس الرابطة",
              "Africa Cup of Nations": "كأس الأمم الأفريقية", "World Cup": "كأس العالم", "Friendlies": "مباراة ودية"}
 HOURS = ["الثانية عشرة", "الواحدة", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة", "الحادية عشرة"]
-KITS = {"Al Ahly": {"body": "#d90f0f", "trim": "#ffffff", "num": "#ffffff"},
+KITS = {"Pyramids FC": {"body": "#6cc5f0", "trim": "#ffffff", "num": "#14264a"}, "Al Ittihad": {"body": "#0a8a3c", "trim": "#ffffff", "num": "#ffffff"},
+        "Al Ahly": {"body": "#d90f0f", "trim": "#ffffff", "num": "#ffffff"},
         "Zamalek SC": {"body": "#ffffff", "trim": "#c8102e", "num": "#c8102e", "stripe": "#c8102e"},
         "Egypt": {"body": "#c8102e", "trim": "#ffffff", "num": "#ffffff"},
         "Ceramica Cleopatra": {"body": "#0a1040", "trim": "#ffffff", "num": "#ffffff"},
@@ -266,6 +267,25 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
                 print("possession failed:", e)
         return _ps[h, a]
 
+    def shirts(h, a):
+        """shirt colours worn tonight (home, away) for the possession bar (BOBOS 27 Dec 2026: the bar has the colour of the shirts, never our red).
+        1) tools/lineup_manual.json {fixture: {"kits": {home, away}}} (flash.py writes it), 2) the API line-up colours, 3) the usual kit."""
+        c = {h: _kit(h, None, False)["body"], a: _kit(a, None, False)["body"]}
+        try:
+            fid = str(next(f["id"] for f in fixtures if (f["home"], f["away"]) == (h, a)))
+            for t in get("fixtures/lineups?fixture=%s" % fid).get("response", []):
+                n, k = (t.get("team") or {}).get("name"), (((t.get("team") or {}).get("colors") or {}).get("player") or {}).get("primary")
+                if n in c and k:
+                    c[n] = "#" + k.lstrip("#")
+        except Exception as e:
+            print("shirt colours failed:", e)
+        try:
+            m = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lineup_manual.json"), encoding="utf-8")).get(fid, {}).get("kits") or {}
+            c.update({n: k for n, k in m.items() if n in c})
+        except Exception:
+            pass
+        return c[h], c[a]
+
     def push(text, ev=None, card=None, quiet=False):
         """ev = (kind, home_en, away_en, gh, ga, minute, scorer): every watched moment goes to Facebook with a banner.
         card = {team, photo, bust, detail, name}: goal picture with the scorer's photo (goal_card.py), ordinary banner if it fails.
@@ -282,6 +302,8 @@ def run(fixtures, get, post=send, key=None, state=None, fb_token=None, fb_post=f
                         bf = _b.make
                     k, h, a, gh_, ga_, mn, sc = ev
                     kw = {"poss": possession(h, a)} if k in ("goal", "ht", "h2", "ft") and banner_fn is None else {}
+                    if kw.get("poss"):
+                        kw["shirts"] = shirts(h, a)
                     if card and banner_fn is None:
                         try:
                             import goal_card as _g
