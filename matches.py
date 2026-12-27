@@ -48,7 +48,7 @@ def _story_links():
         t = {_CL.get(m['ha']), _CL.get(m['aa'])}
         sc = _re.compile(r'(?<!\d)(%s-%s|%s-%s)(?!\d)' % (m['gh'], m['ga'], m['ga'], m['gh']))
         for i, iso, c, txt in st:
-            if ((t == c) or (c < t and all(_n(x) in txt for x in (m['ha'], m['aa'])))) and 0 <= (dt.date.fromisoformat(iso) - d).days <= 1 and sc.search(txt) and 'expected' not in i:
+            if ((t == c) or (c < t and all(_n(x) in txt for x in (m['ha'], m['aa'])))) and 0 <= (dt.date.fromisoformat(iso) - d).days <= 1 and sc.search(txt) and not _re.search('expected(?!-goals)', i):
                 out[m['id']] = i
                 break
     return out
@@ -105,9 +105,36 @@ if(list){if(EN)title('All the matches we covered');
 if(one){var id=(location.search.match(/[?&]id=(\d+)/)||[])[1],part='s',last='';
  var ST=[['pos','الاستحواذ','Possession'],['xg','الأهداف المتوقعة','Expected goals'],['sh','التسديدات','Shots'],['on','على المرمى','On target'],['in','من داخل المنطقة','Inside the box'],['co','الركنيات','Corners'],['pa','التمريرات الصحيحة','Accurate passes'],['fo','الأخطاء','Fouls'],['of','التسلل','Offsides'],['sv','تصديات الحارس','Saves']];
  var rgb=function(c){c=c.replace('#','');if(c.length===3)c=c.replace(/./g,'$&$&');return [0,2,4].map(function(i){return parseInt(c.substr(i,2),16);});},far=function(a,b){a=rgb(a);b=rgb(b);return Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2]);};
- var bars=function(m){var s=m[part]||{},k=(m.kit||['#444','#444']).slice(),h='';[m.ha,m.aa].forEach(function(n,i){if(k[i]==='#444')k[i]=KC[CL[n]]||'#5a606d';});if(far(k[0],k[1])<110)k[1]=far(k[0],'#e9ebf0')>200?'#e9ebf0':'#241f20';ST.forEach(function(x){var v=s[x[0]];if(!v)return;var a=v[0],b=v[1],mx=Math.max(a,b)||1,f=function(n){return x[0]==='xg'?n.toFixed(2):n;};
+ var kits=function(m){var k=(m.kit||['#444','#444']).slice();[m.ha,m.aa].forEach(function(n,i){if(k[i]==='#444')k[i]=KC[CL[n]]||'#5a606d';});if(far(k[0],k[1])<110)k[1]=far(k[0],'#e9ebf0')>200?'#e9ebf0':'#241f20';return k;};
+ var bars=function(m){var s=m[part]||{},k=kits(m),h='';ST.forEach(function(x){var v=s[x[0]];if(!v)return;var a=v[0],b=v[1],mx=Math.max(a,b)||1,f=function(n){return x[0]==='xg'?n.toFixed(2):n;};
   if(x[0]==='pos')h+='<div class="s big"><div class="l"><b>'+a+'%</b><span>'+L(x[1],x[2])+'</span><b>'+b+'%</b></div><div class="pb"><u style="width:'+a+'%;background:'+k[0]+'"></u><u style="flex:1;border-inline-start:2px solid #888;background:'+k[1]+'"></u></div></div>';
   else h+='<div class="s"><div class="l"><b'+(a>b?' class="w"':'')+'>'+f(a)+'</b><span>'+L(x[1],x[2])+'</span><b'+(b>a?' class="w"':'')+'>'+f(b)+'</b></div><div class="b2" ><i>'+(a?'<u style="width:'+100*a/mx+'%;background:'+k[0]+'"></u>':'')+'</i><i>'+(b?'<u style="width:'+100*b/mx+'%;background:'+k[1]+'"></u>':'')+'</i></div></div>';});return h;};
+ /* BOBOS 27 Dec 21:58 (Cairo): every match's numbers can be shared: buttons + a picture with our watermark (drawn here on a canvas, 1080x1350) */
+ var PIC=null,im=function(u){return new Promise(function(ok){var i=new Image();i.onload=function(){ok(i);};i.onerror=function(){ok(null);};i.src=u;});};
+ var picture=function(m){var W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d'),X=function(x){return EN?x:W-x;},k=kits(m);
+  var ic=function(a){return CL[a]?im('/assets/clubs/'+CL[a]+'.png'):Promise.resolve(null);};
+  return Promise.all([im('/assets/logo-original.png'),im('/assets/btn/tag-long.png'),ic(m.ha),ic(m.aa),document.fonts.load('900 40px Cairo','أ1A'),document.fonts.load('700 40px Cairo','أ1A')]).then(function(r){
+   var T=function(t,x,y,z,w,al,col,mx){g.direction=EN?'ltr':'rtl';g.textAlign=al||'center';g.fillStyle=col||'#fff';g.textBaseline='middle';do{g.font=w+' '+z+'px Cairo, sans-serif';z-=2;}while(mx&&g.measureText(t).width>mx&&z>18);g.fillText(t,x,y);};
+   var b=g.createRadialGradient(W*.5,H*.3,60,W*.5,H*.42,H*.8);b.addColorStop(0,'#5a0c10');b.addColorStop(.5,'#2a0507');b.addColorStop(1,'#070102');g.fillStyle=b;g.fillRect(0,0,W,H);
+   var lo=r[0];if(lo){var lh=1000*lo.height/lo.width;g.save();g.globalAlpha=.2;g.translate(W/2,H*.62);g.rotate(-.2);g.drawImage(lo,-500,-lh/2,1000,lh);g.restore();var h2=290*lo.height/lo.width;g.drawImage(lo,X(145)-145+(EN?30:-30),24,290,h2);}
+   var lab=L('أرقام المباراة','Match numbers')+(part==='s1'?L(' - الشوط الأول',' - First half'):part==='s2'?L(' - الشوط الثاني',' - Second half'):'');
+   if(r[1]){g.drawImage(r[1],X(740)-280,46,560,96);}T(lab,X(740),98,38,900,'center','#fff',430);
+   T(day(m.ts),W/2,196,30,700,'center','#ffd0d0');T(lg(m),W/2,238,28,700,'center','#ffd0d0');
+   [[r[2],250,EN?m.h:m.ha],[r[3],830,EN?m.a:m.aa]].forEach(function(q){var i=q[0];if(i){var z=Math.min(200/i.width,200/i.height);g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=24;g.drawImage(i,X(q[1])-i.width*z/2,376-i.height*z/2,i.width*z,i.height*z);g.restore();}T(q[2],X(q[1]),514,46,900,'center','#fff',430);});
+   g.direction='ltr';T('',0,0,20,700);g.direction='ltr';g.textAlign='center';g.fillStyle='#fff';g.font='900 120px Cairo, sans-serif';g.fillText(EN?m.gh+' - '+m.ga:m.ga+' - '+m.gh,W/2,372);T(stt(m),W/2,458,30,900,'center','#ff6b6b');
+   var gl=[[],[]];m.ev.forEach(function(e){if(['goal','pen','own'].indexOf(e.k)>=0)gl[e.s].push(e);});var most=0;gl.forEach(function(a,i){a.slice(0,3).forEach(function(e,n){most=Math.max(most,n+1);T((EN?e.pe:e.p)+(e.k==='pen'?L(' (ر.ج)',' (pen)'):e.k==='own'?L(' (عكسي)',' (og)'):'')+'  '+(e.m+(e.x||0)),X(i?830:250),566+n*36,27,700,'center','#ffd0d0',440);});});
+   var s=m[part]||{},R=ST.filter(function(x){return s[x[0]];}).slice(0,8),y=Math.max(600,570+most*36+12),st=Math.min(86,(1276-y)/R.length);
+   R.forEach(function(x){var v=s[x[0]],f=function(n){return x[0]==='xg'?n.toFixed(2):x[0]==='pos'?n+'%':String(n);},tot=(v[0]+v[1])||1,w=(W-140-6)*(v[0]+v[1]?v[0]/tot:.5),q=st*.36;
+    T(f(v[0]),X(70),y+q,40,900,EN?'left':'right');T(L(x[1],x[2]),W/2,y+q,31,700,'center','#ffd0d0');T(f(v[1]),X(W-70),y+q,40,900,EN?'right':'left');
+    var by=y+st*.66,bh=20;g.save();g.beginPath();var rr=function(a,b,w,h,r){g.moveTo(a+r,b);g.arcTo(a+w,b,a+w,b+h,r);g.arcTo(a+w,b+h,a,b+h,r);g.arcTo(a,b+h,a,b,r);g.arcTo(a,b,a+w,b,r);g.closePath();};rr(70,by,W-140,bh,10);g.clip();g.fillStyle=k[1];g.fillRect(70,by,W-140,bh);g.fillStyle=k[0];g.fillRect(EN?70:W-70-w,by,w,bh);g.fillStyle='#fff';g.fillRect((EN?70+w:W-70-w)-2,by,4,bh);g.restore();g.beginPath();rr(70,by,W-140,bh,10);g.strokeStyle='#fff';g.lineWidth=3;g.stroke();y+=st;});
+   T('kora247.online',W/2,1314,34,900,'center','#fff');
+   return new Promise(function(ok){c.toBlob(function(bl){ok(bl);},'image/jpeg',.92);});});};
+ var ready=function(m){PIC=null;var p=part;picture(m).then(function(b){if(p!==part)return;PIC=b;var i=document.getElementById('km-pic');if(i&&b){if(i.src)URL.revokeObjectURL(i.src);i.src=URL.createObjectURL(b);i.style.display='block';}}).catch(function(){});};
+ var fname=function(m){return 'kora247-'+m.id+(part==='s'?'':'-'+part)+'.jpg';};
+ var save=function(m){if(!PIC)return;var a=document.createElement('a');a.href=URL.createObjectURL(PIC);a.download=fname(m);document.body.appendChild(a);a.click();a.remove();};
+ var share=function(m){if(!PIC)return;var f=null;try{f=new File([PIC],fname(m),{type:'image/jpeg'});}catch(e){}var u='https://kora247.online/live/matches/'+m.id+'.html';if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:document.title.split(' | ')[0]+'\n'+u}).catch(function(){});else save(m);};
+ var shareCard=function(m){var u='https://kora247.online/live/matches/'+m.id+'.html',b='font-family:inherit;border:0;cursor:pointer;font-weight:900;font-size:16px;padding:12px 22px',num=Object.keys(m.s||{}).length>2;
+  return '<div class="k"><h2>'+L('شارك أرقام المباراة','Share the match numbers')+'</h2>'+(num?'<img id="km-pic" alt="'+L('صورة أرقام المباراة','Match numbers picture')+'" style="display:none;width:100%;max-width:420px;height:auto;margin:0 auto 14px;border-radius:14px"><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:16px"><button class="b3d" id="km-sh" style="'+b+'">'+L('شارك الصورة','Share the picture')+'</button><button class="b3d" id="km-sv" style="'+b+'">'+L('حمّل الصورة','Save the picture')+'</button></div>':'')+__BAR__+'</div>';};
  var ev=function(m){if(!m.ev.length)return '';var h='',sep=false,HTs='<div class="sep"><span>'+L('نهاية الشوط الأول','Half-time')+(m.ht&&m.ht[0]!=null?' <bdi>'+m.ht[0]+'</bdi> - <bdi>'+m.ht[1]+'</bdi>':'')+'</span></div>';
   m.ev.forEach(function(e){if(!sep&&e.m>45){h+=HTs;sep=true;}
    var p=esc(EN?e.pe:e.p),q=e.q?esc(EN?e.qe:e.q):'',ic='',t='';
@@ -123,14 +150,18 @@ if(one){var id=(location.search.match(/[?&]id=(\d+)/)||[])[1],part='s',last='';
   h+=ev(m);
   if(Object.keys(m.s||{}).length>2){var T=[['s',L('المباراة كلها','Full match')],['s1',L('الشوط الأول','First half')],['s2',L('الشوط الثاني','Second half')]].filter(function(x){return Object.keys(m[x[0]]||{}).length>2;});
    h+='<div class="k"><h2>'+L('أرقام المباراة','Match numbers')+'</h2>'+(T.length>1?'<div class="kt">'+T.map(function(x){return '<button data-p="'+x[0]+'"'+(x[0]===part?' class="on"':'')+'>'+x[1]+'</button>';}).join('')+'</div>':'')+'<div id="km-b">'+bars(m)+'</div></div>';}
+  h+=shareCard(m);
   if(m.best&&(m.best[0]||m.best[1]))h+='<div class="k"><h2>'+L('الأعلى تقييمًا','Best rated')+'</h2><div class="t">'+m.best.map(function(b){return b?'<div>'+esc(EN?b.ne:b.n)+'<em>'+b.r.toFixed(1)+'</em></div>':'<span></span>';}).join('')+'</div></div>';
   h+='<div style="display:flex;gap:12px;flex-wrap:wrap">'+(SL[m.id]?'<a class="b3d" style="text-decoration:none;font-weight:900;font-size:16px;padding:12px 22px" href="/news/'+SL[m.id]+'.html">'+L('اقرأ خبر المباراة','Read the match story')+'</a>':'')+'<a class="b3d" style="text-decoration:none;font-weight:900;font-size:16px;padding:12px 22px" href="/matches.html">'+L('كل المباريات','All matches')+'</a></div>';
-  one.innerHTML=h;one.querySelectorAll('.kt button').forEach(function(b){b.onclick=function(){part=b.dataset.p;one.querySelectorAll('.kt button').forEach(function(x){x.className=x===b?'on':'';});document.getElementById('km-b').innerHTML=bars(m);};});};
+  one.innerHTML=h;one.querySelectorAll('.kt button').forEach(function(b){b.onclick=function(){part=b.dataset.p;one.querySelectorAll('.kt button').forEach(function(x){x.className=x===b?'on':'';});document.getElementById('km-b').innerHTML=bars(m);ready(m);};});
+  if(document.getElementById('km-sh')){document.getElementById('km-sh').onclick=function(){share(m);};document.getElementById('km-sv').onclick=function(){save(m);};ready(m);}};
  var load=function(){j('/live/matches/'+id+'.json').then(function(m){var s=JSON.stringify(m);if(s!==last){last=s;draw1(m);}if(ON.indexOf(m.st)>=0)setTimeout(load,45000);}).catch(function(){if(!last)one.innerHTML='<p class="mu">'+L('المباراة غير موجودة.','Match not found.')+'</p><a href="/matches.html">'+L('كل المباريات','All matches')+'</a>';else setTimeout(load,60000);});};
  if(id)load();else location.replace('/matches.html');}
 })();
 </script>'''
+_bar = share_bar('https://kora247.online/live/matches/IDID.html', 'TTTT').replace('\n', '')
+JS_M = JS_M.replace('__BAR__', _json.dumps(_bar, ensure_ascii=False).replace('</', '<\\/') + ".split('IDID').join(m.id).split('data-title=\"TTTT\"').join('data-title=\"'+esc(document.title.split(' | ')[0])+'\"').split('TTTT').join(encodeURIComponent(document.title.split(' | ')[0]))", 1)
 JS_M = JS_M.replace('__CLUBS__', _json.dumps(_CL, ensure_ascii=False), 1).replace('__KITS__', _json.dumps(_kits()), 1).replace('__LINKS__', _json.dumps(_story_links()), 1)
 open(f'{SITE}/matches.html', 'w', encoding='utf-8').write(nav_href(page_shell('__none__', 'نتائج وأرقام كل المباريات | Kora247', 'كل المباريات التي غطاها Kora247 مرتبة من الأحدث إلى الأقدم: النتيجة والأهداف والبطاقات والاستحواذ والتسديدات لكل مباراة.', 'كل المباريات', CSS_M + '<div class="km" id="km-list"></div>' + JS_M), 'matches.html'))
-open(f'{SITE}/match.html', 'w', encoding='utf-8').write(nav_href(page_shell('__none__', 'أحداث وأرقام المباراة | Kora247', 'أحداث المباراة بالدقيقة والاستحواذ والتسديدات والركنيات وأعلى اللاعبين تقييمًا.', 'أحداث وأرقام المباراة', CSS_M + '<div class="km" id="km-one" style="max-width:720px;margin:0 auto"></div>' + JS_M), 'matches.html'))
+open(f'{SITE}/match.html', 'w', encoding='utf-8').write(nav_href(page_shell('__none__', 'أحداث وأرقام المباراة | Kora247', 'أحداث المباراة بالدقيقة والاستحواذ والتسديدات والركنيات وأعلى اللاعبين تقييمًا.', 'أحداث وأرقام المباراة', CSS_M + '<div class="km" id="km-one" style="max-width:720px;margin:0 auto"></div>' + JS_M + SHARE_JS), 'matches.html'))
 print('match pages built', len(_story_links()), 'stories linked')

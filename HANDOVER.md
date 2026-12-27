@@ -366,3 +366,5 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 27 Dec 21:30 (Cairo): the live job had hung in a git conflict (it and matches.yml both wrote live/matches/*.json) from 21:14 to 21:29. Fix: tools/live_sync.sh (pull/push that rescues itself; the job's own live files win). Do not dispatch matches.yml for a match that is being played.
 
 - 27 Dec 21:40 (Cairo): BOBOS could not find the match pages from the home page -> menu button «أرقام المباريات» (stats_btn.py on his blank buttons, navbtn/stats-*.webp, after the league tables). RULE: every new page gets a visible way in from the HOME page before saying it is ready.
+
+- 27 Dec 22:10 (Cairo), BOBOS 21:58: every match page has share buttons + a picture of the numbers with our watermark (canvas in matches.py `picture()`, 1080x1350, follows the chosen half and language). Shared address = live/matches/<id>.html (title with the score, then forwards to match.html), written by match_data.share_page. After the final whistle the API still corrects its numbers: read live/matches/<id>.json right before publishing a report.
