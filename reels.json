@@ -1,5 +1,51 @@
 [
 {
+"id": "tawfik-mohamed-returns-ahly-starting-lineup-ittihad-left-back-ashour-squad-after-final-training",
+"title": "عاد من الإصابة خطوة خطوة.. توفيق محمد أساسي في يسار الأهلي أمام الاتحاد، وعاشور ينتظر كلمة اليوم",
+"h1": "توفيق محمد يعود<br>إلى تشكيل الأهلي",
+"sub": "أمام الاتحاد السكندري الاثنين",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-27T09:59:33+02:00"
+},
+{
+"id": "ittihad-free-buses-fans-al-salam-ahly-monday-fan-id-shatby-one-pm-fourth-place",
+"title": "من الشاطبي إلى السلام مجانًا.. الاتحاد السكندري ينقل جماهيره إلى القاهرة لمواجهة الأهلي",
+"h1": "أوتوبيسات مجانية<br>لجماهير الاتحاد",
+"sub": "إلى استاد السلام لمواجهة الأهلي",
+"big": "",
+"tag": "الاتحاد السكندري",
+"clubs": [
+"ittihad",
+"ahly"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-27T09:59:33+02:00"
+},
+{
+"id": "fatouh-five-days-free-agent-zamalek-offer-20-25-million-three-seasons-libyan-clubs",
+"title": "خمسة أيام ويصبح حرًا.. الزمالك يجهز عرضًا لأحمد فتوح حتى لا يخسره بلا مقابل",
+"h1": "خمسة أيام فقط<br>أمام الزمالك وفتوح",
+"sub": "عرض تجديد لثلاثة مواسم",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-27T09:59:33+02:00"
+},
+{
 "id": "zamalek-attack-pyramids-four-goals-conceded-dabbagh-mansy-summit-tonight-ibrahim-salah",
 "title": "أربعة أهداف فقط في 12 مباراة.. كيف يكسر الزمالك جدار بيراميدز الليلة؟",
 "h1": "جدار بيراميدز<br>أمام الزمالك الليلة",
@@ -573,52 +619,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-26T13:41:59+02:00"
-},
-{
-"id": "ronaldo-eight-goals-from-1000-nassr-rest-al-wasl-hilal-derby-january-1",
-"title": "ثمانية أهداف تفصله عن الخلود.. رونالدو قد يستريح غدًا كي يبدأ عام الألف من ديربي الهلال",
-"h1": "رونالدو على بُعد<br>8 أهداف من الألف",
-"sub": "راحة محتملة قبل ديربي الهلال",
-"big": "",
-"tag": "الدوري السعودي",
-"clubs": [
-"hilal",
-"nassr"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-26T13:41:59+02:00"
-},
-{
-"id": "ahly-fly-hurghada-to-morocco-january-6-private-jet-gouna-raja-confederation",
-"title": "من الملعب إلى الطائرة.. الأهلي يفكر في اختصار الطريق إلى الرجاء برحلة مباشرة من الغردقة",
-"h1": "الأهلي إلى المغرب<br>يوم 6 يناير",
-"sub": "رحلة مباشرة من الغردقة على الطاولة",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"raja",
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "cup",
-"time": "2026-12-26T12:42:43+02:00"
-},
-{
-"id": "fatouh-winger-plan-moetamad-gamal-banza-replacement-pyramids-wensh-gaber-out",
-"title": "ظهير في ثوب جناح.. الفكرة التي أعدها معتمد جمال لتعويض بانزا يهددها جسد فتوح",
-"h1": "فتوح جناحًا؟<br>فكرة تنتظر الطبيب",
-"sub": "خطة معتمد جمال لتعويض بانزا",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-26T12:42:43+02:00"
 }
 ]
