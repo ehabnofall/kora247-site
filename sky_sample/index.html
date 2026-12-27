@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سما Kora247</title>
+<meta name="claude:search" content="Sample of a live weather sky behind the Kora247 logo. A person taps a weather and a time of day and watches the sky behind the logo change. Arabic page with a full width moving sky on top and large buttons under it.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0d0f);--ink:light-dark(#16161a,#f3f3f5);--b:light-dark(#eceef2,#232329);--m:light-dark(#4b5563,#b6bac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 Cairo,sans-serif}
+main{max-width:760px;margin:auto;padding:18px 16px 40px}h1{font-size:28px;line-height:1.25;margin:0 0 4px}h2{font-size:18px;margin:22px 0 8px}p{margin:0;color:var(--m)}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+button{font:700 16px Cairo,sans-serif;min-height:50px;border:0;border-radius:12px;background:var(--b);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:#d90f0f;color:#fff}button:focus-visible{outline:3px solid #1b6ef3;outline-offset:2px}
+</style></head><body>
+<style>header{position:relative;height:246px;overflow:hidden;border-bottom:4px solid #d90f0f;background:#5aa7e8}header>*{z-index:2}
+.lg{position:absolute;right:18px;top:12px;width:300px;height:150px;background:url(logo-slot.png) 0 0/300px 150px}
+.bl{position:absolute;left:62px;top:58px;width:46px;height:46px;border-radius:50%;background:url(ball-roll.webp) 0 0/2500% 100%;animation:k 1.6s steps(24) infinite}@keyframes k{to{background-position:100% 0}}
+.bt{position:absolute;left:10px;bottom:0;height:130px}.se{position:absolute;right:18px;top:174px;width:174px;height:50px;border-radius:25px;background:#fff;border:2px solid #c9cdd6;color:#6b7280;padding:9px 16px;font-size:15px;white-space:nowrap;overflow:hidden}
+@media(min-width:700px){header{height:176px}.lg{right:6%}.bt{left:27%;height:160px}.se{right:auto;left:3%;top:62px;width:240px}}
+@media(max-width:380px){.lg{right:4px}.se{right:8px}}</style>
+<header id="h"><div class="lg"><span class="bl"></span></div><img class="bt" src="bot-ar-still.webp" alt=""><div class="se">ابحث عن لاعب أو فريق…</div></header>
+<main><h1>السما بتتغير مع الطقس</h1><p>دي عينة. اختار الحالة والوقت وبص فوق.</p>
+<h2>الطقس</h2><div class="g" id="w"></div><h2>الوقت</h2><div class="g" id="t"></div></main>
+<script src="sky.js"></script><script>{
+const W=[['صافي',0],['غيوم خفيفة',2],['غيوم',3],['مطر خفيف',61],['مطر شديد',65],['رعد وبرق',95],['ثلج',73],['شبورة',45]],T=[['نهار',1,0],['غروب',.35,1],['ليل',0,0]];
+const sky=window.K247Sky&&K247Sky(document.getElementById('h'));let w=1,t=0;
+const fill=(id,a,f)=>{const e=document.getElementById(id);a.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x[0];b.onclick=()=>{f(i);go()};e.append(b)})};
+const go=()=>{[['w',w],['t',t]].forEach(([id,n])=>[...document.getElementById(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n)));sky&&sky.set({code:W[w][1],day:T[t][1],dusk:T[t][2],wind:16})};
+fill('w',W,i=>w=i);fill('t',T,i=>t=i);go();
+}</script></body></html>
