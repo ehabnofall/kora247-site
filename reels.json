@@ -1,5 +1,51 @@
 [
 {
+"id": "zamalek-last-win-pyramids-april-84th-minute-bizera-banza-both-missing-seven-starters-in-squad",
+"title": "هدف في الدقيقة 84 قبل ثمانية أشهر.. صانعه موقوف ومسجله غائب والزمالك يعود إلى بيراميدز",
+"h1": "هدف الدقيقة 84<br>هل يتكرر الليلة؟",
+"sub": "الزمالك هزم بيراميدز 1-0 في أبريل",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"pyramids"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-27T10:57:14+02:00"
+},
+{
+"id": "ben-sharki-ahly-agreement-two-seasons-salary-cap-exception-agent-session-before-january",
+"title": "موسمان واستثناء من سقف الرواتب.. الأهلي يقترب من توقيع أشرف بن شرقي قبل أن يدق جرس يناير",
+"h1": "بن شرقي والأهلي<br>موسمان وينتظر التوقيع",
+"sub": "استعداد لتجاوز سقف الرواتب",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-27T10:57:14+02:00"
+},
+{
+"id": "salah-127-points-turkish-league-fantasy-top-15-goal-contributions-trabzonspor-third",
+"title": "127 نقطة ولا أحد فوقه.. محمد صلاح يتصدر لعبة فانتازي الدوري التركي في موسمه الأول",
+"h1": "صلاح يتصدر فانتازي<br>الدوري التركي",
+"sub": "127 نقطة بعد 16 جولة",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"trabzonspor"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-27T10:57:14+02:00"
+},
+{
 "id": "tawfik-mohamed-returns-ahly-starting-lineup-ittihad-left-back-ashour-squad-after-final-training",
 "title": "عاد من الإصابة خطوة خطوة.. توفيق محمد أساسي في يسار الأهلي أمام الاتحاد، وعاشور ينتظر كلمة اليوم",
 "h1": "توفيق محمد يعود<br>إلى تشكيل الأهلي",
@@ -572,52 +618,5 @@
 "hero": false,
 "section": "pros",
 "time": "2026-12-26T14:42:53+02:00"
-},
-{
-"id": "zamalek-expected-lineup-pyramids-summit-soliman-bentayg-saeed-dabbagh-ishu-ashraf",
-"title": "أحد عشر لاعبًا وخمس علامات استفهام.. تشكيل الزمالك المتوقع أمام بيراميدز بعد عاصفة الغيابات",
-"h1": "تشكيل الزمالك المتوقع<br>أمام بيراميدز",
-"sub": "إيشو وحسام أشرف حول الدباغ",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"pyramids"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-26T13:41:59+02:00"
-},
-{
-"id": "ben-sharki-top-scorer-zamalek-pyramids-meetings-four-goals-now-ahly-player",
-"title": "هداف القمة لن يلعبها.. بن شرقي يتصدر هدافي الزمالك وبيراميدز وهو يرتدي قميص الأهلي",
-"h1": "بن شرقي هداف<br>قمة لن يلعبها",
-"sub": "4 أهداف في مواجهات الزمالك وبيراميدز",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"pyramids",
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-26T13:41:59+02:00"
-},
-{
-"id": "pyramids-marei-samy-return-suspension-zamalek-lasheen-karti-final-test",
-"title": "المتصدر يستعيد جداره.. مرعي وسامي يعودان إلى بيراميدز ولاشين والكرتي أمام الاختبار الأخير",
-"h1": "مرعي وسامي يعودان<br>إلى دفاع بيراميدز",
-"sub": "لاشين والكرتي ينتظران الحسم",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"pyramids"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-26T13:41:59+02:00"
 }
 ]
