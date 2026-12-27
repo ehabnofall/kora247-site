@@ -101,6 +101,10 @@ nav a.n3d,nav a.b3d{background-color:transparent!important;background-repeat:no-
 nav a.n3d::before,nav a.b3d::before,nav a.n3d::after,nav a.b3d::after{display:none!important;content:none!important}
 nav a.n3d:active,nav a.b3d:active{transform:scale(.97)}
 /* BOBOS 22 Dec: his images for the other buttons (play with sound / mute / full table / national teams page / more news / all fixtures) */
+/* BOBOS 27 Dec 2026: every old red button = his own red and gold button (assets/btn/red.webp, stretched in the middle only) */
+.b3d:not(.kx):not(nav a):not(#k247-back):not(#k247-lang){background:none!important;box-shadow:none!important;border:solid transparent!important;border-width:0 22px!important;border-image:url("/assets/btn/red.webp?v=1") 0 64 fill/0 22px/0 stretch!important;border-radius:0!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.5)!important;padding:10px 4px!important;min-height:46px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.35!important}
+.b3d[hidden]{display:none!important}
+.b3d:not(.kx):not(nav a):not(#k247-back):not(#k247-lang):active{transform:scale(.96);filter:brightness(.6)}
 .kx{background:transparent no-repeat center/contain!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:transparent!important;text-shadow:none!important;font-size:0!important;padding:0!important;width:230px!important;max-width:100%;aspect-ratio:420/98;display:inline-block;transition:transform .08s,filter .08s}
 .kx::before,.kx::after{display:none!important;content:none!important}
 .kx:active{transform:scale(.96);filter:brightness(.6)}
