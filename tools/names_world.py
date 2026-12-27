@@ -17,7 +17,7 @@ EGY = {"M. Abdel Hamid": "عبد الحميد", "M. Tayeb": "طيب", "M. El Nah
  "Abderrahim Deghmoum": "عبد الرحيم دغموم", "Mohamed Saied Zika": "محمد زيكا", "P. Tweneboah": "تويني بواه", "Ramez Milad": "رامز ميلاد", "Mostafa Shehata": "مصطفى شحاتة", "Ahmed Belya": "أحمد بلية", "Mohamed Seha": "محمد سيحا", "M. Tony": "توني",
  "Adel Bettaieb": "عادل بالطيب", "ismail khafi": "إسماعيل خافي", "youness dahmani": "يونس الدحماني", "Mohamed Al Makahasi": "محمد المكعازي", "Mathias Oyewusi": "ماتياس أويووسي", "Mohamed Abu Zraiq": "محمد أبو زريق", "S. Aziz Ki": "عزيز كي", "F. Ngoma": "نجوما",
  "S. Mwalimu": "مواليمو", "E. Mwijage": "مويجاجي", "O. El Saaiy": "عمر الساعي", "Pape Badji": "بابي بادجي", "A. Samadou": "سامادو",
- "AhmedAbdelkader": "أحمد عبد القادر", "Mohamed Ahmad Hamad Shehata": "محمد حمد", "Khaled Mohamed Awad": "خالد عوض", "Ahmed Abdel Rahim": "أحمد إيشو", "Mohamed El Sayed Mohamed": "محمد السيد"}
+ "AhmedAbdelkader": "أحمد عبد القادر", "Hamed Mohamed Mahmoud Hamdan": "حامد حمدان", "Mohamed Ahmad Hamad Shehata": "محمد حمد", "Khaled Mohamed Awad": "خالد عوض", "Ahmed Abdel Rahim": "أحمد إيشو", "Mohamed El Sayed Mohamed": "محمد السيد"}
 
 
 def _k(t):
