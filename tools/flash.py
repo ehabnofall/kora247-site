@@ -22,7 +22,7 @@ def prepare(j):
             for c, x in enumerate(row, 1):
                 n, name = x.split(' ', 1); xi.append([name, int(n), 'G' if r == 1 else 'M', f'{r}:{c}'])
         if len(xi) != 11 or len({x[1] for x in xi}) != 11: sys.exit(f'{nm}: {len(xi)} players / repeated number')
-        side[k] = dict(team=nm, ar=P.ar(nm), formation=s['formation'], xi=xi, id=None, ids=[], subs=s.get('subs', []), kit=s.get('kit') or P._kit(nm, None, False), gk=P._kit(nm, None, True))
+        side[k] = dict(team=nm, ar=P.ar(nm), formation=s['formation'], xi=xi, id=None, ids=[], subs=s.get('subs', []), kit=s.get('kit') or P._kit(nm, None, False), gk=s.get('gk') or P._kit(nm, None, True))
         lines += ['', f"{side[k]['ar']} ({s['formation']}):", '، '.join(x[0] for x in xi)]
     t = f"📋 التشكيل الرسمي: {side['home']['ar']} × {side['away']['ar']}"
     import lineup_team

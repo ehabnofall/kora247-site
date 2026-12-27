@@ -26,7 +26,7 @@ def lum(c):
 def shirt(x, y, k, num, name, sc=1.):
     ink = k['num'] if abs(lum(k['num']) - lum(k['body'])) > 60 else ('#ffffff' if lum(k['body']) < 140 else '#111111')
     st = ''.join(f'<i class="st" style="top:{t}%;background:{k["stripe"]}"></i>' for t in (27, 36)) if k.get('stripe') else ''
-    n = label(name); fs = 31 if len(n) <= 8 else 28 if len(n) <= 10 else 25 if len(n) <= 12 else 22
+    n = label(name); fs = 31 if len(n) <= 8 else 28 if len(n) <= 9 else 25 if len(n) <= 11 else 22
     return (f'<div class="s" style="left:{x-PW/2:.0f}px;top:{y-179}px;transform:scale({sc});transform-origin:50% 179px"><div class="k"><div class="b" style="background-color:{k["body"]}">{st}<i class="sh"></i></div>'
             f'<img src="file://{ROOT}/assets/lineup/shirt.webp"><b class="n" style="color:{ink}">{num}</b></div><div class="pl"><b style="font-size:{fs}px">{html.escape(n)}</b></div></div>')
 
