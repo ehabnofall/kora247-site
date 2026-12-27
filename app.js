@@ -73,7 +73,7 @@ var dp; window.addEventListener('beforeinstallprompt',function(e){e.preventDefau
 window.k247Install=function(){if(dp){dp.prompt();dp=null;}};
 /* search box: works on every page, results drop down under the box */
 (function(){var q=document.getElementById('q');if(!q)return;var idx=null,box=document.createElement('div');
-box.id='k247-results';box.style.cssText='display:none;position:absolute;z-index:9999;background:#ffffff;border:1px solid #e2e4e9;border-radius:14px;box-shadow: 0 3px 12px rgba(20,20,40,.16);max-height:70vh;overflow:auto;direction:rtl;text-align:right;font-family:inherit';
+box.id='k247-results';box.style.cssText='display:none;position:absolute;z-index:9999;background:#ffffff;border:1px solid #e2e4e9;border-radius:14px;box-shadow: 0 3px 12px rgba(20,20,40,.16);max-height:70vh;overflow:auto;direction:rtl;text-align:right;font-family:Cairo,Tahoma,sans-serif';
 document.body.appendChild(box);
 function norm(s){return (s||'').replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase();}
 function place(){var r=q.getBoundingClientRect();var w=Math.min(window.innerWidth-16,Math.max(r.width,340));box.style.width=w+'px';box.style.top=(r.bottom+window.scrollY+6)+'px';var l=r.right+window.scrollX-w;box.style.left=Math.max(8,l)+'px';}
