@@ -368,3 +368,5 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 27 Dec 21:40 (Cairo): BOBOS could not find the match pages from the home page -> menu button «أرقام المباريات» (stats_btn.py on his blank buttons, navbtn/stats-*.webp, after the league tables). RULE: every new page gets a visible way in from the HOME page before saying it is ready.
 
 - 27 Dec 22:16 (Cairo), BOBOS: match pages are shared EXACTLY like a news story: the round share buttons send the link live/matches/<id>.html and its preview is the picture live/matches/<id>.jpg (tools/match_card.py, 1200x630, our watermark). NO separate share-picture / save-picture buttons (he refused them). The live job makes the picture when the score or state changes. After the final whistle the API still corrects its numbers: read live/matches/<id>.json right before publishing a report.
+
+- matchday.json: when only one club's photos exist give 6 players of that club: the scene shows two rows of three (28 Dec Ahly v Ittihad). bot test runs in /home/claude/gen.
