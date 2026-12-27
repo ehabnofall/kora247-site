@@ -398,3 +398,5 @@ This REPLACES the section structure in POST-MATCH ANALYSIS above: the analysis i
 - to do (daily quota was used up on 27 Dec): maqalat/hist-zamalek, league.html, table.html, maqalat/hist-worldcup, maqalat.html, maqalat/hist-women, maqalat/hist-beach, maqalat/hist-leagues, maqalat/hist-federations, tables.html, cup.html, league-cup.html, pros.html, maqalat/hist-liverpool, maqalat/hist-real-madrid, maqalat/hist-barcelona, then the strongest analysis stories
 
 - TWO LOOKS since 27 Dec: white (default) and dark, the visitor's sun/moon button. Check BOTH after any colour change: `python3 theme_check.py` and `LOOK=dark python3 theme_check.py`, `python3 theme_icons.py`.
+
+- 27 Dec 17:23 (UK): BOBOS gave TWO EMPTY BUTTONS for any future repair or new button: gen/blankbtn/red.png and black.png (1512 wide, transparent). RULE: a new or repaired menu button is made by writing on THESE (Cairo Black, white, icon on the right in Arabic / left in English), saved 460x108 webp in gen/navbtn. Never patch or paint over a finished button again.

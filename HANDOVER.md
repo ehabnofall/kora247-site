@@ -338,3 +338,5 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 27 Dec 16:47 (UK): BOBOS sent the 4 missing buttons (tables-black, tables-red-en, tables-black-en, league-black): installed, 460x108, ?v=4. He keeps the text "Top Fixtures". He said yes to widening: back/language buttons are now 460x108 files (*-w.webp) and 230px wide like the rest, no gap left. No button images are awaited any more.
 
 - 27 Dec 17:20 (UK): BOBOS sent the new red Arabic tables button (white sheet + cup, same drawing as the other three): installed, ?v=5.
+
+- 27 Dec 17:23 (UK): BOBOS gave TWO EMPTY BUTTONS for any future repair or new button: gen/blankbtn/red.png and black.png (1512 wide, transparent). RULE: a new or repaired menu button is made by writing on THESE (Cairo Black, white, icon on the right in Arabic / left in English), saved 460x108 webp in gen/navbtn. Never patch or paint over a finished button again.
