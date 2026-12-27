@@ -15,6 +15,17 @@ def get(path):
         return json.load(f)
 
 
+def pname(name):
+    """Arabic name: Egyptian squads list, then names_world.py, else the Latin name as it is (never a guessed spelling)"""
+    if not name:
+        return ""
+    import players_ar, names_world
+    a = names_world.EGY.get(name) or players_ar.ar(name)
+    if a != name:
+        return a
+    return names_world.ar(name) or name.strip()
+
+
 def _num(v):
     if v is None:
         return None
@@ -43,7 +54,7 @@ def _stats(rows, home, key="statistics"):
 
 def compact(r, half=None):
     """r = one item of /fixtures?id= ; half = /fixtures/statistics?half=true response"""
-    from push_live import pname, ar, _kit
+    from push_live import ar, _kit
     h, a = r["teams"]["home"], r["teams"]["away"]
     fx = r["fixture"]
     ev = []
@@ -147,7 +158,24 @@ def fetch(fid, getter=None):
     o = compact(r, half); store(o); return o
 
 
+def rename():
+    """write the Arabic names again in every stored match (after adding names)"""
+    import glob
+    for p in glob.glob(os.path.join(DIR, "[0-9]*.json")):
+        o = json.load(open(p, encoding="utf-8"))
+        for e in o["ev"]:
+            e["p"] = pname(e["pe"])
+            if e.get("qe"):
+                e["q"] = pname(e["qe"])
+        for b in o["best"]:
+            if b:
+                b["n"] = pname(b["ne"])
+        json.dump(o, open(p, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+
 if __name__ == "__main__":
+    if "rename" in sys.argv:
+        rename(); sys.exit()
     a = dict(zip(sys.argv[1::2], sys.argv[2::2]))
     TOP = {233, 714, 895, 12, 20, 39, 140, 135, 78, 61, 307, 203, 2, 3, 848, 6, 1, 29, 10, 45, 48, 81, 143, 137, 66, 206, 504, 542, 15, 17}
     for d in filter(None, a.get("--dates", "").split(",")):
