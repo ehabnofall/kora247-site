@@ -352,3 +352,5 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 27 Dec 18:05 (UK) BOBOS: AdSense: "too early, I will not apply now" (do not ask again until many more pages are indexed). INDEXING REQUESTS ARE DONE DAILY BY THE BACKUP ACCOUNT ONLY, from the queue list in CLAUDE.md; the MAIN account must not send any (the ~10 a day quota is shared), it only adds pages to the queue.
 
 - 27 Dec 18:39 (UK) BOBOS ORDER: ball possession on the goal, half-time, second-half and full-time pictures: push_live.py possession() (API fixtures/statistics) -> banner.py / goal_card.py poss=(home, away); no numbers from the API = the picture goes out without it. The second-half picture says "possession of the first half".
+
+- 27 Dec 18:55 (UK) BOBOS: the possession bar has the colour of the SHIRTS WORN THAT NIGHT (never our red): push_live.py shirts() = tools/lineup_manual.json "kits" (flash.py writes it) > API line-up colours > KITS. Black/white shirts keep the white outline.
