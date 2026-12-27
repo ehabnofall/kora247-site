@@ -7,17 +7,17 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec2 R;uniform float T,W,cov,heavy,rain,snow,fog,storm,day,dusk,dim,SX;
+uniform vec2 R;uniform float T,W,cov,heavy,rain,snow,fog,storm,day,dusk,dim,SX,CX,calm;
 float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 const mat2 M=mat2(1.6,1.2,-1.2,1.6);
 float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=M*p+3.1;a*=.5;}return s;}
 float fb3(vec2 p){float s=0.,a=.5;for(int i=0;i<3;i++){s+=a*n(p);p=M*p+3.1;a*=.5;}return s;}
-float dens(vec2 q){vec2 w=vec2(fb3(q*.9+T*.011),fb3(q*.9+7.3-T*.009));return fbm(q+w*.75);}
+float dens(vec2 q){vec2 w=vec2(fb3(q*.9+T*.028),fb3(q*.9+7.3-T*.023));return fbm(q+w*.75);}
 float streak(vec2 p,float sc,float sp,float am){p.x+=p.y*(.10+W*.10);p*=vec2(sc,sc*.09);float c=floor(p.x);p.y+=T*sp*(.85+.3*h(vec2(c,3.)))+h(vec2(c,9.))*17.;
  float r=floor(p.y);vec2 f=fract(p);float k=h(vec2(c,r));if(k>am)return 0.;float x=abs(f.x-.2-.6*h(vec2(r,c)));float l=.35+.4*h(vec2(c+5.,r));
  return smoothstep(.07,.0,x)*smoothstep(0.,.08,f.y)*smoothstep(l,l*.35,f.y);}
-float flakes(vec2 p,float sc,float sp,float am){p*=sc;p.y+=T*sp;p.x+=T*sp*(.15+W*.5)+sin(T*.35+p.y*.8)*.25;vec2 c=floor(p),f=fract(p)-.5;float k=h(c);if(k>am)return 0.;
+float flakes(vec2 p,float sc,float sp,float am){p*=sc;p.y+=T*sp;p.x+=T*sp*.28+sin(T*.35+p.y*.8)*.25;vec2 c=floor(p),f=fract(p)-.5;float k=h(c);if(k>am)return 0.;
  vec2 o=(vec2(h(c+3.),h(c+8.))-.5)*.55+vec2(sin(T*(.4+k)+k*30.)*.1,0.);float r=.07+.10*h(c+1.);return smoothstep(r,r*.35,length(f-o))*(.55+.45*h(c+4.));}
 void main(){
  vec2 p=gl_FragCoord.xy/R.y;float A=R.x/R.y,y=p.y;
@@ -42,7 +42,7 @@ void main(){
  float an=atan(p.y-sp.y,p.x-sp.x);float ray=.5+.5*fb3(vec2(an*3.2,T*.05));
  c+=sc*(exp(-sd*3.2)*.50+exp(-sd*9.)*.55*ray)*sv;c=mix(c,vec3(1.,.985,.90),smoothstep(.098,.082,sd)*sv);
  /* clouds */
- float pr=1./(y*.75+.55);vec2 q=vec2((p.x-A*.5)*pr*1.25,pr*2.3);q.x-=T*(.012+.03*W);q.y+=T*.003;
+ float pr=1./(y*.75+.55);vec2 q=vec2((p.x-A*.5)*pr*1.25,pr*2.3);q.x-=CX;q.y+=T*.006;
  float d=dens(q);vec2 L=normalize(sp-p+1e-4)*.13;float d2=dens(q+vec2(L.x,-L.y));
  float th=mix(.80,.26,cov);float a=smoothstep(th,th+mix(.20,.34,cov),d);
  float lt=clamp(.62+(d-d2)*2.6,0.,1.);float th2=smoothstep(th,th+.55,d);
@@ -53,12 +53,12 @@ void main(){
  c=mix(c,cl,a*mix(.93,.97,gr));
  c+=sc*exp(-sd*4.)*.16*sv+sc*exp(-sd*8.)*.35*dusk*(1.-gr);
  /* fog */
- if(fog>.01){float f1=fbm(vec2(p.x*1.1-T*.022,y*2.4+T*.006)),f2=fbm(vec2(p.x*2.-T*.04+9.,y*3.6));float f=clamp(.38+f1*.75+f2*.25-y*.30,0.,1.);
+ if(fog>.01){float f1=fbm(vec2(p.x*1.1-T*.06,y*2.4+T*.006)),f2=fbm(vec2(p.x*2.-T*.10+9.,y*3.6));float f=clamp(.38+f1*.75+f2*.25-y*.30,0.,1.);
   c=mix(c,mix(vec3(.13,.15,.20),vec3(.84,.87,.90),day),f*fog);}
  /* lightning */
- if(storm>.01){float w=floor(T/5.),u=fract(T/5.)*5.,k=h(vec2(w,2.));if(k>.35){float s0=k*3.2;float e=exp(-max(u-s0,0.)*7.)*step(s0,u)+.7*exp(-max(u-s0-.22,0.)*5.)*step(s0+.22,u);
-  float bx=A*(.12+.76*h(vec2(w,5.)));float px=bx+(fb3(vec2(y*6.,w))-.45)*.38+(fb3(vec2(y*22.,w+3.))-.45)*.09;float bl=smoothstep(.016,.0,abs(p.x-px))*smoothstep(.02,.1,y);
-  c+=vec3(.62,.68,.95)*e*storm*(.20+.45*exp(-abs(p.x-bx)*1.6));c+=vec3(.95,.96,1.)*bl*min(e*1.4,1.)*storm;}}
+ if(storm>.01){float w=floor(T/3.4),u=fract(T/3.4)*3.4,k=h(vec2(w,2.));if(k>.12){float s0=k*2.;float e=exp(-max(u-s0,0.)*7.)*step(s0,u)+.7*exp(-max(u-s0-.22,0.)*5.)*step(s0+.22,u);
+  float bx=A*(.12+.76*h(vec2(w,5.)));float px=bx+(fb3(vec2(y*6.,w))-.45)*.38+(fb3(vec2(y*22.,w+3.))-.45)*.09;float bl=(smoothstep(.013,.004,abs(p.x-px))+.35*smoothstep(.06,.0,abs(p.x-px)))*smoothstep(.02,.1,y);
+  c+=vec3(.62,.68,.95)*e*storm*mix(1.,.35,calm)*(.20+.45*exp(-abs(p.x-bx)*1.6));c+=vec3(.95,.96,1.)*bl*min(e*1.4,1.)*storm;}}
  /* rain / snow */
  if(rain>.01){float s=streak(p,46.,1.55,.20+.45*rain)*.60+streak(p+4.,30.,1.95,.14+.40*rain)*.80+streak(p+9.,74.,1.25,.25+.45*rain)*.38;
   c=mix(c,mix(vec3(.62,.70,.84),vec3(.93,.97,1.),day),clamp(s,0.,1.)*mix(.55,.72,day));c=mix(c,gs*1.12,.10*rain*(1.-y));}
@@ -80,16 +80,21 @@ window.K247Sky=function(host,o){o=o||{};
  var P=g.createProgram();try{g.attachShader(P,sh(g.VERTEX_SHADER,VS));g.attachShader(P,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(P);g.useProgram(P);}catch(e){if(window.console)console.log('sky',e);return null;}
  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(P,0,'a');g.linkProgram(P);g.useProgram(P);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
  host.insertBefore(c,host.firstChild);
- var N=['cov','heavy','rain','snow','fog','storm','W','day','dusk','dim'],U={},cur=null,to={};['R','T','SX'].concat(N).forEach(function(k){U[k]=g.getUniformLocation(P,k);});
+ var N=['cov','heavy','rain','snow','fog','storm','W','day','dusk','dim'],U={},cur=null,to={};['R','T','SX','CX','calm'].concat(N).forEach(function(k){U[k]=g.getUniformLocation(P,k);});
  var Q=1,W,H;function size(){W=host.clientWidth;H=o.height?o.height():host.clientHeight;c.style.height=H+'px';var d=Math.min(1.5,window.devicePixelRatio||1)*Q;c.width=Math.round(W*d);c.height=Math.round(H*d);g.viewport(0,0,c.width,c.height);}
  function set(s){var l=look(s.code);N.slice(0,6).forEach(function(k,i){to[k]=l[i];});to.W=Math.min(1,(s.wind==null?10:s.wind)/50);to.day=s.day;to.dusk=s.dusk||0;to.dim=s.dim==null?1:s.dim;
-  if(!cur){cur={};N.forEach(function(k){cur[k]=to[k];});c.style.opacity=1;}if(still)draw();}
- var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,vis=true,last=0,slow=0,drawn=0;
- function draw(){if(!cur)return;if(still)N.forEach(function(k){cur[k]=to[k];});g.uniform1f(U.SX,W<700?.215:.52);g.uniform2f(U.R,c.width,c.height);g.uniform1f(U.T,o.time?o.time():(Date.now()/1000)%7200);N.forEach(function(k){g.uniform1f(U[k],cur[k]);});g.drawArrays(g.TRIANGLES,0,3);}
- function tick(t){if(still)return;requestAnimationFrame(tick);if(document.hidden||!vis||!cur)return;var dt=t-last;if(dt<(cur.rain>.01||cur.snow>.01||cur.storm>.01?15:30))return;last=t;
+  if(!cur){cur={};N.forEach(function(k){cur[k]=to[k];});c.style.opacity=1;}}
+ /* phones set to "reduce motion" still get the moving sky (BOBOS), only the flash of the lightning is softer */
+ var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?1:0,last=0,slow=0,drawn=0,cx=null,frames=0;
+ function seen(){var b=c.getBoundingClientRect();return b.bottom>0&&b.top<(window.innerHeight||900);}
+ function draw(){var now=(o.time?o.time():(Date.now()/1000)%7200);if(cx===null)cx=(now*.055)%600;
+  g.uniform1f(U.SX,W<700?.215:.52);g.uniform1f(U.CX,cx);g.uniform1f(U.calm,calm);g.uniform2f(U.R,c.width,c.height);g.uniform1f(U.T,now);N.forEach(function(k){g.uniform1f(U[k],cur[k]);});g.drawArrays(g.TRIANGLES,0,3);}
+ function step(t){if(document.hidden||!cur||!seen())return;var dt=t-last;if(dt<(cur.rain>.01||cur.snow>.01||cur.storm>.01?15:30))return;last=t;
   if(dt<400&&drawn++<240&&drawn>20){if(dt>48)slow++;if(slow>25&&Q>.5){Q*=.7;slow=0;drawn=0;size();}}
-  var e=1-Math.exp(-Math.min(dt,100)/900);N.forEach(function(k){cur[k]+=(to[k]-cur[k])*e;});draw();}
- if(window.IntersectionObserver)new IntersectionObserver(function(x){vis=x[0].isIntersecting;}).observe(c);
+  var d=Math.min(dt,100),e=1-Math.exp(-d/900);N.forEach(function(k){cur[k]+=(to[k]-cur[k])*e;});if(cx!==null)cx+=d/1000*(.035+.065*cur.W);draw();}
+ function tick(t){requestAnimationFrame(tick);frames++;step(t);}
+ /* some in-app browsers starve requestAnimationFrame: a timer takes over */
+ var f0=0;setInterval(function(){if(frames===f0)step(performance.now());f0=frames;},50);
  size();addEventListener('resize',size);setTimeout(size,800);requestAnimationFrame(tick);
  return{set:set,size:size,canvas:c};};
 })();
