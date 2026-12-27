@@ -1,5 +1,36 @@
 [
 {
+"id": "pyramids-1-0-zamalek-nasser-maher-penalty-shenawy-saves-dabbagh-two-offside-goals-11-points-clear-expected-goals",
+"title": "ركلة دخلت وركلة أنقذها الشناوي وهدفان ألغاهما التسلل.. بيراميدز يهزم الزمالك ويبتعد بـ11 نقطة",
+"h1": "بيراميدز 1-0 الزمالك<br>والفارق 11 نقطة",
+"sub": "الشناوي يصد ركلة الدباغ",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"pyramids",
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-27T22:04:12+02:00"
+},
+{
+"id": "raja-lose-amal-tiznit-2-1-red-card-chraibi-ahly-january-9-confederation-ten-men-fadiz-three-days-after-derby",
+"title": "تقدم بعد أربع دقائق وخرج مهزومًا بعشرة لاعبين.. الرجاء يسقط قبل 13 يومًا من لقاء الأهلي",
+"h1": "الرجاء يخسر 2-1<br>قبل لقاء الأهلي",
+"sub": "طرد الشرايبي وهدف في الدقيقة 78",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"raja"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-27T22:04:12+02:00"
+},
+{
 "id": "ali-maher-meets-hamza-abdelkarim-egypt-fa-playing-time-rule-twelve-minutes-barcelona-march-camp-83-days",
 "title": "جلسة في اتحاد الكرة وشرط لا يستوفيه أحد بـ12 دقيقة.. ماذا قال علي ماهر لحمزة عبد الكريم؟",
 "h1": "ماهر يجتمع<br>بحمزة عبد الكريم",
@@ -588,36 +619,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-26T22:42:13+02:00"
-},
-{
-"id": "ahly-seven-reasons-super-cup-withdrawal-var-recordings-unpaid-dues-fa-million-fine-ban",
-"title": "أموال متأخرة وتسجيلات لم تُسمع ولائحة بلا مواعيد.. هكذا يفسر الأهلي انسحابه من السوبر والاتحاد يلوّح بمليون جنيه",
-"h1": "لماذا انسحب الأهلي؟<br>الأسباب تخرج للعلن",
-"sub": "واتحاد الكرة يلوّح بمليون جنيه",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "cup",
-"time": "2026-12-26T21:40:40+02:00"
-},
-{
-"id": "hull-1-1-liverpool-egan-cancels-mac-allister-isak-miss-boxing-day-gomez-controversy",
-"title": "قلعة هال لا تسقط.. إيجان يخطف التعادل من ليفربول وإيزاك يهدر هدية البوكسينج داي",
-"h1": "هال 1-1 ليفربول<br>إيجان يخطف التعادل",
-"sub": "إيزاك يهدر فرصة لا تضيع",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"hull-city",
-"liverpool"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-26T21:40:40+02:00"
 }
 ]
