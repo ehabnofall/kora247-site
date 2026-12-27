@@ -314,3 +314,10 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - The whole site is LIGHT now. gen/theme.py runs as the last step of build.py and turns the old dark colours written by the generators into the light ones. Never go back to dark, never add a dark box: a new dark colour in a generator goes into the maps of theme.py.
 - `python3 theme_check.py` (after a build) lists text that is hard to read on every page, Arabic and English; only the WhatsApp video play button may be listed.
 - Kept as they are: footer, logo, his red buttons, news banners, round/table PICTURES and the bot's round/table card (dark on purpose, pictures for sharing). Bot window colours are in bot/bot.src.js.
+
+
+## SEO decisions (BOBOS said yes, 27 Dec 2026)
+- Search Console 27 Dec (its data up to 21 Dec): only 10 pages indexed (38 on 19 Dec), 125 discovered not crawled, 43 crawled not indexed. No manual action, no security issue. sitemap.xml had told Google every main page was last changed on 11 Dec: fixed in legal.py (daily pages carry today's date).
+- NEWS RUNS: **2 STRONG stories per run, not 3-4.** Longer (5-6 real paragraphs instead of 4), with our own numbers, comparison or opinion that other sites do not have. Hourly times stay :40.
+- About 10 indexing requests a day in Search Console, unique articles first (maqalat, league/table pages, our own analysis), not quick news.
+- Do NOT apply for AdSense while so few pages are indexed.

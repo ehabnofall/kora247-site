@@ -74,7 +74,7 @@ for p in pages:
         a = BYID[p[5:-5]]
         img = f'<image:image><image:loc>https://kora247.online/assets/news/{a["card"]}-{D}.jpg</image:loc></image:image>'
     pr = '1.0' if p == 'index.html' else ('0.8' if p.startswith('news/') or p in ('league.html', 'table.html') else ('0.3' if p[:-5] in LEGAL else '0.7'))
-    lm = BYID[p[5:-5]].get('date_iso', TODAY_ISO) if p.startswith('news/') else (p[7:17] if p.startswith('videos/') else TODAY_ISO)
+    lm = BYID[p[5:-5]].get('date_iso', TODAY_ISO) if p.startswith('news/') else (p[7:17] if p.startswith('videos/') else TODAY_ISO if p[:-5] in LEGAL or p.startswith('maqalat/') or p in ('app.html', 'maqalat.html') else __import__('datetime').datetime.now(__import__('datetime').timezone(__import__('datetime').timedelta(hours=2))).strftime('%Y-%m-%d'))  # pages that change every day carry today's date: Google re-reads them
     sm += f'<url><loc>{loc(p)}</loc><lastmod>{lm}</lastmod><priority>{pr}</priority>{img}</url>\n'
 sm += '</urlset>\n'
 open(f'{SITE}/sitemap.xml', 'w', encoding='utf-8').write(sm)
