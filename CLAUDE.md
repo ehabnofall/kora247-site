@@ -386,3 +386,7 @@ This REPLACES the section structure in POST-MATCH ANALYSIS above: the analysis i
 - NEWS RUNS: **2 STRONG stories per run, not 3-4.** Longer (5-6 real paragraphs instead of 4), with our own numbers, comparison or opinion that other sites do not have. Hourly times stay :40.
 - About 10 indexing requests a day in Search Console, unique articles first (maqalat, league/table pages, our own analysis), not quick news.
 - Do NOT apply for AdSense while so few pages are indexed.
+
+### INDEXING QUEUE (mark done with the date; both accounts use this one list, never quick news before it)
+- done 27 Dec: maqalat/ahmed-radwan, maqalat/hist-ahly, maqalat/hist-football-origins, live.html; both sitemaps resubmitted 27 Dec (sitemap.xml read: 714 pages). Home page is indexed.
+- to do (daily quota was used up on 27 Dec): maqalat/hist-zamalek, league.html, table.html, maqalat/hist-worldcup, maqalat.html, maqalat/hist-women, maqalat/hist-beach, maqalat/hist-leagues, maqalat/hist-federations, tables.html, cup.html, league-cup.html, pros.html, maqalat/hist-liverpool, maqalat/hist-real-madrid, maqalat/hist-barcelona, then the strongest analysis stories
