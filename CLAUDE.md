@@ -269,9 +269,9 @@ HOME PAGE: hero + 9 stories = 10 news, then a «المزيد من الأخبار
 SPEED/CREST WORK (16 Dec): crests are 64px quantized in assets/clubs (built from gen/club_logos), lazy-loaded; tab videos deferred; JPGs shrunk (run optimize_assets.py after every publish).
 
 ## MAN OF THE MATCH + RATINGS (19 Dec 2026, BOBOS asked)
-- tools/push_live.py: 8-60 min after the final whistle of a watched match (Ahly, Zamalek, Egypt), it calls fixtures/players once per poll and, when ratings exist, posts "⭐ رجل المباراة" (highest API-Football rating) + top 3 ratings per team, with a "motm" banner (tools/banner.py). State: live/push.json "motm".
+- tools/push_live.py: 8-60 min after the final whistle of a watched match (Ahly, Zamalek, Egypt), it calls fixtures/players once per poll and, when ratings exist, posts "⭐ الأعلى تقييمًا بالأرقام" (highest API-Football rating; BOBOS 27 Dec 2026: NEVER "رجل المباراة", that name is only for the official award shown on the club pages; two posts with two different men of the match went out on 27 Dec) + top 3 ratings per team, with a "motm" banner (tools/banner.py). State: live/push.json "motm".
 - API-Football has no official MOTM field: we use the highest rating. Plan: Pro, 7500 calls/day, ENDS 15 Jan 2027 (tell BOBOS to renew).
-- Match reports for Ahly/Zamalek: add a facts row «رجل المباراة» and a line with the best ratings (from the motm post, or fixtures/players via a workflow).
+- Match reports for Ahly/Zamalek: add a facts row «رجل المباراة» ONLY with the official award winner, and a line with the best ratings called «الأعلى تقييمًا» (from the motm post, or fixtures/players via a workflow).
 - LINE-UPS (BOBOS approved the shirts design 19 Dec): push_live.py asks fixtures/lineups once per poll from 75 min before kick-off of a watched match; when both XIs are out it posts once on Kora247.Online with tools/lineup_banner.py (1080x1350 pitch, team shirts with numbers, kit colours from the API, fallback KITS) + text with XI and subs, and a OneSignal push. State: live/push.json "lu". Player names: tools/players_ar.py (add Arabic names for new players; unknown names stay Latin). Do not change the banner look without asking BOBOS.
 
 ## YOUTUBE SHORTS (19 Dec 2026, BOBOS approved)
