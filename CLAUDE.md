@@ -115,6 +115,12 @@ PAUSED by owner 13 Dec 02:16-02:18 (ask him Friday 18 Dec whether to re-enable; 
 ## THE HOURLY TASK (do not duplicate; GitHub app permissions accepted 11 Dec)
 - Exactly ONE scheduled task runs Kora247 news: «Kora247 hourly news (laptop)», id trig_013KCFw6QZ5ZEXqSd6rhuiQp, bound to the owner's laptop (needed for Chrome/Facebook). Never create another Kora247 news task and never replace it with a cloud-only copy (a copy made on 11 Dec 2026 could not post to Facebook and was disabled: trig_01AcsVqHUP4oQSndWq3x7rpJ).
 
+## OFFICIAL CLUB PAGES FIRST (BOBOS, 27 Dec 2026: «كتير مرات بيبقى السبق عندهم»)
+- EVERY news run, before the web search: open the three clubs' official Facebook pages in Chrome (Mac), own new tab, read the posts of the last 2-3 hours, close the tab:
+  Al Ahly https://www.facebook.com/AlAhly · Zamalek https://www.facebook.com/ZSCOfficial (NOT /ZamalekSC, that is a private person) · Pyramids https://www.facebook.com/PyramidsFC (check the blue tick; correct the address here if one moved).
+- Statements, squads, line-ups, injuries, signings and court cases often appear there first. Statement text is usually inside the picture: open the picture and read it. Write it in our own words, never copy or download their pictures. "The club announced in an official statement" is fine to say.
+- If Chrome is not reachable: WebSearch «بيان رسمي الأهلي / الزمالك / بيراميدز» + today's date, and go on.
+
 ## RESEARCH METHOD (owner, 11 Dec 2026 — the morning runs found nothing because web search returned old pages)
 - Do NOT rely on WebSearch for fresh news; it returns stale results. Start with WebFetch on these latest-news pages and read the newest headlines with their times:
   1. https://www.masrawy.com/sports  (best: newest first, with dates; open each relevant article with WebFetch for the facts)

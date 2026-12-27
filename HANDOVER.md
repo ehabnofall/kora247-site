@@ -188,6 +188,7 @@ Indexing task (00:15) stays too.
 - 27 Dec (BOBOS: «الزرار القديم ده», the share-picture button): the class .b3d everywhere (not the menu) = his red and gold button (assets/btn/red.webp as border-image, index_base.html). A new red button only needs class="b3d". n3d = the light button (story links under an article, international tabs, goal sound): BOBOS saw them and said LEAVE THEM AS THEY ARE (15:38 UK).
 - 27 Dec 15:43 UK: BOBOS made new red images for league / cup / league-cup (the old ones showed my repair); in gen/navbtn, ?v=4. league-black.webp still shows a repair under the letters: asked him for a black one.
 - 27 Dec 15:56 UK: "send it to a friend" under the green WhatsApp button = his yellow images (gen/share-ar.webp, share-en.webp), same size as the green one.
+- 27 Dec 16:07 UK (BOBOS): on wide screens the language button stands in the last column of the menu, level with the button above it; "back" stays next to Today's matches (index_base.html, grid of 230 px columns).
 - 27 Dec (BOBOS): the LOGO VIDEOS under the social bar are REMOVED from all pages (app.py TABVID=['index']). Do not bring them back. The home page keeps the daily news reel and the WhatsApp ad.
 - 27 Dec (BOBOS: snow not visible on white, "like ❄️"): white look = blue emoji-like flakes, dark look = white flakes as before (index_base.html). Same count and speed.
 - 23 Dec (BOBOS): snow made lighter and slower (max 28 flakes instead of 70, about 40% of the old speed). Keep it so.
