@@ -1,5 +1,21 @@
 [
 {
+"id": "official-lineup-1612324",
+"title": "حسام أشرف يقود الهجوم.. التشكيل الرسمي للزمالك أمام بيراميدز",
+"h1": "التشكيل الرسمي للزمالك<br>أمام بيراميدز",
+"sub": "حسام أشرف في الهجوم وخطة ⁦4-2-3-1⁩",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"pyramids"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-27T19:32:54+02:00"
+},
+{
 "id": "zamalek-black-shirt-pyramids-tonight-four-open-places-soliman-awad-goal-mansy-dabbagh-marei-samy",
 "title": "الزمالك بالأسود وأربع خانات لم تُحسم.. ما الذي تخفيه غرفتا الملابس قبل قمة بيراميدز؟",
 "h1": "الزمالك بالأسود<br>وأربع خانات غامضة",
@@ -601,21 +617,6 @@
 "club": "ahly",
 "hero": true,
 "section": "cup",
-"time": "2026-12-26T19:51:24+02:00"
-},
-{
-"id": "zamalek-appeal-moetamad-gamal-ban-taha-ezzat-wrong-door-fa-appeals-committee-justice-post",
-"title": "«العدل أساس الملك».. معتمد جمال يرد بثلاث كلمات والزمالك يتظلم، لكن هل طرق الباب الصحيح؟",
-"h1": "الزمالك يتظلم<br>ضد إيقاف معتمد جمال",
-"sub": "ولجنة المسابقات ترسله إلى باب آخر",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
 "time": "2026-12-26T19:51:24+02:00"
 }
 ]
