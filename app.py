@@ -151,7 +151,7 @@ function paint(){var tm=new Date().toLocaleTimeString(LC,{hour:'numeric',minute:
  document.querySelectorAll('[data-local]').forEach(function(el){el.textContent=t;el.title=tip;el.hidden=false;});}
 function load(){if(busy||!window.fetch)return;busy=true;geo=get(GK,6*3600e3);wx=get('k247-wx',30*60e3);
  var g=geo?Promise.resolve(geo):fetch('https://ipwho.is/?fields=city,latitude,longitude,success').then(function(r){return r.json();}).then(function(d){if(d&&d.success){geo={city:d.city,lat:d.latitude,lon:d.longitude};return fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+d.latitude+'&longitude='+d.longitude+'&localityLanguage='+(EN?'en':'ar')).then(function(r){return r.json();}).then(function(a){var c=a&&(a.city||a.locality);if(c)geo.city=(EN?c:c.replace(/^(مدينة|مركز|قسم)\s+/,''));}).catch(function(){}).then(function(){put(GK,geo);return geo;});}return geo;});
- g.then(function(p){paint();if(wx||!p)return;return fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.lat.toFixed(2)+'&longitude='+p.lon.toFixed(2)+'&current=temperature_2m,weather_code,is_day').then(function(r){return r.json();}).then(function(j){if(j&&j.current){wx=j.current;put('k247-wx',wx);paint();}});}).catch(function(){paint();}).then(function(){busy=false;});}
+ g.then(function(p){paint();if(wx||!p)return;return fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.lat.toFixed(2)+'&longitude='+p.lon.toFixed(2)+'&current=temperature_2m,weather_code,is_day,wind_speed_10m&daily=sunrise,sunset&forecast_days=1&timeformat=unixtime').then(function(r){return r.json();}).then(function(j){if(j&&j.current){wx=j.current;try{wx.sr=j.daily.sunrise[0];wx.ss=j.daily.sunset[0];}catch(e){}put('k247-wx',wx);paint();if(window.K247_SKY)K247_SKY(wx);}});}).catch(function(){paint();}).then(function(){busy=false;});}
 window.K247_LOCAL=function(){paint();load();};
 setInterval(paint,30000);setInterval(function(){wx=null;try{localStorage.removeItem('k247-wx');}catch(e){}load();},30*60e3);
 })();
@@ -230,7 +230,7 @@ SOCIALBAR = ('<div id="k247-social" style="display:flex;align-items:center;justi
 
 NOTIFYBTN = ('<button id="k247-notify" onclick="k247Notify()" class="b3d" style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-family: inherit; font-weight: 800; padding: 10px 18px; border-radius: 999px; font-size: 15px; border: 0; cursor: pointer">🔔 اشترك<span class="k247-long"> للإشعارات</span></button>')
 APPLINK = '<a href="app.html" style="color: #ff7a7a; font-weight: 800">📲 حمّل التطبيق</a>'
-TABVID = ['index', 'league', 'cup', 'league-cup', 'pros', 'national', 'world', 'maqalat', 'live', 'table']
+TABVID = ['index']  # BOBOS 27 Dec 2026: the logo videos are off on every page; the home page keeps the daily news reel
 import shutil as _sh
 os.makedirs(f'{SITE}/assets/tabs', exist_ok=True)
 for _k in TABVID:
@@ -322,6 +322,8 @@ WABTN = ('<a id="k247-wa" href="https://wa.me/447348548385?text=%D8%A7%D8%A8%D8%
 import subprocess as _sp, hashlib as _hl
 _sp.run(['python3', f'{os.path.dirname(os.path.abspath(__file__))}/bot/make_bot.py'], check=True)
 BOTTAG = '<script src="/assets/bot.js?v=%s" defer></script>\n' % _hl.md5(open(f'{SITE}/assets/bot.js', 'rb').read()).hexdigest()[:8]
+_sh.copyfile('/home/claude/gen/sky.js', f'{SITE}/assets/sky.js')
+BOTTAG += '<script src="/assets/sky.js?v=%s" defer></script>\n' % _hl.md5(open('/home/claude/gen/sky.js', 'rb').read()).hexdigest()[:8]
 
 # BOBOS 24 Dec: the WhatsApp ad stands in a fixed card on the home page, right under the social icons (tap the picture = plays with sound)
 for _n in ('wa-ad.mp4', 'wa-ad.jpg'):
@@ -396,7 +398,7 @@ def inject_app():
         s = s.replace('<a href="about.html" style="color: #cfcfcf">من نحن</a>', APPLINK + '<a href="about.html" style="color: #cfcfcf">من نحن</a>', 1)
     s = re.sub(r'<a id="k247-wa".*?</script>\n', '', s, flags=re.S)
     if '</body>' in s:
-        s = re.sub(r'<script src="/assets/bot\.js[^>]*></script>\n', '', s)
+        s = re.sub(r'<script src="/assets/(?:bot|sky)\.js[^>]*></script>\n', '', s)
         s = s.replace('</body>', WABTN + (BOTTAG if '<header' in s else '') + '</body>', 1)
     s = _defer_old_video(s)
     open(f, 'w', encoding='utf-8').write(s)
