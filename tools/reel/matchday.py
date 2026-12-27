@@ -87,6 +87,9 @@ def build(m, crest_dir, today):
     for k in m.get('players') or []:
         c, n = k.split('/'); f = os.path.join(M.ROOT, 'assets/players', k + '.webp')
         if n in P.get(c, {}) and os.path.exists(f): teams.setdefault(c, dict(crest='file://' + os.path.join(crest_dir, c + '.png'), list=[]))['list'].append(dict(n=P[c][n]['ar'], img='file://' + f))
+    if len(teams) == 1:   # only one side's photos exist (BOBOS gives them): two rows of the same club
+        t = next(iter(teams.values()))
+        if len(t['list']) >= 6: teams = {0: dict(t, list=t['list'][:3]), 1: dict(t, list=t['list'][3:6])}
     return dict(players=list(teams.values()) if len(teams) == 2 else [], comp=m['comp'], kicker='الليلة' if int(m['kickoff'][:2]) >= 17 else 'اليوم', round=m.get('round', ''),
                 home=m['home'], away=m['away'], home_crest=crest(m['home']), away_crest=crest(m['away']),
                 club_crest=crest(ar), club_name=ar, status=(m.get('status') or [ar, ''])[:2] + [''] * (2 - len(m.get('status') or [ar, ''])),
