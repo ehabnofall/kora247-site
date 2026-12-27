@@ -334,3 +334,5 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 
 ## Two looks (27 Dec, BOBOS: «ماشي خليها الاتنين بس»)
 - White (default) + dark, chosen by the visitor with the sun/moon button in the header corner (BOBOS: top LEFT in Arabic, top RIGHT in English, never inside the search box); kept in localStorage k247theme. Code ready in theme.py behind env K247_DUAL (default '1' = on, LIVE since 27 Dec 16:30 Cairo, approved). After any colour change run `python3 theme_check.py` and `LOOK=dark python3 theme_check.py`.
+
+- 27 Dec 16:47 (UK): BOBOS sent the 4 missing buttons (tables-black, tables-red-en, tables-black-en, league-black): installed, 460x108, ?v=4. He keeps the text "Top Fixtures". He said yes to widening: back/language buttons are now 460x108 files (*-w.webp) and 230px wide like the rest, no gap left. No button images are awaited any more.
