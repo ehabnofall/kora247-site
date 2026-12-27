@@ -346,3 +346,5 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 27 Dec 17:45 (UK): official line-up Pyramids v Zamalek flashed (3 pages + story official-lineup-1612324) from BOBOS pictures; flash.py now takes "kit" and "gk" colours. SITE PUSH IS BROKEN: OneSignal answers 401 (secret ONESIGNAL_API_KEY in GitHub is no longer valid); BOBOS must make a new App API key in OneSignal and paste it himself in the GitHub secret.
 
 - 27 Dec 17:46 (UK) BOBOS ORDER, to do AFTER tonight's match (ends ~22:00 Cairo): (1) open the OneSignal key page + GitHub secret page for him, step by step; (2) add LIKE and DISLIKE buttons to every news story and article, Arabic + English; (3) then the league logos on the tables page (flags?).
+
+- 27 Dec 17:56 (UK): BOBOS ORDER: the visitor clock + city + weather moved from the strip under the menu into the header (#k247-now, bottom centre, no frame; under the search on phones). The strip keeps the visitor number only.
