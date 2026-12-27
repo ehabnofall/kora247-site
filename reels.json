@@ -1,5 +1,36 @@
 [
 {
+"id": "nine-players-both-shirts-zamalek-pyramids-obama-fathi-shenawy-nasser-maher-abdallah-said-791-matches",
+"title": "791 مباراة بقميص الزمالك تقف الليلة في صف بيراميدز.. تسعة لاعبين يواجهون ماضيهم في القمة",
+"h1": "9 لاعبين بين القميصين<br>في قمة الليلة",
+"sub": "791 مباراة مع الزمالك في صف بيراميدز",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"pyramids",
+"zamalek"
+],
+"club": "pyramids",
+"hero": true,
+"section": "league",
+"time": "2026-12-27T16:42:17+02:00"
+},
+{
+"id": "marmoush-de-zerbi-promises-start-brighton-60-million-obligation-relegation-condition-one-goal-16-matches",
+"title": "60 مليونًا ستُدفع في كل الأحوال تقريبًا.. دي زيربي يعد مرموش بالبداية والمهاجم المصري أمام فرصة برايتون",
+"h1": "عمر مرموش أساسي<br>أمام برايتون",
+"sub": "وعد من دي زيربي بعد الاستبعاد",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"tottenham"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-27T16:42:17+02:00"
+},
+{
 "id": "bakrar-ahly-price-2-5-million-half-contract-value-10-percent-dinamo-zagreb-shamal-wakrah-rijeka-january",
 "title": "لماذا 2.5 مليون دولار بالتحديد؟ حسبة بسيطة تكشف ثمن رحيل منصف بقرار عن الأهلي",
 "h1": "2.5 مليون دولار<br>ثمن رحيل منصف بقرار",
@@ -587,36 +618,5 @@
 "hero": false,
 "section": "pros",
 "time": "2026-12-26T18:57:41+02:00"
-},
-{
-"id": "official-round-12-sanctions-moetamad-gamal-three-matches-zamalek-fans-two-matches-350-thousand",
-"title": "رسميًا قبل القمة بيوم.. الزمالك يدفع 350 ألفًا ويخسر مدربه ثلاث مباريات وجماهيره مباراتين",
-"h1": "رسميًا: 3 مباريات<br>لمعتمد جمال",
-"sub": "والجماهير خارج مباراتين",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-26T17:42:51+02:00"
-},
-{
-"id": "official-yasser-ibrahim-three-matches-yasser-radwan-ahly-fans-one-match-bassam-arthur-round-12",
-"title": "دقيقة غضب بثلاث مباريات.. الرابطة توقف ياسر إبراهيم وياسر رضوان وتعاقب بسام وآرثر من سيراميكا",
-"h1": "3 مباريات لياسر إبراهيم<br>وياسر رضوان",
-"sub": "وعقوبة مماثلة لحارس سيراميكا",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ceramica"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-26T17:42:51+02:00"
 }
 ]
