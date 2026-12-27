@@ -1,5 +1,21 @@
 [
 {
+"id": "supreme-administrative-court-rejects-zamalek-appeal-ahly-club-of-the-century-trademark-204555-final",
+"title": "«نادي القرن» يبقى للأهلي بحكم القضاء.. الإدارية العليا ترفض طعن الزمالك وتلزمه بالمصروفات",
+"h1": "نادي القرن للأهلي<br>بحكم المحكمة",
+"sub": "رفض طعن الزمالك نهائيًا",
+"big": "",
+"tag": "نادي القرن",
+"clubs": [
+"ahly",
+"zamalek"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-27T18:02:24+02:00"
+},
+{
 "id": "ahly-no-striker-29-matches-two-goals-benjdida-bakrar-aktay-44-last-season-who-leads-attack-ittihad",
 "title": "44 هدفًا في الموسم الماضي وهدفان فقط هذا الموسم.. من يقود هجوم الأهلي أمام الاتحاد؟",
 "h1": "هدفان في 29 مباراة<br>من يقود هجوم الأهلي؟",
@@ -601,21 +617,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-26T19:51:24+02:00"
-},
-{
-"id": "zizo-mahmoud-salah-ahly-midfield-idea-ittihad-saey-suspended-ashour-undecided-ali-mahmoud-criticised",
-"title": "جناح ومهاجم شاب لإنقاذ الوسط.. قمصان يدرس زيزو ومحمود صلاح مكان الساعي وعاشور أمام الاتحاد",
-"h1": "زيزو في الوسط؟<br>قمصان يبحث عن حل",
-"sub": "الساعي موقوف وعاشور لم يُحسم",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ittihad"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-26T18:57:41+02:00"
 }
 ]
