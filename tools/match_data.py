@@ -105,17 +105,33 @@ def compact(r, half=None):
     return o
 
 
+def card(o, force=False):
+    """live/matches/<id>.jpg: a new picture only when the score or the state changed, or when the match is over (keeps the repo small)"""
+    j, m = os.path.join(DIR, "%s.jpg" % o["id"]), os.path.join(DIR, "index.json")
+    try:
+        old = next((x for x in json.load(open(m, encoding="utf-8")) if x["id"] == o["id"]), None)
+    except Exception:
+        old = None
+    if force or not os.path.exists(j) or not old or (old["st"], old["gh"], old["ga"]) != (o["st"], o["gh"], o["ga"]) or o["st"] in ("FT", "AET", "PEN"):
+        try:
+            import match_card
+            match_card.make(o)
+        except Exception as e:
+            print("match card failed", o["id"], e)
+
+
 def share_page(o):
     """live/matches/<id>.html: the address people share (BOBOS 27 Dec 2026): title with the teams and the score for WhatsApp / Facebook, then straight on to the match page"""
     import html
     t = html.escape("%s %s-%s %s: أرقام المباراة" % (o["ha"], o["gh"] or 0, o["ga"] or 0, o["aa"]))
     d = "الأحداث والاستحواذ والتسديدات وكل أرقام المباراة على Kora247"
     u = "https://kora247.online/match.html?id=%s" % o["id"]
+    img = "https://kora247.online/" + ("live/matches/%s.jpg?v=%s%s-%s" % (o["id"], o["st"], o["gh"], o["ga"]) if os.path.exists(os.path.join(DIR, "%s.jpg" % o["id"])) else "assets/og-share.jpg?v=3")
     open(os.path.join(DIR, "%s.html" % o["id"]), "w", encoding="utf-8").write(
         '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">'
         '<title>%s</title><meta property="og:type" content="article"><meta property="og:site_name" content="Kora247"><meta property="og:title" content="%s"><meta property="og:description" content="%s">'
-        '<meta property="og:image" content="https://kora247.online/assets/og-share.jpg?v=3"><meta name="twitter:card" content="summary_large_image"><script>location.replace("%s")</script></head>'
-        '<body style="font-family:sans-serif;text-align:center;padding:40px"><a href="%s">%s</a></body></html>' % (t, t, d, u, u, t))
+        '<meta property="og:image" content="%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><script>location.replace("%s")</script></head>'
+        '<body style="font-family:sans-serif;text-align:center;padding:40px"><a href="%s">%s</a></body></html>' % (t, t, d, img, u, u, t))
 
 
 def store(o):
@@ -123,6 +139,7 @@ def store(o):
     o["up"] = int(time.time())
     p = os.path.join(DIR, "%s.json" % o["id"])
     json.dump(o, open(p, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    card(o)
     share_page(o)
     ip = os.path.join(DIR, "index.json")
     try:
@@ -185,6 +202,7 @@ def rename():
             if b:
                 b["n"] = pname(b["ne"])
         json.dump(o, open(p, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        card(o, True)
         share_page(o)
 
 
