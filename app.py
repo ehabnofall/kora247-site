@@ -281,7 +281,7 @@ def _reelshare():
   ]
   btns = ''.join(f'<a href="{h}" {x} target="_blank" rel="noopener" aria-label="{E(l)}" title="{E(l)}" class="shr" style="width:40px;height:40px;border-radius:50%;background:{bg};display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,.35)"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">{ICONS[k]}</svg></a>' for k, l, bg, h, x in items)
   return (f'<div class="sharebar" data-url="{E(url)}" data-title="{E(title)}" >'
-          f'{btns}<span class="copied" style="display:none;position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);z-index:3;white-space:nowrap;background:#000c;color:#4ade80;font:700 13px Cairo,sans-serif;padding:4px 8px;border-radius:8px">تم نسخ الرابط</span></div>')
+          f'{btns}<span class="copied" style="display:none;position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);z-index:3;white-space:nowrap;background:#0f7a37;color:#fff;font:700 13px Cairo,sans-serif;padding:4px 8px;border-radius:8px">تم نسخ الرابط</span></div>')
 def _tabvid(k):
   if k == 'index' and os.path.exists(f'{SITE}/assets/reel.json'):
     return _reelbox()

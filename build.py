@@ -258,7 +258,7 @@ def share_bar(url, title):
       ('ms', 'ماسنجر', 'linear-gradient(135deg,#0099ff,#a033ff)', f'fb-messenger://share/?link={u}', ''),
       ('x', 'إكس', '#000', f'https://x.com/intent/post?text={t}&url={u}', ''),
       ('tg', 'تيليجرام', '#2aa3df', f'https://t.me/share/url?url={u}&text={t}', ''),
-      ('link', 'نسخ الرابط', 'transparent', '#', 'data-copy="1"'),
+      ('link', 'نسخ الرابط', '#4b5563', '#', 'data-copy="1"'),
     ]
     btns = ''.join(f'<a href="{h}" {x} target="_blank" rel="noopener" aria-label="{E(lbl)}" title="{E(lbl)}" class="shr" style="width: 48px; height: 48px; border-radius: 50%; background: {bg}; display: flex; align-items: center; justify-content: center;{" border: 2px solid #555;" if bg=="transparent" else ""}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">{ICONS[k]}</svg></a>' for k, lbl, bg, h, x in items)
     return f'''<div class="sharebar" data-url="{E(url)}" data-title="{E(title)}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
