@@ -35,7 +35,7 @@ def _story_links():
         return {}
     import datetime as dt
     st = []
-    for a in ALL:
+    for a in sorted(ALL, key=lambda x: 0 if any(str(f[0]) == 'النتيجة' for f in x.get('facts') or []) else 1):   # the report itself (it has a «النتيجة» fact) before any other story of the match
         c = set((a.get('cardspec') or {}).get('clubs') or [])
         if c and a.get('date_iso'):
             st.append((a['id'], a['date_iso'], c, a.get('title', '') + ' ' + ' '.join(' '.join(map(str, f)) for f in a.get('facts') or [])))
