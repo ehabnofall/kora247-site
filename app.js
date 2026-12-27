@@ -60,12 +60,13 @@ function load(){if(busy||!window.fetch)return;busy=true;geo=get(GK,6*3600e3);wx=
  var g=geo?Promise.resolve(geo):fetch('https://ipwho.is/?fields=city,latitude,longitude,success').then(function(r){return r.json();}).then(function(d){if(d&&d.success){geo={city:d.city,lat:d.latitude,lon:d.longitude};return fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+d.latitude+'&longitude='+d.longitude+'&localityLanguage='+(EN?'en':'ar')).then(function(r){return r.json();}).then(function(a){var c=a&&(a.city||a.locality);if(c)geo.city=(EN?c:c.replace(/^(مدينة|مركز|قسم)\s+/,''));}).catch(function(){}).then(function(){put(GK,geo);return geo;});}return geo;});
  g.then(function(p){paint();if(wx||!p)return;return fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.lat.toFixed(2)+'&longitude='+p.lon.toFixed(2)+'&current=temperature_2m,weather_code,is_day,wind_speed_10m&daily=sunrise,sunset&forecast_days=1&timeformat=unixtime').then(function(r){return r.json();}).then(function(j){if(j&&j.current){wx=j.current;try{wx.sr=j.daily.sunrise[0];wx.ss=j.daily.sunset[0];}catch(e){}put('k247-wx',wx);paint();if(window.K247_SKY)K247_SKY(wx);}});}).catch(function(){paint();}).then(function(){busy=false;});}
 window.K247_LOCAL=function(){paint();load();};
+if(document.querySelector('[data-local]'))window.K247_LOCAL();
 setInterval(paint,30000);setInterval(function(){wx=null;try{localStorage.removeItem('k247-wx');}catch(e){}load();},30*60e3);
 })();
 /* visitor counter: every visit counts (once per browser session, so moving between pages is one visit) */
 (function(){var el=document.getElementById('k247-visitor');if(!el)return;var B='https://abacus.jasoncameron.dev/',NS='kora247.online/visitors',n=null;
 try{n=sessionStorage.getItem('k247_visit');}catch(x){}
-function show(v){el.innerHTML='أنت الزائر رقم <b></b><span data-local hidden style="color:var(--ktd8d8d8,#33363f);font-weight:700;margin-inline-start:8px"></span>';el.querySelector('b').textContent=Number(v).toLocaleString((function(){try{return localStorage.getItem('k247lang')==='en'?'en-US':'ar-EG';}catch(e){return 'ar-EG';}})());el.style.display='block';if(window.K247_LOCAL)window.K247_LOCAL();}
+function show(v){el.innerHTML='أنت الزائر رقم <b></b>';el.querySelector('b').textContent=Number(v).toLocaleString((function(){try{return localStorage.getItem('k247lang')==='en'?'en-US':'ar-EG';}catch(e){return 'ar-EG';}})());el.style.display='block';if(window.K247_LOCAL)window.K247_LOCAL();}
 if(n){show(n);return;}
 fetch(B+'hit/'+NS).then(function(r){return r.json();}).then(function(d){if(d.value){try{sessionStorage.setItem('k247_visit',d.value);}catch(x){}show(d.value);}}).catch(function(){});
 })();
