@@ -340,3 +340,5 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 27 Dec 17:20 (UK): BOBOS sent the new red Arabic tables button (white sheet + cup, same drawing as the other three): installed, ?v=5.
 
 - 27 Dec 17:23 (UK): BOBOS gave TWO EMPTY BUTTONS for any future repair or new button: gen/blankbtn/red.png and black.png (1512 wide, transparent). RULE: a new or repaired menu button is made by writing on THESE (Cairo Black, white, icon on the right in Arabic / left in English), saved 460x108 webp in gen/navbtn. Never patch or paint over a finished button again.
+
+- 27 Dec 17:25 (UK): the "international tournaments" button no longer carries the European star ball (BOBOS order): his globe on his empty buttons, made by intl_btn.py (red/black, ar/en, ?v=4). Use intl_btn.py as the model for any new menu button.
