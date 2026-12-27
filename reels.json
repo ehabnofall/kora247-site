@@ -1,5 +1,35 @@
 [
 {
+"id": "bakrar-ahly-price-2-5-million-half-contract-value-10-percent-dinamo-zagreb-shamal-wakrah-rijeka-january",
+"title": "لماذا 2.5 مليون دولار بالتحديد؟ حسبة بسيطة تكشف ثمن رحيل منصف بقرار عن الأهلي",
+"h1": "2.5 مليون دولار<br>ثمن رحيل منصف بقرار",
+"sub": "هدف واحد في 12 مباراة",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-27T15:41:48+02:00"
+},
+{
+"id": "mohamed-abdelmonem-nice-renewal-talks-wants-big-door-dreams-ahly-captain-contract-2028",
+"title": "نيس يفتح ملف التجديد وعبد المنعم يفكر في الباب الكبير.. وحلم شارة الأهلي ينتظر",
+"h1": "محمد عبد المنعم<br>ونيس يبحثان التجديد",
+"sub": "وعينه على نادٍ أكبر",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"nice"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-27T15:41:48+02:00"
+},
+{
 "id": "ghazl-el-mahalla-request-egyptian-super-cup-ahly-withdrew-2001-first-edition-replaced-history-repeats",
 "title": "اعتذر الأهلي فلعبت المحلة.. ما حدث في السوبر الأول قبل 25 عامًا يطرق الباب من جديد",
 "h1": "غزل المحلة يطلب<br>مقعد الأهلي في السوبر",
@@ -588,36 +618,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-26T17:42:51+02:00"
-},
-{
-"id": "marwan-attia-returns-ahly-lineup-ittihad-rested-ceramica-qamsan-midfield",
-"title": "لعب كل مباراة منذ كأس العالم ثم استراح مرة واحدة.. مروان عطية يعود إلى قلب الأهلي أمام الاتحاد",
-"h1": "مروان عطية يعود<br>إلى وسط الأهلي",
-"sub": "أمام الاتحاد مساء الاثنين",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ittihad"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-26T17:42:51+02:00"
-},
-{
-"id": "hamdy-moussa-masar-defender-close-to-ahly-return-january-released-before",
-"title": "خرج من الباب الخلفي ويعود من الأمامي.. حمدي موسى أقرب المدافعين إلى الأهلي في يناير",
-"h1": "حمدي موسى يقترب<br>من العودة إلى الأهلي",
-"sub": "مدافع مسار على رأس القائمة",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-26T16:42:09+02:00"
 }
 ]
