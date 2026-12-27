@@ -23,6 +23,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 #e2{top:1475px;font-size:88px;direction:ltr}
 #l{top:1588px;left:50%;width:600px;margin-left:-300px;height:9px;border-radius:6px;background:linear-gradient(90deg,#fff,#ff2b2b)}
 #e3{top:1608px;font-size:56px;font-weight:900;line-height:1.4}
+/* covers with a picture (BOBOS 27 Dec: Mounir): photo under the logo, one line of text */
+#ph{display:none;left:220px;right:220px;top:462px;height:660px;background-size:cover;background-position:50% 22%;-webkit-mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(transparent,#000 10%,#000 88%,transparent);-webkit-mask-composite:source-in}
+.pic #ph{display:block}.pic #logo{top:90px;width:760px;margin-left:-380px}.pic #a{top:1085px;font-size:140px}.pic #b{display:none}.pic #a i{font-style:normal;color:#ff4747}
 #stage{position:absolute;inset:0;overflow:hidden}
 
 /* BOBOS 23 Dec: red pills = his pill image (short or wide by the text) */
@@ -31,7 +34,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 </style></head><body><div id="stage">
 <div id="bg" class="abs"></div><div id="rays" class="abs"></div><div id="stripes" class="abs"></div><div id="grain" class="abs"></div><div id="vig" class="abs"></div>
 <img id="logo" class="abs" src="../../assets/logo-original.png">
-<div id="a" class="abs c big"></div><div id="b" class="abs c big"></div>
+<div id="ph" class="abs"></div><div id="a" class="abs c big"></div><div id="b" class="abs c big"></div>
 <div id="d" class="abs"></div>
 <div id="e1" class="abs c">التفاصيل كاملة على</div><div id="e2" class="abs c big">kora247.online</div><div id="l" class="abs"></div>
 <div id="e3" class="abs c">تابعنا للمزيد من الأخبار</div>
