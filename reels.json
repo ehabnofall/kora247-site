@@ -1,5 +1,36 @@
 [
 {
+"id": "ahly-no-striker-29-matches-two-goals-benjdida-bakrar-aktay-44-last-season-who-leads-attack-ittihad",
+"title": "44 هدفًا في الموسم الماضي وهدفان فقط هذا الموسم.. من يقود هجوم الأهلي أمام الاتحاد؟",
+"h1": "هدفان في 29 مباراة<br>من يقود هجوم الأهلي؟",
+"sub": "ثلاثة حلول أمام الاتحاد غدًا",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-27T17:55:59+02:00"
+},
+{
+"id": "joao-pedro-hat-trick-chelsea-3-1-coventry-first-start-two-months-eight-goals-lampard-former-club",
+"title": "غاب شهرين وعاد بهاتريك في 62 دقيقة.. جواو بيدرو يقود تشيلسي إلى الفوز على فريق لامبارد",
+"h1": "هاتريك جواو بيدرو<br>يعيد تشيلسي",
+"sub": "3-1 على كوفنتري بعد غياب شهرين",
+"big": "",
+"tag": "الدوري الإنجليزي",
+"clubs": [
+"chelsea",
+"coventry"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-27T17:55:59+02:00"
+},
+{
 "id": "nine-players-both-shirts-zamalek-pyramids-obama-fathi-shenawy-nasser-maher-abdallah-said-791-matches",
 "title": "791 مباراة بقميص الزمالك تقف الليلة في صف بيراميدز.. تسعة لاعبين يواجهون ماضيهم في القمة",
 "h1": "9 لاعبين بين القميصين<br>في قمة الليلة",
@@ -585,38 +616,6 @@
 "club": "ahly",
 "hero": true,
 "section": "league",
-"time": "2026-12-26T18:57:41+02:00"
-},
-{
-"id": "aktay-abdallah-returns-ahly-squad-ittihad-benjdida-ceramica-below-expectations-second-chance",
-"title": "لم يجلس حتى على الدكة أمام سيراميكا.. أقطاي عبد الله يعود إلى قائمة الأهلي وبنجديدة تحت الضغط",
-"h1": "أقطاي يعود<br>إلى قائمة الأهلي",
-"sub": "وبنجديدة مطالب بالأهداف",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ittihad"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-26T18:57:41+02:00"
-},
-{
-"id": "tottenham-1-0-bournemouth-maddison-boxing-day-win-without-marmoush-brighton-4-0-fulham",
-"title": "هدف ماديسون يكفي وغياب مرموش لا يُسأل عنه.. توتنهام يهزم بورنموث ويوقف نزيف أربع مباريات",
-"h1": "توتنهام 1-0 بورنموث<br>من دون مرموش",
-"sub": "ماديسون يحسمها في الدقيقة 12",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"tottenham",
-"bournemouth"
-],
-"club": "",
-"hero": false,
-"section": "pros",
 "time": "2026-12-26T18:57:41+02:00"
 }
 ]
