@@ -1,5 +1,36 @@
 [
 {
+"id": "ghazl-el-mahalla-request-egyptian-super-cup-ahly-withdrew-2001-first-edition-replaced-history-repeats",
+"title": "اعتذر الأهلي فلعبت المحلة.. ما حدث في السوبر الأول قبل 25 عامًا يطرق الباب من جديد",
+"h1": "غزل المحلة يطلب<br>مقعد الأهلي في السوبر",
+"sub": "حدث من قبل في عام 2001",
+"big": "",
+"tag": "السوبر المصري",
+"clubs": [
+"ghazl-mahalla"
+],
+"club": "",
+"hero": true,
+"section": "cup",
+"time": "2026-12-27T14:42:02+02:00"
+},
+{
+"id": "zamalek-whole-back-four-changed-since-april-pyramids-farag-ismail-hossam-bentayg-omar-gaber-doubt",
+"title": "لا أحد من رباعي أبريل.. الزمالك قد يدخل قمة بيراميدز الليلة بخط دفاع جديد بالكامل",
+"h1": "دفاع الزمالك الجديد<br>أمام بيراميدز",
+"sub": "لا أحد من رباعي أبريل",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"pyramids"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-27T14:42:02+02:00"
+},
+{
 "id": "emam-ashour-back-ahly-squad-ittihad-qamsan-four-days-from-exclusion-may-start-saudi-window-january-3",
 "title": "أربعة أيام من الاستبعاد إلى باب التشكيل.. قمصان يعيد إمام عاشور إلى الأهلي أمام الاتحاد",
 "h1": "إمام عاشور يعود<br>إلى قائمة الأهلي",
@@ -587,37 +618,6 @@
 "club": "ahly",
 "hero": true,
 "section": "league",
-"time": "2026-12-26T16:42:09+02:00"
-},
-{
-"id": "marmoush-left-out-tottenham-squad-bournemouth-de-zerbi-physical-condition",
-"title": "انتظرناه أساسيًا فغاب عن القائمة كلها.. دي زيربي يستبعد مرموش أمام بورنموث ويكشف السبب",
-"h1": "مرموش خارج قائمة<br>توتنهام بالكامل",
-"sub": "دي زيربي: يحتاج إلى عمل بدني",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"tottenham"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-26T16:42:09+02:00"
-},
-{
-"id": "aston-villa-2-0-leeds-boxing-day-jackson-gruev-own-goal-fifth-place",
-"title": "هدية البوكسينج داي من لاعب الخصم.. أستون فيلا يهزم ليدز بهدفين ويخطف مكانه بين الخمسة الكبار",
-"h1": "أستون فيلا 2-0 ليدز<br>في البوكسينج داي",
-"sub": "جاكسون يسجل وجرويف يهدي الثاني",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"aston-villa",
-"leeds"
-],
-"club": "",
-"hero": false,
-"section": "world",
 "time": "2026-12-26T16:42:09+02:00"
 }
 ]
