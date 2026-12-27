@@ -105,11 +105,25 @@ def compact(r, half=None):
     return o
 
 
+def share_page(o):
+    """live/matches/<id>.html: the address people share (BOBOS 27 Dec 2026): title with the teams and the score for WhatsApp / Facebook, then straight on to the match page"""
+    import html
+    t = html.escape("%s %s-%s %s: أرقام المباراة" % (o["ha"], o["gh"] or 0, o["ga"] or 0, o["aa"]))
+    d = "الأحداث والاستحواذ والتسديدات وكل أرقام المباراة على Kora247"
+    u = "https://kora247.online/match.html?id=%s" % o["id"]
+    open(os.path.join(DIR, "%s.html" % o["id"]), "w", encoding="utf-8").write(
+        '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">'
+        '<title>%s</title><meta property="og:type" content="article"><meta property="og:site_name" content="Kora247"><meta property="og:title" content="%s"><meta property="og:description" content="%s">'
+        '<meta property="og:image" content="https://kora247.online/assets/og-share.jpg?v=3"><meta name="twitter:card" content="summary_large_image"><script>location.replace("%s")</script></head>'
+        '<body style="font-family:sans-serif;text-align:center;padding:40px"><a href="%s">%s</a></body></html>' % (t, t, d, u, u, t))
+
+
 def store(o):
     os.makedirs(DIR, exist_ok=True)
     o["up"] = int(time.time())
     p = os.path.join(DIR, "%s.json" % o["id"])
     json.dump(o, open(p, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    share_page(o)
     ip = os.path.join(DIR, "index.json")
     try:
         ix = json.load(open(ip, encoding="utf-8"))
@@ -171,6 +185,7 @@ def rename():
             if b:
                 b["n"] = pname(b["ne"])
         json.dump(o, open(p, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        share_page(o)
 
 
 if __name__ == "__main__":
