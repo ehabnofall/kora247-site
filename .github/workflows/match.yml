@@ -17,6 +17,8 @@ jobs:
           F="${{ github.event.inputs.fixture }}"
           case "$F" in (*[!0-9]*|'') echo "bad id"; exit 1;; esac
           curl -sf -H "x-apisports-key: $KEY" "https://v3.football.api-sports.io/fixtures?id=$F" -o match.json
+          curl -s -H "x-apisports-key: $KEY" "https://v3.football.api-sports.io/fixtures/statistics?fixture=$F&half=true" -o half.json || true
+          echo "HALF $(cat half.json | tr -d '\n')"
           python3 - <<'PY'
           import json
           r=json.load(open('match.json'))['response'][0]
