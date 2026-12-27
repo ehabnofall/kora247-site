@@ -1,5 +1,36 @@
 [
 {
+"id": "abdallah-elsaid-man-of-the-match-zamalek-lost-pyramids-aged-41-handball-penalty-pass-dabbagh-offside-most-passes",
+"title": "لمست الكرة يده فخسر فريقه، ثم كان أفضل من في الملعب.. ليلة عبد الله السعيد الغريبة أمام بيراميدز",
+"h1": "السعيد رجل المباراة<br>رغم الخسارة",
+"sub": "41 عامًا والأكثر تمريرًا في القمة",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-27T22:55:59+02:00"
+},
+{
+"id": "crystal-palace-1-1-arsenal-disasi-80-only-shot-on-target-henderson-six-saves-seventh-match-without-clean-sheet-city-four-points",
+"title": "تسديدة واحدة على المرمى كلفته نقطتين.. كريستال بالاس يوقف أرسنال 1-1 ومانشستر سيتي يبتسم",
+"h1": "بالاس 1-1 أرسنال<br>والسيتي يبتسم",
+"sub": "ديساسي يعادل في الدقيقة 80",
+"big": "",
+"tag": "الدوري الإنجليزي",
+"clubs": [
+"crystal-palace",
+"arsenal"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-27T22:55:59+02:00"
+},
+{
 "id": "pyramids-1-0-zamalek-nasser-maher-penalty-shenawy-saves-dabbagh-two-offside-goals-11-points-clear-expected-goals",
 "title": "ركلة دخلت وركلة أنقذها الشناوي وهدفان ألغاهما التسلل.. بيراميدز يهزم الزمالك ويبتعد بـ11 نقطة",
 "h1": "بيراميدز 1-0 الزمالك<br>والفارق 11 نقطة",
@@ -588,36 +619,6 @@
 "club": "zamalek",
 "hero": true,
 "section": "cup",
-"time": "2026-12-26T22:42:13+02:00"
-},
-{
-"id": "ahmed-soliman-mocks-sanctions-moetamad-same-ban-as-yasser-radwan-double-fine-zamalek",
-"title": "الاعتداء مثل كلمة «تعالوا»؟ أحمد سليمان يسخر من عقوبات الرابطة ويسأل عن الفارق بين معتمد جمال وياسر رضوان",
-"h1": "سليمان يسخر من الرابطة:<br>هل «تعالوا» اعتداء؟",
-"sub": "إيقاف واحد وغرامة مضاعفة",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-26T22:42:13+02:00"
-},
-{
-"id": "hussein-labib-surgery-done-zamalek-board-statement-get-well-return",
-"title": "بيان يطمئن الجماهير بعد يوم من القلق.. حسين لبيب يخرج من الجراحة ومجلس الزمالك ينتظر عودته",
-"h1": "حسين لبيب<br>يخضع للجراحة",
-"sub": "مجلس الزمالك يتمنى له عودة قريبة",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
 "time": "2026-12-26T22:42:13+02:00"
 }
 ]
