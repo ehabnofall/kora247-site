@@ -18,6 +18,7 @@ with sync_playwright() as p:
     g.evaluate("Promise.all(['900 90px C','700 90px C'].flatMap(f=>[document.fonts.load(f,'أ'),document.fonts.load(f,'k')]))")
     g.evaluate("a=>set(...a)", [*(T.get(slot) or slot.split("/")), day])
     if photo:
+        if photo.endswith('.png'): g.evaluate("document.body.classList.add('cut')")   # a cut-out (transparent background)
         g.evaluate("([u,a,b])=>{document.body.classList.add('pic');document.getElementById('ph').style.backgroundImage='url('+u+')';document.getElementById('a').style.fontSize='';document.getElementById('a').innerHTML='<span>'+a+' <i>'+b+'</i></span>'}", [pathlib.Path(photo).resolve().as_uri(), *slot.split("/")])
     g.wait_for_timeout(500)
     g.screenshot(path=out, type="jpeg", quality=90)
