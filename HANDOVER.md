@@ -308,3 +308,9 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - RULE: when BOBOS says an ad goes «في كل مكان», that means reel + STORY + a normal FEED POST on every page and his profile. Do all of them the first time, and never ask again for what he already ordered.
 - 27 Dec 2026 (BOBOS): MATCH-DAY VIDEO now has a player scene «من يصنع الفارق؟» (tools/reel/matchday.html S7): matchday.json "players": 3 of the home team then 3 of the away team, keys from assets/players/players.json, ONLY men who are in the squad (never banned/injured). Always fill it. The first news run after 09:30 checks the reel is live on the 3 pages + Instagram + YouTube, posts tiktok-matchday-<club>.mp4 via Metricool, and names the match-day video in the report to BOBOS.
 - RULE (BOBOS, 27 Dec 2026: «انت غيرت المواعيد بإذن مين»): the hourly news runs are ALWAYS at minute 40 Cairo (08:40, 09:40 ... 23:40, Fri-Sun). Never move, skip or shift a run for any reason without asking him first; a late job (match-day reel check etc.) waits for the next :40 run.
+
+
+## المظهر الأبيض (27 Dec 2026) — BOBOS chose «الابيض»
+- The whole site is LIGHT now. gen/theme.py runs as the last step of build.py and turns the old dark colours written by the generators into the light ones. Never go back to dark, never add a dark box: a new dark colour in a generator goes into the maps of theme.py.
+- `python3 theme_check.py` (after a build) lists text that is hard to read on every page, Arabic and English; only the WhatsApp video play button may be listed.
+- Kept as they are: footer, logo, his red buttons, news banners, round/table PICTURES and the bot's round/table card (dark on purpose, pictures for sharing). Bot window colours are in bot/bot.src.js.

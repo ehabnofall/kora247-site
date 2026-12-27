@@ -359,3 +359,7 @@ _tpl_hd = set_title(AHEAD, '__TITLE__ | Kora247', '__DESC__').replace('<meta pro
 open(f'{SITE}/assets/manual-tpl.html', 'w', encoding='utf-8').write(_tpl_hd + _tpl_main + FOOT.replace('</body>', SHARE_JS + '</body>'))
 import shutil as _sh2; _sh2.copy('/home/claude/gen/k247-post.html', f'{SITE}/k247-post.html')
 if not os.path.exists(f'{SITE}/manual.json'): open(f'{SITE}/manual.json', 'w').write('[]')
+
+# THE WHITE LOOK (BOBOS, 27 Dec 2026): last step, on every page just written
+import importlib.util as _ilu
+_t = _ilu.spec_from_file_location('theme', '/home/claude/gen/theme.py'); _m = _ilu.module_from_spec(_t); _t.loader.exec_module(_m); _m.run(SITE)

@@ -373,3 +373,9 @@ This REPLACES the section structure in POST-MATCH ANALYSIS above: the analysis i
 
 - **EVE OF EVERY LEAGUE ROUND (BOBOS, 26 Dec 2026):** the day before a round starts, from 19:00 Cairo, the round picture + the league table (fresh) go side by side in one post on the 3 Facebook pages, and as 2 stories on the 3 pages + Instagram: automatic (kora247-site tools/round_post.py, round_post.yml, started by tools/reel/check.py, state live/round_post.json; a failed page story = redo input "pageid:table"). His PERSONAL PROFILE has no API: the first news run after the post (state "profile" = the round key; compare with the log below) puts live/wa/story-round.jpg and live/wa/story-table.jpg on it as two stories in the Mac Chrome (facebook.com/stories/create, personal profile active, file input, Share to Story). Not on Really ? unless he says so.
   Profile log: 13-2026-12-27 done 26 Dec 23:25 Cairo.
+
+
+## المظهر الأبيض (27 Dec 2026) — BOBOS chose «الابيض»
+- The whole site is LIGHT now. gen/theme.py runs as the last step of build.py and turns the old dark colours written by the generators into the light ones. Never go back to dark, never add a dark box: a new dark colour in a generator goes into the maps of theme.py.
+- `python3 theme_check.py` (after a build) lists text that is hard to read on every page, Arabic and English; only the WhatsApp video play button may be listed.
+- Kept as they are: footer, logo, his red buttons, news banners, round/table PICTURES and the bot's round/table card (dark on purpose, pictures for sharing). Bot window colours are in bot/bot.src.js.
