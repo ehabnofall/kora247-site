@@ -160,6 +160,12 @@ try:
     print("pushes:", sent)
 except Exception as e:
     print("push step failed:", e)
+# Match pages: events + numbers of every covered match (BOBOS 27 Dec 2026)
+try:
+    import match_data
+    print("match pages:", match_data.live(out["fixtures"], get))
+except Exception as e:
+    print("match pages step failed:", e)
 # New news stories -> Facebook page (banner photo + hook + link in the caption). Never stops the data update.
 try:
     import post_news_fb

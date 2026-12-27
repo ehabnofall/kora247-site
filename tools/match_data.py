@@ -96,6 +96,7 @@ def compact(r, half=None):
 
 def store(o):
     os.makedirs(DIR, exist_ok=True)
+    o["up"] = int(time.time())
     p = os.path.join(DIR, "%s.json" % o["id"])
     json.dump(o, open(p, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     ip = os.path.join(DIR, "index.json")
@@ -103,10 +104,34 @@ def store(o):
         ix = json.load(open(ip, encoding="utf-8"))
     except Exception:
         ix = []
-    row = {k: o[k] for k in ("id", "ts", "st", "el", "lid", "lg", "ct", "h", "a", "ha", "aa", "gh", "ga", "ph")}
+    row = {k: o[k] for k in ("id", "ts", "st", "el", "lid", "lg", "ct", "h", "a", "ha", "aa", "gh", "ga", "ph", "up")}
     ix = [x for x in ix if x["id"] != o["id"]] + [row]
     ix.sort(key=lambda x: -x["ts"])
     json.dump(ix, open(ip, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+
+COVER = {"Al Ahly", "Zamalek SC", "Zamalek", "Pyramids FC", "Egypt", "Trabzonspor", "Tottenham"}
+
+
+def live(fixtures, getter):
+    """called by the live job: every covered match that is on (at most one refresh in 90 s), once at the final whistle, once more 3 hours after kick-off (final ratings)"""
+    try:
+        ix = {x["id"]: x for x in json.load(open(os.path.join(DIR, "index.json"), encoding="utf-8"))}
+    except Exception:
+        ix = {}
+    n = []
+    for f in fixtures:
+        if not (f.get("league_id") in (233, 714, 895) or {f["home"], f["away"]} & COVER or f["id"] in ix):
+            continue
+        r, now = ix.get(f["id"]), time.time()
+        on, end = f["status"] in ("1H", "HT", "2H", "ET", "BT", "P", "LIVE", "INT"), f["status"] in ("FT", "AET", "PEN")
+        changed = r and (r["st"], r["gh"], r["ga"]) != (f["status"], f["gh"], f["ga"])
+        if (on and (not r or changed or now - r.get("up", 0) > 90)) or (end and (not r or changed or (r.get("up", 0) < r["ts"] + 10800 < now))):
+            try:
+                fetch(f["id"], getter); n.append(f["id"])
+            except Exception as e:
+                print("match page failed", f["id"], repr(e))
+    return n
 
 
 def fetch(fid, getter=None):
