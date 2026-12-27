@@ -22,6 +22,7 @@ jobs:
           IDS: ${{ github.event.inputs.ids }}
           DATES: ${{ github.event.inputs.dates }}
         run: |
+          python3 -c "import PIL" 2>/dev/null || pip install -q pillow --break-system-packages || true
           python3 tools/match_data.py --dates "$DATES" --ids "$IDS"
           git config user.name "Kora247"; git config user.email "noreply@kora247.online"
           git add live/matches 2>/dev/null || exit 0
