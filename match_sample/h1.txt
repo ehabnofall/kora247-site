@@ -1,0 +1,29 @@
+HALF {"get":"fixtures\/statistics","parameters":{"fixture":"1612324","half":"true"},"errors":[],"results":2,"paging":{"current":1,"total":1},"response":[{"team":{"id":1036,"name":"Pyramids FC","logo":"https:\/\/media.api-sports.io\/football\/teams\/1036.png"},"statistics":[{"type":"Passes accurate","value":140},{"type":"Shots insidebox","value":4},{"type":"Shots outsidebox","value":1},{"type":"Free Kicks","value":4},{"type":"Shots on Goal","value":2},{"type":"Goalkeeper Saves","value":2},{"type":"Shots off Goal","value":3},{"type":"Offsides","value":1},{"type":"Total passes","value":172},{"type":"Total Shots","value":5},{"type":"Corner Kicks","value":3},{"type":"Blocked Shots","value":0},{"type":"Yellow Cards","value":0},{"type":"Fouls","value":13},{"type":"Red Cards","value":0},{"type":"Ball Possession","value":"57%"},{"type":"expected_goals","value":"1.06"}],"statistics_1h":[{"type":"Passes accurate","value":140},{"type":"Shots insidebox","value":4},{"type":"Shots outsidebox","value":1},{"type":"Fouls","value":13},{"type":"Free Kicks","value":4},{"type":"Shots on Goal","value":2},{"type":"Goalkeeper Saves","value":2},{"type":"Shots off Goal","value":3},{"type":"Offsides","value":1},{"type":"Total passes","value":172},{"type":"Total Shots","value":5},{"type":"Corner Kicks","value":3},{"type":"Blocked Shots","value":0},{"type":"Yellow Cards","value":0},{"type":"Red Cards","value":0},{"type":"Ball Possession","value":"57%"},{"type":"expected_goals","value":"1.06"}],"statistics_2h":[]},{"team":{"id":1040,"name":"Zamalek SC","logo":"https:\/\/media.api-sports.io\/football\/teams\/1040.png"},"statistics":[{"type":"Passes accurate","value":159},{"type":"Shots insidebox","value":6},{"type":"Shots outsidebox","value":2},{"type":"Free Kicks","value":13},{"type":"Shots on Goal","value":2},{"type":"Goalkeeper Saves","value":1},{"type":"Shots off Goal","value":3},{"type":"Offsides","value":0},{"type":"Total passes","value":193},{"type":"Total Shots","value":8},{"type":"Corner Kicks","value":5},{"type":"Blocked Shots","value":3},{"type":"Yellow Cards","value":1},{"type":"Fouls","value":5},{"type":"Red Cards","value":0},{"type":"Ball Possession","value":"43%"},{"type":"expected_goals","value":"1.13"}],"statistics_1h":[{"type":"Passes accurate","value":159},{"type":"Shots insidebox","value":6},{"type":"Shots outsidebox","value":2},{"type":"Fouls","value":5},{"type":"Free Kicks","value":13},{"type":"Shots on Goal","value":2},{"type":"Goalkeeper Saves","value":1},{"type":"Shots off Goal","value":3},{"type":"Offsides","value":0},{"type":"Total passes","value":193},{"type":"Total Shots","value":8},{"type":"Corner Kicks","value":5},{"type":"Blocked Shots","value":3},{"type":"Yellow Cards","value":1},{"type":"Red Cards","value":0},{"type":"Ball Possession","value":"43%"},{"type":"expected_goals","value":"1.13"}],"statistics_2h":[]}]}
+STATUS HT {'home': 1, 'away': 0} None
+EV 6 None Pyramids FC Goal Penalty Nasser Maher | None
+EV 21 None Zamalek SC Card Yellow Card Omar Gaber | None
+EV 41 None Zamalek SC Goal Missed Penalty Oday Dabbagh | None
+ST Pyramids FC {"Passes accurate": 140, "Shots insidebox": 4, "Shots outsidebox": 1, "Free Kicks": 4, "Shots on Goal": 2, "Goalkeeper Saves": 2, "Shots off Goal": 3, "Offsides": 1, "Total passes": 172, "Total Shots": 5, "Corner Kicks": 3, "Blocked Shots": 0, "Yellow Cards": 0, "Fouls": 13, "Red Cards": 0, "Ball Possession": "57%", "expected_goals": "1.06"}
+ST Zamalek SC {"Passes accurate": 159, "Shots insidebox": 6, "Shots outsidebox": 2, "Free Kicks": 13, "Shots on Goal": 2, "Goalkeeper Saves": 1, "Shots off Goal": 3, "Offsides": 0, "Total passes": 193, "Total Shots": 8, "Corner Kicks": 5, "Blocked Shots": 3, "Yellow Cards": 1, "Fouls": 5, "Red Cards": 0, "Ball Possession": "43%", "expected_goals": "1.13"}
+PL Pyramids FC | Ahmed El Shenawy 7.69 45 G 0 A 0 shOn 0 sv 2 kp 0 pass% 10 drb 0 tk 0 duelsW 1
+PL Pyramids FC | M. Chibi 6.91 45 G 0 A 0 shOn 0 sv 0 kp 1 pass% 9 drb 0 tk 1 duelsW 2
+PL Pyramids FC | Mahmoud Marei 7.06 45 G 0 A 0 shOn 0 sv 0 kp 0 pass% 20 drb 0 tk 1 duelsW 1
+PL Pyramids FC | Ahmed Samy 6.69 45 G 0 A 0 shOn 0 sv 0 kp 0 pass% 13 drb 0 tk 0 duelsW 0
+PL Pyramids FC | H. Karim 6.58 45 G 0 A 0 shOn 0 sv 0 kp 0 pass% 15 drb 0 tk 0 duelsW 0
+PL Pyramids FC | Mahmoud Saber 7.09 45 G 0 A 0 shOn 0 sv 0 kp 0 pass% 18 drb 0 tk 2 duelsW 5
+PL Pyramids FC | Hamed Mohamed Mahmoud Hamdan 6.65 45 G 0 A 0 shOn 0 sv 0 kp 0 pass% 13 drb 1 tk 0 duelsW 1
+PL Pyramids FC | Mostafa Fathi 6.8 45 G 0 A 0 shOn 0 sv 0 kp 1 pass% 7 drb 0 tk 1 duelsW 2
+PL Pyramids FC | Nasser Maher 7.03 45 G 1 A 0 shOn 2 sv 0 kp 0 pass% 17 drb 0 tk 0 duelsW 0
+PL Pyramids FC | Mahmoud Zalaka 6.92 45 G 0 A 0 shOn 0 sv 0 kp 1 pass% 10 drb 1 tk 0 duelsW 2
+PL Pyramids FC | Mostafa Zico 6.52 45 G 0 A 0 shOn 0 sv 0 kp 1 pass% 8 drb 0 tk 1 duelsW 3
+PL Zamalek SC | Al Mahdi Soliman 6.3 45 G 0 A 0 shOn 0 sv 1 kp 0 pass% 8 drb 1 tk 0 duelsW 1
+PL Zamalek SC | Omar Gaber 5.88 45 G 0 A 0 shOn 0 sv 0 kp 0 pass% 8 drb 0 tk 0 duelsW 2
+PL Zamalek SC | Mohamed Ismail 6.42 45 G 0 A 0 shOn 1 sv 0 kp 0 pass% 17 drb 0 tk 2 duelsW 3
+PL Zamalek SC | Ahmed Hossam 6.74 45 G 0 A 0 shOn 0 sv 0 kp 0 pass% 22 drb 0 tk 0 duelsW 2
+PL Zamalek SC | M. Bentayg 6.47 45 G 0 A 0 shOn 0 sv 0 kp 0 pass% 19 drb 0 tk 0 duelsW 0
+PL Zamalek SC | Mohamed Shehata 6.76 45 G 0 A 0 shOn 0 sv 0 kp 1 pass% 17 drb 0 tk 1 duelsW 2
+PL Zamalek SC | Ahmed Rabie 6.5 45 G 0 A 0 shOn 0 sv 0 kp 0 pass% 10 drb 1 tk 2 duelsW 4
+PL Zamalek SC | Oday Dabbagh 6.22 45 G 0 A 0 shOn 1 sv 0 kp 0 pass% 10 drb 0 tk 2 duelsW 4
+PL Zamalek SC | Abdalla El Said 7.19 45 G 0 A 0 shOn 0 sv 0 kp 2 pass% 31 drb 0 tk 0 duelsW 0
+PL Zamalek SC | Ahmed Esho 6.3 45 G 0 A 0 shOn 0 sv 0 kp 1 pass% 11 drb 1 tk 0 duelsW 3
+PL Zamalek SC | Hossam Ashraf 6.6 45 G 0 A 0 shOn 0 sv 0 kp 1 pass% 6 drb 0 tk 0 duelsW 6

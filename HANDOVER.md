@@ -354,3 +354,5 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 27 Dec 18:39 (UK) BOBOS ORDER: ball possession on the goal, half-time, second-half and full-time pictures: push_live.py possession() (API fixtures/statistics) -> banner.py / goal_card.py poss=(home, away); no numbers from the API = the picture goes out without it. The second-half picture says "possession of the first half".
 
 - 27 Dec 18:55 (UK) BOBOS: the possession bar has the colour of the SHIRTS WORN THAT NIGHT (never our red): push_live.py shirts() = tools/lineup_manual.json "kits" (flash.py writes it) > API line-up colours > KITS. Black/white shirts keep the white outline.
+
+- 27 Dec 19:09 (UK): BOBOS asked to see the first half of Pyramids v Zamalek as events + numbers: sample gen/match_sample/mk.py (real API data in h1.txt), SENT, waiting for his yes before it goes under the match on live.html. API possession for the first half = 57/43 (FotMob showed 50/50; the API itself gives Zamalek more passes). match.yml now also prints half-by-half statistics; start it with gh api .../match.yml/dispatches (gh workflow run gives 403).
