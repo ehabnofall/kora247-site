@@ -1,4 +1,4 @@
-(function(){
+/*light*/(function(){
 var K='k247_read', read;
 try{read=JSON.parse(localStorage.getItem(K)||'null');}catch(x){read=null;}
 var m=location.pathname.match(/\/news\/([a-z0-9-]+)\.html$/);
@@ -65,7 +65,7 @@ setInterval(paint,30000);setInterval(function(){wx=null;try{localStorage.removeI
 /* visitor counter: every visit counts (once per browser session, so moving between pages is one visit) */
 (function(){var el=document.getElementById('k247-visitor');if(!el)return;var B='https://abacus.jasoncameron.dev/',NS='kora247.online/visitors',n=null;
 try{n=sessionStorage.getItem('k247_visit');}catch(x){}
-function show(v){el.innerHTML='أنت الزائر رقم <b></b><span data-local hidden style="color:#d8d8d8;font-weight:700;margin-inline-start:8px"></span>';el.querySelector('b').textContent=Number(v).toLocaleString((function(){try{return localStorage.getItem('k247lang')==='en'?'en-US':'ar-EG';}catch(e){return 'ar-EG';}})());el.style.display='block';if(window.K247_LOCAL)window.K247_LOCAL();}
+function show(v){el.innerHTML='أنت الزائر رقم <b></b><span data-local hidden style="color:#33363f;font-weight:700;margin-inline-start:8px"></span>';el.querySelector('b').textContent=Number(v).toLocaleString((function(){try{return localStorage.getItem('k247lang')==='en'?'en-US':'ar-EG';}catch(e){return 'ar-EG';}})());el.style.display='block';if(window.K247_LOCAL)window.K247_LOCAL();}
 if(n){show(n);return;}
 fetch(B+'hit/'+NS).then(function(r){return r.json();}).then(function(d){if(d.value){try{sessionStorage.setItem('k247_visit',d.value);}catch(x){}show(d.value);}}).catch(function(){});
 })();
@@ -73,7 +73,7 @@ var dp; window.addEventListener('beforeinstallprompt',function(e){e.preventDefau
 window.k247Install=function(){if(dp){dp.prompt();dp=null;}};
 /* search box: works on every page, results drop down under the box */
 (function(){var q=document.getElementById('q');if(!q)return;var idx=null,box=document.createElement('div');
-box.id='k247-results';box.style.cssText='display:none;position:absolute;z-index:9999;background:#141416;border:1px solid #333;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.6);max-height:70vh;overflow:auto;direction:rtl;text-align:right;font-family:inherit';
+box.id='k247-results';box.style.cssText='display:none;position:absolute;z-index:9999;background:#ffffff;border:1px solid #e2e4e9;border-radius:14px;box-shadow: 0 3px 12px rgba(20,20,40,.16);max-height:70vh;overflow:auto;direction:rtl;text-align:right;font-family:inherit';
 document.body.appendChild(box);
 function norm(s){return (s||'').replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase();}
 function place(){var r=q.getBoundingClientRect();var w=Math.min(window.innerWidth-16,Math.max(r.width,340));box.style.width=w+'px';box.style.top=(r.bottom+window.scrollY+6)+'px';var l=r.right+window.scrollX-w;box.style.left=Math.max(8,l)+'px';}
@@ -81,7 +81,7 @@ function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'
 function run(){var v=norm(q.value.trim());if(v.length<2){box.style.display='none';return;}
  var go=function(){var w=v.split(/\s+/).map(function(t){return t.replace(/^ال(?=..)/,'');});
   var res=idx.map(function(a){var T=norm(a.t),X=norm(a.g+' '+a.x),sc=0;for(var i=0;i<w.length;i++){if(T.indexOf(w[i])>=0)sc+=3;else if(X.indexOf(w[i])>=0)sc+=1;else return null;}return {a:a,s:sc};}).filter(Boolean).sort(function(x,y){return y.s-x.s;}).slice(0,12);
-  place();box.innerHTML=res.length?res.map(function(r){return '<a href="'+r.a.u+'" style="display:block;padding:12px 16px;border-bottom:1px solid #26262a;color:#f2f2f2;text-decoration:none"><div style="color:#ff6b6b;font-size:12px;font-weight:800">'+esc(r.a.g)+(r.a.d?' • '+esc(r.a.d):'')+'</div><div style="font-weight:800;font-size:15px;line-height:1.5">'+esc(r.a.t)+'</div></a>';}).join(''):'<div style="padding:14px 16px;color:#aaa">لا توجد نتائج لـ «'+esc(q.value.trim())+'»</div>';
+  place();box.innerHTML=res.length?res.map(function(r){return '<a href="'+r.a.u+'" style="display:block;padding:12px 16px;border-bottom:1px solid #e2e4e9;color:#17181c;text-decoration:none"><div style="color:#c40d0d;font-size:12px;font-weight:800">'+esc(r.a.g)+(r.a.d?' • '+esc(r.a.d):'')+'</div><div style="font-weight:800;font-size:15px;line-height:1.5">'+esc(r.a.t)+'</div></a>';}).join(''):'<div style="padding:14px 16px;color:#5a606d">لا توجد نتائج لـ «'+esc(q.value.trim())+'»</div>';
   box.style.display='block';};
  if(idx)go();else fetch('/search.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){idx=d;go();}).catch(function(){});}
 var tm;q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,180);});
@@ -93,7 +93,7 @@ window.addEventListener('resize',function(){if(box.style.display==='block')place
 /* refresh button inside the phone app (home-screen shortcut), on every page */
 (function(){var app=standalone;try{if(/[?&]app=1/.test(location.search))sessionStorage.setItem('k247_app','1');if(sessionStorage.getItem('k247_app'))app=true;}catch(x){}
 if(!app&&!matchMedia('(pointer:coarse)').matches)return;var b=document.createElement('button');b.id='k247-refresh';b.setAttribute('aria-label','تحديث');b.innerHTML='&#x21bb;';
-b.style.cssText='position:fixed;left:12px;bottom:calc(16px + env(safe-area-inset-bottom));opacity:.92;z-index:9998;width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(#ff4a4a,#c40d0d);color:#fff;font-size:26px;font-weight:900;line-height:46px;box-shadow:0 6px 18px rgba(0,0,0,.6),0 0 0 3px rgba(255,255,255,.12);cursor:pointer;padding:0';
+b.style.cssText='position:fixed;left:12px;bottom:calc(16px + env(safe-area-inset-bottom));opacity:.92;z-index:9998;width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(#ff4a4a,#c40d0d);color:#fff;font-size:26px;font-weight:900;line-height:46px;box-shadow: 0 3px 12px rgba(20,20,40,.16),0 0 0 3px rgba(255,255,255,.12);cursor:pointer;padding:0';
 b.onclick=function(){b.style.transition='transform .6s';b.style.transform='rotate(360deg)';setTimeout(function(){location.reload();},250);};
 document.body.appendChild(b);var q=document.getElementById('q');})();
 })();
