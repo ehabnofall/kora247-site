@@ -1,5 +1,20 @@
 [
 {
+"id": "egyptian-fa-super-cup-letter-text-to-ahly-third-clause-rules-prizes-to-be-sent-later-no-dates-no-venue-no-penalty-million-fine",
+"title": "السطر الذي ينقذ الأهلي من الغرامة؟ خطاب اتحاد الكرة يظهر كاملًا ونصه: الأحكام والجوائز ترسل لاحقًا",
+"h1": "خطاب السوبر للأهلي:<br>البند الثالث فارغ",
+"sub": "الجوائز والأحكام ترسل لاحقًا",
+"big": "",
+"tag": "السوبر المصري",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "cup",
+"time": "2026-12-28T01:58:07+02:00"
+},
+{
 "id": "dabbagh-disallowed-goal-pyramids-referees-split-three-say-offside-dallas-says-valid-grisha-waits-ibrahim-salah-praises-basiouny",
 "title": "كتف أم قدم؟ خمسة حكام سابقين أمام هدف الدباغ الملغي.. ومدرب الزمالك نفسه يفاجئ الجميع",
 "h1": "هدف الدباغ الملغي<br>يقسم الحكام",
@@ -601,22 +616,6 @@
 "club": "ahly",
 "hero": true,
 "section": "league",
-"time": "2026-12-27T00:00:03+02:00"
-},
-{
-"id": "newcastle-1-2-man-city-haaland-doku-donnarumma-second-gift-three-points-behind-arsenal",
-"title": "دوناروما يهدي ودوكو يصلح.. مانشستر سيتي يهزم نيوكاسل 2-1 ويضغط على أرسنال",
-"h1": "السيتي يهزم نيوكاسل<br>ويقترب من أرسنال",
-"sub": "هدية دوناروما يصلحها دوكو",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"newcastle",
-"man-city"
-],
-"club": "",
-"hero": false,
-"section": "world",
 "time": "2026-12-27T00:00:03+02:00"
 }
 ]
