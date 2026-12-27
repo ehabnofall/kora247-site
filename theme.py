@@ -17,7 +17,7 @@ INK = {**dict.fromkeys(('#f2f2f2', '#e6e6e6', '#e0e0e0', '#e8e8e8', '#eee', '#ee
        **dict.fromkeys(('#facc15', '#ffd21f', '#ffd54a', '#ffd166', '#fbbf24'), '#8a5a00'), '#7ab8ff': '#1557b0', '#60a5fa': '#1557b0'}
 HEAD_OLD = 'radial-gradient(ellipse at 20% 0%, rgba(217,15,15,.35), transparent 55%), radial-gradient(ellipse at 85% 120%, rgba(200,200,210,.18), transparent 50%), linear-gradient(180deg,#1b1b1f 0%,#0b0b0d 100%)'
 # TWO LOOKS (27 Dec): every mapped colour becomes var(--name,<light>); assets/theme.css gives the light and the dark value, the visitor picks with the sun/moon button (dark = the old colours)
-DUAL = os.environ.get('K247_DUAL', '0') == '1'
+DUAL = os.environ.get('K247_DUAL', '1') == '1'
 VARS = {}
 def V(k, old, new):
     if not DUAL or old == new: return new
@@ -50,17 +50,16 @@ def light(s):
     out = out.replace('<meta name="theme-color" content="#0d0d0f">', '<meta name="theme-color" content="#ffffff">').replace('content="black-translucent"', 'content="default"')
     return re.sub(r'box-shadow:\s*0 \d+px \d+px rgba\(0,0,0,\.[4-6]\d*\)', 'box-shadow: 0 3px 12px rgba(20,20,40,.16)', out)
 BOT_DARK = '--bq1:#141417;--bq2:#3a3a40;--bq3:#fff;--bq4:#26262b;--bq5:#ff8f8f;--bq6:#c9c9cf;--bq7:#1d1d21;--bq8:#0d0d0f;--bq9:#fff;'
-BTN_CSS = """.k-th{position:relative;display:inline-flex;align-items:center;max-width:100%}.k-th #q{padding-inline-end:46px!important;text-overflow:ellipsis}.k-th #q::placeholder{text-overflow:ellipsis}
-#k-theme{position:absolute;inset-inline-end:4px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;background:#d90f0f;color:#fff;-webkit-tap-highlight-color:transparent}
-#k-theme svg{width:21px;height:21px;display:block}#k-theme .su{display:none}html[data-theme=dark] #k-theme .su{display:block}html[data-theme=dark] #k-theme .mo{display:none}
+BTN_CSS = """header.k-th{position:relative}
+#k-theme{position:absolute;z-index:7;inset-inline-end:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;background:#d90f0f;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
+#k-theme svg{width:24px;height:24px;display:block}#k-theme .su{display:none}html[data-theme=dark] #k-theme .su{display:block}html[data-theme=dark] #k-theme .mo{display:none}
 html[data-theme=dark] img[src*="clubs/tottenham.png"]{filter:brightness(0) invert(1)}
 """
 THEME_JS = """/* two looks: white (default) and dark; the choice stays on this device */
 (function(){var H=document.documentElement,K='k247theme',t='';try{t=localStorage.getItem(K)||''}catch(e){}
 function meta(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=H.dataset.theme==='dark'?'#0d0d0f':'#ffffff'}
 if(t==='dark')H.dataset.theme='dark';
-function add(){meta();var q=document.getElementById('q');if(!q||document.getElementById('k-theme'))return;
-var w=document.createElement('span');w.className='k-th';q.parentNode.insertBefore(w,q);w.appendChild(q);
+function add(){meta();var w=document.querySelector('header');if(!w||document.getElementById('k-theme'))return;w.classList.add('k-th');
 var b=document.createElement('button');b.id='k-theme';b.type='button';
 b.innerHTML='<svg class="mo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.7 14.6A8.8 8.8 0 0 1 9.4 3.3a.6.6 0 0 0-.8-.7 9.9 9.9 0 1 0 12.8 12.8.6.6 0 0 0-.7-.8z"/></svg><svg class="su" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></svg>';
 function lab(){var d=H.dataset.theme==='dark',en=false;try{en=localStorage.getItem('k247lang')==='en'}catch(e){}b.title=d?(en?'Light look':'الشكل الفاتح'):(en?'Dark look':'الشكل الغامق');b.setAttribute('aria-label',b.title)}

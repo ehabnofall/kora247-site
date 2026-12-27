@@ -323,4 +323,4 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - Do NOT apply for AdSense while so few pages are indexed.
 
 ## Two looks (27 Dec, BOBOS: «ماشي خليها الاتنين بس»)
-- White (default) + dark, chosen by the visitor with the sun/moon button inside the search box; kept in localStorage k247theme. Code ready in theme.py behind env K247_DUAL (default '0' = off). Picture sent to BOBOS 27 Dec 16:20 Cairo; GO LIVE ONLY AFTER HIS YES: change the default to '1', publish, then `python3 theme_check.py` and `LOOK=dark python3 theme_check.py`.
+- White (default) + dark, chosen by the visitor with the sun/moon button in the header corner (BOBOS: top LEFT in Arabic, top RIGHT in English, never inside the search box); kept in localStorage k247theme. Code ready in theme.py behind env K247_DUAL (default '1' = on, LIVE since 27 Dec 16:30 Cairo, approved). After any colour change run `python3 theme_check.py` and `LOOK=dark python3 theme_check.py`.

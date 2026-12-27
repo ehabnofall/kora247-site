@@ -390,3 +390,5 @@ This REPLACES the section structure in POST-MATCH ANALYSIS above: the analysis i
 ### INDEXING QUEUE (mark done with the date; both accounts use this one list, never quick news before it)
 - done 27 Dec: maqalat/ahmed-radwan, maqalat/hist-ahly, maqalat/hist-football-origins, live.html; both sitemaps resubmitted 27 Dec (sitemap.xml read: 714 pages). Home page is indexed.
 - to do (daily quota was used up on 27 Dec): maqalat/hist-zamalek, league.html, table.html, maqalat/hist-worldcup, maqalat.html, maqalat/hist-women, maqalat/hist-beach, maqalat/hist-leagues, maqalat/hist-federations, tables.html, cup.html, league-cup.html, pros.html, maqalat/hist-liverpool, maqalat/hist-real-madrid, maqalat/hist-barcelona, then the strongest analysis stories
+
+- TWO LOOKS since 27 Dec: white (default) and dark, the visitor's sun/moon button. Check BOTH after any colour change: `python3 theme_check.py` and `LOOK=dark python3 theme_check.py`, `python3 theme_icons.py`.
