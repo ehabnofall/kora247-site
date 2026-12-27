@@ -402,3 +402,5 @@ This REPLACES the section structure in POST-MATCH ANALYSIS above: the analysis i
 - 27 Dec 17:23 (UK): BOBOS gave TWO EMPTY BUTTONS for any future repair or new button: gen/blankbtn/red.png and black.png (1512 wide, transparent). RULE: a new or repaired menu button is made by writing on THESE (Cairo Black, white, icon on the right in Arabic / left in English), saved 460x108 webp in gen/navbtn. Never patch or paint over a finished button again.
 
 - 27 Dec 18:05 (UK) BOBOS: AdSense: "too early, I will not apply now" (do not ask again until many more pages are indexed). INDEXING REQUESTS ARE DONE DAILY BY THE BACKUP ACCOUNT ONLY, from the queue list in CLAUDE.md; the MAIN account must not send any (the ~10 a day quota is shared), it only adds pages to the queue.
+
+- MATCH PAGES (27 Dec): after a report of a match that is not Egyptian, dispatch matches.yml with its fixture id so it gets its page in /matches.html (HANDOVER "MATCH PAGES LIVE").

@@ -14,6 +14,7 @@ var EN=false;try{EN=localStorage.getItem('k247lang')==='en'||/[?&]lang=en/.test(
 function tle(raw){var a=n(raw);return tl(a,EN?raw:null);}
 var CL=__CLUBS__;function tl(x,lab){var s=CL[x];if(!s){for(var k in SUF){if(x.length>k.length&&x.slice(-k.length)===k){s=CL[x.slice(0,-k.length)];break;}}}if(!s){for(var k in SUF){var sx=SUF[k];if(x.length>sx.length&&x.slice(-sx.length)===sx){s=CL[x.slice(0,-sx.length)];if(s)break;}}}return (s?'<img src="/assets/clubs/'+s+'.png" alt="" width="22" height="22" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-left:6px">':'')+esc(lab==null?x:lab);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var KMI={};fetch('/live/matches/index.json?t='+Date.now()).then(function(r){return r.json();}).then(function(a){a.forEach(function(m){KMI[m.id]=1;});load();}).catch(function(){});
 function row(f){var live=LIVE[f.status],sc=(f.gh==null?'–':f.gh)+' : '+(f.ga==null?'–':f.ga);
  var st=live?(f.status==='HT'?'بين الشوطين':'⏱ '+(f.elapsed||'')+"'"):(ST[f.status]||f.status);
  if(f.status==='NS')st=f.time;
@@ -21,7 +22,7 @@ function row(f){var live=LIVE[f.status],sc=(f.gh==null?'–':f.gh)+' : '+(f.ga==
  '<span style="font-weight:800;text-align:right">'+tle(f.home)+'</span>'+
  '<span dir="ltr" style="unicode-bidi:isolate;font-weight:900;font-size:18px;min-width:64px;text-align:center;'+(live?'color:#ff4d4d':'')+'">'+esc(f.ga==null?'–':f.ga)+' : '+esc(f.gh==null?'–':f.gh)+'</span>'+
  '<span style="font-weight:800;text-align:left">'+tle(f.away)+'</span>'+
- '<span style="font-size:13px;color:'+(live?'#ff4d4d':'#9a9a9a')+';font-weight:700;min-width:70px;text-align:left">'+esc(st)+'</span></div>';}
+ '<span style="font-size:13px;color:'+(live?'#ff4d4d':'#9a9a9a')+';font-weight:700;min-width:70px;text-align:left">'+esc(st)+(KMI[f.id]?'<a href="/match.html?id='+f.id+'" style="display:block;color:#ff7a7a;font-weight:900;text-decoration:underline;margin-top:3px">الأحداث والأرقام</a>':'')+'</span></div>';}
 var prev=null,snd=false;try{snd=localStorage.getItem('k247_snd')==='1';}catch(x){}
 var A={goal:new Audio('/assets/sounds/goal.mp3'),ht:new Audio('/assets/sounds/whistle-half.mp3?v=2'),ft:new Audio('/assets/sounds/whistle-full.mp3?v=2')};
 function play(k){if(snd){try{A[k].muted=false;A[k].currentTime=0;A[k].play();}catch(x){}}}
@@ -68,6 +69,7 @@ LIVE_JS = LIVE_JS.replace("__EXTRA__", _json.dumps(_an.ALL, ensure_ascii=False),
 LIVE_JS = LIVE_JS.replace("__CLUBS__", _json.dumps({k: v for k, v in {**_CA, **_NAT}.items() if _ch(v)}, ensure_ascii=False), 1)
 LIVE_JS = LIVE_JS.replace("var TOP=", "var OWN=" + _json.dumps(_own, ensure_ascii=False) + ";\nvar TOP=", 1)
 _inner = ('<div style="display: flex; flex-direction: column; gap: 22px">'
+          '<div><a href="matches.html" class="b3d" style="text-decoration:none;display:inline-block;font-weight:900;font-size:17px;padding:12px 24px">أحداث وأرقام كل المباريات</a></div>'
           '<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between"><div id="live-up" style="color: #9a9a9a; font-size: 14px"></div><button id="snd-btn" onclick="k247Snd()" class="n3d" style="font-family: inherit; font-weight: 800; font-size: 15px; padding: 10px 16px; border-radius: 999px; border: 0; cursor: pointer"></button></div>'
           '<div id="live-box" style="display: flex; flex-direction: column; gap: 16px"></div>'
           '<h2 id="live-th" style="margin: 10px 0 0; font-size: 24px; font-weight: 900; border-right: 6px solid #d90f0f; padding-right: 10px">جدول الدوري المصري الممتاز</h2>'
