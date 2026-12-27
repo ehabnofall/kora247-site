@@ -372,3 +372,5 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - matchday.json: when only one club's photos exist give 6 players of that club: the scene shows two rows of three (28 Dec Ahly v Ittihad). bot test runs in /home/claude/gen.
 
 - 27 Dec 23:02 (Cairo) BOBOS: EVERY Short on the channel, ads and special videos too, has a cover in the SAME look (cover.py "line 1/line 2" "pill"), with a strong HOOK that makes people open it; a person's video carries his picture (5th argument = photo, text "white/red" on one line). Done: bot, WhatsApp, 24/7, crazy week, Mounir.
+
+- 27 Dec 23:15 (Cairo) BOBOS: the Mounir Short KEEPS its title "21 December 2026" (the day he died). Never change it, never ask again.
