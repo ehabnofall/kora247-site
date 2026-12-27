@@ -1,4 +1,4 @@
-// Live data for every page (24 Dec 2026): live/data.json + the 30-second scores of the kora-live function.
+/*light*/// Live data for every page (24 Dec 2026): live/data.json + the 30-second scores of the kora-live function.
 // Tables are worked out here with the same rules as tools/live_tables.py: +1 played from kick-off, points and rank follow the score, win/lose/level flag.
 (function(){var URL='https://jhgowslwawyoiqevhivz.supabase.co/functions/v1/kora-live';
 var ON=['1H','HT','2H','ET','BT','P','LIVE','INT','SUSP'],PLAY=ON.slice(0,8),DONE=['FT','AET','PEN'];

@@ -1,5 +1,51 @@
 [
 {
+"id": "ahly-three-changes-back-four-ittihad-hady-riyad-dari-ahmed-eid-tawfik-yasser-ibrahim-hany-out",
+"title": "ثلاثة وجوه جديدة في خط من أربعة.. هادي رياض يعود لقيادة دفاع الأهلي أمام الاتحاد غدًا",
+"h1": "هادي رياض يعود<br>لدفاع الأهلي غدًا",
+"sub": "3 تغييرات في الخط الخلفي",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ittihad"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-27T11:48:46+02:00"
+},
+{
+"id": "ittihad-without-hossam-hassan-mido-mostafa-ahmed-el-sayed-ahly-monday-three-absences-hamza-el-gamal",
+"title": "الهداف موقوف والمدافع على سرير العلاج.. الاتحاد السكندري يواجه الأهلي بثلاثة غيابات",
+"h1": "الاتحاد يواجه الأهلي<br>بثلاثة غيابات",
+"sub": "حسام حسن أبرز الغائبين",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"ittihad"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-27T11:48:46+02:00"
+},
+{
+"id": "haaland-16-goals-fourth-golden-boot-equal-mohamed-salah-record-five-seasons-newcastle",
+"title": "أربعة أحذية ذهبية في تسعة مواسم.. هالاند يطارد إنجاز محمد صلاح وقد يصل إليه في خمسة",
+"h1": "هالاند يطارد<br>إنجاز محمد صلاح",
+"sub": "16 هدفًا والحذاء الرابع يقترب",
+"big": "",
+"tag": "الدوري الإنجليزي",
+"clubs": [
+"man-city"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-27T11:48:46+02:00"
+},
+{
 "id": "zamalek-last-win-pyramids-april-84th-minute-bizera-banza-both-missing-seven-starters-in-squad",
 "title": "هدف في الدقيقة 84 قبل ثمانية أشهر.. صانعه موقوف ومسجله غائب والزمالك يعود إلى بيراميدز",
 "h1": "هدف الدقيقة 84<br>هل يتكرر الليلة؟",
@@ -571,52 +617,6 @@
 "club": "ahly",
 "hero": true,
 "section": "league",
-"time": "2026-12-26T14:42:53+02:00"
-},
-{
-"id": "ahly-egyptian-super-cup-doha-late-january-unpaid-dues-prize-money-schedule",
-"title": "نلعب في الدوحة ولكن أين حساب المرة الماضية؟ الأهلي يقترب من السوبر المصري بشرط مالي",
-"h1": "الأهلي يقترب<br>من سوبر الدوحة",
-"sub": "المستحقات المتأخرة قبل الموافقة",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-26T14:42:53+02:00"
-},
-{
-"id": "official-bassiouny-referee-pyramids-zamalek-tarek-magdy-var-crew-announced",
-"title": "رسميًا.. صافرة القمة لبسيوني وشاشة الفيديو لطارق مجدي، والضغط على الاثنين",
-"h1": "رسميًا: بسيوني<br>يدير القمة",
-"sub": "طارق مجدي حكمًا لتقنية الفيديو",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"pyramids",
-"zamalek"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-26T14:42:53+02:00"
-},
-{
-"id": "trabzonspor-not-upset-salah-holiday-photo-rumours-no-threat-super-cup-fenerbahce",
-"title": "صورة عائلية تصنع أزمة من لا شيء.. طرابزون سبور لم يغضب من صلاح ولم يهدده بالاستبعاد",
-"h1": "لا أزمة بين صلاح<br>وطرابزون سبور",
-"sub": "النادي لم يهدد ولم ينزعج",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"trabzonspor"
-],
-"club": "",
-"hero": false,
-"section": "pros",
 "time": "2026-12-26T14:42:53+02:00"
 }
 ]

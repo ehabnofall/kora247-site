@@ -6,22 +6,22 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Kora247 — نشر خبر</title>
 <style>
-body{margin:0;background:#0f0f11;color:#f2f2f2;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+body{margin:0;background:#f3f4f6;color:#17181c;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
 main{max-width:720px;margin:0 auto;padding:24px 16px;display:flex;flex-direction:column;gap:16px}
 h1{margin:0;font-size:24px}
-.box{background:#18181b;border:1px solid #2a2a2e;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.box{background:#ffffff;border:1px solid #e2e4e9;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
 label{font-weight:800}
-input,textarea{width:100%;box-sizing:border-box;background:#0f0f11;color:#fff;border:1px solid #333;border-radius:10px;padding:12px;font-size:17px;font-family:inherit}
+input,textarea{width:100%;box-sizing:border-box;background:#f3f4f6;color:#fff;border:1px solid #e2e4e9;border-radius:10px;padding:12px;font-size:17px;font-family:inherit}
 textarea{min-height:260px;line-height:1.9}
 button{background:#d90f0f;color:#fff;border:0;border-radius:10px;padding:14px;font-size:18px;font-weight:900;cursor:pointer}
 button:disabled{opacity:.5}
-.small{color:#9a9a9a;font-size:13px;line-height:1.8}
+.small{color:#5a606d;font-size:13px;line-height:1.8}
 .msg{font-weight:800;line-height:1.8}
 img#pv{width:100%;border-radius:12px;display:none}
-a{color:#ff7a7a}
+a{color:#c40d0d}
 .hide{display:none}
 </style>
-</head>
+<!--light--></head>
 <body>
 <main>
 <h1>⚽ Kora247 — نشر خبر</h1>
@@ -53,7 +53,7 @@ a{color:#ff7a7a}
 <button id="bsend">نشر الخبر</button>
 <div id="out" class="msg"></div>
 </div>
-<div id="err" class="msg" style="color:#ff7a7a"></div>
+<div id="err" class="msg" style="color:#c40d0d"></div>
 </main>
 <script>
 var REPO='ehabnofall/kora247-site', BR='main', KEY='k247post', TOKEN=null;
@@ -104,7 +104,7 @@ $('bsend').onclick=async function(){err();$('out').textContent='';
   var id='m-'+cairo.slice(0,8)+'-'+cairo.slice(8,12);
   var dateAr=new Intl.DateTimeFormat('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
   var paras=body.split(/\n+/).map(function(p){return p.trim()}).filter(Boolean);
-  var html=paras.map(function(p){return '<p style="margin: 0; line-height: 2; font-size: 18px; color: #e6e6e6">'+esc(p)+'</p>'}).join('\n');
+  var html=paras.map(function(p){return '<p style="margin: 0; line-height: 2; font-size: 18px; color: #17181c">'+esc(p)+'</p>'}).join('\n');
   var tpl=await (await fetch('/assets/manual-tpl.html?t='+Date.now())).text();
   var page=tpl.split('__TITLEQ__').join(encodeURIComponent(title)).split('__TITLE__').join(esc(title)).split('__DESC__').join(esc(paras[0].slice(0,155)))
    .split('__DATE__').join(esc(dateAr)).split('__ID__').join(id).split('__BODY__').join(html);
