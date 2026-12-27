@@ -350,3 +350,5 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 27 Dec 17:56 (UK): BOBOS ORDER: the visitor clock + city + weather moved from the strip under the menu into the header (#k247-now, bottom centre, no frame; under the search on phones). The strip keeps the visitor number only.
 
 - 27 Dec 18:05 (UK) BOBOS: AdSense: "too early, I will not apply now" (do not ask again until many more pages are indexed). INDEXING REQUESTS ARE DONE DAILY BY THE BACKUP ACCOUNT ONLY, from the queue list in CLAUDE.md; the MAIN account must not send any (the ~10 a day quota is shared), it only adds pages to the queue.
+
+- 27 Dec 18:39 (UK) BOBOS ORDER: ball possession on the goal, half-time, second-half and full-time pictures: push_live.py possession() (API fixtures/statistics) -> banner.py / goal_card.py poss=(home, away); no numbers from the API = the picture goes out without it. The second-half picture says "possession of the first half".
