@@ -213,7 +213,8 @@ def story(f, spec):
 
 
 def motm_post(f, teams):
-    """teams = fixtures/players response. Returns (text, banner event) or (None, None) while ratings are missing."""
+    """BOBOS 27 Dec 2026: ratings are NOT the official award; never call this «رجل المباراة» (it contradicted the real one).
+    teams = fixtures/players response. Returns (text, banner event) or (None, None) while ratings are missing."""
     best, tops = None, []
     for t in teams:
         rated = []
@@ -234,7 +235,7 @@ def motm_post(f, teams):
     if not best or len(tops) < 2:
         return None, None
     home, away = f["home"], f["away"]
-    lines = ["⭐ رجل المباراة: %s (%s) • التقييم %.1f" % (best[1], best[2], best[0]),
+    lines = ["⭐ الأعلى تقييمًا بالأرقام: %s (%s) • التقييم %.1f" % (best[1], best[2], best[0]),
              "%s %s-%s %s" % (ar(home), f["gh"] or 0, f["ga"] or 0, ar(away)), "", "أعلى التقييمات:"]
     for tm, rs in tops:
         lines.append("%s: %s" % (tm, " • ".join("%s %.1f" % (n, r) for r, n in rs)))
