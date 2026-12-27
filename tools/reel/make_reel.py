@@ -68,6 +68,27 @@ def pick(slot, now, crest_dir, max_items=6):
     return out
 
 
+def matches_today(now, crest_dir, n=2):
+    """the finished matches of the day with their numbers (live/matches, tools/match_data.py) for the evening round-up (BOBOS 27 Dec 2026): Ahly / Zamalek / Egypt first, then Pyramids; at most n"""
+    D = os.path.join(ROOT, 'live', 'matches'); out = []
+    try:
+        cm = json.load(open(os.path.join(ROOT, 'tools', 'crest_map.json'), encoding='utf-8'))
+        ix = json.load(open(os.path.join(D, 'index.json'), encoding='utf-8'))
+    except Exception as e:
+        print('reel: no match numbers', e); return []
+    def rk(m): t = {m['h'], m['a']}; return 0 if t & {'Al Ahly', 'Zamalek SC', 'Egypt'} else 1 if 'Pyramids FC' in t else 9
+    day = [m for m in ix if m['st'] in ('FT', 'AET', 'PEN') and dt.datetime.fromtimestamp(m['ts'], CAIRO).date() == now.date() and rk(m) < 9]
+    for m in sorted(day, key=rk)[:n]:
+        o = json.load(open(os.path.join(D, '%s.json' % m['id']), encoding='utf-8')); s = o['s']
+        rows = [[lab, s[k][0], s[k][1], u] for k, lab, u in (('pos', 'الاستحواذ', '%'), ('sh', 'التسديدات', ''), ('on', 'على المرمى', ''), ('co', 'الركنيات', ''), ('pa', 'التمريرات الصحيحة', ''), ('fo', 'الأخطاء', '')) if k in s]
+        cr = [os.path.join(crest_dir, str(cm.get(x)) + '.png') for x in (o['ha'], o['aa'])]
+        cr = [c if os.path.exists(c) else os.path.join(ROOT, 'assets', 'clubs', os.path.basename(c)) for c in cr]
+        if len(rows) < 4 or not all(os.path.exists(c) for c in cr): continue
+        kit = [k if k != '#444' else ('#e9ebf0', '#5a606d')[i] for i, k in enumerate(o['kit'])]
+        out.append(dict(tag='أرقام المباراة', ha=o['ha'], aa=o['aa'], gh=o['gh'], ga=o['ga'], kit=kit, rows=rows, crests=['file://' + c for c in cr]))
+    return out
+
+
 def render(data, out_mp4, page='reel.html'):
     from playwright.sync_api import sync_playwright
     open(os.path.join(HERE, 'data.js'), 'w', encoding='utf-8').write('window.DATA=' + json.dumps(data, ensure_ascii=False) + ';')
@@ -263,6 +284,7 @@ def main():
     d = now
     big = 'حصيلة' if slot == 'evening' else 'أخبار'
     data = dict(big=big, slot=SLOTS[slot][0], date=f'{DAYS[d.weekday()]} {d.day} {MONTHS[d.month - 1]} {d.year}', items=items, item=3.84, wa=True)
+    if slot == 'evening': data['matches'] = matches_today(now, crest_dir)
     out = os.path.join(ROOT, f'reel-{slot}.mp4')
     total = render(data, out)
     print('reel rendered', out, round(total, 1), 's', os.path.getsize(out) // 1024, 'KB', [a['id'] for a in items])

@@ -61,6 +61,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 #wBot{left:22px;right:40px;top:226px;background:#fff;font-size:35px;transform-origin:0 0}#wBot h5{font-size:40px;font-weight:900}
 #wBot p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.42;margin-top:10px;padding-right:20px;border-right:6px solid #25d366}
 #wBtn{left:90px;top:1530px;width:900px}#wBtn img{width:100%;display:block;filter:drop-shadow(0 18px 34px rgba(0,0,0,.65))}
+/* match numbers (BOBOS 27 Dec 2026: the evening round-up carries the statistics of the day's match, bars in the shirt colours) */
+.mt .mS{top:330px;left:50px;right:50px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center}.mt .mS img{height:230px;max-width:240px;object-fit:contain;filter:drop-shadow(0 18px 34px rgba(0,0,0,.6))}.mt .mS b{display:block;font-weight:900;font-size:52px;line-height:1.3;white-space:nowrap}.mt .mS u{text-decoration:none;font-weight:900;font-size:150px;line-height:1;padding:0 24px;white-space:nowrap;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.mt .mR{left:70px;right:70px;top:760px}.mt .rw{margin-bottom:26px}.mt .rl{display:grid;grid-template-columns:200px 1fr 200px;align-items:baseline;text-align:center;font-weight:900;font-size:56px;line-height:1.25}.mt .rl b:first-child{text-align:right}.mt .rl b:last-child{text-align:left}.mt .rl span{font-size:44px;font-weight:700;color:#ffd0d0;white-space:nowrap}
+.mt .rb{display:flex;height:34px;border-radius:17px;overflow:hidden;border:4px solid #fff;background:rgba(255,255,255,.12)}.mt .rb i{display:block;height:100%}.mt .rb i+i{border-right:4px solid #fff;flex:1}
 /* end */
 #eLogo{left:50%;top:640px;width:900px;height:450px;margin-left:-450px}
 #eLogo img{width:100%}
@@ -85,7 +89,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
  <div id="iDate" class="abs center"></div>
  <div id="iCount" class="abs chip"></div>
 </div>
-<div id="items"></div>
+<div id="items"></div><div id="mts"></div>
 <div id="wa" class="abs scene">
  <div id="wPill" class="abs pill">ما تنساش</div>
  <div id="w1" class="abs big center"><span>وإنت في مكانك وفي أي لحظة</span></div>
@@ -117,8 +121,8 @@ const eo=x=>1-Math.pow(1-x,4), ei=x=>x*x*x, eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+
 const back=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
 const wipeIn=k=>`inset(-30% -2% -30% ${(1-k)*100}%)`;
 function T(e,{o=1,x=0,y=0,s=1,r=0,b=0,base=''}={}){e.style.opacity=o;e.style.transform=`${base}translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;e.style.filter=b?`blur(${b}px)`:'';}
-const D=window.DATA, INTRO=2.4, ITEM=D.item||3.36, END=2.88, WA=D.wa?7.2:0;
-const N=D.items.length; const TOTAL=INTRO+N*ITEM+WA+END; window.TOTAL=TOTAL;
+const D=window.DATA, INTRO=2.4, ITEM=D.item||3.36, END=2.88, WA=D.wa?7.2:0, MT=D.matches||[], ML=5.6;
+const N=D.items.length; const M0=INTRO+N*ITEM, TOTAL=M0+MT.length*ML+WA+END; window.TOTAL=TOTAL;
 // build
 $('iBig').textContent=D.big||'أخبار'; $('iBig2').textContent=D.slot; $('iDate').textContent=D.date; $('iCount').textContent=D.count||`أهم ${['','','خبرين','3 أخبار','4 أخبار','5 أخبار'][N]||N+' أخبار'}`;
 // score next to its crest: crests[0] (home) is drawn on the RIGHT, so in left-to-right text the home goals go last
@@ -139,9 +143,11 @@ D.items.forEach((it,i)=>{
   <div class="abs subs" style="top:${h1top+50+lines.length*170}px">${subs.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>`;
  $('items').appendChild(d);
 });
+MT.forEach((m,i)=>{const d=document.createElement('div');d.className='abs scene mt';d.id='mt'+i;
+ d.innerHTML=`<div class="abs pill tagp" style="top:190px">${esc(m.tag)}</div><div class="abs mS"><div><img src="${m.crests[0]}"><b>${esc(m.ha)}</b></div><u>${m.ga}-${m.gh}</u><div><img src="${m.crests[1]}"><b>${esc(m.aa)}</b></div></div><div class="abs mR">${m.rows.map(r=>`<div class="rw"><div class="rl"><b>${r[1]}${r[3]||''}</b><span>${esc(r[0])}</span><b>${r[2]}${r[3]||''}</b></div><div class="rb"><i data-w="${100*r[1]/((r[1]+r[2])||1)}" style="background:${m.kit[0]}"></i><i style="background:${m.kit[1]}"></i></div></div>`).join('')}</div>`;$('mts').appendChild(d);});
 if(WA)$('wBot').innerHTML='<h5>📰 آخر الأخبار</h5>'+D.items.slice(0,3).map(a=>`<p>${esc(a.title)}</p>`).join('');
 // progress segments
-for(let i=0;i<N+2+(WA?1:0);i++){const s=document.createElement('i');s.innerHTML='<b></b>';$('top').appendChild(s);}
+for(let i=0;i<N+MT.length+2+(WA?1:0);i++){const s=document.createElement('i');s.innerHTML='<b></b>';$('top').appendChild(s);}
 // fit text widths
 function fit(){document.querySelectorAll('.h1').forEach(h=>{let fs=130;h.style.fontSize=fs+'px';
   const w=()=>Math.max(...[...h.querySelectorAll('.ln')].map(l=>l.getBoundingClientRect().width));
@@ -150,7 +156,7 @@ function fit(){document.querySelectorAll('.h1').forEach(h=>{let fs=130;h.style.f
  [['w1',104],['w2',104]].forEach(([id,fs])=>{const e=$(id),x=e.firstElementChild;while(x.getBoundingClientRect().width>1000&&fs>50){fs-=2;e.style.fontSize=fs+'px';}});
  [['iBig2',190],['iDate',62]].forEach(([id,fs])=>{const e=$(id);e.style.whiteSpace='nowrap';e.innerHTML='<span>'+e.textContent+'</span>';const sp=e.firstChild;e.style.fontSize=fs+'px';while(sp.getBoundingClientRect().width>1000&&fs>40){fs-=4;e.style.fontSize=fs+'px';}});}
 window.fit=fit;
-const segs=[[0,INTRO]];for(let i=0;i<N;i++)segs.push([INTRO+i*ITEM,INTRO+(i+1)*ITEM]);if(WA)segs.push([TOTAL-END-WA,TOTAL-END]);segs.push([TOTAL-END,TOTAL]);
+const segs=[[0,INTRO]];for(let i=0;i<N;i++)segs.push([INTRO+i*ITEM,INTRO+(i+1)*ITEM]);for(let i=0;i<MT.length;i++)segs.push([M0+i*ML,M0+(i+1)*ML]);if(WA)segs.push([TOTAL-END-WA,TOTAL-END]);segs.push([TOTAL-END,TOTAL]);
 window.SEGS=segs;
 function render(t){
  $('rays').style.transform=`rotate(${t*6}deg)`;$('stripes').style.transform=`translateX(${(t*60)%90}px)`;
@@ -186,6 +192,11 @@ function render(t){
   T(q('.subs'),{base:'translateX(-50%) '});
   if(lt>.25&&lt<.5&&cr) fl=Math.max(fl,(1-p(lt,.25,.5))*.4);
  }
+ // match numbers
+ for(let i=0;i<MT.length;i++){const a=M0+i*ML,b=a+ML,E=$('mt'+i);if(t<a-.05||t>b+.1){E.style.opacity=0;continue;}E.style.opacity=1;const l=t-a,o=ei(p(t,b-.35,b));
+  T(E.querySelector('.pill'),{base:'translateX(-50%) ',o:p(l,.1,.22)*(1-o),y:(1-back(p(l,.1,.5)))*-140});
+  const k=back(p(l,.2,.75));T(E.querySelector('.mS'),{o:p(l,.2,.32)*(1-o),s:.6+.4*k,y:o*-140});
+  [...E.querySelectorAll('.rw')].forEach((r,j)=>{const x=.7+j*.16,q=eo(p(l,x,x+.45));T(r,{o:p(l,x,x+.15)*(1-o),x:(1-q)*(j%2?-300:300),y:o*120});const g=eio(p(l,x+.1,x+.9)),f=r.querySelector('i');f.style.width=(50+(f.dataset.w-50)*g)+'%';});}
  // WhatsApp bit
  {const E=$('wa'),a=TOTAL-END-WA,b=TOTAL-END,on=WA&&t>=a-.05&&t<b+.05;E.style.opacity=on?1:0;
  if(on){const l=t-a,o=ei(p(t,b-.35,b)),up=o*-160;
@@ -199,6 +210,7 @@ function render(t){
   const m=back(p(l,1.55,2.1)),pr=Math.max(0,1-Math.abs(l-5.2)/.13);T($('wBtn'),{o:p(l,1.55,1.7)*(1-o),y:(1-m)*260+o*300,s:1+.025*Math.sin(l*6.5)*p(l,2.1,2.4)-.08*pr});}}
  // transitions
  if(WA&&Math.abs(t-(TOTAL-END))<.3)fl=Math.max(fl,.8*(1-Math.abs(t-(TOTAL-END))/.3));
+ for(let i=1;i<=MT.length;i++){const at=M0+i*ML;if(Math.abs(t-at)<.3)fl=Math.max(fl,.8*(1-Math.abs(t-at)/.3));}
  for(let i=0;i<=N;i++){const at=INTRO+i*ITEM; if(Math.abs(t-at)<.4){
   if(i%2===0){const k=eio(p(t,at-.35,at+.35));$('wipeP').style.opacity=1;$('wipeP').style.transform=`translateX(${-1500+k*3200}px) rotate(18deg)`;}
   else fl=Math.max(fl,1-Math.abs(t-at)/.3);}}
