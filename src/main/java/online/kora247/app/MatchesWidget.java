@@ -76,10 +76,9 @@ public class MatchesWidget extends AppWidgetProvider {
     v.setImageViewBitmap(R.id.head, text(c, live ? "مباريات تُلعب الآن" : count ? "أول مباراة بعد" : "مباريات اليوم", 18, Color.WHITE));
     v.setViewVisibility(R.id.clock, count ? View.VISIBLE : View.GONE);
     if (count) { v.setChronometer(R.id.clock, SystemClock.elapsedRealtime() + (next.ts - now), null, true); if (android.os.Build.VERSION.SDK_INT >= 24) v.setChronometerCountDown(R.id.clock, true); }
-    Paint.Style ps = Paint.Style.FILL;
     for (Match x : l) { RemoteViews r = new RemoteViews(c.getPackageName(), R.layout.row);
       r.setImageViewBitmap(R.id.pic, row(c, x, w - 20, rowH)); r.setContentDescription(R.id.pic, x.home + " " + (x.live() || x.done() ? x.gh + " - " + x.ga : "") + " " + x.away);
-      r.setViewVisibility(R.id.pulse, x.live() ? View.VISIBLE : View.GONE); v.addView(R.id.rows, r); }
+      r.setViewVisibility(R.id.pulse, x.live() && !x.st.equals("HT") && !x.st.equals("P") ? View.VISIBLE : View.GONE); v.addView(R.id.rows, r); }
     if (l.isEmpty()) { RemoteViews r = new RemoteViews(c.getPackageName(), R.layout.row); r.setImageViewBitmap(R.id.pic, text(c, all == null ? "افتح الإنترنت لتظهر المباريات" : "لا توجد مباريات مهمة اليوم", 17, Color.WHITE)); v.addView(R.id.rows, r); }
     Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(SITE + "/live.html?app=1"), c, MainActivity.class);
     v.setOnClickPendingIntent(R.id.root, PendingIntent.getActivity(c, 2, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
@@ -104,7 +103,7 @@ public class MatchesWidget extends AppWidgetProvider {
     p.setTextAlign(Paint.Align.CENTER);
     if (m.live() || m.done()) { p.setTypeface(tf(c, "latin-900")); p.setColor(Color.WHITE); p.setTextSize(21 * d); String s = m.ga + " - " + m.gh; k.drawText(s, cx, cy + 2 * d, p);   // drawn left to right: away left, home right
       p.setTextSize(12 * d); if (m.done()) { p.setColor(0xFFC9CBD2); p.setTypeface(tf(c, "arabic-700")); k.drawText("انتهت", cx, cy + 17 * d, p); }
-      else { p.setColor(0xFF22E55C); String t = m.st.equals("HT") ? "استراحة" : m.st.equals("P") ? "ركلات" : m.min > 0 ? m.min + "'" : ""; p.setTypeface(tf(c, m.st.equals("HT") || m.st.equals("P") ? "arabic-700" : "latin-900")); k.drawText(t, cx + 5 * d, cy + 17 * d, p); } }
+      else { p.setColor(0xFF22E55C); String t = m.st.equals("HT") ? "استراحة" : m.st.equals("P") ? "ركلات" : m.min > 0 ? m.min + "'" : ""; p.setTypeface(tf(c, m.st.equals("HT") || m.st.equals("P") ? "arabic-700" : "latin-900")); k.drawText(t, m.st.equals("HT") || m.st.equals("P") ? cx : cx + 5 * d, cy + 17 * d, p); } }
     else { java.text.DateFormat f = new SimpleDateFormat("h:mm", Locale.US); Calendar cal = Calendar.getInstance(); cal.setTimeInMillis(m.ts); p.setTypeface(tf(c, "latin-900")); p.setColor(0xFFFFD21F); p.setTextSize(20 * d); k.drawText(f.format(new Date(m.ts)), cx, cy + 3 * d, p);
       p.setTypeface(tf(c, "arabic-700")); p.setTextSize(11.5f * d); p.setColor(0xFFE6E6E6); k.drawText(cal.get(Calendar.AM_PM) == Calendar.PM ? "مساءً" : "صباحًا", cx, cy + 17 * d, p); }
     return b;
@@ -117,7 +116,7 @@ public class MatchesWidget extends AppWidgetProvider {
   static void crest(Context c, Canvas k, Paint p, String slug, float x, float y, float s) { Bitmap b = slug.isEmpty() ? null : load(c, slug); if (b == null) return;
     float r = Math.min(s / b.getWidth(), s / b.getHeight()), w = b.getWidth() * r, h = b.getHeight() * r; p.setColor(Color.WHITE); k.drawBitmap(b, null, new RectF(x + (s - w) / 2, y + (s - h) / 2, x + (s + w) / 2, y + (s + h) / 2), p); }
   static Bitmap load(Context c, String slug) { slug = slug.replaceAll("[^A-Za-z0-9_-]", "");
-    try (InputStream i = c.getAssets().open("crests/" + slug + ".png")) { return BitmapFactory.decodeStream(i); } catch (IOException e) { /* not in the app: from the site */ }
+    try (InputStream i = c.getAssets().open("crests/" + slug + ".webp")) { return BitmapFactory.decodeStream(i); } catch (IOException e) { /* not in the app: from the site */ }
     File f = new File(c.getCacheDir(), slug + ".png"); if (!f.exists()) try { HttpURLConnection u = (HttpURLConnection) new URL(SITE + "/assets/clubs/" + slug + ".png").openConnection(); u.setConnectTimeout(3000); u.setReadTimeout(3000); if (u.getResponseCode() != 200) return null; Bitmap b = BitmapFactory.decodeStream(u.getInputStream()); if (b == null) return null; try (FileOutputStream o = new FileOutputStream(f)) { b.compress(Bitmap.CompressFormat.PNG, 100, o); } return b; } catch (Exception e) { return null; }
     return BitmapFactory.decodeFile(f.getPath()); }
 
