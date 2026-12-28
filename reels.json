@@ -1,5 +1,35 @@
 [
 {
+"id": "mamdouh-abbas-donation-zamalek-staff-wages-not-players-hossam-el-mandouh-players-deadline-before-wadi-degla-january-4-dues",
+"title": "ملايين ممدوح عباس تصل إلى الزمالك.. وأمين الصندوق يصدم اللاعبين: ليست لكم",
+"h1": "ملايين ممدوح عباس<br>للموظفين لا للاعبين",
+"sub": "واللاعبون يمهلون الإدارة حتى 4 يناير",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-28T20:42:38+02:00"
+},
+{
+"id": "oday-dabbagh-rejects-iraqi-club-oral-offer-half-million-dollars-january-zamalek-keep-him-three-goals-three-assists-conditions",
+"title": "نصف مليون دولار لم تقنعه.. الدباغ يغلق الباب أمام العراق ويضع شروطًا للرحيل عن الزمالك",
+"h1": "عدي الدباغ يرفض<br>عرضًا من العراق",
+"sub": "نصف مليون دولار لم تقنعه",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-28T20:42:38+02:00"
+},
+{
 "id": "official-ahly-win-globe-soccer-fans-favourite-historic-club-2026-beat-real-madrid-barcelona-fifteen-rivals-dubai-minutes-before-ittihad",
 "title": "رسميًا.. الأهلي يهزم ريال مدريد وبرشلونة في دبي ويتوج بجائزة النادي التاريخي المفضل للجماهير",
 "h1": "رسميًا: الأهلي النادي<br>التاريخي المفضل في العالم",
@@ -573,37 +603,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-27T19:47:01+02:00"
-},
-{
-"id": "official-lineup-1612324",
-"title": "حسام أشرف يقود الهجوم.. التشكيل الرسمي للزمالك أمام بيراميدز",
-"h1": "التشكيل الرسمي للزمالك<br>أمام بيراميدز",
-"sub": "حسام أشرف في الهجوم وخطة ⁦4-2-3-1⁩",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"pyramids"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-27T19:32:54+02:00"
-},
-{
-"id": "zamalek-black-shirt-pyramids-tonight-four-open-places-soliman-awad-goal-mansy-dabbagh-marei-samy",
-"title": "الزمالك بالأسود وأربع خانات لم تُحسم.. ما الذي تخفيه غرفتا الملابس قبل قمة بيراميدز؟",
-"h1": "الزمالك بالأسود<br>وأربع خانات غامضة",
-"sub": "بيراميدز والزمالك 8 مساءً",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"pyramids",
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-27T18:42:53+02:00"
 }
 ]
