@@ -3,7 +3,16 @@ import android.app.*; import android.content.*; import android.graphics.*; impor
 import com.google.firebase.messaging.*; import java.net.*; import java.util.*;
 /** Alerts come straight to the app (Firebase topics «club-kind»), no browser. kind x = only refresh the widget and the lock-screen score. */
 public class PushMessage extends FirebaseMessagingService {
-  static final String[][] CH = {{"g", "الأهداف"}, {"l", "التشكيل"}, {"b", "قبل المباراة"}, {"s", "بداية ونهاية المباراة"}, {"n", "الأخبار"}};
+  /** one channel per sound: the goal cheer and the referee's whistles are the ones of the site's match page, the rest is the Kora247 sound (all BOBOS's own files).
+      Android never changes the sound of a channel that exists: a new sound needs new channel names (goal2, goal3 ...). */
+  static final Object[][] CH = {{"goal2", "الأهداف", R.raw.goal}, {"start2", "بداية المباراة", R.raw.whistle_start}, {"end2", "نهاية المباراة", R.raw.whistle_end}, {"lineup2", "التشكيل", R.raw.kora247}, {"before2", "قبل المباراة", R.raw.kora247}, {"news2", "الأخبار", R.raw.kora247}};
+  static final String[] OLD = {"g", "l", "b", "s", "n"};
+  static int channel(String k, String title) { boolean off = title != null && title.contains("أُلغي"), end = title != null && title.contains("انتهت"); return k.equals("g") && !off ? 0 : k.equals("g") || k.equals("s") ? end ? 2 : 1 : k.equals("l") ? 3 : k.equals("b") ? 4 : 5; }
+  static Uri sound(Context c, Object[] ch) { return Uri.parse("android.resource://" + c.getPackageName() + "/" + ch[2]); }
+  static void channels(Context c) { if (Build.VERSION.SDK_INT < 26) return; NotificationManager m = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+    for (String o : OLD) m.deleteNotificationChannel(o);
+    android.media.AudioAttributes a = new android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build();
+    for (Object[] x : CH) { NotificationChannel n = new NotificationChannel((String) x[0], (String) x[1], x[0].equals("news2") ? NotificationManager.IMPORTANCE_DEFAULT : NotificationManager.IMPORTANCE_HIGH); n.setSound(sound(c, x), a); n.enableVibration(true); m.createNotificationChannel(n); } }
 
   @Override public void onMessageReceived(RemoteMessage r) { Map<String, String> d = r.getData(); String k = d.get("k"); if (k == null) return;
     if (!k.equals("x")) show(this, k, d.get("t"), d.get("b"), d.get("u"), d.get("g"), d.get("i"));
@@ -11,8 +20,8 @@ public class PushMessage extends FirebaseMessagingService {
 
   static void show(Context c, String k, String title, String text, String url, String tag, String img) {
     NotificationManager m = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE); Notification.Builder b;
-    if (Build.VERSION.SDK_INT >= 26) { for (String[] x : CH) m.createNotificationChannel(new NotificationChannel(x[0], x[1], x[0].equals("n") ? NotificationManager.IMPORTANCE_DEFAULT : NotificationManager.IMPORTANCE_HIGH)); b = new Notification.Builder(c, k); }
-    else b = new Notification.Builder(c).setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_ALL);
+    Object[] ch = CH[channel(k, title)]; channels(c);
+    if (Build.VERSION.SDK_INT >= 26) b = new Notification.Builder(c, (String) ch[0]); else b = new Notification.Builder(c).setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_VIBRATE).setSound(sound(c, ch));
     Uri u = Uri.parse(url == null || !url.startsWith(MatchesWidget.SITE + "/") ? MatchesWidget.SITE + "/m/?a=2" : url);
     b.setSmallIcon(R.drawable.ic_notify).setColor(0xFFD01015).setContentTitle(title).setContentText(text).setAutoCancel(true).setShowWhen(true).setVisibility(Notification.VISIBILITY_PUBLIC)
      .setLargeIcon(BitmapFactory.decodeResource(c.getResources(), R.drawable.push_logo)).setStyle(new Notification.BigTextStyle().bigText(text))
