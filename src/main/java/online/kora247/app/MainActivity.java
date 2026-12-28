@@ -47,8 +47,8 @@ public class MainActivity extends Activity {
 
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); String u = address(i); if (!u.isEmpty()) { if (up) js("k247Open(" + JSONObject.quote(u) + ")"); else start = u; } }
   @Override public void onBackPressed() { if (full != null) { fullDone.onCustomViewHidden(); return; } w.evaluateJavascript("window.k247Back?k247Back():0", r -> { if (!"1".equals(r)) moveTaskToBack(true); }); }
-  @Override protected void onPause() { super.onPause(); w.evaluateJavascript("[].forEach.call(document.querySelectorAll('video'),function(x){x.pause()})", null); w.onPause(); }
-  @Override protected void onResume() { super.onResume(); w.onResume(); }
+  @Override protected void onPause() { super.onPause(); PushMessage.seen(this); w.evaluateJavascript("[].forEach.call(document.querySelectorAll('video'),function(x){x.pause()})", null); w.onPause(); }
+  @Override protected void onResume() { super.onResume(); w.onResume(); PushMessage.seen(this); }
   @Override protected void onDestroy() { root.removeAllViews(); w.destroy(); super.onDestroy(); }
 
   /** what the screens ask of the phone (window.K247App); only our own screens are ever loaded */
@@ -63,9 +63,10 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void widget() { runOnUiThread(() -> AddWidgetActivity.add(MainActivity.this)); }
     @JavascriptInterface public void share(String t, String u) { runOnUiThread(() -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, t).putExtra(Intent.EXTRA_TEXT, t + "\n" + u), null))); }
     @JavascriptInterface public void open(String u) { runOnUiThread(() -> outside(u)); }
-    @JavascriptInterface public void bars(boolean dark) { runOnUiThread(() -> { int c = dark ? 0xFF1B1B20 : Color.WHITE; root.setBackgroundColor(c); w.setBackgroundColor(dark ? 0xFF101013 : 0xFFF1F2F5); getWindow().setNavigationBarColor(c);
-      if (Build.VERSION.SDK_INT >= 30) { WindowInsetsController k = getWindow().getInsetsController(); if (k != null) k.setSystemBarsAppearance(dark ? 0 : WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS, WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS | WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS); }
-      else if (!dark) getWindow().setNavigationBarColor(INK); }); }
+    /** the colour under the bottom bar goes with the chosen look */
+    @JavascriptInterface public void bars(String color, boolean dark) { if (color == null || !color.matches("#[0-9a-f]{6}")) return; int c = Color.parseColor(color); runOnUiThread(() -> { root.setBackgroundColor(c); w.setBackgroundColor(dark ? c : 0xFFF1F2F5); getWindow().setNavigationBarColor(dark || Build.VERSION.SDK_INT >= 30 ? c : INK);
+      int t = color.equals("#030d30") ? 0xFF020A2A : color.equals("#012a1c") ? 0xFF01251A : color.equals("#050506") ? 0xFF050506 : INK; top.setBackgroundColor(t);
+      if (Build.VERSION.SDK_INT >= 30) { WindowInsetsController k = getWindow().getInsetsController(); if (k != null) k.setSystemBarsAppearance(dark ? 0 : WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS, WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS | WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS); } }); }
     boolean no() { return Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED; }
   }
 }

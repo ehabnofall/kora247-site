@@ -29,6 +29,9 @@ public class PushMessage extends FirebaseMessagingService {
     if (img != null && img.startsWith(MatchesWidget.SITE + "/")) try { HttpURLConnection h = (HttpURLConnection) new URL(img).openConnection(); h.setConnectTimeout(4000); h.setReadTimeout(4000); Bitmap p = BitmapFactory.decodeStream(h.getInputStream()); if (p != null) b.setStyle(new Notification.BigPictureStyle().bigPicture(p).setSummaryText(text)); } catch (Exception e) { /* text only */ }
     m.notify(tag == null || tag.isEmpty() ? "" + System.currentTimeMillis() : tag, 3, b.build()); }
 
+  /** the app is open: its alerts are read, so the number on the icon goes away (the lock-screen score, id 7, stays) */
+  static void seen(Context c) { NotificationManager m = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE); try { for (android.service.notification.StatusBarNotification n : m.getActiveNotifications()) if (n.getId() != 7) m.cancel(n.getTag(), n.getId()); } catch (RuntimeException e) { /* nothing to clear */ } }
+
   /** subscribe to exactly the chosen topics; what fails (no network) is tried again at the next start */
   static void topics(Context c) { SharedPreferences p = Prefs.own(c); Set<String> want = new HashSet<>(), have = p.getStringSet("have", new HashSet<>());
     for (String x : Prefs.raw(c)) { String[] a = x.split(":"); if (a.length > 1) for (char k : a[1].toCharArray()) want.add(a[0] + "-" + k); want.add(a[0] + "-x"); }
