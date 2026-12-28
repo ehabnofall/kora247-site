@@ -388,3 +388,8 @@ if not os.path.exists(f'{SITE}/manual.json'): open(f'{SITE}/manual.json', 'w').w
 # THE WHITE LOOK (BOBOS, 27 Dec 2026): last step, on every page just written
 import importlib.util as _ilu
 _t = _ilu.spec_from_file_location('theme', '/home/claude/gen/theme.py'); _m = _ilu.module_from_spec(_t); _t.loader.exec_module(_m); _m.run(SITE)
+
+# the phone app page /m/ (28 Dec 2026)
+sys.path.insert(0, '/home/claude/gen/appweb')
+import build_m
+build_m.make(SITE, list(reversed(NEW)) + ARTICLES + ART2, HEADTAGS)

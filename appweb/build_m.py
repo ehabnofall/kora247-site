@@ -1,0 +1,51 @@
+"""The phone app's page /m/ (BOBOS 28 Dec 2026). Called at the end of build.py with SITE and the stories (newest first)."""
+import glob, hashlib, json, os, re, sys
+from PIL import Image
+H = '/home/claude/gen'
+
+
+def make(SITE, stories, tags):
+    sys.path.insert(0, f'{SITE}/tools')
+    import push_app as P
+    os.makedirs(f'{SITE}/m/c', exist_ok=True)
+    clubs = [{"e": e, "s": s, "a": P.SHORT.get(s) or P.name(e)} for e, s in P.SLUG.items()]
+    order = ['ahly', 'zamalek', 'pyramids', 'egypt', 'masry', 'ittihad', 'ismaily']
+    clubs.sort(key=lambda c: order.index(c['s']) if c['s'] in order else 99)
+    for c in clubs:
+        o = f"{SITE}/m/c/{c['s']}.webp"
+        if not os.path.exists(o):
+            im = Image.open(f"{H}/club_logos/{'flag-egypt' if c['s'] == 'egypt' else c['s']}.png").convert('RGBA'); im = im.crop(im.getbbox()); im.thumbnail((200, 200), Image.LANCZOS); im.save(o, quality=88, method=6)
+    ok = {c['s'] for c in clubs}
+    names = sorted(((c['a'], c['s']) for c in clubs), key=lambda x: -len(x[0]))
+    extra = [('الشرقية إنبي', 'enppi'), ('البنك الأهلي', 'nbe'), ('الأهلي السعودي', ''), ('الأهلي طرابلس', ''), ('المصري', ''), ('زد', ''), ('القناة', '')]   # plain words: only through the card's own club list
+    rows = []
+    for a in stories[:220]:
+        f = f"{SITE}/news/{a['id']}.html"
+        if not os.path.exists(f): continue
+        t, found = a['title'] + ' ' + a.get('tag', ''), [x for x in (a.get('cardspec') or {}).get('clubs') or [] if x in ok]
+        if a.get('club') in ok: found.append(a['club'])
+        for n, s in extra + names:
+            if n in t:
+                if s: found.append(s)
+                t = t.replace(n, ' ')
+        if a.get('section') == 'national' or 'منتخب' in a['title']: found.append('egypt')
+        m = re.search(r'<meta property="og:image" content="https://kora247\.online/([^"?]+)', open(f, encoding='utf-8').read())
+        rows.append({"i": a['id'], "t": a['title'], "d": a.get('date_ar', ''), "c": sorted(set(found)), "p": m.group(1) if m else ''})
+    json.dump(rows, open(f'{SITE}/m/news.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    css, js = (open(f'{H}/appweb/{x}', encoding='utf-8').read() for x in ('app.css', 'app.js'))
+    js = 'var CLUBS=' + json.dumps(clubs, ensure_ascii=False) + ';\n' + js
+    for n, s in (('app.css', css), ('app.js', js)): open(f'{SITE}/m/{n}', 'w', encoding='utf-8').write(s)
+    ver = lambda s: hashlib.md5(s.encode()).hexdigest()[:8]
+    core = ver(open(f'{SITE}/assets/live-core.js', encoding='utf-8').read())
+    ff = ''.join("@font-face{font-family:Cairo;font-weight:%d;font-display:swap;src:url(/assets/fonts/cairo-%s-%d-normal.woff2) format('woff2');unicode-range:%s}" % (w, a, w, r) for w in (400, 700, 900)
+                 for a, r in (('arabic', 'U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC'), ('latin', 'U+0000-00FF,U+2000-200B,U+2012-203E,U+2074,U+20AC')))
+    ico = [('team', 'فريقي', '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>'), ('matches', 'المباريات', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), ('news', 'الأخبار', '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>'), ('table', 'الجدول', '<path d="M5 20V11M12 20V5M19 20v-6"/>'), ('more', 'المزيد', '<path d="M4 7h16M4 12h16M4 17h16"/>')]
+    ga = ''.join(re.findall(r"<script>addEventListener\('load'.*?</script>\n<script>window\.dataLayer.*?</script>", tags, re.S)[:1])
+    html = ('<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>Kora247</title>\n<meta name="robots" content="noindex">\n'
+            '<meta name="description" content="تطبيق Kora247: فريقك ومبارياته وأخباره وإشعاراته في مكان واحد.">\n<meta name="theme-color" content="#0d0d0f">\n<link rel="icon" href="/assets/icon-192.png">\n<link rel="apple-touch-icon" href="/assets/icon-192.png">\n<link rel="manifest" href="/manifest.webmanifest">\n'
+            f'<script>try{{if(localStorage.getItem("k247app-dark")==="1")document.documentElement.classList.add("dark")}}catch(e){{}}</script>\n<style>{ff}</style>\n<link rel="stylesheet" href="/m/app.css?v={ver(css)}">\n{ga}\n</head>\n<body>\n'
+            '<header id="top"><img src="/assets/logo-clear.png" alt="Kora247" width="120" height="46"><button data-go="alerts" aria-label="إشعاراتي">🔔</button></header>\n<main id="v"></main>\n<nav id="nav">'
+            + ''.join(f'<button data-go="{k}"><svg viewBox="0 0 24 24">{p}</svg>{t}</button>' for k, t, p in ico) +
+            f'</nav>\n<script src="/assets/live-core.js?v={core}"></script>\n<script src="/m/app.js?v={ver(js)}"></script>\n</body>\n</html>\n')
+    open(f'{SITE}/m/index.html', 'w', encoding='utf-8').write(html)
+    print('phone app page:', len(rows), 'stories,', sum(1 for r in rows if r['c']), 'with a club')
