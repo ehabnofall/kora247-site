@@ -31,9 +31,10 @@ def token():
     return _t[1]
 
 
-def send(kind, clubs, title="", text="", url="", topic=None, image=None, ttl=3600):
+def send(kind, clubs, title="", text="", url="", topic=None, image=None, ttl=3600, card=None):
     """one message to everybody who follows any of these clubs with this kind; a phone gets it once"""
     d = {"k": kind, "t": title, "b": text, "u": url, "g": topic or "", "i": image or ""}
+    d.update({k: str(v) for k, v in (card or {}).items()})
     m = {"data": d, "android": {"priority": "HIGH", "ttl": "%ds" % ttl}}
     tp = ["%s-%s" % (c, kind) for c in list(dict.fromkeys(clubs))[:5]]
     if len(tp) == 1:
@@ -57,8 +58,9 @@ if __name__ == "__main__":
         config(sys.argv[2]); print("config ready")
     elif sys.argv[1] == "test":
         club = sys.argv[2]; M = "https://kora247.online/m/?a=2#match/1612327"; V = "الأهلي %d - %d الاتحاد السكندري"
-        for a in [("b", "⏰ تجربة: باقي 30 دقيقة", "الأهلي × الاتحاد السكندري", M, "t1"), ("l", "📋 تجربة: التشكيل الرسمي", "الأهلي × الاتحاد السكندري", M, "t2"),
-                  ("s", "🟢 تجربة: بدأت المباراة", "الأهلي × الاتحاد السكندري", M, "t3"), ("g", "⚽ تجربة: هدف الأهلي!", V % (1, 0) + " • د23", M, "t4"), ("g", "🚫 تجربة: أُلغي الهدف", V % (0, 0), M, "t7"), ("s", "🏁 تجربة: انتهت المباراة", V % (1, 0), M, "t5")]:
-            print(a[0], bool(send(a[0], [club], *a[1:], ttl=600)), flush=True); time.sleep(float(sys.argv[3]) if len(sys.argv) > 3 else 8)
+        A, B = "الأهلي × الاتحاد السكندري", {"hs": "ahly", "as": "ittihad", "hn": "الأهلي", "an": "الاتحاد السكندري"}
+        for k, t, b, g, m, sub in [("b", "⏰ تجربة: باقي 30 دقيقة", A, "t1", "×", ""), ("l", "📋 تجربة: التشكيل الرسمي", A, "t2", "×", ""), ("s", "🟢 تجربة: بدأت المباراة", A, "t3", "0 - 0", "الشوط الأول"),
+                                   ("g", "⚽ تجربة: هدف الأهلي!", V % (1, 0) + " • د23", "t4", "0 - 1", "د23"), ("g", "🚫 تجربة: أُلغي الهدف", V % (0, 0), "t4", "0 - 0", "د24"), ("s", "🏁 تجربة: انتهت المباراة", V % (1, 0), "t5", "0 - 1", "النتيجة النهائية")]:
+            print(k, bool(send(k, [club], t, b, M, g, ttl=600, card=dict(B, m=m, s=sub))), flush=True); time.sleep(float(sys.argv[3]) if len(sys.argv) > 3 else 8)
         n = next(r for r in json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "m/news.json"), encoding="utf-8")) if club in r["c"])
         print("n", bool(send("n", [club], "Kora247", n["t"], "https://kora247.online/news/%s.html" % n["i"], "t6", "https://kora247.online/" + n["p"] if n.get("p") else None, ttl=600)))

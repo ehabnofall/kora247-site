@@ -42,6 +42,11 @@ def name(en):
     return SHORT.get(SLUG.get(en)) or ALL.get(en) or ar(en)
 
 
+def crest(en):
+    s = SLUG.get(en) or (_load(APP, {}).get("crest") or {}).get(en) or ""
+    return "flag-egypt" if s == "egypt" else s
+
+
 def ours(f):
     """our clubs only in Egyptian and African competitions (there are other teams called Al Ittihad), the national team in its own"""
     return f.get("league_id") in LEAGUES and bool({f["home"], f["away"]} & set(SLUG)) and (f.get("league_id") != 10 or "Egypt" in (f["home"], f["away"]))
@@ -115,7 +120,8 @@ def events(fixtures, st, get, now, today):
         s, g = f["status"], [f["gh"] or 0, f["ga"] or 0]
         clubs = [SLUG[t] for t in (f["home"], f["away"]) if t in SLUG]
         url, topic = "%s/m/?a=1#match/%s" % (SITE, k), "m" + k
-        add = lambda kind, title, text: out.append((kind, clubs, title, text, url, topic, None))
+        # what the app draws on the glass card (Card.java): crests, names, the middle (away left, home right) and the line under it
+        add = lambda kind, title, text, mid="×", sub="": out.append((kind, clubs, title, text, url, topic, None, {"hs": crest(f["home"]), "as": crest(f["away"]), "hn": h, "an": a, "m": mid, "s": sub}))
         try:
             hh, mm = (int(x) for x in f["time"].split(":"))
             mins = ((datetime.datetime.strptime(today, "%Y-%m-%d") + datetime.timedelta(hours=hh - 2, minutes=mm)).replace(tzinfo=datetime.timezone.utc).timestamp() - now) / 60
@@ -139,7 +145,7 @@ def events(fixtures, st, get, now, today):
             if not seen and (first or s in DONE or (f.get("elapsed") or 0) > 6):
                 c["g"], c["st"] = g, s; continue          # we join a match that is already on: no old news
             if not seen:
-                c["g"] = [0, 0]; add("s", "🟢 بدأت المباراة", "%s × %s" % (h, a))
+                c["g"] = [0, 0]; add("s", "🟢 بدأت المباراة", "%s × %s" % (h, a), "0 - 0", "الشوط الأول")
             if g != c["g"]:
                 up = sum(g) > sum(c["g"])
                 if up:
@@ -154,12 +160,13 @@ def events(fixtures, st, get, now, today):
                             sc = p if p and not any("a" <= ch.lower() <= "z" for ch in p) else ""
                     except Exception as e:
                         print("app scorer:", e)
-                    add("g", "⚽ هدف %s!" % name(who), txt + (" • " + sc if sc else "") + (" • د%s" % f["elapsed"] if f.get("elapsed") else ""))
+                    add("g", "⚽ هدف %s!" % name(who), txt + (" • " + sc if sc else "") + (" • د%s" % f["elapsed"] if f.get("elapsed") else ""),
+                        "%d - %d" % (g[1], g[0]), " • ".join(x for x in (sc, "د%s" % f["elapsed"] if f.get("elapsed") else "") if x))
                 else:
-                    add("g", "🚫 أُلغي الهدف", "%s %d - %d %s" % (h, g[0], g[1], a))
+                    add("g", "🚫 أُلغي الهدف", "%s %d - %d %s" % (h, g[0], g[1], a), "%d - %d" % (g[1], g[0]), "د%s" % f["elapsed"] if f.get("elapsed") else "")
                 c["g"] = g
             if s in DONE and c.get("st") not in DONE:
-                add("s", "🏁 انتهت المباراة", "%s %d - %d %s" % (h, g[0], g[1], a))
+                add("s", "🏁 انتهت المباراة", "%s %d - %d %s" % (h, g[0], g[1], a), "%d - %d" % (g[1], g[0]), "النتيجة النهائية")
             c["st"] = s
     st["ready"] = 1
     for k in [k for k, v in fx.items() if v.get("d", today) < (datetime.datetime.strptime(today, "%Y-%m-%d") - datetime.timedelta(days=2)).strftime("%Y-%m-%d")]:
@@ -218,7 +225,7 @@ def news(st, now):
         if now - t0 >= 300:
             seen[r["i"]] = 1
             if r.get("c") and len(out) < 3:
-                out.append(("n", r["c"], "Kora247", r["t"], SITE + "/news/%s.html" % r["i"], None, SITE + "/" + r["p"] if r.get("p") else None))
+                out.append(("n", r["c"], "Kora247", r["t"], SITE + "/news/%s.html" % r["i"], None, SITE + "/" + r["p"] if r.get("p") else None, None))
     ids = {r["i"] for r in rows}
     for i in [i for i in seen if i not in ids]:
         seen.pop(i)
@@ -235,11 +242,11 @@ def push(fixtures, get, key, today, now=None, subs=None, post=send):
             subs = follows() if subs is None else subs
         except Exception as e:
             print("app followers not read:", e); subs = []
-        for kind, clubs, title, text, url, topic, image in ev:
+        for kind, clubs, title, text, url, topic, image, card in ev:
             if os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL") and post is send:      # the Android app: straight through Firebase
                 try:
                     import fcm
-                    fcm.send(kind, clubs, title, text, url.replace("?a=1", "?a=2"), topic, image)
+                    fcm.send(kind, clubs, title, text, url.replace("?a=1", "?a=2"), topic, image, card=card)
                     if kind in "gs":
                         fcm.send("x", clubs, ttl=300)
                 except Exception as e:
