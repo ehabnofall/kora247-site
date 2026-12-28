@@ -65,7 +65,7 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void open(String u) { runOnUiThread(() -> outside(u)); }
     /** the colour under the bottom bar goes with the chosen look */
     @JavascriptInterface public void bars(String color, boolean dark) { if (color == null || !color.matches("#[0-9a-f]{6}")) return; int c = Color.parseColor(color); runOnUiThread(() -> { root.setBackgroundColor(c); w.setBackgroundColor(dark ? c : 0xFFF1F2F5); getWindow().setNavigationBarColor(dark || Build.VERSION.SDK_INT >= 30 ? c : INK);
-      int t = color.equals("#030d30") ? 0xFF020A2A : color.equals("#012a1c") ? 0xFF01251A : color.equals("#050506") ? 0xFF050506 : INK; top.setBackgroundColor(t);
+      int t = color.equals("#020a2a") || color.equals("#01251a") ? c : 0xFF050506; top.setBackgroundColor(t);
       if (Build.VERSION.SDK_INT >= 30) { WindowInsetsController k = getWindow().getInsetsController(); if (k != null) k.setSystemBarsAppearance(dark ? 0 : WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS, WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS | WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS); } }); }
     boolean no() { return Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED; }
   }
