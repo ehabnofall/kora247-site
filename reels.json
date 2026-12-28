@@ -1,5 +1,35 @@
 [
 {
+"id": "oday-dabbagh-apologises-zamalek-fans-penalty-miss-pyramids-three-league-goals-title-winner-last-season-ten-goals-enppi-cup",
+"title": "«كنت حابب أفرحكم».. الدباغ يعتذر لجماهير الزمالك، وأرقامه تكشف مشكلة أكبر من ركلة ضائعة",
+"h1": "عدي الدباغ يعتذر<br>لجماهير الزمالك",
+"sub": "3 أهداف هذا الموسم بعد 10 في الماضي",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-28T11:42:35+02:00"
+},
+{
+"id": "dodo-el-gabbas-pyramids-best-this-season-beat-ahly-zamalek-rejects-ahly-fans-claims-mokwena-warning-37-of-39-points",
+"title": "المهاجم يقول «نحن الأفضل» والمدرب يحذر.. من يصدق أكثر في بيراميدز، الجباس أم موكوينا؟",
+"h1": "الجباس: نحن الأفضل<br>وموكوينا يحذر",
+"sub": "37 نقطة من 39 لبيراميدز",
+"big": "",
+"tag": "بيراميدز",
+"clubs": [
+"pyramids"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-28T11:42:35+02:00"
+},
+{
 "id": "amr-qalawa-two-contracts-ahly-january-or-summer-ceramica-no-offer-abdel-nasser-january-1-four-confirmed-exits-fouad-reda-raafat-kabaka",
 "title": "وقّع عقدين لا عقدًا واحدًا.. حيلة الأهلي لضم عمرو قلاوة مهما كان جواب سيراميكا",
 "h1": "عقدان بدلًا من عقد<br>الأهلي يؤمّن صفقة قلاوة",
@@ -586,36 +616,6 @@
 "club": "zamalek",
 "hero": true,
 "section": "league",
-"time": "2026-12-27T10:57:14+02:00"
-},
-{
-"id": "ben-sharki-ahly-agreement-two-seasons-salary-cap-exception-agent-session-before-january",
-"title": "موسمان واستثناء من سقف الرواتب.. الأهلي يقترب من توقيع أشرف بن شرقي قبل أن يدق جرس يناير",
-"h1": "بن شرقي والأهلي<br>موسمان وينتظر التوقيع",
-"sub": "استعداد لتجاوز سقف الرواتب",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-27T10:57:14+02:00"
-},
-{
-"id": "salah-127-points-turkish-league-fantasy-top-15-goal-contributions-trabzonspor-third",
-"title": "127 نقطة ولا أحد فوقه.. محمد صلاح يتصدر لعبة فانتازي الدوري التركي في موسمه الأول",
-"h1": "صلاح يتصدر فانتازي<br>الدوري التركي",
-"sub": "127 نقطة بعد 16 جولة",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"trabzonspor"
-],
-"club": "",
-"hero": false,
-"section": "pros",
 "time": "2026-12-27T10:57:14+02:00"
 }
 ]
