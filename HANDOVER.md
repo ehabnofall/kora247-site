@@ -414,3 +414,4 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
   Widget order: in play, coming next, then finished with the LAST one to finish on top (live/data.json "ended").
 - 28 Dec 20:46 UK: kora247-app-11.apk sent to him in the main chat: title «مباريات اليوم», last finished on top, short names, message when alerts are closed. Checked on the emulator.
 - 28 Dec (BOBOS: «اذا عملنا نسخه بعد كده ابقى سميها v1.12»): from the next one on the app versions are called v1.12, v1.13 ...: file kora247-v1.12.apk AND versionName in app/build.gradle (raise it by hand for each version sent to him; versionCode counts by itself).
+  v1.x = test versions; the first one for Google Play is v2.0 (BOBOS 28 Dec): build it with -PappTarget=36, bundle (.aab), framed match card.
