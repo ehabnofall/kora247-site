@@ -1,5 +1,33 @@
 [
 {
+"id": "doha-holds-on-egyptian-super-cup-without-ahly-january-26-30-ahmad-bin-ali-thumama-contracts-next-week-league-round-moved",
+"title": "الدوحة لم تنتظر الأهلي: السوبر باقٍ في موعده بخمسة أيام وملعبين من المونديال",
+"h1": "السوبر باقٍ في الدوحة<br>من دون الأهلي",
+"sub": "العقود تُوقع الأسبوع المقبل",
+"big": "",
+"tag": "السوبر المصري",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "cup",
+"time": "2026-12-28T13:41:57+02:00"
+},
+{
+"id": "official-national-bank-part-ways-ayman-el-ramady-51-matches-17-wins-20-draws-lost-enppi-ten-men-assem-salah-interim",
+"title": "رسميًا.. رحيل أيمن الرمادي عن البنك الأهلي بعد خسارة أمام عشرة لاعبين",
+"h1": "رسميًا: الرمادي يرحل<br>عن البنك الأهلي",
+"sub": "خسارة أمام عشرة لاعبين",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-28T13:41:57+02:00"
+},
+{
 "id": "yassin-mansour-ahly-florentino-perez-real-madrid-model-tickets-one-percent-members-fees-bigger-than-football-revenue-stadium-363-million",
 "title": "الأهلي على خطى بيريز؟ أرقام تكشف أن أغنى باب في النادي ليس كرة القدم",
 "h1": "الأهلي على خطى<br>بيريز وريال مدريد؟",
@@ -585,37 +613,5 @@
 "hero": true,
 "section": "league",
 "time": "2026-12-27T12:42:07+02:00"
-},
-{
-"id": "hamza-abdelkarim-ajax-no-agreement-romano-eusebio-advice-12-minutes-barcelona-turns-19",
-"title": "لا اتفاق مع أياكس حتى الآن.. حمزة عبد الكريم بين 12 دقيقة في برشلونة ونصيحة من أبناء النادي",
-"h1": "حمزة عبد الكريم<br>لا اتفاق مع أياكس",
-"sub": "12 دقيقة فقط مع برشلونة",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"barcelona",
-"ajax"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-27T12:42:07+02:00"
-},
-{
-"id": "ahly-three-changes-back-four-ittihad-hady-riyad-dari-ahmed-eid-tawfik-yasser-ibrahim-hany-out",
-"title": "ثلاثة وجوه جديدة في خط من أربعة.. هادي رياض يعود لقيادة دفاع الأهلي أمام الاتحاد غدًا",
-"h1": "هادي رياض يعود<br>لدفاع الأهلي غدًا",
-"sub": "3 تغييرات في الخط الخلفي",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ittihad"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-27T11:48:46+02:00"
 }
 ]
