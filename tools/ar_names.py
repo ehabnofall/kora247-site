@@ -40,6 +40,7 @@ COUNTRIES = {
  "Curacao": "كوراساو", "Suriname": "سورينام",
 }
 CLUBS = {
+ "Liverpool": "ليفربول",
  "1899 Hoffenheim": "هوفنهايم", "Anglet Genets": "أنجليه", "Borussia Mönchengladbach": "بوروسيا مونشنجلادباخ", "Bourg-en-bresse 01": "بورج أون بريس",
  "Bressuire": "بريسوير", "Castanet": "كاستانيه", "Concarneau": "كونكارنو", "Deportivo La Coruna": "ديبورتيفو لاكورونيا", "Fleury 91": "فلوري",
  "Gaziantep FK": "غازي عنتاب", "Gençlerbirliği S.K.": "جينشلربيرليجي", "Malaga": "ملقة", "Marseille Endoume": "مارسيليا أندوم", "Nancy": "نانسي",
