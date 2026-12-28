@@ -15,18 +15,20 @@ public class PushMessage extends FirebaseMessagingService {
     for (Object[] x : CH) { NotificationChannel n = new NotificationChannel((String) x[0], (String) x[1], x[0].equals("news4") ? NotificationManager.IMPORTANCE_DEFAULT : NotificationManager.IMPORTANCE_HIGH); n.setSound(sound(c, x), a); n.enableVibration(true); m.createNotificationChannel(n); } }
 
   @Override public void onMessageReceived(RemoteMessage r) { Map<String, String> d = r.getData(); String k = d.get("k"); if (k == null) return;
-    if (!k.equals("x")) show(this, k, d.get("t"), d.get("b"), d.get("u"), d.get("g"), d.get("i"));
+    if (!k.equals("x")) show(this, k, d.get("t"), d.get("b"), d.get("u"), d.get("g"), d.get("i"), d);
     if ("xgs".contains(k)) try { MatchesWidget.work(getApplicationContext()); } catch (Throwable t) { android.util.Log.e("Kora247", "refresh", t); } }
 
-  static void show(Context c, String k, String title, String text, String url, String tag, String img) {
+  static void show(Context c, String k, String title, String text, String url, String tag, String img, Map<String, String> d) {
     NotificationManager m = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE); Notification.Builder b;
     Object[] ch = CH[channel(k, title)]; channels(c);
     if (Build.VERSION.SDK_INT >= 26) b = new Notification.Builder(c, (String) ch[0]); else b = new Notification.Builder(c).setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_VIBRATE).setSound(sound(c, ch));
     Uri u = Uri.parse(url == null || !url.startsWith(MatchesWidget.SITE + "/") ? MatchesWidget.SITE + "/m/?a=3" : url.replace("/m/?a=2", "/m/?a=3"));
     b.setSmallIcon(R.drawable.ic_notify).setColor(0xFFD01015).setContentTitle(title).setContentText(text).setAutoCancel(true).setShowWhen(true).setVisibility(Notification.VISIBILITY_PUBLIC)
-     .setLargeIcon(BitmapFactory.decodeResource(c.getResources(), R.drawable.push_logo)).setStyle(new Notification.BigTextStyle().bigText(text))
+     .setStyle(new Notification.BigTextStyle().bigText(text))
      .setContentIntent(PendingIntent.getActivity(c, u.hashCode(), new Intent(Intent.ACTION_VIEW, u, c, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-    if (img != null && img.startsWith(MatchesWidget.SITE + "/")) try { HttpURLConnection h = (HttpURLConnection) new URL(img).openConnection(); h.setConnectTimeout(4000); h.setReadTimeout(4000); Bitmap p = BitmapFactory.decodeStream(h.getInputStream()); if (p != null) b.setStyle(new Notification.BigPictureStyle().bigPicture(p).setSummaryText(text)); } catch (Exception e) { /* text only */ }
+    if (k.equals("n")) b.setContentTitle(text).setContentText("اضغط لقراءة الخبر").setStyle(new Notification.BigTextStyle().bigText("اضغط لقراءة الخبر").setBigContentTitle(text));
+    String hs = d.get("hs"), as = d.get("as"); if (hs != null && as != null) try { Card.on(c, b, hs, as, d.get("hn"), d.get("an"), d.get("m"), title, d.get("s"), 0); } catch (Throwable e) { android.util.Log.e("Kora247", "card", e); }
+    if (img != null && img.startsWith(MatchesWidget.SITE + "/")) try { HttpURLConnection h = (HttpURLConnection) new URL(img).openConnection(); h.setConnectTimeout(4000); h.setReadTimeout(4000); Bitmap p = BitmapFactory.decodeStream(h.getInputStream()); if (p != null) b.setLargeIcon(p).setStyle(new Notification.BigPictureStyle().bigPicture(p).bigLargeIcon((Bitmap) null).setBigContentTitle(text)); } catch (Exception e) { /* text only */ }
     m.notify(tag == null || tag.isEmpty() ? "" + System.currentTimeMillis() : tag, 3, b.build()); }
 
   /** the app is open: its alerts are read, so the number on the icon goes away (the lock-screen score, id 7, stays) */
