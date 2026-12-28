@@ -1,0 +1,126 @@
+package online.kora247.app;
+
+import android.app.AlarmManager; import android.app.PendingIntent; import android.appwidget.AppWidgetManager; import android.appwidget.AppWidgetProvider;
+import android.content.ComponentName; import android.content.Context; import android.content.Intent;
+import android.graphics.*; import android.net.Uri; import android.os.Bundle; import android.os.SystemClock; import android.view.View; import android.widget.RemoteViews;
+import org.json.*; import java.io.*; import java.net.HttpURLConnection; import java.net.URL; import java.text.SimpleDateFormat; import java.util.*;
+
+/** Home-screen widget: today's top matches. Every number comes from the site's own live files. */
+public class MatchesWidget extends AppWidgetProvider {
+  static final String TICK = "online.kora247.app.TICK", SITE = "https://kora247.online";
+  static final String LIVE = "https://jhgowslwawyoiqevhivz.supabase.co/functions/v1/kora-live";
+  static final List<String> ON = Arrays.asList("1H","HT","2H","ET","BT","P","LIVE","INT","SUSP"), DONE = Arrays.asList("FT","AET","PEN");
+  /** order of importance: same competitions as the site's live page */
+  static final int[] TOP = {233,714,895,12,20,6,29,1,2,3,39,140,135,78,61,307,48,45,143,137,81,66,203};
+
+  static class Match { long id, ts; String home, away, hc, ac, st; int gh, ga, min, rank; boolean live() { return ON.contains(st); } boolean done() { return DONE.contains(st); } }
+
+  @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) { refresh(c); }
+  @Override public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, Bundle o) { refresh(c); }
+  @Override public void onReceive(Context c, Intent i) { if (TICK.equals(i.getAction())) refresh(c); else super.onReceive(c, i); }
+  @Override public void onDisabled(Context c) { alarm(c).cancel(tick(c)); }
+  static AlarmManager alarm(Context c) { return (AlarmManager) c.getSystemService(Context.ALARM_SERVICE); }
+  static PendingIntent tick(Context c) { return PendingIntent.getBroadcast(c, 1, new Intent(c, MatchesWidget.class).setAction(TICK), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE); }
+
+  void refresh(Context ctx) {
+    final Context c = ctx.getApplicationContext(); final PendingResult r = goAsync();
+    new Thread(() -> { try { work(c); } catch (Throwable t) { android.util.Log.e("Kora247", "widget", t); } finally { if (r != null) r.finish(); } }).start();
+  }
+
+  static void work(Context c) {
+    AppWidgetManager m = AppWidgetManager.getInstance(c); int[] ids = m.getAppWidgetIds(new ComponentName(c, MatchesWidget.class));
+    if (ids.length == 0) return;
+    File cache = new File(c.getFilesDir(), "live.json"); List<Match> list = null; boolean fresh = false;
+    try { String s = get(SITE + "/live/data.json?t=" + System.currentTimeMillis()); JSONObject d = new JSONObject(s);
+      try { JSONObject k = new JSONObject(get(LIVE)); if ("api".equals(k.optString("source")) && k.optJSONArray("fixtures") != null && k.getJSONArray("fixtures").length() > 0 && k.optString("updated").compareTo(d.optString("updated")) >= 0) { d.put("fixtures", k.get("fixtures")); d.put("updated", k.get("updated")); } } catch (Exception e) { /* the site's file is enough */ }
+      list = parse(d); fresh = true; try (FileOutputStream o = new FileOutputStream(cache)) { o.write(d.toString().getBytes("UTF-8")); }
+    } catch (Exception e) { try { list = parse(new JSONObject(read(new FileInputStream(cache)))); } catch (Exception x) { /* first run with no network */ } }
+    // screen on: every minute while a match is played; otherwise at the next kick-off or in 20 minutes. RTC (no wake-up): costs nothing while the phone sleeps
+    long now = System.currentTimeMillis(), next = now + (fresh ? 20 : 3) * 60000L;
+    if (list != null) for (Match x : list) { if (x.live()) next = Math.min(next, now + 60000L); else if (!x.done() && x.ts > now) next = Math.min(next, x.ts + 45000L); else if (!x.done() && now - x.ts < 1800000L) next = Math.min(next, now + 60000L); }
+    alarm(c).set(AlarmManager.RTC, next, tick(c));
+    for (int id : ids) { Bundle o = m.getAppWidgetOptions(id);
+      int w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 320), h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 200);
+      m.updateAppWidget(id, build(c, list, w <= 0 ? 320 : w, h <= 0 ? 200 : h)); }
+  }
+
+  static List<Match> parse(JSONObject d) throws Exception {
+    JSONObject names = d.optJSONObject("names"), crests = d.optJSONObject("crests"); if (names == null) names = new JSONObject(); if (crests == null) crests = new JSONObject();
+    SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US); f.setTimeZone(TimeZone.getTimeZone("Africa/Cairo"));
+    String day = d.getString("updated").substring(0, 10); JSONArray a = d.getJSONArray("fixtures"); List<Match> l = new ArrayList<>();
+    for (int i = 0; i < a.length(); i++) { JSONObject x = a.getJSONObject(i); int rank = -1, lid = x.optInt("league_id");
+      for (int k = 0; k < TOP.length; k++) if (TOP[k] == lid) rank = k;
+      String h = x.optString("home"), w = x.optString("away"), st = x.optString("status");
+      if (rank < 0 || "PST".equals(st) || "CANC".equals(st)) continue;
+      if (h.equals("Al Ahly") || w.equals("Al Ahly") || h.equals("Zamalek SC") || w.equals("Zamalek SC")) rank = -10; else if (h.equals("Egypt") || w.equals("Egypt")) rank = -9; else if (h.equals("Pyramids FC") || w.equals("Pyramids FC")) rank = -5;
+      Match m = new Match(); m.id = x.optLong("id"); m.st = st; m.rank = rank; m.gh = x.optInt("gh"); m.ga = x.optInt("ga"); m.min = x.optInt("elapsed");
+      m.home = names.optString(h, h); m.away = names.optString(w, w); m.hc = crests.optString(h, ""); m.ac = crests.optString(w, "");
+      try { m.ts = f.parse(day + " " + x.optString("time")).getTime(); } catch (Exception e) { m.ts = 0; } l.add(m); }
+    return l;
+  }
+
+  /** the n most important, then in play first, coming next, finished last */
+  static List<Match> pick(List<Match> all, int n) {
+    List<Match> l = new ArrayList<>(all); Collections.sort(l, (a, b) -> a.rank != b.rank ? a.rank - b.rank : Long.compare(a.ts, b.ts));
+    if (l.size() > n) l = new ArrayList<>(l.subList(0, n));
+    Collections.sort(l, (a, b) -> { int x = a.live() ? 0 : a.done() ? 2 : 1, y = b.live() ? 0 : b.done() ? 2 : 1; return x != y ? x - y : a.ts != b.ts ? Long.compare(a.ts, b.ts) : a.rank - b.rank; });
+    return l;
+  }
+
+  static RemoteViews build(Context c, List<Match> all, int w, int h) {
+    RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget); v.removeAllViews(R.id.rows);
+    int n = Math.max(1, Math.min(6, (h - 52) / 46)); List<Match> l = all == null ? new ArrayList<>() : pick(all, n);
+    float rowH = Math.min(76f, (h - 52f) / Math.max(1, l.isEmpty() ? 1 : Math.max(l.size(), Math.min(n, 2)))); long now = System.currentTimeMillis();
+    Match next = null; boolean live = false; for (Match x : l) { live |= x.live(); if (!x.done() && !x.live() && x.ts > now && (next == null || x.ts < next.ts)) next = x; }
+    boolean count = !live && next != null && next.ts - now < 24 * 3600000L;
+    v.setImageViewBitmap(R.id.head, text(c, live ? "مباريات تُلعب الآن" : count ? "أول مباراة بعد" : "مباريات اليوم", 18, Color.WHITE));
+    v.setViewVisibility(R.id.clock, count ? View.VISIBLE : View.GONE);
+    if (count) { v.setChronometer(R.id.clock, SystemClock.elapsedRealtime() + (next.ts - now), null, true); if (android.os.Build.VERSION.SDK_INT >= 24) v.setChronometerCountDown(R.id.clock, true); }
+    Paint.Style ps = Paint.Style.FILL;
+    for (Match x : l) { RemoteViews r = new RemoteViews(c.getPackageName(), R.layout.row);
+      r.setImageViewBitmap(R.id.pic, row(c, x, w - 20, rowH)); r.setContentDescription(R.id.pic, x.home + " " + (x.live() || x.done() ? x.gh + " - " + x.ga : "") + " " + x.away);
+      r.setViewVisibility(R.id.pulse, x.live() ? View.VISIBLE : View.GONE); v.addView(R.id.rows, r); }
+    if (l.isEmpty()) { RemoteViews r = new RemoteViews(c.getPackageName(), R.layout.row); r.setImageViewBitmap(R.id.pic, text(c, all == null ? "افتح الإنترنت لتظهر المباريات" : "لا توجد مباريات مهمة اليوم", 17, Color.WHITE)); v.addView(R.id.rows, r); }
+    Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(SITE + "/live.html?app=1"), c, MainActivity.class);
+    v.setOnClickPendingIntent(R.id.root, PendingIntent.getActivity(c, 2, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+    return v;
+  }
+
+  static final Map<String, Typeface> TF = new HashMap<>();
+  static Typeface tf(Context c, String n) { Typeface t = TF.get(n); if (t == null) { t = Typeface.createFromAsset(c.getAssets(), "cairo-" + n + ".ttf"); TF.put(n, t); } return t; }
+  static float px(Context c) { return Math.min(3f, c.getResources().getDisplayMetrics().density); }
+
+  static Bitmap text(Context c, String s, float dp, int col) { float d = px(c); Paint p = new Paint(Paint.ANTI_ALIAS_FLAG); p.setTypeface(tf(c, "arabic-900")); p.setTextSize(dp * d); p.setColor(col);
+    Bitmap b = Bitmap.createBitmap((int) Math.ceil(p.measureText(s)) + 4, (int) (36 * d), Bitmap.Config.ARGB_8888); new Canvas(b).drawText(s, 2, 18 * d - (p.ascent() + p.descent()) / 2, p); return b; }
+
+  static Bitmap row(Context c, Match m, float wd, float hd) {
+    float d = px(c); int W = (int) (wd * d), H = (int) (hd * d); Bitmap b = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888); Canvas k = new Canvas(b); Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+    float gap = 2.5f * d; RectF box = new RectF(0, gap, W, H - gap); p.setColor(m.live() ? 0x33FFFFFF : 0x1FFFFFFF); k.drawRoundRect(box, 13 * d, 13 * d, p);
+    if (m.live()) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1.3f * d); p.setColor(0xAA22E55C); box.inset(d, d); k.drawRoundRect(box, 12 * d, 12 * d, p); p.setStyle(Paint.Style.FILL); }
+    float cx = W / 2f, cy = H / 2f, mid = 43 * d, cr = Math.min(hd - 14, 34) * d;
+    crest(c, k, p, m.hc, W - 8 * d - cr, cy - cr / 2, cr); crest(c, k, p, m.ac, 8 * d, cy - cr / 2, cr);         // home on the right, as on the site
+    float room = cx - mid - 8 * d - cr - 6 * d;
+    name(c, k, p, m.home, cx + mid + room / 2, cy, room, d); name(c, k, p, m.away, cx - mid - room / 2, cy, room, d);
+    p.setTextAlign(Paint.Align.CENTER);
+    if (m.live() || m.done()) { p.setTypeface(tf(c, "latin-900")); p.setColor(Color.WHITE); p.setTextSize(21 * d); String s = m.ga + " - " + m.gh; k.drawText(s, cx, cy + 2 * d, p);   // drawn left to right: away left, home right
+      p.setTextSize(12 * d); if (m.done()) { p.setColor(0xFFC9CBD2); p.setTypeface(tf(c, "arabic-700")); k.drawText("انتهت", cx, cy + 17 * d, p); }
+      else { p.setColor(0xFF22E55C); String t = m.st.equals("HT") ? "استراحة" : m.st.equals("P") ? "ركلات" : m.min > 0 ? m.min + "'" : ""; p.setTypeface(tf(c, m.st.equals("HT") || m.st.equals("P") ? "arabic-700" : "latin-900")); k.drawText(t, cx + 5 * d, cy + 17 * d, p); } }
+    else { java.text.DateFormat f = new SimpleDateFormat("h:mm", Locale.US); Calendar cal = Calendar.getInstance(); cal.setTimeInMillis(m.ts); p.setTypeface(tf(c, "latin-900")); p.setColor(0xFFFFD21F); p.setTextSize(20 * d); k.drawText(f.format(new Date(m.ts)), cx, cy + 3 * d, p);
+      p.setTypeface(tf(c, "arabic-700")); p.setTextSize(11.5f * d); p.setColor(0xFFE6E6E6); k.drawText(cal.get(Calendar.AM_PM) == Calendar.PM ? "مساءً" : "صباحًا", cx, cy + 17 * d, p); }
+    return b;
+  }
+  static void name(Context c, Canvas k, Paint p, String s, float x, float cy, float room, float d) {
+    p.setTypeface(tf(c, "arabic-900")); p.setColor(Color.WHITE); p.setTextAlign(Paint.Align.CENTER); float z = 16; p.setTextSize(z * d); int cut = s.length() > 6 ? s.lastIndexOf(' ') : -1;
+    if (p.measureText(s) > room && cut > 0) { String a = s.substring(0, cut), b = s.substring(cut + 1); z = 13; do p.setTextSize(z * d); while (Math.max(p.measureText(a), p.measureText(b)) > room && (z -= .5f) > 8); k.drawText(a, x, cy - 2 * d, p); k.drawText(b, x, cy + 13 * d, p); return; }
+    while (p.measureText(s) > room && z > 8) p.setTextSize((z -= .5f) * d); k.drawText(s, x, cy - (p.ascent() + p.descent()) / 2, p); }
+
+  static void crest(Context c, Canvas k, Paint p, String slug, float x, float y, float s) { Bitmap b = slug.isEmpty() ? null : load(c, slug); if (b == null) return;
+    float r = Math.min(s / b.getWidth(), s / b.getHeight()), w = b.getWidth() * r, h = b.getHeight() * r; p.setColor(Color.WHITE); k.drawBitmap(b, null, new RectF(x + (s - w) / 2, y + (s - h) / 2, x + (s + w) / 2, y + (s + h) / 2), p); }
+  static Bitmap load(Context c, String slug) { slug = slug.replaceAll("[^A-Za-z0-9_-]", "");
+    try (InputStream i = c.getAssets().open("crests/" + slug + ".png")) { return BitmapFactory.decodeStream(i); } catch (IOException e) { /* not in the app: from the site */ }
+    File f = new File(c.getCacheDir(), slug + ".png"); if (!f.exists()) try { HttpURLConnection u = (HttpURLConnection) new URL(SITE + "/assets/clubs/" + slug + ".png").openConnection(); u.setConnectTimeout(3000); u.setReadTimeout(3000); if (u.getResponseCode() != 200) return null; Bitmap b = BitmapFactory.decodeStream(u.getInputStream()); if (b == null) return null; try (FileOutputStream o = new FileOutputStream(f)) { b.compress(Bitmap.CompressFormat.PNG, 100, o); } return b; } catch (Exception e) { return null; }
+    return BitmapFactory.decodeFile(f.getPath()); }
+
+  static String get(String u) throws IOException { HttpURLConnection h = (HttpURLConnection) new URL(u).openConnection(); h.setConnectTimeout(4000); h.setReadTimeout(4000); h.setUseCaches(false); if (h.getResponseCode() != 200) throw new IOException("" + h.getResponseCode()); return read(h.getInputStream()); }
+  static String read(InputStream in) throws IOException { try (InputStream i = in) { ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] b = new byte[16384]; int n; while ((n = i.read(b)) > 0) o.write(b, 0, n); return o.toString("UTF-8"); } }
+}

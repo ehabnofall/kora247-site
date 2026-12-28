@@ -1,0 +1,8 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/widget_bg" android:paddingLeft="10dp" android:paddingRight="10dp" android:paddingTop="8dp" android:paddingBottom="8dp" android:layoutDirection="ltr">
+<RelativeLayout android:layout_width="match_parent" android:layout_height="36dp">
+<ImageView android:id="@+id/logo" android:layout_width="94dp" android:layout_height="36dp" android:layout_alignParentLeft="true" android:src="@drawable/logo" android:scaleType="fitStart" android:contentDescription="Kora247"/>
+<ImageView android:id="@+id/head" android:layout_width="match_parent" android:layout_height="36dp" android:layout_toRightOf="@id/logo" android:layout_toLeftOf="@+id/clock" android:layout_marginLeft="4dp" android:layout_marginRight="4dp" android:layout_alignWithParentIfMissing="true" android:scaleType="fitEnd" android:contentDescription="@string/widget_name"/>
+<Chronometer android:id="@+id/clock" android:layout_width="wrap_content" android:layout_height="36dp" android:layout_alignParentRight="true" android:gravity="center" android:textColor="#FFD21F" android:textStyle="bold" android:textSize="17sp" android:visibility="gone"/>
+</RelativeLayout>
+<LinearLayout android:id="@+id/rows" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical"/>
+</LinearLayout>

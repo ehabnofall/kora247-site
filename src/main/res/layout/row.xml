@@ -1,0 +1,6 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/row" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+<ImageView android:id="@+id/pic" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter"/>
+<ViewFlipper android:id="@+id/pulse" android:layout_width="9dp" android:layout_height="9dp" android:layout_gravity="center_horizontal|bottom" android:layout_marginBottom="8dp" android:translationX="-20dp" android:autoStart="true" android:flipInterval="700" android:visibility="gone">
+<ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/dot"/><ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/dot_dim"/>
+</ViewFlipper>
+</FrameLayout>
