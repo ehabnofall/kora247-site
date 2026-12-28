@@ -1,5 +1,5 @@
 """The phone app's page /m/ (BOBOS 28 Dec 2026). Called at the end of build.py with SITE and the stories (newest first)."""
-import glob, hashlib, json, os, re, sys
+import glob, hashlib, json, os, re, shutil, sys, time
 from PIL import Image
 H = '/home/claude/gen'
 
@@ -19,6 +19,7 @@ def make(SITE, stories, tags):
     names = sorted(((c['a'], c['s']) for c in clubs), key=lambda x: -len(x[0]))
     extra = [('الشرقية إنبي', 'enppi'), ('البنك الأهلي', 'nbe'), ('الأهلي السعودي', ''), ('الأهلي طرابلس', ''), ('المصري', ''), ('زد', ''), ('القناة', '')]   # plain words: only through the card's own club list
     rows = []
+    PROS = set(re.findall(r'href="news/([\w-]+)\.html"', open(f'{SITE}/pros.html', encoding='utf-8').read().split('<main')[1].split('</main>')[0]))
     for a in stories[:220]:
         f = f"{SITE}/news/{a['id']}.html"
         if not os.path.exists(f): continue
@@ -30,9 +31,24 @@ def make(SITE, stories, tags):
                 t = t.replace(n, ' ')
         if a.get('section') == 'national' or 'منتخب' in a['title']: found.append('egypt')
         m = re.search(r'<meta property="og:image" content="https://kora247\.online/([^"?]+)', open(f, encoding='utf-8').read())
-        rows.append({"i": a['id'], "t": a['title'], "d": a.get('date_ar', ''), "c": sorted(set(found)), "p": m.group(1) if m else ''})
+        rows.append({"i": a['id'], "t": a['title'], "d": a.get('date_ar', ''), "c": sorted(set(found)), "p": m.group(1) if m else '', **({"s": "pros"} if a.get('section') == 'pros' or a['id'] in PROS else {})})
     json.dump(rows, open(f'{SITE}/m/news.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     css, js = (open(f'{H}/appweb/{x}', encoding='utf-8').read() for x in ('app.css', 'app.js'))
+    # the colours and the knock-out tree of the site's own texts, for the competition screens
+    th = open(f'{SITE}/assets/theme.css', encoding='utf-8').read()
+    css += '\n' + re.search(r':root\{--k[^}]*\}', th)[0] + '\n' + re.search(r'html\[data-theme=dark\]\{[^}]*\}', th)[0].replace('html[data-theme=dark]', 'html.dark')
+    pg = open(f'{SITE}/intl-world-cup.html', encoding='utf-8').read()
+    css += '\n' + next(x for x in re.findall(r'<style[^>]*>([\s\S]*?)</style>', pg) if '.brk-wrap{' in x).strip() + '\n.cgc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--w,300px)),1fr))}\n'
+    tb = open(f'{SITE}/tables.html', encoding='utf-8').read(); dec = json.JSONDecoder()
+    get = lambda k: dec.raw_decode(tb[re.search(r'[ ,]%s=' % k, tb).end():])[0]
+    nm, cl, used = get('NM'), get('CL'), set()
+    try:
+        for x in json.load(open(f'{SITE}/live/tables.json', encoding='utf-8'))['leagues'].values(): used |= {q['team'] for q in x['rows']}
+    except Exception as e: print('app names:', e)
+    nm = {k: v for k, v in nm.items() if k in used or not used}
+    names = json.dumps({"l": [[x[1], x[2]] for x in get('LG')], "n": nm, "c": {k: cl[v] for k, v in nm.items() if v in cl}}, ensure_ascii=False, separators=(',', ':'))
+    open(f'{SITE}/m/names.json', 'w', encoding='utf-8').write(names)
+    shutil.copy(f'{H}/appweb/widget.webp', f'{SITE}/m/widget.webp')
     js = 'var CLUBS=' + json.dumps(clubs, ensure_ascii=False) + ';\n' + js
     for n, s in (('app.css', css), ('app.js', js)): open(f'{SITE}/m/{n}', 'w', encoding='utf-8').write(s)
     ver = lambda s: hashlib.md5(s.encode()).hexdigest()[:8]
@@ -42,10 +58,16 @@ def make(SITE, stories, tags):
     ico = [('team', 'فريقي', '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>'), ('matches', 'المباريات', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), ('news', 'الأخبار', '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>'), ('table', 'الجدول', '<path d="M5 20V11M12 20V5M19 20v-6"/>'), ('more', 'المزيد', '<path d="M4 7h16M4 12h16M4 17h16"/>')]
     ga = ''.join(re.findall(r"<script>addEventListener\('load'.*?</script>\n<script>window\.dataLayer.*?</script>", tags, re.S)[:1])
     html = ('<!DOCTYPE html>\n<html lang="ar" dir="rtl" translate="no">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>Kora247</title>\n<meta name="robots" content="noindex">\n<meta name="google" content="notranslate">\n'
-            '<meta name="description" content="تطبيق Kora247: فريقك ومبارياته وأخباره وإشعاراته في مكان واحد.">\n<meta name="theme-color" content="#0d0d0f">\n<link rel="icon" href="/assets/icon-192.png">\n<link rel="apple-touch-icon" href="/assets/icon-192.png">\n<link rel="manifest" href="/manifest.webmanifest">\n'
+            '<meta name="description" content="تطبيق Kora247: فريقك ومبارياته وأخباره وإشعاراته في مكان واحد.">\n<meta name="theme-color" content="#0d0d0f">\n<link rel="icon" href="/assets/icon-192.png">\n<link rel="apple-touch-icon" href="/assets/icon-192.png">\n'
             f'<script>try{{if(localStorage.getItem("k247app-dark")==="1")document.documentElement.classList.add("dark")}}catch(e){{}}</script>\n<style>{ff}</style>\n<link rel="stylesheet" href="/m/app.css?v={ver(css)}">\n{ga}\n</head>\n<body>\n'
-            '<header id="top"><img src="/assets/logo-clear.png" alt="Kora247" width="120" height="46"><button data-go="alerts" aria-label="إشعاراتي">🔔</button></header>\n<main id="v"></main>\n<nav id="nav">'
+            '<header id="top"><button class="bk" data-back="1" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><img src="/assets/logo-clear.png" alt="Kora247" width="120" height="46"><span class="en"><button id="sh" data-share="1" aria-label="شارك"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button id="bl" data-go="alerts" aria-label="إشعاراتي">🔔</button></span></header>\n<div id="net" hidden>مفيش إنترنت دلوقتي. دي آخر معلومات وصلت</div>\n<main id="v"></main>\n<nav id="nav">'
             + ''.join(f'<button data-go="{k}"><svg viewBox="0 0 24 24">{p}</svg>{t}</button>' for k, t, p in ico) +
             f'</nav>\n<script src="/assets/live-core.js?v={core}"></script>\n<script src="/m/app.js?v={ver(js)}"></script>\n</body>\n</html>\n')
     open(f'{SITE}/m/index.html', 'w', encoding='utf-8').write(html)
+    # the app carries these files inside it and fetches a newer set in the background (Shell.java)
+    fs = ['m/index.html', 'm/app.js', 'm/app.css', 'm/names.json', 'm/widget.webp', 'assets/live-core.js', 'assets/logo-clear.png', 'assets/icon-192.png'] + sorted('m/c/' + os.path.basename(x) for x in glob.glob(f'{SITE}/m/c/*.webp')) + sorted('assets/fonts/' + os.path.basename(x) for x in glob.glob(f'{SITE}/assets/fonts/cairo-*-normal.woff2'))
+    files = {x: hashlib.md5(open(f'{SITE}/{x}', 'rb').read()).hexdigest() for x in fs}
+    old = {}
+    if os.path.exists(f'{SITE}/m/shell.json'): old = json.load(open(f'{SITE}/m/shell.json', encoding='utf-8'))
+    if old.get('files') != files: json.dump({"t": int(time.time()), "n": 1, "files": files}, open(f'{SITE}/m/shell.json', 'w', encoding='utf-8'), separators=(',', ':'))
     print('phone app page:', len(rows), 'stories,', sum(1 for r in rows if r['c']), 'with a club')

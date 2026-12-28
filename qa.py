@@ -103,6 +103,9 @@ if __name__ == '__main__':
     what = sys.argv[1] if len(sys.argv) > 1 else 'cards'
     if what == 'cards': sources()
     cards() if what == 'cards' else site()
+    if what != 'cards':   # the phone app's screens: every file must match its fingerprint, or phones never take the new set
+        import hashlib, json as _j; sh = _j.load(open(f'{SITE}/m/shell.json'))['files']
+        bad.extend(f'APP SCREENS: {p} does not match m/shell.json' for p, h in sh.items() if not os.path.exists(f'{SITE}/{p}') or hashlib.md5(open(f'{SITE}/{p}', 'rb').read()).hexdigest() != h)
     if bad:
         print('QA FAILED (%d):' % len(bad)); [print(' -', b) for b in bad[:60]]
         sys.exit(1)
