@@ -4,19 +4,18 @@ import json, glob, os
 P = lambda t: f'<p style="margin: 0; line-height: 2; font-size: 17px; color: #e0e0e0">{t}</p>'
 from PIL import Image
 
-# icons from the transparent logo on the brand's dark background
+# icons = the app's icon, BOBOS's glass number 4 (red), 28 Dec 2026: shortcut, browser tab, manifest. Full square: the phone rounds it itself; the tab icon is rounded here.
 logo = Image.open(f'{SITE}/assets/logo-clear.png').convert('RGBA')
-for size in (192, 256, 512):
-    bg = Image.new('RGBA', (size, size), (13, 13, 15, 255))
-    w = int(size * .86); h = int(logo.height * w / logo.width)
-    bg.alpha_composite(logo.resize((w, h), Image.LANCZOS), ((size - w) // 2, (size - h) // 2))
-    bg.convert('RGB').save(f'{SITE}/assets/icon-{size}.png')
-bg = Image.new('RGBA', (180, 180), (13, 13, 15, 255))
-w = 156; h = int(logo.height * w / logo.width)
-bg.alpha_composite(logo.resize((w, h), Image.LANCZOS), (12, (180 - h) // 2))
-bg.convert('RGB').save(f'{SITE}/assets/apple-touch-icon.png')
+_gr, _lt = Image.open('/home/claude/gen/icon-ground.png').convert('RGBA'), Image.open('/home/claude/gen/logo-tight.png').convert('RGBA')
+def _icon(size, part):
+    b = _gr.copy(); w = int(1024 * part); h = int(_lt.height * w / _lt.width)
+    b.alpha_composite(_lt.resize((w, h), Image.LANCZOS), ((1024 - w) // 2, (1024 - h) // 2)); return b
+for size, fn in ((192, 'icon-192.png'), (256, 'icon-256.png'), (512, 'icon-512.png'), (180, 'apple-touch-icon.png')):
+    _icon(size, .86).convert('RGB').resize((size, size), Image.LANCZOS).save(f'{SITE}/assets/{fn}')
+from PIL import ImageDraw as _ID
+_m = Image.new('L', (1024, 1024), 0); _ID.Draw(_m).rounded_rectangle((0, 0, 1023, 1023), 230, fill=255)
 for sz, fn in ((96, 'favicon.png'), (48, 'favicon-48.png')):
-    Image.open(f'{SITE}/assets/icon-192.png').resize((sz, sz), Image.LANCZOS).save(f'{SITE}/assets/{fn}')
+    _f = _icon(sz, .97); _f.putalpha(_m); _f.resize((sz, sz), Image.LANCZOS).save(f'{SITE}/assets/{fn}')
 
 # 1200x630 share image for Facebook/WhatsApp previews of section pages
 og = Image.new('RGBA', (1200, 630), (13, 13, 15, 255))
@@ -37,8 +36,8 @@ manifest = {
   "name": "Kora247", "short_name": "Kora247", "id": "/", "start_url": "/?app=1", "scope": "/",
   "display": "standalone", "dir": "rtl", "lang": "ar", "background_color": "#0d0d0f", "theme_color": "#0d0d0f",
   "description": "أخبار الكرة المصرية لحظة بلحظة: الدوري، الكأس، المنتخبات، والمحترفون.",
-  "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-            {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}
+  "icons": [{"src": "/assets/icon-192.png?v=4", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+            {"src": "/assets/icon-512.png?v=4", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}
 open(f'{SITE}/manifest.webmanifest', 'w', encoding='utf-8').write(json.dumps(manifest, ensure_ascii=False, indent=1))
 
 # list of all stories (newest first) used to count the unread ones
