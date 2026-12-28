@@ -7,6 +7,7 @@ class Prefs {
     for (int i = 0; i < s.length; i += 2) SLUG.put(s[i], s[i + 1]); }
   static SharedPreferences p(Context c) { return c.getSharedPreferences("k", 0); }
   static void save(Context c, String t, boolean ls) { p(c).edit().putString("t", t).putBoolean("ls", ls).commit(); }
-  static List<String> clubs(Context c) { String t = p(c).getString("t", ""); return t.isEmpty() ? new ArrayList<>() : Arrays.asList(t.split(",")); }
+  static List<String> raw(Context c) { String t = p(c).getString("t", ""); return t.isEmpty() ? new ArrayList<>() : Arrays.asList(t.split(",")); }
+  static List<String> clubs(Context c) { List<String> l = new ArrayList<>(); for (String x : raw(c)) l.add(x.split(":")[0]); return l; }
   static boolean lock(Context c) { return p(c).getBoolean("ls", true); }
 }

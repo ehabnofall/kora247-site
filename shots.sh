@@ -6,8 +6,14 @@ adb shell "echo 'chrome --disable-fre --no-default-browser-check --no-first-run 
 adb shell am set-debug-app --persistent com.android.chrome
 adb shell am start -n online.kora247.app/.MainActivity; sleep 3; adb exec-out screencap -p > out/start.png; sleep 25; adb exec-out screencap -p > out/app.png
 adb shell pm clear online.kora247.app >/dev/null; adb shell am start -n online.kora247.app/.MainActivity; sleep 18; tap(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb pull /sdcard/u.xml /tmp/u.xml >/dev/null; cp /tmp/u.xml out/u.xml; XY=$(python3 find.py "$1"); for z in 1 2 3 4 5 6; do [ -n "$XY" ] && break; sleep 4; adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb pull /sdcard/u.xml /tmp/u.xml >/dev/null; XY=$(python3 find.py "$1"); done; echo "tap $1 $XY" >> out/taps.txt; adb shell input tap $XY; sleep ${2:-2}; }
-tap 'الأهلي'; tap 'المصري'; adb exec-out screencap -p > out/pick.png; tap 'يلا بينا' 7; adb exec-out screencap -p > out/team.png; adb shell dumpsys package online.kora247.app | grep POST_NOTIF >> out/taps.txt; tap 'Allow' 4; adb exec-out screencap -p > out/perm2.png; tap 'Allow' 4; tap 'Allow' 25; adb exec-out screencap -p > out/team2.png; adb shell run-as online.kora247.app cat shared_prefs/k.xml >> out/taps.txt
-adb logcat -c; sleep 5; adb shell dumpsys notification --noredact | grep -A3 'NotificationRecord' | head -40 > out/push.txt; adb logcat -d | grep -i 'cr_\|TWA\|kora\|GCM\|FCM\|firebase\|notif' | tail -120 >> out/push.txt; adb shell cmd statusbar expand-notifications; sleep 3; adb exec-out screencap -p > out/push.png; adb shell cmd statusbar collapse
+tap 'الأهلي'; tap 'المصري'; tap 'يلا بينا' 7; adb exec-out screencap -p > out/team.png; tap 'Allow' 25; adb exec-out screencap -p > out/team2.png
+adb shell run-as online.kora247.app cat shared_prefs/k.xml >> out/taps.txt; adb shell input keyevent HOME; adb logcat -c
+python3 - <<'P'
+import fcm, time
+M = "https://kora247.online/m/?a=2#match/1612327"
+print(fcm.send("g", ["masry", "ittihad"], "⚽ تجربة: هدف المصري!", "المصري 1 - 0 الاتحاد السكندري • د23", M, "t4", ttl=60)); print(fcm.send("x", ["masry"], ttl=60)); print(fcm.send("l", ["masry"], "لا يظهر", "المصري هنا أهداف فقط", M, "t9", ttl=60))
+P
+sleep 20; adb shell dumpsys notification --noredact | grep 'NotificationRecord' | grep kora > out/push.txt; adb logcat -d | grep -i 'Kora247\|FirebaseMess\|FCM' | tail -40 >> out/push.txt; adb shell cmd statusbar expand-notifications; sleep 3; adb exec-out screencap -p > out/push.png; adb shell cmd statusbar collapse
 adb logcat -d | grep -i "kora247\|AndroidRuntime" | tail -80 > out/log.txt
 # the real (shrunk) build, signed here with a throw-away key: opens, and its widget lands on the home screen
 adb uninstall online.kora247.app; sleep 2; adb shell input keyevent BACK

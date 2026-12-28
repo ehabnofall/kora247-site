@@ -19,7 +19,7 @@ class LockScore {
     String score = x.home + "  " + x.gh + " - " + x.ga + "  " + x.away; boolean run = x.st.equals("1H") || x.st.equals("2H"), ht = x.st.equals("HT");
     b.setSmallIcon(R.drawable.ic_notify).setColor(0xFFD01015).setContentTitle(score).setContentText(x.done() ? "انتهت المباراة" : ht ? "استراحة بين الشوطين" : x.st.equals("P") ? "ركلات الترجيح" : x.st.equals("2H") ? "الشوط الثاني" : x.st.equals("1H") ? "الشوط الأول" : "المباراة مستمرة")
      .setLargeIcon(crests(c, x)).setOnlyAlertOnce(true).setOngoing(!x.done()).setAutoCancel(x.done()).setVisibility(Notification.VISIBILITY_PUBLIC).setCategory(Build.VERSION.SDK_INT >= 28 ? Notification.CATEGORY_EVENT : Notification.CATEGORY_STATUS)
-     .setContentIntent(PendingIntent.getActivity(c, (int) x.id, new Intent(Intent.ACTION_VIEW, Uri.parse(MatchesWidget.SITE + "/m/?a=1#match/" + x.id), c, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+     .setContentIntent(PendingIntent.getActivity(c, (int) x.id, new Intent(Intent.ACTION_VIEW, Uri.parse(MatchesWidget.SITE + "/m/?a=2#match/" + x.id), c, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
     if (run && x.min > 0 && x.min < (x.st.equals("1H") ? 45 : 90)) b.setUsesChronometer(true).setShowWhen(true).setWhen(now - x.min * 60000L); else b.setShowWhen(x.done());
     if (x.done() && Build.VERSION.SDK_INT >= 26) b.setTimeoutAfter(3 * 3600000L);
     android.os.Bundle e = new android.os.Bundle(); e.putBoolean("android.requestPromotedOngoing", !x.done()); e.putCharSequence("android.shortCriticalText", x.gh + " - " + x.ga); b.addExtras(e);   // Android 16: live update
