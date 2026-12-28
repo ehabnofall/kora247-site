@@ -13,7 +13,7 @@ public class MatchesWidget extends AppWidgetProvider {
   /** order of importance: same competitions as the site's live page */
   static final int[] TOP = {233,714,895,12,20,6,29,1,2,3,39,140,135,78,61,307,48,45,143,137,81,66,203};
 
-  static class Match { long id, ts; String home, away, hc, ac, st; int gh, ga, min, rank; boolean mine; boolean live() { return ON.contains(st); } boolean done() { return DONE.contains(st); } }
+  static class Match { long id, ts, end; String home, away, hc, ac, st; int gh, ga, min, rank; boolean mine; boolean live() { return ON.contains(st); } boolean done() { return DONE.contains(st); } }
 
   @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) { refresh(c); }
   @Override public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, Bundle o) { refresh(c); }
@@ -48,7 +48,7 @@ public class MatchesWidget extends AppWidgetProvider {
   }
 
   static List<Match> parse(JSONObject d, List<String> my) throws Exception { heads(d);
-    JSONObject names = d.optJSONObject("names"), crests = d.optJSONObject("crests"); if (names == null) names = new JSONObject(); if (crests == null) crests = new JSONObject();
+    JSONObject ended = d.optJSONObject("ended"), names = d.optJSONObject("names"), crests = d.optJSONObject("crests"); if (names == null) names = new JSONObject(); if (crests == null) crests = new JSONObject();
     SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US); f.setTimeZone(TimeZone.getTimeZone("Africa/Cairo"));
     String day = d.getString("updated").substring(0, 10); JSONArray a = d.getJSONArray("fixtures"); List<Match> l = new ArrayList<>();
     for (int i = 0; i < a.length(); i++) { JSONObject x = a.getJSONObject(i); int rank = -1, lid = x.optInt("league_id");
@@ -62,15 +62,15 @@ public class MatchesWidget extends AppWidgetProvider {
       m.home = names.optString(h, h); m.away = names.optString(w, w); JSONObject sn = d.optJSONObject("short");   // a long club name is written short here (site: tools/short_names.py, BOBOS 28 Dec)
       if (sn != null) { String a1 = sn.optString(h, m.home), a2 = sn.optString(w, m.away); if (!a1.equals(a2)) { m.home = a1; m.away = a2; } }
       m.hc = crests.optString(h, ""); m.ac = crests.optString(w, "");
-      try { m.ts = f.parse(day + " " + x.optString("time")).getTime(); } catch (Exception e) { m.ts = 0; } l.add(m); }
+      try { m.ts = f.parse(day + " " + x.optString("time")).getTime(); } catch (Exception e) { m.ts = 0; } m.end = ended == null ? 0 : ended.optLong("" + m.id) * 1000; if (m.end == 0) m.end = m.ts + 115 * 60000L; l.add(m); }
     return l;
   }
 
-  /** the n most important, then in play first, coming next, finished last */
+  /** the n most important, then in play first, coming next, finished last: the last one to finish on top (BOBOS) */
   static List<Match> pick(List<Match> all, int n) {
     List<Match> l = new ArrayList<>(all); Collections.sort(l, (a, b) -> a.rank != b.rank ? a.rank - b.rank : Long.compare(a.ts, b.ts));
     if (l.size() > n) l = new ArrayList<>(l.subList(0, n));
-    Collections.sort(l, (a, b) -> { int x = a.live() ? 0 : a.done() ? 2 : 1, y = b.live() ? 0 : b.done() ? 2 : 1; return x != y ? x - y : a.ts != b.ts ? Long.compare(a.ts, b.ts) : a.rank - b.rank; });
+    Collections.sort(l, (a, b) -> { int x = a.live() ? 0 : a.done() ? 2 : 1, y = b.live() ? 0 : b.done() ? 2 : 1; return x != y ? x - y : x == 2 && a.end != b.end ? Long.compare(b.end, a.end) : a.ts != b.ts ? Long.compare(a.ts, b.ts) : a.rank - b.rank; });
     return l;
   }
 
