@@ -91,11 +91,6 @@ q.addEventListener('focus',function(){if(q.value.trim().length>1)run();});
 document.addEventListener('click',function(e){if(e.target!==q&&!box.contains(e.target))box.style.display='none';});
 window.addEventListener('resize',function(){if(box.style.display==='block')place();});
 })();
-/* a page of the site opened from the phone app (/m/): a bar at the top goes back to the app, to the screen he left (BOBOS 28 Dec 2026) */
-(function(){var h;try{h=sessionStorage.getItem('k247_m');}catch(x){}if(!h||/^\/m\//.test(location.pathname))return;
-var a=document.createElement('a');a.id='k247-toapp';a.href='/m/'+h;a.textContent=K247EN?'\u2190 Back to the app':'رجوع للتطبيق \u2190';
-a.style.cssText='position:sticky;top:0;z-index:10000;display:flex;align-items:center;justify-content:center;height:50px;background:linear-gradient(#e02026,#a90a0e);color:#fff;font:900 18px Cairo,Tahoma,sans-serif;text-decoration:none;box-shadow: 0 3px 12px rgba(20,20,40,.16)';
-document.body.insertBefore(a,document.body.firstChild);})();
 /* refresh button inside the phone app (home-screen shortcut), on every page */
 (function(){var app=standalone;try{if(/[?&]app=1/.test(location.search))sessionStorage.setItem('k247_app','1');if(sessionStorage.getItem('k247_app'))app=true;}catch(x){}
 if(!app&&!matchMedia('(pointer:coarse)').matches)return;var b=document.createElement('button');b.id='k247-refresh';b.setAttribute('aria-label','تحديث');b.innerHTML='&#x21bb;';
