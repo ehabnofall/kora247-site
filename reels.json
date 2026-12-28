@@ -1,5 +1,35 @@
 [
 {
+"id": "ahly-globe-soccer-historic-club-award-tonight-dubai-vote-58-percent-from-fourth-10-percent-real-madrid-ceremony-same-night-as-ittihad",
+"title": "من 10.6% إلى 58%.. كيف قلبت جماهير الأهلي التصويت على ريال مدريد؟ والجائزة تُعلن الليلة في دبي",
+"h1": "الأهلي أمام الريال<br>على جائزة عالمية الليلة",
+"sub": "من 10.6% إلى 58% في التصويت",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "world",
+"time": "2026-12-28T17:42:16+02:00"
+},
+{
+"id": "omar-gaber-message-zamalek-fans-fight-to-last-breath-ibrahim-salah-will-not-surrender-league-four-straight-1-0-pyramids-twelve-wins-to-four",
+"title": "«سنحارب لآخر نفس».. رسالة عمر جابر بعد السقوط، ورقم يقول إن بيراميدز لم يعد عقدة سهلة",
+"h1": "عمر جابر لجماهير الزمالك:<br>سنحارب لآخر نفس",
+"sub": "إبراهيم صلاح: لن نستسلم في الدوري",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-28T17:42:16+02:00"
+},
+{
 "id": "ahly-ittihad-three-results-gap-seven-nine-or-ten-pyramids-eighteen-points-left-first-stage-second-place-safe-tonight",
 "title": "7 أو 9 أو 10.. ثلاثة أرقام تنتظر الأهلي الليلة، وواحد منها فقط يُبقي حلم الدوري حيًا",
 "h1": "الأهلي الليلة:<br>7 أو 9 أو 10 نقاط؟",
@@ -579,35 +609,5 @@
 "hero": true,
 "section": "league",
 "time": "2026-12-27T16:42:17+02:00"
-},
-{
-"id": "marmoush-de-zerbi-promises-start-brighton-60-million-obligation-relegation-condition-one-goal-16-matches",
-"title": "60 مليونًا ستُدفع في كل الأحوال تقريبًا.. دي زيربي يعد مرموش بالبداية والمهاجم المصري أمام فرصة برايتون",
-"h1": "عمر مرموش أساسي<br>أمام برايتون",
-"sub": "وعد من دي زيربي بعد الاستبعاد",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"tottenham"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-27T16:42:17+02:00"
-},
-{
-"id": "bakrar-ahly-price-2-5-million-half-contract-value-10-percent-dinamo-zagreb-shamal-wakrah-rijeka-january",
-"title": "لماذا 2.5 مليون دولار بالتحديد؟ حسبة بسيطة تكشف ثمن رحيل منصف بقرار عن الأهلي",
-"h1": "2.5 مليون دولار<br>ثمن رحيل منصف بقرار",
-"sub": "هدف واحد في 12 مباراة",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-27T15:41:48+02:00"
 }
 ]
