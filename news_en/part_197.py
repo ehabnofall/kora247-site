@@ -18,5 +18,5 @@ EN = {
  "So where is the chance? In the timing. Pyramids have just come out of a big match with Zamalek, and their own coach Mokwena said his team will not win the league at this level. A change of coach can also light a fire, because every player wants to prove himself again.",
  "Our view is that the management chose the fastest solution, not necessarily the best. Promoting the assistant works when he changes something and fails when he is only more of the same. So we expect one clear decision from Salah on Thursday: that his team play to win and not to reach penalties.",
  "After the cup the league returns and the long job begins. Can Assem Salah surprise Pyramids in his first match? Write to us in the comments on our pages."],
- l=["Ayman El Ramady leaves","What they say at Pyramids"], c=dict(h1="Official: Assem Salah<br>is National Bank coach",sub="He starts with Pyramids on Thursday",tag="Egyptian League")),
+ l=["Ayman El Ramady leaves","What they say at Pyramids"], c=dict(h1="Official: National Bank<br>name their new coach",sub="He starts with Pyramids on Thursday",tag="Egyptian League")),
 }
