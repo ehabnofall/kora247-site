@@ -1,5 +1,36 @@
 [
 {
+"id": "mohamed-maarouf-referee-ahly-ittihad-tonight-31-matches-each-21-wins-16-defeats-penalties-10-for-13-against",
+"title": "31 مباراة لكل فريق وقصتان متناقضتان.. ماذا تقول صافرة محمد معروف للأهلي والاتحاد قبل مواجهة الليلة؟",
+"h1": "معروف يدير الأهلي والاتحاد:<br>31 مباراة وقصتان",
+"sub": "21 فوزًا للأهلي و16 هزيمة للاتحاد معه",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ittihad"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-28T08:45:37+02:00"
+},
+{
+"id": "zamalek-omar-gaber-shehata-suspended-wadi-degla-january-4-banza-sherif-return-third-yellow-four-players-two-rounds-moetamad-cup",
+"title": "بطاقتان صفراوان بثمن مباراة كاملة.. الزمالك يخسر جابر وشحاتة أمام دجلة ويستعيد بانزا وشريف",
+"h1": "الزمالك يخسر عمر جابر<br>ومحمد شحاتة أمام دجلة",
+"sub": "بانزا وأحمد شريف يعودان",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-28T08:45:37+02:00"
+},
+{
 "id": "ahly-super-cup-prize-350-thousand-dollars-three-different-remaining-figures-250-200-175-foreign-referees-deduction-fine-million-pounds",
 "title": "يغرّمون من يدينون له؟ 350 ألف دولار ذابت في الطريق وثلاثة أرقام مختلفة لما بقي للأهلي",
 "h1": "350 ألف دولار<br>كم بقي منها للأهلي؟",
@@ -585,37 +616,6 @@
 "club": "zamalek",
 "hero": true,
 "section": "league",
-"time": "2026-12-27T08:43:16+02:00"
-},
-{
-"id": "official-ahly-close-emam-ashour-taawoun-loan-statement-no-talks-permanent-sale-unanswered",
-"title": "رسميًا.. الأهلي يغلق باب إعارة إمام عاشور إلى التعاون، لكن بيانه ترك سؤالًا بلا إجابة",
-"h1": "الأهلي يغلق باب<br>إعارة إمام عاشور",
-"sub": "بيان رسمي يرفض عرض التعاون",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-27T08:43:16+02:00"
-},
-{
-"id": "crystal-palace-arsenal-six-away-goals-no-clean-sheet-saka-out-man-city-three-points",
-"title": "مانشستر سيتي على بعد ثلاث نقاط وأرسنال أمام فخ في لندن.. المتصدر يذهب إلى كريستال بالاس الليلة",
-"h1": "أرسنال أمام بالاس<br>والسيتي ينتظر",
-"sub": "ثلاث نقاط فقط بين الأول والثاني",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"crystal-palace",
-"arsenal"
-],
-"club": "",
-"hero": false,
-"section": "world",
 "time": "2026-12-27T08:43:16+02:00"
 }
 ]
