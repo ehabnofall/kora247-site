@@ -41,8 +41,8 @@ function phase(m){return m.st==='HT'?'استراحة':m.st==='P'?'ركلات ا�
 function left(ts){var s=Math.max(0,Math.floor(ts-Date.now()/1000)),d=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60;return d>1?'باقي '+ar(d)+(d<11?' أيام':' يومًا'):d===1?'باقي يوم و'+ar(h)+' ساعة':'باقي '+ar(h+':'+('0'+m).slice(-2)+':'+('0'+s%60).slice(-2));}
 function hero(m,cap){var s=state(m),c=clock(m.ts);
  return '<button class="hero" data-go="match/'+m.id+'"><small'+(s===1?' class="lv"':'')+'>'+(s===1?'<i class="dot"></i>'+phase(m):cap||dayName(m.ts))+'</small><div class="vs"><span>'+im(m.h)+e(nm(m.h))+'</span><span class="mid">'+(s?'<b>'+(m.gh||0)+' - '+(m.ga||0)+'</b><i>'+(s===2?'انتهت':'')+'</i>':'<b>'+c[0]+'</b><i>'+c[1]+'</i><em data-left="'+m.ts+'">'+left(m.ts)+'</em>')+'</span><span>'+im(m.a)+e(nm(m.a))+'</span></div><div class="hf">'+e(LG[m.l]||'')+' • '+dayName(m.ts)+'</div></button>';}
-function row(m){var s=state(m),c=clock(m.ts);return '<button class="m" data-go="match/'+m.id+'"><span>'+im(m.h)+e(nm(m.h))+'</span><b class="'+(s===1?'on':'')+'">'+(s?(m.gh||0)+' - '+(m.ga||0)+'<i>'+(s===2?'انتهت':m.st==='HT'?'استراحة':m.min?ar(m.min)+'′':'مباشر')+'</i>':c[0]+'<i>'+c[1]+'</i>')+'</b><span>'+im(m.a)+e(nm(m.a))+'</span></button>';}
-function list(ms){return '<div class="card">'+ms.map(row).join('')+'</div>';}
+function row(m){var s=state(m),c=clock(m.ts);return '<button class="m" data-go="match/'+m.id+'"><span>'+im(m.h)+e(nm(m.h))+'</span><b class="'+(s===1?'on':s===2?'fin':'')+'">'+(s?(m.gh||0)+' - '+(m.ga||0)+'<i>'+(s===2?'انتهت':m.st==='HT'?'استراحة':m.min?ar(m.min)+'′':'مباشر')+'</i>':c[0]+'<i>'+c[1]+'</i>')+'</b><span>'+im(m.a)+e(nm(m.a))+'</span></button>';}
+function list(ms){return '<div class="card ls">'+ms.map(row).join('')+'</div>';}
 function newsRow(n){return '<a class="card nw" href="#read/news/'+n.i+'">'+(n.p?'<img src="/'+e(n.p)+'" alt="" loading="lazy">':'')+'<span>'+e(n.t)+'<small>'+e(n.d)+'</small></span></a>';}
 function no(t){return '<div class="card no">'+t+'</div>';}
 /* screens */
@@ -141,18 +141,18 @@ S.stats=function(){if(!MI){j('/live/matches/index.json').then(function(d){MI=d;i
 var SV={m:'',t:''},SU='https://jhgowslwawyoiqevhivz.supabase.co/functions/v1/kora-save';
 S.save=function(){var m=ls('k247app-mail')||'';return '<h1>احفظ إعداداتي</h1><p class="g">لو غيّرت موبايلك، اكتب نفس الإيميل وترجع فرقك وإشعاراتك زي ما كانت</p><div class="card sv"><label for="sm">إيميلك</label><input id="sm" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" dir="ltr" placeholder="name@example.com" value="'+e(SV.m||m)+'">'+(P?'<button class="btn" data-sv="save">'+(m?'احفظ من جديد':'احفظ')+'</button>':'')+'<button class="btn b2" data-sv="get">رجّع إعداداتي</button><p id="sr" role="status">'+e(SV.t||(m?'✅ إعداداتك محفوظة، وأي تغيير بيتحفظ لوحده':''))+'</p></div><p class="g" style="font-size:14px;margin-top:12px">من غير باسورد. الإيميل بيتحفظ كبصمة مشفّرة، ومش هنبعتلك عليه أي حاجة.</p>'+(m?'<button class="lnk" data-sv="del">امسح إعداداتي المحفوظة</button>':'');};
 function post(b){return fetch(SU,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw j.error;return j;});});}
-function mine2(){return {main:P.main,f:P.f,ls:P.ls===0?0:1,dark:document.documentElement.classList.contains('dark')?1:0};}
+function mine2(){return {main:P.main,f:P.f,ls:P.ls===0?0:1,look:lookNow()};}
 var kt=0;function keep(){var m=ls('k247app-mail');if(!m||!P)return;clearTimeout(kt);kt=setTimeout(function(){post({do:'save',mail:m,p:mine2()}).catch(function(){});},4000);}
 function saved(w){var i=document.getElementById('sm'),m=(i&&i.value||'').trim().toLowerCase();SV.m=m;function say(t){SV.t=t;if(R==='save')paint(1);SV.t='';}
  if(w!=='del'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))return say('اكتب الإيميل صح، زي: name@example.com');
  if(i)i.blur();var bad=function(x){say(x==='slow'?'محاولات كتير. جرّب بكرة.':'ما قدرناش نوصل. تأكد من الإنترنت وجرّب تاني.');};
  if(w==='save')post({do:'save',mail:m,p:mine2()}).then(function(){ls('k247app-mail',m);say('✅ اتحفظت. أي تغيير بعد كده بيتحفظ لوحده');}).catch(bad);
  else if(w==='get')post({do:'get',mail:m}).then(function(r){if(!r.p)return say('مفيش إعدادات محفوظة على الإيميل ده');var f={};Object.keys(r.p.f).forEach(function(s){if(C[s])f[s]=r.p.f[s];});if(!f.hasOwnProperty(r.p.main))return say('مفيش إعدادات محفوظة على الإيميل ده');
-   P={main:r.p.main,f:f,ls:r.p.ls};ls('k247app-mail',m);ls(K,JSON.stringify(P));dark(!!r.p.dark);tellPhone();later();SV.m='';home();paint();loop();}).catch(bad);
+   P={main:r.p.main,f:f,ls:r.p.ls};ls('k247app-mail',m);ls(K,JSON.stringify(P));look(r.p.look||(r.p.dark?'dark':'white'));tellPhone();later();SV.m='';home();paint();loop();}).catch(bad);
  else post({do:'del',mail:ls('k247app-mail')}).then(function(){try{localStorage.removeItem('k247app-mail');}catch(z){}SV.m='';say('اتمسحت. إعداداتك لسه على الموبايل ده بس');}).catch(bad);}
 S.privacy=function(){return '<article class="rd"><h1>الخصوصية</h1><div class="tx">'+['لا يطلب تطبيق Kora247 تسجيل حساب ولا اسمك ولا رقمك، ولا يصل إلى صورك أو جهات اتصالك أو موقعك.','الفرق التي تختارها وأنواع الإشعارات محفوظة على موبايلك. ولكي تصلك الإشعارات، يُسجَّل الموبايل في خدمة إشعارات جوجل (Firebase) للفرق التي اخترتها فقط، بدون اسمك.','إذا اخترت «احفظ إعداداتي»، نحفظ بصمة مشفّرة من إيميلك مع فرقك وإعداداتك، ولا نحفظ الإيميل نفسه ولا نرسل إليه شيئًا. يمكنك مسحها في أي وقت من نفس الشاشة.','رأيك في الأخبار (عجبني أو ماعجبنيش) يُحسب كرقم فقط، بدون أي بيانات عنك.','نستخدم إحصاءات جوجل لمعرفة عدد مرات فتح التطبيق، وقد يحفظ أندرويد نسخة من إعداداتك في حسابك على جوجل إذا كان النسخ الاحتياطي مفعّلًا.','للتواصل معنا: واتساب Kora247 من صفحة «المزيد».'].map(function(t){return '<p>'+t+'</p>';}).join('')+'</div></article>';};
-S.more=function(){var dk=document.documentElement.classList.contains('dark');function a(i,t,g){return '<button class="row" data-go="'+g+'"><i>'+i+'</i><span>'+t+'</span></button>';}
- return '<div class="card">'+(APP?'<button class="row" data-wg="1"><i>📲</i><span>ضيف المباريات على شاشة موبايلك</span></button>':'')+a('🔔','إشعاراتي','alerts')+a('⭐','فرقي','pick')+a('💾','احفظ إعداداتي','save')+'<button class="row" data-dark="1"><i>🌙</i><span>الوضع الداكن</span><u class="tg '+(dk?'on':'')+'"></u></button></div><h2>اكتشف</h2><div class="card">'+a('🎬','الفيديوهات','videos')+a('✍️','المقالات','articles')+a('📊','أرقام المباريات','stats')+a('🌍','البطولات الدولية','intl')+a('✈️','المحترفون','pros')+a('🇪🇬','منتخب مصر','page/national')+a('🏆','كأس مصر','page/cup')+a('🥇','كأس الرابطة','page/league-cup')+'</div><div class="card" style="margin-top:12px"><a class="row" href="https://wa.me/447348548385?text=%D8%A7%D8%A8%D8%AF%D8%A3"><i>💬</i><span>Kora247 على واتساب</span></a>'+a('🔐','الخصوصية','privacy')+'</div>';};
+S.more=function(){function a(i,t,g){return '<button class="row" data-go="'+g+'"><i>'+i+'</i><span>'+t+'</span></button>';}
+ return '<div class="card">'+(APP?'<button class="row" data-wg="1"><i>📲</i><span>ضيف المباريات على شاشة موبايلك</span></button>':'')+a('🔔','إشعاراتي','alerts')+a('⭐','فرقي','pick')+a('💾','احفظ إعداداتي','save')+a('🎨','شكل التطبيق','look')+'</div><h2>اكتشف</h2><div class="card">'+a('🎬','الفيديوهات','videos')+a('✍️','المقالات','articles')+a('📊','أرقام المباريات','stats')+a('🌍','البطولات الدولية','intl')+a('✈️','المحترفون','pros')+a('🇪🇬','منتخب مصر','page/national')+a('🏆','كأس مصر','page/cup')+a('🥇','كأس الرابطة','page/league-cup')+'</div><div class="card" style="margin-top:12px"><a class="row" href="https://wa.me/447348548385?text=%D8%A7%D8%A8%D8%AF%D8%A3"><i>💬</i><span>Kora247 على واتساب</span></a>'+a('🔐','الخصوصية','privacy')+'</div>';};
 /* any address of ours -> the screen that shows it ('' = none) */
 function way(u){var x;try{x=new URL(u,'https://kora247.online/');}catch(z){return '';}if(!/(^|\.)kora247\.online$/.test(x.hostname)&&x.origin!==location.origin)return '';
  var p=x.pathname.replace(/^\/|\.html$/g,''),m;if(p==='m/'||p==='m'||p==='m/index')return x.hash.slice(1)||'team';if(!p||p==='index'||p==='app')return 'team';
@@ -171,7 +171,7 @@ var PEND='';
 window.k247Back=function(){return back()?1:0;};
 window.k247Open=function(u){var h=way(u);if(h)go(h);};
 window.k247Refresh=function(){PG={};MI=null;T=null;last='';X={};L=null;return load().then(function(){paint(1);});};
-function paint(keep){var r=route(),n=r[0]||'team';if(!P&&n!=='pick'&&n!=='save'&&n!=='privacy'){n='pick';}if(!S[n])n='team';if(n!=='pick')pick=null;USE='';SH=null;
+function paint(keep){var r=route(),n=r[0]||'team';if(!P&&n!=='pick'&&n!=='save'&&n!=='privacy'&&n!=='look'){n='pick';}if(!S[n])n='team';if(n!=='pick')pick=null;USE='';SH=null;
  var had,y=keep?scrollY:0,cx=keep&&v.querySelector('.chips')?v.querySelector('.chips').scrollLeft:0;had=!!v.querySelector('.chips');R=n;v.innerHTML=S[n](r[1],r[2]);if(keep&&v.querySelector('.chips'))v.querySelector('.chips').scrollLeft=cx;scrollTo(0,y);
  var root=has(TABS,n)&&ST.length<3,top=document.getElementById('top');nav.style.display=P?'':'none';top.style.display=P||n!=='pick'?'':'none';top.className=root?'':'sub';document.getElementById('sh').style.display=SH?'':'none';
  var on={match:'matches',stats:'matches',read:'news',pros:'news',intl:'table',team:'team'}[n]||(has(TABS,n)?n:'more');[].forEach.call(nav.children,function(b){b.className=b.dataset.go===on?'on':'';});
@@ -206,7 +206,11 @@ function later(){if(NATIVE)return;var n=0;(function w(){if(asked()!==false)retur
 function wOff(){try{return localStorage.getItem('k247app-w');}catch(x){return 1;}}
 /* the Android part (widget + lock screen) learns the clubs through its own private link */
 function tellPhone(x){clearTimeout(tt);if(!DROID||!P)return;if(APP){APP.follow([P.main].concat(Object.keys(P.f).filter(function(s){return s!==P.main;})).map(function(s){return s+':'+P.f[s];}).join(','),P.ls!==0);if(x===1)APP.settings();return;}location.href='intent://follow?t='+[P.main].concat(Object.keys(P.f).filter(function(s){return s!==P.main;})).map(function(s){return NATIVE?s+':'+P.f[s]:s;}).join(',')+'&ls='+(P.ls===0?0:1)+(x===1?'&set=1':'')+'#Intent;scheme=kora247;package=online.kora247.app;end';}
-function dark(k){document.documentElement.classList.toggle('dark',k);ls('k247app-dark',k?'1':'0');if(APP)APP.bars(k);}
+/* the looks: white, dark and the three BOBOS sent */
+var LK=[['white','الأبيض','wh'],['dark','الداكن','dk'],['red','الأحمر','red'],['blue','الأزرق','blue'],['green','الأخضر','green']],NAVC={white:'#ffffff',dark:'#1b1b20',red:'#050506',blue:'#030d30',green:'#012a1c'};
+function lookNow(){var l=ls('k247app-look');return NAVC[l]?l:ls('k247app-dark')==='1'?'dark':'white';}
+function look(l){if(!NAVC[l])l='white';ls('k247app-look',l);var h=document.documentElement;h.className=l==='white'?'':l==='dark'?'dark':'dark k '+l;if(APP)APP.bars(NAVC[l],l!=='white');}
+S.look=function(){var n=lookNow();return '<h1>شكل التطبيق</h1><p class="g">اختار الشكل اللي يعجبك</p><div class="lks">'+LK.map(function(x){return '<button data-lk="'+x[0]+'" class="'+(n===x[0]?'on':'')+'" aria-pressed="'+(n===x[0])+'"><span class="pv '+x[2]+'"><s><img src="/assets/logo-clear.png" alt="" style="'+(x[0]==='white'?'background:#0d0d0f;border-radius:4px':'')+'">🔔</s><i><img src="/m/c/'+(P?P.main:'ahly')+'.webp" alt=""><b>'+ar('8:00')+'</b><img src="/m/c/egypt.webp" alt=""></i><u>'+[2,27,12,23].map(function(q){return '<b>'+ar(q)+'</b>';}).join('')+'</u><p></p></span>'+x[1]+(n===x[0]?' ✓':'')+'</button>';}).join('')+'</div>';};
 function share(){if(!SH)return;if(APP)APP.share(SH[0],SH[1]);else if(navigator.share)navigator.share({title:SH[0],url:SH[1]}).catch(function(){});}
 document.addEventListener('click',function(ev){var b=ev.target.closest('button,a');if(!b)return;var d=b.dataset;
  if(b.tagName==='A'&&b.getAttribute('href')){ev.preventDefault();var hr=b.getAttribute('href');if(hr.charAt(0)==='#')return go(hr.slice(1));var w=way(hr);if(w)return go(w);if(/^(https?|mailto|tel):/.test(hr)&&!/kora247\.online/.test(hr)){if(APP)APP.open(hr);else window.open(hr,'_blank');}return;}
@@ -222,10 +226,10 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('button,a
  else if(d.ls){P.ls=P.ls===0?1:0;save();paint(1);tellPhone();}
  else if(d.wg||d.wx){try{localStorage.setItem('k247app-w','1');}catch(x){}paint(1);if(d.wg&&APP)APP.widget();}
  else if(d.perm)perm();else if(d.set)tellPhone(1);
- else if(d.dark){dark(!document.documentElement.classList.contains('dark'));paint(1);keep();}
+ else if(d.lk){look(d.lk);paint(1);keep();}
 });
 addEventListener('hashchange',function(){var h=location.hash.slice(1)||'team';if(h!==ST[ST.length-1])go(h);});
-(function(){var h='';if(APP){try{h=way(APP.start()||'');}catch(x){}}h=h||ST[0];ST=['team'];put('team');if(h!=='team')go(h);else paint();if(APP){APP.bars(document.documentElement.classList.contains('dark'));if(P)tellPhone();setTimeout(function(){APP.ready();},60);}})();
+(function(){var h='';if(APP){try{h=way(APP.start()||'');}catch(x){}}h=h||ST[0];ST=['team'];put('team');if(h!=='team')go(h);else paint();if(APP){look(lookNow());if(P)tellPhone();setTimeout(function(){APP.ready();},60);}})();
 loop();
 if(!APP&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});
 if(!NATIVE)setTimeout(function(){var s=document.createElement('script');s.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';s.defer=true;document.head.appendChild(s);},1200);

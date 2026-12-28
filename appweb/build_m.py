@@ -48,7 +48,7 @@ def make(SITE, stories, tags):
     nm = {k: v for k, v in nm.items() if k in used or not used}
     names = json.dumps({"l": [[x[1], x[2]] for x in get('LG')], "n": nm, "c": {k: cl[v] for k, v in nm.items() if v in cl}}, ensure_ascii=False, separators=(',', ':'))
     open(f'{SITE}/m/names.json', 'w', encoding='utf-8').write(names)
-    shutil.copy(f'{H}/appweb/widget.webp', f'{SITE}/m/widget.webp')
+    for x in ('widget', 'bg-blue', 'bg-green', 'bg-red'): shutil.copy(f'{H}/appweb/{x}.webp', f'{SITE}/m/{x}.webp')
     js = 'var CLUBS=' + json.dumps(clubs, ensure_ascii=False) + ';\n' + js
     for n, s in (('app.css', css), ('app.js', js)): open(f'{SITE}/m/{n}', 'w', encoding='utf-8').write(s)
     ver = lambda s: hashlib.md5(s.encode()).hexdigest()[:8]
@@ -59,13 +59,13 @@ def make(SITE, stories, tags):
     ga = ''.join(re.findall(r"<script>addEventListener\('load'.*?</script>\n<script>window\.dataLayer.*?</script>", tags, re.S)[:1])
     html = ('<!DOCTYPE html>\n<html lang="ar" dir="rtl" translate="no">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>Kora247</title>\n<meta name="robots" content="noindex">\n<meta name="google" content="notranslate">\n'
             '<meta name="description" content="تطبيق Kora247: فريقك ومبارياته وأخباره وإشعاراته في مكان واحد.">\n<meta name="theme-color" content="#0d0d0f">\n<link rel="icon" href="/assets/icon-192.png">\n<link rel="apple-touch-icon" href="/assets/icon-192.png">\n'
-            f'<script>try{{if(localStorage.getItem("k247app-dark")==="1")document.documentElement.classList.add("dark")}}catch(e){{}}</script>\n<style>{ff}</style>\n<link rel="stylesheet" href="/m/app.css?v={ver(css)}">\n{ga}\n</head>\n<body>\n'
+            f'<script>try{{var l=localStorage.getItem("k247app-look")||(localStorage.getItem("k247app-dark")==="1"?"dark":"");if(/^(dark|red|blue|green)$/.test(l))document.documentElement.className=l==="dark"?l:"dark k "+l}}catch(e){{}}</script>\n<style>{ff}</style>\n<link rel="stylesheet" href="/m/app.css?v={ver(css)}">\n{ga}\n</head>\n<body>\n'
             '<header id="top"><button class="bk" data-back="1" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><img src="/assets/logo-clear.png" alt="Kora247" width="120" height="46"><span class="en"><button id="sh" data-share="1" aria-label="شارك"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button id="bl" data-go="alerts" aria-label="إشعاراتي">🔔</button></span></header>\n<div id="net" hidden>مفيش إنترنت دلوقتي. دي آخر معلومات وصلت</div>\n<main id="v"></main>\n<nav id="nav">'
             + ''.join(f'<button data-go="{k}"><svg viewBox="0 0 24 24">{p}</svg>{t}</button>' for k, t, p in ico) +
             f'</nav>\n<script src="/assets/live-core.js?v={core}"></script>\n<script src="/m/app.js?v={ver(js)}"></script>\n</body>\n</html>\n')
     open(f'{SITE}/m/index.html', 'w', encoding='utf-8').write(html)
     # the app carries these files inside it and fetches a newer set in the background (Shell.java)
-    fs = ['m/index.html', 'm/app.js', 'm/app.css', 'm/names.json', 'm/widget.webp', 'assets/live-core.js', 'assets/logo-clear.png', 'assets/icon-192.png'] + sorted('m/c/' + os.path.basename(x) for x in glob.glob(f'{SITE}/m/c/*.webp')) + sorted('assets/fonts/' + os.path.basename(x) for x in glob.glob(f'{SITE}/assets/fonts/cairo-*-normal.woff2'))
+    fs = ['m/index.html', 'm/app.js', 'm/app.css', 'm/names.json', 'm/widget.webp', 'm/bg-blue.webp', 'm/bg-green.webp', 'm/bg-red.webp', 'assets/live-core.js', 'assets/logo-clear.png', 'assets/icon-192.png'] + sorted('m/c/' + os.path.basename(x) for x in glob.glob(f'{SITE}/m/c/*.webp')) + sorted('assets/fonts/' + os.path.basename(x) for x in glob.glob(f'{SITE}/assets/fonts/cairo-*-normal.woff2'))
     files = {x: hashlib.md5(open(f'{SITE}/{x}', 'rb').read()).hexdigest() for x in fs}
     old = {}
     if os.path.exists(f'{SITE}/m/shell.json'): old = json.load(open(f'{SITE}/m/shell.json', encoding='utf-8'))
