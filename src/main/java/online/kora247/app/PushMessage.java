@@ -23,7 +23,7 @@ public class PushMessage extends FirebaseMessagingService {
     Object[] ch = CH[channel(k, title)]; channels(c);
     if (Build.VERSION.SDK_INT >= 26) b = new Notification.Builder(c, (String) ch[0]); else b = new Notification.Builder(c).setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_VIBRATE).setSound(sound(c, ch));
     Uri u = Uri.parse(url == null || !url.startsWith(MatchesWidget.SITE + "/") ? MatchesWidget.SITE + "/m/?a=3" : url.replace("/m/?a=2", "/m/?a=3"));
-    b.setSmallIcon(R.drawable.ic_notify).setColor(0xFFD01015).setContentTitle(title).setContentText(text).setAutoCancel(true).setShowWhen(true).setVisibility(Notification.VISIBILITY_PUBLIC)
+    b.setSmallIcon(R.drawable.ic_notify).setColor(0xFFD01015).setContentTitle(title).setContentText(text).setGroup("a" + (tag == null || tag.isEmpty() ? "" + System.currentTimeMillis() : tag)).setAutoCancel(true).setShowWhen(true).setVisibility(Notification.VISIBILITY_PUBLIC)
      .setStyle(new Notification.BigTextStyle().bigText(text))
      .setContentIntent(PendingIntent.getActivity(c, u.hashCode(), new Intent(Intent.ACTION_VIEW, u, c, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
     if (k.equals("n")) b.setContentTitle(text).setContentText("اضغط لقراءة الخبر").setStyle(new Notification.BigTextStyle().bigText("اضغط لقراءة الخبر").setBigContentTitle(text));
