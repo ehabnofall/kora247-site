@@ -15,6 +15,37 @@
 "time": "2026-12-28T12:43:04+02:00"
 },
 {
+"id": "shikabala-attacks-zamalek-board-players-left-alone-pyramids-defeat-board-meeting-tonight-executive-director-hassan-moussa-no-complaint-basiouni",
+"title": "شيكابالا يفتح النار على مجلس الزمالك: تركتم اللاعبين وحدهم.. والرد المنتظر على طاولة الليلة",
+"h1": "شيكابالا يهاجم<br>مجلس الزمالك",
+"sub": "تركتم اللاعبين وحدهم",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-28T12:42:58+02:00"
+},
+{
+"id": "ittihad-last-win-over-ahly-october-2018-4-3-from-17th-to-fourth-one-year-fourteen-points-more-24-signings-mekky-high-spirits",
+"title": "قبل عام كان في المركز السابع عشر.. الاتحاد يواجه الأهلي الليلة رابعًا وبدفاع أقوى من دفاعه",
+"h1": "الاتحاد أمام الأهلي:<br>من الـ17 إلى الرابع",
+"sub": "آخر فوز للاتحاد في أكتوبر 2018",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ittihad"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-28T12:42:58+02:00"
+},
+{
 "id": "oday-dabbagh-apologises-zamalek-fans-penalty-miss-pyramids-three-league-goals-title-winner-last-season-ten-goals-enppi-cup",
 "title": "«كنت حابب أفرحكم».. الدباغ يعتذر لجماهير الزمالك، وأرقامه تكشف مشكلة أكبر من ركلة ضائعة",
 "h1": "عدي الدباغ يعتذر<br>لجماهير الزمالك",
@@ -585,36 +616,6 @@
 "club": "ahly",
 "hero": true,
 "section": "league",
-"time": "2026-12-27T11:48:46+02:00"
-},
-{
-"id": "ittihad-without-hossam-hassan-mido-mostafa-ahmed-el-sayed-ahly-monday-three-absences-hamza-el-gamal",
-"title": "الهداف موقوف والمدافع على سرير العلاج.. الاتحاد السكندري يواجه الأهلي بثلاثة غيابات",
-"h1": "الاتحاد يواجه الأهلي<br>بثلاثة غيابات",
-"sub": "حسام حسن أبرز الغائبين",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"ittihad"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-27T11:48:46+02:00"
-},
-{
-"id": "haaland-16-goals-fourth-golden-boot-equal-mohamed-salah-record-five-seasons-newcastle",
-"title": "أربعة أحذية ذهبية في تسعة مواسم.. هالاند يطارد إنجاز محمد صلاح وقد يصل إليه في خمسة",
-"h1": "هالاند يطارد<br>إنجاز محمد صلاح",
-"sub": "16 هدفًا والحذاء الرابع يقترب",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"man-city"
-],
-"club": "",
-"hero": false,
-"section": "world",
 "time": "2026-12-27T11:48:46+02:00"
 }
 ]
