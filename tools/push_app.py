@@ -1,0 +1,222 @@
+"""The Kora247 phone app (28 Dec 2026). Runs inside the live job (tools/fetch_live.py), three things:
+1) data():   live/app.json = every Egyptian club + its matches (last 12 days, next 45), asked once an hour.
+2) lineups(): live/xi/<fixture id>.json = official line-ups of the clubs' matches, from 60 minutes before kick-off.
+3) push():   alerts for APP users only, each one gets just the clubs and the kinds he chose (table kora_follow in Supabase through the
+   function kora-follow; it answers only this repo's job). kinds: g goals, l line-up, b 30 minutes before, s start and end, n club news.
+   App users carry the OneSignal tag app=1; the pushes to everybody (push_live.send, push_news.send) leave them out.
+State: live/app_push.json (keys only, nothing secret). NEVER add predictions or anything like betting (BOBOS)."""
+import json, os, time, urllib.request, datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+APP, XI, STATE, NEWS = (os.path.join(ROOT, p) for p in ("live/app.json", "live/xi", "live/app_push.json", "m/news.json"))
+FN = "https://jhgowslwawyoiqevhivz.supabase.co/functions/v1/kora-follow"
+SITE = "https://kora247.online"
+APP_ID = "5d0fc148-c4e9-4061-ae34-ab470f7bdf69"
+ON = {"1H", "HT", "2H", "ET", "BT", "P", "LIVE", "INT", "SUSP"}
+DONE = {"FT", "AET", "PEN"}
+SLUG = {"Pyramids FC": "pyramids", "Al Ahly": "ahly", "Zamalek SC": "zamalek", "Al Ittihad": "ittihad", "Ceramica Cleopatra": "ceramica", "Future FC": "modern-sport", "Enppi": "enppi",
+        "Masr": "zed", "AL Masry": "masry", "El Mokawloon": "mokawloon", "National Bank of Egypt": "nbe", "Smouha SC": "smouha", "Ghazl El Mehalla": "ghazl-mahalla", "Wadi Degla": "wadi-degla",
+        "Olympic El Qanah": "canal", "El Geish": "talaea-elgaish", "Abu Qair Semad": "abuqir", "Petrojet": "montakhab-suez", "Asyut Petrol": "petrol-asyut", "El Gouna FC": "gouna", "Egypt": "egypt"}
+SHORT = {"enppi": "إنبي", "ceramica": "سيراميكا", "egypt": "منتخب مصر"}
+LEAGUES = {233, 714, 895, 12, 20, 6, 29, 1, 10}
+
+
+def _load(p, d):
+    try:
+        return json.load(open(p, encoding="utf-8"))
+    except Exception:
+        return d
+
+
+def _save(p, o):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    json.dump(o, open(p, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+
+def name(en):
+    from push_live import ar
+    try:
+        from ar_names import ALL
+    except Exception:
+        ALL = {}
+    return SHORT.get(SLUG.get(en)) or ALL.get(en) or ar(en)
+
+
+def ours(f):
+    """our clubs only in Egyptian and African competitions (there are other teams called Al Ittihad), the national team in its own"""
+    return f.get("league_id") in LEAGUES and bool({f["home"], f["away"]} & set(SLUG)) and (f.get("league_id") != 10 or "Egypt" in (f["home"], f["away"]))
+
+
+def data(get, season, now=None):
+    now = now or time.time()
+    old = _load(APP, {})
+    if now - old.get("t", 0) < 3600:
+        return False
+    d0, d1 = (datetime.datetime.fromtimestamp(now + x * 86400, datetime.timezone.utc).strftime("%Y-%m-%d") for x in (-12, 45))
+    rows, bad = {}, 0
+    for q in ["league=%d&season=%s" % (l, season) for l in (233, 714, 895, 12, 20)] + ["team=32&season=%s" % season]:
+        try:
+            r = get("fixtures?%s&from=%s&to=%s&timezone=Africa/Cairo" % (q, d0, d1)).get("response") or []
+        except Exception as e:
+            print("app data failed", q, e); bad += 1; continue
+        for x in r:
+            f = {"home": x["teams"]["home"]["name"], "away": x["teams"]["away"]["name"], "league_id": x["league"]["id"]}
+            if ours(f):
+                rows[x["fixture"]["id"]] = [x["fixture"]["id"], x["fixture"]["timestamp"], f["home"], f["away"], x["fixture"]["status"]["short"], x["goals"]["home"], x["goals"]["away"], f["league_id"], (x["fixture"].get("venue") or {}).get("name") or ""]
+    if bad or not rows:      # keep the last good file, ask again at the next poll
+        return False
+    names = {t: name(t) for r in rows.values() for t in (r[2], r[3])}
+    crest = {}
+    try:
+        import re
+        cl = json.loads(re.search(r"var CL=(\{.*?\})", open(os.path.join(ROOT, "live.html"), encoding="utf-8").read(), re.S).group(1))
+        for t, a in names.items():
+            s = SLUG.get(t) or cl.get(a)
+            s = "flag-egypt" if s == "egypt" else s
+            if s and os.path.exists(os.path.join(ROOT, "assets/clubs/%s.png" % s)):
+                crest[t] = s
+    except Exception as e:
+        print("app crests:", e)
+    _save(APP, {"t": int(now), "clubs": [{"e": e, "s": s, "a": name(e)} for e, s in SLUG.items()], "names": names, "crest": crest, "m": sorted(rows.values(), key=lambda r: (r[1], r[0]))})
+    return True
+
+
+def follows():
+    """[(subscription id, {club: kinds})] ; needs the job's own identity (permission id-token: write)"""
+    u, t = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL"), os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN")
+    if not u or not t:
+        raise RuntimeError("no identity token in this job")
+    with urllib.request.urlopen(urllib.request.Request(u + "&audience=kora247", headers={"Authorization": "Bearer " + t}), timeout=20) as r:
+        tok = json.load(r)["value"]
+    with urllib.request.urlopen(urllib.request.Request(FN, headers={"Authorization": "Bearer " + tok}), timeout=30) as r:
+        return [(x["sub"], x["follow"]) for x in json.load(r)["subs"]]
+
+
+def send(key, ids, title, text, url, topic=None, image=None):
+    for i in range(0, len(ids), 2000):
+        b = {"app_id": APP_ID, "target_channel": "push", "include_subscription_ids": ids[i:i + 2000], "headings": {"en": title, "ar": title}, "contents": {"en": text, "ar": text}, "url": url}
+        if topic:
+            b["web_push_topic"] = topic[:32]      # the newest alert of a match takes the place of the one before
+        if image:
+            b["chrome_web_image"] = image
+        with urllib.request.urlopen(urllib.request.Request("https://api.onesignal.com/notifications?c=push", data=json.dumps(b).encode(), method="POST",
+                                    headers={"Content-Type": "application/json", "Authorization": "Key " + key}), timeout=30) as r:
+            r.read()
+
+
+def events(fixtures, st, get, now, today):
+    """[(kind, [clubs], title, text, url, topic, image)] and writes line-ups. First sight of a match in play sends nothing."""
+    out, fx, first = [], st.setdefault("fx", {}), not st.get("ready")
+    for f in fixtures:
+        if not ours(f):
+            continue
+        k, h, a = str(f["id"]), name(f["home"]), name(f["away"])
+        c = fx.setdefault(k, {})
+        s, g = f["status"], [f["gh"] or 0, f["ga"] or 0]
+        clubs = [SLUG[t] for t in (f["home"], f["away"]) if t in SLUG]
+        url, topic = "%s/m/?a=1#match/%s" % (SITE, k), "m" + k
+        add = lambda kind, title, text: out.append((kind, clubs, title, text, url, topic, None))
+        try:
+            hh, mm = (int(x) for x in f["time"].split(":"))
+            mins = ((datetime.datetime.strptime(today, "%Y-%m-%d") + datetime.timedelta(hours=hh - 2, minutes=mm)).replace(tzinfo=datetime.timezone.utc).timestamp() - now) / 60
+        except Exception:
+            mins = None
+        c.setdefault("d", today)
+        if s in ("NS", "TBD") and mins is not None:
+            if -10 <= mins <= 60 and not c.get("l") and now - c.get("lt", 0) >= 170:
+                c["lt"] = int(now)
+                try:
+                    if lineup(f, get("fixtures/lineups?fixture=%s" % k).get("response") or []):
+                        c["l"] = 1
+                        add("l", "📋 التشكيل الرسمي", "%s × %s" % (h, a))
+                except Exception as e:
+                    print("app line-up failed", k, e)
+            if 0 < mins <= 31 and not c.get("b"):
+                c["b"] = 1
+                add("b", "⏰ باقي %d دقيقة" % max(1, round(mins)), "%s × %s" % (h, a))
+        elif s in ON or s in DONE:
+            seen = "g" in c
+            if not seen and (first or s in DONE or (f.get("elapsed") or 0) > 6):
+                c["g"], c["st"] = g, s; continue          # we join a match that is already on: no old news
+            if not seen:
+                c["g"] = [0, 0]; add("s", "🟢 بدأت المباراة", "%s × %s" % (h, a))
+            if g != c["g"]:
+                up = sum(g) > sum(c["g"])
+                if up:
+                    who = f["home"] if g[0] > c["g"][0] else f["away"]
+                    txt = "%s %d - %d %s" % (h, g[0], g[1], a)
+                    sc = ""
+                    try:
+                        import match_data
+                        gl = [e for e in get("fixtures/events?fixture=%s" % k).get("response") or [] if e.get("type") == "Goal" and e.get("detail") != "Missed Penalty"]
+                        if len(gl) >= sum(g):
+                            p = match_data.pname((gl[-1].get("player") or {}).get("name"))
+                            sc = p if p and not any("a" <= ch.lower() <= "z" for ch in p) else ""
+                    except Exception as e:
+                        print("app scorer:", e)
+                    add("g", "⚽ هدف %s!" % name(who), txt + (" • " + sc if sc else "") + (" • د%s" % f["elapsed"] if f.get("elapsed") else ""))
+                else:
+                    add("g", "🚫 أُلغي الهدف", "%s %d - %d %s" % (h, g[0], g[1], a))
+                c["g"] = g
+            if s in DONE and c.get("st") not in DONE:
+                add("s", "🏁 انتهت المباراة", "%s %d - %d %s" % (h, g[0], g[1], a))
+            c["st"] = s
+    st["ready"] = 1
+    for k in [k for k, v in fx.items() if v.get("d", today) < (datetime.datetime.strptime(today, "%Y-%m-%d") - datetime.timedelta(days=2)).strftime("%Y-%m-%d")]:
+        fx.pop(k)
+    return out
+
+
+def lineup(f, resp):
+    if len(resp) < 2 or any(len(t.get("startXI") or []) < 11 for t in resp):
+        return False
+    import match_data
+    s = {}
+    for t in resp:
+        s[(t.get("team") or {}).get("name")] = {"f": t.get("formation") or "", "c": match_data.pname((t.get("coach") or {}).get("name")),
+            "x": [[p["player"].get("number"), match_data.pname(p["player"]["name"]), p["player"].get("pos") or ""] for p in t["startXI"]],
+            "b": [[p["player"].get("number"), match_data.pname(p["player"]["name"])] for p in t.get("substitutes") or []]}
+    if f["home"] not in s or f["away"] not in s:
+        return False
+    _save(os.path.join(XI, "%s.json" % f["id"]), [s[f["home"]], s[f["away"]]])
+    return True
+
+
+def news(st, now):
+    """club stories: 5 minutes after they are on the site, 3 at most each time"""
+    out, seen = [], st.setdefault("news", {})
+    rows = _load(NEWS, [])
+    if not st.get("nready"):
+        seen.update({r["i"]: 1 for r in rows}); st["nready"] = 1; return out
+    new = [r for r in rows if seen.get(r["i"]) != 1 and not r["i"].startswith(("m-", "official-lineup-"))]
+    for r in new:
+        t0 = seen.setdefault(r["i"], int(now))
+        if now - t0 >= 300:
+            seen[r["i"]] = 1
+            if r.get("c") and len(out) < 3:
+                out.append(("n", r["c"], "Kora247", r["t"], SITE + "/news/%s.html" % r["i"], None, SITE + "/" + r["p"] if r.get("p") else None))
+    ids = {r["i"] for r in rows}
+    for i in [i for i in seen if i not in ids]:
+        seen.pop(i)
+    return out
+
+
+def push(fixtures, get, key, today, now=None, subs=None, post=send):
+    now = now or time.time()
+    st = _load(STATE, {})
+    ev = events(fixtures, st, get, now, today) + news(st, now)
+    n = 0
+    if ev:
+        try:
+            subs = follows() if subs is None else subs
+        except Exception as e:
+            print("app followers not read:", e); subs = []
+        for kind, clubs, title, text, url, topic, image in ev:
+            ids = [s for s, fo in subs if any(kind in fo.get(c, "") for c in clubs)]
+            if ids and key:
+                try:
+                    post(key, ids, title, text, url, topic, image); n += len(ids)
+                except Exception as e:
+                    print("app push failed:", e)
+    _save(STATE, st)
+    return [e[2:4] for e in ev], n

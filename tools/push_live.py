@@ -56,7 +56,7 @@ def load_state():
 
 def send(key, text, url):
     body = json.dumps({
-        "app_id": APP_ID, "target_channel": "push", "included_segments": ["Total Subscriptions"],
+        "app_id": APP_ID, "target_channel": "push", "filters": [{"field": "tag", "key": "app", "relation": "not_exists"}],
         "headings": {"en": "Kora247", "ar": "Kora247"}, "contents": {"en": text, "ar": text}, "url": url,
     }).encode()
     req = urllib.request.Request("https://api.onesignal.com/notifications?c=push", data=body, method="POST",

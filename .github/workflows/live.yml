@@ -9,6 +9,7 @@ on:
 permissions:
   contents: write
   actions: write
+  id-token: write   # the phone app's list of followers is given only to this job
 concurrency:
   group: live
   cancel-in-progress: false

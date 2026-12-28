@@ -12,7 +12,7 @@ MAX_PER_RUN = 3
 
 
 def send(key, title, url, image):
-    body = {"app_id": APP_ID, "target_channel": "push", "included_segments": ["Total Subscriptions"],
+    body = {"app_id": APP_ID, "target_channel": "push", "filters": [{"field": "tag", "key": "app", "relation": "not_exists"}],
             "headings": {"en": "Kora247", "ar": "Kora247"}, "contents": {"en": title, "ar": title}, "url": url}
     if image:
         body["big_picture"] = image

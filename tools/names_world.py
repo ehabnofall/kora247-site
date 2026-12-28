@@ -5,7 +5,7 @@ for l in """haaland هالاند|mbappe مبابي|vinicius فينيسيوس|jun
     if ' ' in l:
         k, v = l.split(' ', 1)
         W[k] = v
-EGY = {"M. Abdel Hamid": "عبد الحميد", "M. Tayeb": "طيب", "M. El Nahas": "النحاس", "M. Hathout": "حتحوت", "Y. Abdel Wahed": "يوسف عبد الواحد", "Mohamed Ashraf Ben Sharqi": "محمد أشرف بن شرقي", "Anderson Santos": "أندرسون سانتوس",
+EGY = {"Rulani Mokwena": "رولاني موكوينا", "M. Abdel Hamid": "عبد الحميد", "M. Tayeb": "طيب", "M. El Nahas": "النحاس", "M. Hathout": "حتحوت", "Y. Abdel Wahed": "يوسف عبد الواحد", "Mohamed Ashraf Ben Sharqi": "محمد أشرف بن شرقي", "Anderson Santos": "أندرسون سانتوس",
  "Mostafa Shalaby": "مصطفى شلبي", "Youssef Mohamed Abdel Wahed": "يوسف عبد الواحد", "Clement Niyigena": "كليمنت نيجينا", "Makarona": "مكرونة", "Abdelghani Mohamed": "عبد الغني محمد", "Hussein Taimor": "حسين تيمور", "O. Fakhoury": "فاخوري",
  "M. Ziko": "زيكو", "Mostafa Ziko": "مصطفى زيكو", "M. Okasha": "عكاشة", "Y. Abdeltawab": "عبد التواب", "G. Chika": "تشيكا", "Eiad El Askalany": "إياد العسقلاني", "D. El Gabas": "الجباس", "Godwin Okwara": "جودوين أوكوارا", "Godwin Chika Okwara": "جودوين أوكوارا",
  "Djoulde amadou bah": "جولدي باه", "Kgaogelo Sekgota": "سيكجوتا", "Abubakar Liadi": "أبو بكر ليادي", "Abubakar Liday": "أبو بكر ليادي", "Ahmed Abdel Mawgod": "أحمد عبد الموجود", "Tarek Taha": "طارق طه", "Adem Redjem": "آدم رجيم", "Arnold Eba": "أرنولد إيبا",

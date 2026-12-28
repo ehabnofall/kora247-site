@@ -186,6 +186,13 @@ try:
     print("news pushes:", push_news.run(os.environ.get("ONESIGNAL_API_KEY", "").strip() or None))
 except Exception as e:
     print("news push step failed:", e)
+# The phone app (28 Dec 2026): its matches file, line-ups and personal alerts. Never stops the data update.
+try:
+    import push_app
+    print("app data:", push_app.data(get, season))
+    print("app pushes:", push_app.push(out["fixtures"], get, os.environ.get("ONESIGNAL_API_KEY", "").strip() or None, now.strftime("%Y-%m-%d")))
+except Exception as e:
+    print("app step failed:", e)
 # Write only when scores/status/table changed (at most every 5 minutes), or every 15 minutes, so a 5-minute schedule does not flood GitHub Pages with builds
 def sig(o):
     return json.dumps([[(f["id"], f["status"], f["gh"], f["ga"]) for f in o.get("fixtures", [])],
