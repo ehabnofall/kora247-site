@@ -138,6 +138,7 @@ try:
 except Exception as e:
     print("round failed:", type(e).__name__); out["errors"]["round"] = type(e).__name__
 if rnd: out["egypt_round"] = rnd
+out["widget"] = ["مباريات اليوم", "أول مباراة بعد"]      # the titles of the Android widget (BOBOS 28 Dec: no «تُلعب الآن», some matches are over)
 # 4) Crest file (assets/clubs/<slug>.png) of each team in the big leagues today, for the iPhone widget. The map is the one of live.html.
 try:
     import re
