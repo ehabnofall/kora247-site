@@ -1,5 +1,33 @@
 [
 {
+"id": "official-ahly-win-globe-soccer-fans-favourite-historic-club-2026-beat-real-madrid-barcelona-fifteen-rivals-dubai-minutes-before-ittihad",
+"title": "رسميًا.. الأهلي يهزم ريال مدريد وبرشلونة في دبي ويتوج بجائزة النادي التاريخي المفضل للجماهير",
+"h1": "رسميًا: الأهلي النادي<br>التاريخي المفضل في العالم",
+"sub": "تفوق على الريال وبرشلونة",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "world",
+"time": "2026-12-28T19:41:56+02:00"
+},
+{
+"id": "ghazl-el-mahalla-1-0-el-gouna-thirteen-matches-without-win-ahly-next-january-5-mokawloon-beat-abu-qir-kahraba-78-eighth",
+"title": "13 مباراة بلا فوز واحد.. الجونة يسقط من جديد، والأهلي هو الموعد التالي",
+"h1": "الجونة بلا فوز<br>بعد 13 مباراة",
+"sub": "والأهلي ضيفه المقبل يوم 5 يناير",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-28T19:41:56+02:00"
+},
+{
 "id": "official-lineup-1612327",
 "title": "أشرف بن شرقي يقود الهجوم.. التشكيل الرسمي للأهلي أمام الاتحاد السكندري",
 "h1": "التشكيل الرسمي للأهلي<br>أمام الاتحاد السكندري",
@@ -577,36 +605,5 @@
 "hero": true,
 "section": "league",
 "time": "2026-12-27T18:42:53+02:00"
-},
-{
-"id": "official-mohamed-el-garhy-head-ahly-delegation-morocco-raja-january-9-one-point-quarter-finals-twelve-days",
-"title": "رسميًا.. الجارحي يقود بعثة الأهلي إلى المغرب، ونقطة واحدة أمام الرجاء تفتح باب ربع النهائي",
-"h1": "الجارحي رئيسًا لبعثة<br>الأهلي في المغرب",
-"sub": "نقطة أمام الرجاء تكفي للتأهل",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-27T18:42:53+02:00"
-},
-{
-"id": "supreme-administrative-court-rejects-zamalek-appeal-ahly-club-of-the-century-trademark-204555-final",
-"title": "«نادي القرن» يبقى للأهلي بحكم القضاء.. الإدارية العليا ترفض طعن الزمالك وتلزمه بالمصروفات",
-"h1": "نادي القرن للأهلي<br>بحكم المحكمة",
-"sub": "رفض طعن الزمالك نهائيًا",
-"big": "",
-"tag": "نادي القرن",
-"clubs": [
-"ahly",
-"zamalek"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-27T18:02:24+02:00"
 }
 ]
