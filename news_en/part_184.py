@@ -10,7 +10,7 @@ EN = {
  "Tonight the question is simpler: what if Al Ittihad beat Ahly at Al Salam Stadium? There would be no stronger letter of nomination. Who deserves Ahly's seat most: Al Ittihad, Ceramica or El Mahalla? Write to us in the comments on our pages."],
  l=["Ahly and Al Ittihad under Maarouf's whistle","Ghazl El Mahalla's request"], c=dict(h1="Ittihad face Ahly tonight<br>and may take their seat",sub="Ceramica are the rival for the place",tag="Egyptian Super Cup")),
 "ahly-heading-to-refuse-derby-county-friendly-million-dollars-same-as-zamalek-five-matches-17-days-every-four-days-january": dict(
- t="A Million Dollars and Not One Free Day.. Why Are Ahly Heading Towards Refusing the Derby County Trip?",
+ t="A Million Dollars and Not One Suitable Date.. Why Are Ahly Heading Towards Refusing the Derby County Trip?",
  f=[("Proposed fee","One million dollars per club"),("First reason","No suitable date in January"),("Second reason","Refusing equal pay with Zamalek"),("Official offer","Not received so far")],
  b=["The idea of travelling to England to face Derby County for a million dollars will find no welcome at Ahly. A source at the club said the direction is to refuse in principle, and that what has arrived so far is only talk through intermediaries, with no official offer.",
  "The first reason is time. We opened Ahly's calendar and found a striking figure: Al Ittihad today, then Suez Petrojet in the Egypt Cup on 1 January, El Gouna in the league on 5 January, Raja in Morocco on 9 January and Sharkia Enppi in the Capital Cup on 13 January. Five matches in 17 days, with exactly four days between each and the next.",
@@ -18,5 +18,5 @@ EN = {
  "The second reason is money, and here it gets more interesting. Ahly see the million as less than their value and will not accept the same sum as Zamalek. It is an understandable commercial logic, since every club prices its name as it likes, but stating it this way turns a friendly that has not been born into another round of the two giants' race.",
  "On the other side Zamalek await the offer with different eyes. A million dollars for a club fighting to pay its players is not a sum to be debated with pride, even if its own calendar is crowded too. And the whole deal still hangs on one condition: that the purchase of the English club is completed first.",
  "Refusing in January is the right decision, and we hope its first reason stays its last. The players' health is an argument nobody disputes, while the comparison with Zamalek adds nothing to Ahly's worth. The nicest solution is to move the idea to the summer, so Egyptians in England can enjoy it without pressure. Would you accept the offer if the decision were yours? Write to us in the comments on our pages."],
- l=["The story of the Derby County offer","Ahly's trip to Morocco"], c=dict(h1="Ahly set to refuse<br>Derby County's million",sub="5 matches in 17 days, not a day free",tag="Ahly")),
+ l=["The story of the Derby County offer","Ahly's trip to Morocco"], c=dict(h1="Ahly set to refuse<br>Derby County's million",sub="5 matches in 17 days at home and in Africa",tag="Ahly")),
 }
