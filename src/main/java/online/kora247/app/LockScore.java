@@ -20,8 +20,8 @@ class LockScore {
     b.setSmallIcon(R.drawable.ic_notify).setColor(0xFFD01015).setContentTitle(score).setContentText(x.done() ? "انتهت المباراة" : ht ? "استراحة بين الشوطين" : x.st.equals("P") ? "ركلات الترجيح" : x.st.equals("2H") ? "الشوط الثاني" : x.st.equals("1H") ? "الشوط الأول" : "المباراة مستمرة")
      .setLargeIcon(crests(c, x)).setOnlyAlertOnce(true).setOngoing(!x.done()).setAutoCancel(x.done()).setVisibility(Notification.VISIBILITY_PUBLIC).setCategory(Build.VERSION.SDK_INT >= 28 ? Notification.CATEGORY_EVENT : Notification.CATEGORY_STATUS)
      .setContentIntent(PendingIntent.getActivity(c, (int) x.id, new Intent(Intent.ACTION_VIEW, Uri.parse(MatchesWidget.SITE + "/m/?a=3#match/" + x.id), c, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-    boolean tick = run && x.min > 0 && x.min < (x.st.equals("1H") ? 45 : 90); b.setShowWhen(false);
-    Card.on(c, b, x.hc, x.ac, x.home, x.away, x.ga + " - " + x.gh, null, x.done() ? "انتهت" : ht ? "استراحة" : x.st.equals("P") ? "ركلات الترجيح" : run && x.min > 0 ? x.min + "+'" : "مباشر", tick ? x.min * 60000L : 0);   // drawn left to right: away left, home right
+    boolean tick = run && x.min > 0 && x.min < (x.st.equals("1H") ? 45 : 60); b.setShowWhen(false);
+    Card.on(c, b, x.hc, x.ac, x.home, x.away, x.ga + " - " + x.gh, null, x.done() ? "انتهت" : ht ? "استراحة" : x.st.equals("P") ? "ركلات الترجيح" : run && x.min > 0 ? (x.st.equals("1H") && x.min >= 45 ? "45+'" : x.min >= 90 ? "90+'" : x.min + "'") : "مباشر", tick ? x.min * 60000L : 0);   // drawn left to right: away left, home right
     if (x.done() && Build.VERSION.SDK_INT >= 26) b.setTimeoutAfter(3 * 3600000L);
     return b.build();
   }
