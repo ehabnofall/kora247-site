@@ -5,14 +5,14 @@ import com.google.firebase.messaging.*; import java.net.*; import java.util.*;
 public class PushMessage extends FirebaseMessagingService {
   /** one channel per sound: the goal cheer and the referee's whistles are the ones of the site's match page, the rest is the Kora247 sound (all BOBOS's own files).
       Android never changes the sound of a channel that exists: a new sound needs new channel names (goal2, goal3 ...). */
-  static final Object[][] CH = {{"goal2", "الأهداف", R.raw.goal}, {"start2", "بداية المباراة", R.raw.whistle_start}, {"end2", "نهاية المباراة", R.raw.whistle_end}, {"lineup2", "التشكيل", R.raw.kora247}, {"before2", "قبل المباراة", R.raw.kora247}, {"news2", "الأخبار", R.raw.kora247}};
-  static final String[] OLD = {"g", "l", "b", "s", "n"};
+  static final Object[][] CH = {{"goal3", "الأهداف", R.raw.goal}, {"start3", "بداية المباراة", R.raw.whistle_start}, {"end3", "نهاية المباراة", R.raw.whistle_end}, {"lineup3", "التشكيل", R.raw.kora247}, {"before3", "قبل المباراة", R.raw.kora247}, {"news3", "الأخبار", R.raw.kora247}};
+  static final String[] OLD = {"g", "l", "b", "s", "n", "goal2", "start2", "end2", "lineup2", "before2", "news2"};
   static int channel(String k, String title) { boolean off = title != null && title.contains("أُلغي"), end = title != null && title.contains("انتهت"); return k.equals("g") && !off ? 0 : k.equals("g") || k.equals("s") ? end ? 2 : 1 : k.equals("l") ? 3 : k.equals("b") ? 4 : 5; }
   static Uri sound(Context c, Object[] ch) { return Uri.parse("android.resource://" + c.getPackageName() + "/" + ch[2]); }
   static void channels(Context c) { if (Build.VERSION.SDK_INT < 26) return; NotificationManager m = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
     for (String o : OLD) m.deleteNotificationChannel(o);
     android.media.AudioAttributes a = new android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build();
-    for (Object[] x : CH) { NotificationChannel n = new NotificationChannel((String) x[0], (String) x[1], x[0].equals("news2") ? NotificationManager.IMPORTANCE_DEFAULT : NotificationManager.IMPORTANCE_HIGH); n.setSound(sound(c, x), a); n.enableVibration(true); m.createNotificationChannel(n); } }
+    for (Object[] x : CH) { NotificationChannel n = new NotificationChannel((String) x[0], (String) x[1], x[0].equals("news3") ? NotificationManager.IMPORTANCE_DEFAULT : NotificationManager.IMPORTANCE_HIGH); n.setSound(sound(c, x), a); n.enableVibration(true); m.createNotificationChannel(n); } }
 
   @Override public void onMessageReceived(RemoteMessage r) { Map<String, String> d = r.getData(); String k = d.get("k"); if (k == null) return;
     if (!k.equals("x")) show(this, k, d.get("t"), d.get("b"), d.get("u"), d.get("g"), d.get("i"));
