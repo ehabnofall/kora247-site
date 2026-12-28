@@ -4,7 +4,7 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout; import org.json.JS
 /** The app itself: its screens live inside the app (Shell), no browser and no page of the website is ever shown (BOBOS 28 Dec 2026). */
 public class MainActivity extends Activity {
   static final String HOME = MatchesWidget.SITE + "/m/index.html"; static final int INK = 0xFF0D0D0F;
-  WebView w; View cover, full; WebChromeClient.CustomViewCallback fullDone; FrameLayout root; View top; SwipeRefreshLayout pull; String start = ""; boolean up;
+  WebView w; View cover, full; WebChromeClient.CustomViewCallback fullDone; FrameLayout root; View top; SwipeRefreshLayout pull; String start = ""; boolean up; long left;
 
   @Override protected void onCreate(Bundle b) { super.onCreate(b);
     MatchesWidget.later(this, 4000); PushMessage.channels(this); PushMessage.topics(getApplicationContext()); Shell.open(this);
@@ -47,8 +47,10 @@ public class MainActivity extends Activity {
 
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); String u = address(i); if (!u.isEmpty()) { if (up) js("k247Open(" + JSONObject.quote(u) + ")"); else start = u; } }
   @Override public void onBackPressed() { if (full != null) { fullDone.onCustomViewHidden(); return; } w.evaluateJavascript("window.k247Back?k247Back():0", r -> { if (!"1".equals(r)) moveTaskToBack(true); }); }
-  @Override protected void onPause() { super.onPause(); PushMessage.seen(this); w.evaluateJavascript("[].forEach.call(document.querySelectorAll('video'),function(x){x.pause()})", null); w.onPause(); }
-  @Override protected void onResume() { super.onResume(); w.onResume(); PushMessage.seen(this); }
+  @Override protected void onPause() { super.onPause(); left = System.currentTimeMillis(); PushMessage.seen(this); w.evaluateJavascript("[].forEach.call(document.querySelectorAll('video'),function(x){x.pause()})", null); w.onPause(); }
+  @Override protected void onResume() { super.onResume(); w.onResume(); PushMessage.seen(this); if (up) { if (Shell.ready && left > 0 && System.currentTimeMillis() - left > 3000) renew(); else Shell.fresh(getApplicationContext()); } left = 0; }
+  /** new screens are in: show them now, on the same screen he left */
+  void renew() { w.evaluateJavascript("location.hash", h -> { Shell.open(this); String x = h == null ? "" : h.replace("\"", ""); if (start.isEmpty() && x.matches("#[\\w/-]+")) start = HOME + x; w.clearCache(false); w.reload(); }); }
   @Override protected void onDestroy() { root.removeAllViews(); w.destroy(); super.onDestroy(); }
 
   /** what the screens ask of the phone (window.K247App); only our own screens are ever loaded */

@@ -19,6 +19,8 @@ M = "https://kora247.online/m/?a=3#match/1612327"
 print(fcm.send("g", ["masry", "ittihad"], "⚽ تجربة: هدف المصري!", "المصري 1 - 0 الاتحاد السكندري • د23", M, "t4", ttl=60)); print(fcm.send("x", ["masry"], ttl=60)); print(fcm.send("l", ["masry"], "لا يظهر", "المصري هنا أهداف فقط", M, "t9", ttl=60))
 P
 sleep 20; adb shell dumpsys notification --noredact | grep 'NotificationRecord' | grep kora > out/push.txt; adb logcat -d | grep -i 'Kora247\|FirebaseMess\|FCM\|RingtonePlayer\|NuPlayer\|MediaPlayer' | tail -40 >> out/push.txt; adb shell dumpsys notification --noredact | grep "NotificationChannel{mId='[a-z]*4'" | cut -c1-260 | sort -u >> out/push.txt; adb shell cmd statusbar expand-notifications; sleep 3; adb exec-out screencap -p > out/push.png; adb shell cmd statusbar collapse; adb shell am start -n online.kora247.app/.MainActivity; sleep 3; echo "left after opening: $(adb shell dumpsys notification --noredact | grep 'NotificationRecord(' | grep -c 'kora247.*id=3')" >> out/push.txt
+# an older set inside the app must take the site's set by itself after a short leave
+adb shell input keyevent HOME; sleep 5; adb shell am start -n online.kora247.app/.MainActivity; sleep 5; adb exec-out screencap -p > out/renew.png
 adb logcat -d | grep -i "kora247\|AndroidRuntime" | tail -80 > out/log.txt
 # the real (shrunk) build, signed here with a throw-away key: opens, and its widget lands on the home screen
 adb uninstall online.kora247.app; sleep 2; adb shell input keyevent BACK
