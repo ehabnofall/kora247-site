@@ -47,7 +47,7 @@ public class MatchesWidget extends AppWidgetProvider {
       m.updateAppWidget(id, build(c, list, w <= 0 ? 320 : w, h <= 0 ? 200 : h)); }
   }
 
-  static List<Match> parse(JSONObject d, List<String> my) throws Exception {
+  static List<Match> parse(JSONObject d, List<String> my) throws Exception { heads(d);
     JSONObject names = d.optJSONObject("names"), crests = d.optJSONObject("crests"); if (names == null) names = new JSONObject(); if (crests == null) crests = new JSONObject();
     SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US); f.setTimeZone(TimeZone.getTimeZone("Africa/Cairo"));
     String day = d.getString("updated").substring(0, 10); JSONArray a = d.getJSONArray("fixtures"); List<Match> l = new ArrayList<>();
@@ -78,7 +78,7 @@ public class MatchesWidget extends AppWidgetProvider {
     float rowH = Math.min(Math.max(76f, w * .22f), (h - 52f) / Math.max(1, l.isEmpty() ? 1 : Math.max(l.size(), Math.min(n, 2)))); long now = System.currentTimeMillis();
     Match next = null; boolean live = false; for (Match x : l) { live |= x.live(); if (!x.done() && !x.live() && x.ts > now && (next == null || x.ts < next.ts)) next = x; }
     boolean count = !live && next != null && next.ts - now < 24 * 3600000L;
-    v.setImageViewBitmap(R.id.head, text(c, live ? "مباريات تُلعب الآن" : count ? "أول مباراة بعد" : "مباريات اليوم", 18, Color.WHITE));
+    v.setImageViewBitmap(R.id.head, text(c, count ? HEAD[1] : HEAD[0], 18, Color.WHITE));
     v.setViewVisibility(R.id.clock, count ? View.VISIBLE : View.GONE);
     if (count) { v.setChronometer(R.id.clock, SystemClock.elapsedRealtime() + (next.ts - now), null, true); if (android.os.Build.VERSION.SDK_INT >= 24) v.setChronometerCountDown(R.id.clock, true); }
     for (Match x : l) { RemoteViews r = new RemoteViews(c.getPackageName(), R.layout.row);
@@ -90,6 +90,9 @@ public class MatchesWidget extends AppWidgetProvider {
     return v;
   }
 
+  /** the titles come from the site (live/data.json "widget": [today, before the first match]), so a new wording needs no new app */
+  static String[] HEAD = {"مباريات اليوم", "أول مباراة بعد"};
+  static void heads(JSONObject d) { JSONArray a = d.optJSONArray("widget"); if (a != null) for (int i = 0; i < 2; i++) { String s = a.optString(i).trim(); if (!s.isEmpty() && s.length() <= 24) HEAD[i] = s; } }
   static final Map<String, Typeface> TF = new HashMap<>();
   static Typeface tf(Context c, String n) { Typeface t = TF.get(n); if (t == null) { t = Typeface.createFromAsset(c.getAssets(), "cairo-" + n + ".ttf"); TF.put(n, t); } return t; }
   static float px(Context c) { return Math.min(3f, c.getResources().getDisplayMetrics().density); }

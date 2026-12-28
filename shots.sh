@@ -6,7 +6,7 @@ adb shell locksettings set-pin 1111; adb shell input keyevent 26; sleep 2; adb s
 adb shell am start -n online.kora247.app/.MainActivity; sleep 1; adb exec-out screencap -p > out/start.png; sleep 8; adb exec-out screencap -p > out/app.png
 adb uninstall online.kora247.app >/dev/null; adb install build/outputs/apk/debug/*.apk; adb shell am start -n online.kora247.app/.MainActivity; sleep 10; tap(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb pull /sdcard/u.xml /tmp/u.xml >/dev/null; cp /tmp/u.xml out/u.xml; XY=$(python3 find.py "$1"); for z in 1 2 3 4 5 6; do [ -n "$XY" ] && break; sleep 4; adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb pull /sdcard/u.xml /tmp/u.xml >/dev/null; XY=$(python3 find.py "$1"); done; echo "tap $1 $XY" >> out/taps.txt; adb shell input tap $XY; sleep ${2:-2}; }
 adb shell am start -n online.kora247.app/.MainActivity; sleep 8
-tap 'الأهلي'; tap 'المصري'; tap 'يلا بينا' 5; adb exec-out screencap -p > out/team.png; tap 'Allow' 6; adb exec-out screencap -p > out/team2.png
+tap 'الأهلي'; tap 'المصري'; tap 'يلا بينا' 5; adb exec-out screencap -p > out/team.png; adb shell pm grant online.kora247.app android.permission.POST_NOTIFICATIONS; adb shell input keyevent HOME; sleep 2; adb shell am start -n online.kora247.app/.MainActivity; sleep 5; adb exec-out screencap -p > out/team2.png
 S(){ adb exec-out screencap -p > out/$1.png; }
 p(){ adb shell input tap $1 $2; sleep ${3:-3}; }   # places on the 1080x2400 test phone (the countdown never lets uiautomator rest)
 p 540 2270; S news; p 540 560 5; S read; adb shell input keyevent BACK; sleep 2; S back; p 115 2270; S more; p 540 1332 6; S videos; p 780 900 10; S video; adb shell input keyevent BACK; sleep 2; adb shell input keyevent BACK; sleep 2

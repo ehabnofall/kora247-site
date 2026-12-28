@@ -50,6 +50,7 @@ function no(t){return '<div class="card no">'+t+'</div>';}
 var S={};
 S.team=function(){var c=C[P.main],ms=all().filter(function(m){return mine(m,P.main);}),now=Date.now()/1000,live=ms.filter(function(m){return state(m)===1;})[0],next=ms.filter(function(m){return !state(m)&&m.ts>now-7200;})[0],last=ms.filter(function(m){return state(m)===2;}).pop();
  var h=live?hero(live):next?hero(next,'مباراة '+c.a+' القادمة'):no('لم يُعلن موعد المباراة القادمة بعد');
+ if(shut())h+='<div class="card wg off"><button data-set="1"><i>🔔</i><span>الإشعارات مقفولة على موبايلك<small>اضغط هنا وافتحها عشان يوصلك الهدف</small></span></button></div>';
  if(APP&&!wOff())h+='<div class="card wg"><button data-wg="1"><img src="/m/widget.webp" alt=""><span>ضيف المباريات على شاشة موبايلك<small>النتيجة قدامك من غير ما تفتح التطبيق</small></span></button><button data-wx="1" aria-label="إخفاء">✕</button></div>';
  var t=((D&&D.egypt_table)||[]).filter(function(r){return r.team===c.e;})[0];
  var sv=function(p){return '<svg viewBox="0 0 24 24">'+p+'</svg>';};
@@ -218,6 +219,11 @@ function sync(){clearTimeout(st);st=setTimeout(function(){if(!P||!OS)return;var 
 function perm(){OneSignalDeferred.push(function(o){var p=o.Notifications.permission?o.User.PushSubscription.optIn():o.Notifications.requestPermission();return Promise.resolve(p).catch(function(){}).then(function(){sync();if(R==='alerts')paint(1);});});}
 /* Android: its own permission question comes first; ask the browser's when this page is in front again */
 function later(){if(NATIVE)return;var n=0;(function w(){if(asked()!==false)return;if(DROID&&(n<2||!document.hasFocus())&&n<60){n++;setTimeout(w,700);return;}perm();})();}
+/* the phone keeps our alerts closed: say it, and open its settings (a card on «فريقي», and a sheet right after he chose his club) */
+function shut(){try{return !!(APP&&APP.alerts&&APP.alerts()===0);}catch(x){return false;}}
+function sheet(){if(!shut()||document.querySelector('.sht'))return;var e=document.createElement('div');e.className='sht';e.innerHTML='<div role="dialog" aria-modal="true" aria-label="الإشعارات مقفولة"><b>🔔</b><h2>الإشعارات مقفولة</h2><p>افتحها عشان يوصلك الهدف والتشكيل</p><button data-set="1" class="go">افتح الإشعارات</button><button data-nosht="1">مش دلوقتي</button></div>';document.body.appendChild(e);}
+function noSheet(){var e=document.querySelector('.sht');if(e)e.remove();}
+var SHUT=null;document.addEventListener('visibilitychange',function(){if(document.hidden||!APP)return;var s=shut();if(s!==SHUT){SHUT=s;if(!s)noSheet();if(route()[0]==='team')paint(1);}});
 function wOff(){try{return localStorage.getItem('k247app-w');}catch(x){return 1;}}
 /* the Android part (widget + lock screen) learns the clubs through its own private link */
 function tellPhone(x){clearTimeout(tt);if(!DROID||!P)return;if(APP){APP.follow([P.main].concat(Object.keys(P.f).filter(function(s){return s!==P.main;})).map(function(s){return s+':'+P.f[s];}).join(','),P.ls!==0);if(x===1)APP.settings();return;}location.href='intent://follow?t='+[P.main].concat(Object.keys(P.f).filter(function(s){return s!==P.main;})).map(function(s){return NATIVE?s+':'+P.f[s]:s;}).join(',')+'&ls='+(P.ls===0?0:1)+(x===1?'&set=1':'')+'#Intent;scheme=kora247;package=online.kora247.app;end';}
@@ -235,12 +241,12 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('button,a
  else if(d.md){MD=d.md;paint();show();}else if(d.nf){NF=d.nf;NC=20;paint();show();}else if(d.more){NC+=20;paint(1);}
  else if(d.tab){X[route()[1]].tab=d.tab;paint(1);}
  else if(d.pk){var i=pick.indexOf(d.pk);if(i<0)pick.push(d.pk);else pick.splice(i,1);paint(1);}
- else if(d.done){if(!pick.length)return;var o=P||{},f={};pick.forEach(function(s,i){f[s]=o.f&&o.f[s]!=null?o.f[s]:i?'g':'glbn';});var was=!!P;P={main:pick[0],f:f,ls:o.ls===0?0:1};pick=null;save();tellPhone();later();if(was)back();else{home();paint();if(PEND){var g=PEND;PEND='';go(g);}loop();}}
+ else if(d.done){if(!pick.length)return;var o=P||{},f={};pick.forEach(function(s,i){f[s]=o.f&&o.f[s]!=null?o.f[s]:i?'g':'glbn';});var was=!!P;P={main:pick[0],f:f,ls:o.ls===0?0:1};pick=null;save();tellPhone();later();if(was)back();else{home();paint();if(PEND){var g=PEND;PEND='';go(g);}loop();}setTimeout(sheet,900);}
  else if(d.al){var x=P.f[d.al];P.f[d.al]=has(x,d.k)?x.replace(d.k,''):x+d.k;save();paint(1);}
  else if(d.main){P.main=d.main;save();paint();tellPhone();}
  else if(d.ls){P.ls=P.ls===0?1:0;save();paint(1);tellPhone();}
  else if(d.wg||d.wx){try{localStorage.setItem('k247app-w','1');}catch(x){}paint(1);if(d.wg&&APP)APP.widget();}
- else if(d.perm)perm();else if(d.set)tellPhone(1);
+ else if(d.perm)perm();else if(d.nosht)noSheet();else if(d.set){noSheet();tellPhone(1);}
  else if(d.lk){look(d.lk);paint(1);keep();}
 });
 addEventListener('hashchange',function(){var h=location.hash.slice(1)||'team';if(h!==ST[ST.length-1])go(h);});
