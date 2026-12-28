@@ -201,7 +201,7 @@ H3 = lambda t: f'<h2 style="margin: 0; font-size: 22px; font-weight: 900; color:
 inner = '<div style="display: flex; flex-direction: column; gap: 18px">' + ''.join([
   P('يمكنك تثبيت موقع Kora247.online على شاشة هاتفك ليعمل كتطبيق مستقل بأيقونته الخاصة، يفتح بلمسة واحدة دون شريط المتصفح، ويظهر على أيقونته رقم بعدد الأخبار الجديدة التي لم تقرأها بعد.'),
   '<div><button id="k247-install" onclick="k247Install()" class="b3d" style="display: none; font-family: inherit; font-size: 17px; font-weight: 800; padding: 12px 26px; border-radius: 999px; border: 0; cursor: pointer">📲 ثبّت التطبيق الآن</button></div>',
-  B(H3('على آيفون (Safari)') + OL(['افتح الموقع <b>kora247.online</b> من متصفح <b>Safari</b>.', 'اضغط زر <b>المشاركة</b> (المربع الذي يخرج منه سهم لأعلى) أسفل الشاشة.', 'مرّر القائمة واختر <b>إضافة إلى الشاشة الرئيسية</b> (Add to Home Screen).', 'اضغط <b>إضافة</b>، وستظهر أيقونة Kora247 على شاشتك.', 'افتح التطبيق من الأيقونة الجديدة دائمًا، لا من المتصفح.'])),
+  B(H3('على آيفون (Safari)') + OL(['افتح الموقع <b>kora247.online</b> من متصفح <b>Safari</b>.', 'اضغط زر القائمة بجوار العنوان أسفل الشاشة (ثلاثة خطوط أو ثلاث نقاط)، ثم <b>مشاركة</b> (Share). في الإصدارات الأقدم اضغط زر المشاركة مباشرة: المربع الذي يخرج منه سهم لأعلى.', 'اضغط <b>عرض المزيد</b> (View More) إن ظهر، ثم <b>إضافة إلى الشاشة الرئيسية</b> (Add to Home Screen).', 'اترك خيار <b>Open as Web App</b> مفتوحًا واضغط <b>إضافة</b> (Add)، وستظهر أيقونة Kora247 على شاشتك.', 'افتح التطبيق من الأيقونة الجديدة دائمًا، لا من المتصفح.'])),
   B(H3('على أندرويد (Chrome)') + OL(['افتح الموقع <b>kora247.online</b> من متصفح <b>Chrome</b>.', 'إذا ظهر زر <b>ثبّت التطبيق الآن</b> في هذه الصفحة فاضغطه، أو اضغط النقاط الثلاث أعلى الشاشة.', 'اختر <b>تثبيت التطبيق</b> (Install app) أو <b>إضافة إلى الشاشة الرئيسية</b>.', 'أكّد التثبيت، وستجد أيقونة Kora247 بين تطبيقاتك.'])),
   B(H3('على الكمبيوتر (Chrome أو Edge)') + OL(['افتح الموقع، ثم اضغط أيقونة التثبيت في نهاية شريط العنوان.', 'اختر <b>تثبيت</b>، وسيفتح الموقع في نافذة مستقلة كبرنامج.'])),
   B('<a id="notify"></a>' + H3('🔔 الإشعارات') + P('اضغط زر <b>اشترك للإشعارات</b> أعلى الصفحة ثم اختر <b>السماح</b>، ليصلك إشعار فور نشر أي خبر جديد. على آيفون تعمل الإشعارات من داخل التطبيق فقط: ثبّت التطبيق أولًا بالخطوات السابقة، ثم افتحه من أيقونته واضغط زر الاشتراك.')),
@@ -380,7 +380,7 @@ def inject_app():
                 pass
         extra += f'<meta property="og:image:alt" content="{t}">\n'
         s = s.replace('</head>', extra + '</head>', 1)
-    if 'k247-notify' not in s and 'placeholder="ابحث عن لاعب أو فريق…"' in s:
+    if 'id="k247-notify"' not in s and 'placeholder="ابحث عن لاعب أو فريق…"' in s:
         i = s.index('placeholder="ابحث عن لاعب أو فريق…"'); j = s.index('>', i) + 1
         s = s[:j] + '\n' + NOTIFYBTN + s[j:]
     if 'id="k247-now"' not in s and '<input id="q"' in s:   # BOBOS 27 Dec: time, city and weather live in the header, no box

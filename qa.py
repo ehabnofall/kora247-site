@@ -56,6 +56,7 @@ def site():
         s = open(f, encoding='utf-8').read(); n += 1
         rel = os.path.relpath(f, SITE)
         based = '<base href="/">' in s
+        if '<input id="q"' in s and 'id="k247-notify"' not in s: bad.append(f'SITE {rel}: the notifications button is missing')
         for m in re.finditer(r'(?:src|href)="([^"#?]+\.(?:jpg|jpeg|png|webp|svg|css|js|mp4|json|woff2))', s):
             u = m.group(1)
             if u.startswith(('http', '//', 'data:')) or "'" in u or '+' in u or '$' in u: continue
