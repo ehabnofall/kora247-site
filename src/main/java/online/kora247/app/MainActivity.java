@@ -6,6 +6,7 @@ public class MainActivity extends Activity {
   static final String HOME = MatchesWidget.SITE + "/m/index.html"; static final int INK = 0xFF0D0D0F;
   WebView w; View cover, full; WebChromeClient.CustomViewCallback fullDone; FrameLayout root; View top; SwipeRefreshLayout pull; String start = ""; boolean up; long left;
 
+  boolean no() { return Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED; }
   @Override protected void onCreate(Bundle b) { super.onCreate(b);
     MatchesWidget.later(this, 4000); if (!no()) PushMessage.channels(this); PushMessage.topics(getApplicationContext()); Shell.open(this);
     start = address(getIntent());
@@ -69,6 +70,5 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void bars(String color, boolean dark) { if (color == null || !color.matches("#[0-9a-f]{6}")) return; int c = Color.parseColor(color); runOnUiThread(() -> { root.setBackgroundColor(c); w.setBackgroundColor(dark ? c : 0xFFF1F2F5); getWindow().setNavigationBarColor(dark || Build.VERSION.SDK_INT >= 30 ? c : INK);
       int t = color.equals("#020a2a") || color.equals("#01251a") ? c : 0xFF050506; top.setBackgroundColor(t);
       if (Build.VERSION.SDK_INT >= 30) { WindowInsetsController k = getWindow().getInsetsController(); if (k != null) k.setSystemBarsAppearance(dark ? 0 : WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS, WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS | WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS); } }); }
-    boolean no() { return Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED; }
   }
 }
