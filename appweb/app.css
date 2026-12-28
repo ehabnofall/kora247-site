@@ -82,3 +82,4 @@ body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.tx,.t
 .st p{height:12px;border-radius:6px}.dark .st p i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)!important}
 .m:has(.dy){flex-wrap:wrap}.m>.dy{flex:0 0 100%;text-align:center;font-style:normal;font-size:14px;font-weight:900;color:var(--time,var(--mut));margin:-3px 0 3px}
 .k .ls,.mts{grid-template-columns:minmax(0,1fr)}
+.m:has(.dy)>span{flex:1 1 30%}
