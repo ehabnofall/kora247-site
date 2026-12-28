@@ -5,8 +5,7 @@ adb shell am set-debug-app --persistent com.android.chrome
 adb shell am start -n online.kora247.app/.MainActivity; sleep 3; adb exec-out screencap -p > out/start.png; sleep 25; adb exec-out screencap -p > out/app.png
 adb logcat -d | grep -i "kora247\|AndroidRuntime" | tail -80 > out/log.txt
 # the real (shrunk) build: opens, and its widget lands on the home screen
-adb uninstall online.kora247.app; AS=$(ls -d $ANDROID_HOME/build-tools/3*/apksigner | tail -1)
-cp out/kora247-unsigned.apk /tmp/r.apk; $AS sign --ks ~/.android/debug.keystore --ks-pass pass:android /tmp/r.apk; adb install /tmp/r.apk; adb logcat -c
+cp out/kora247-unsigned.apk /tmp/r.apk; (java -jar out/apksigner.jar sign --ks ~/.android/debug.keystore --ks-pass pass:android /tmp/r.apk; adb install -r /tmp/r.apk) > out/install.txt 2>&1; adb logcat -c
 adb shell am start -n online.kora247.app/.MainActivity; sleep 15; adb exec-out screencap -p > out/release.png
 adb root; sleep 4; adb shell input keyevent HOME; adb shell am start -n online.kora247.app/.AddWidgetActivity; sleep 5
 adb shell uiautomator dump /sdcard/u.xml; adb pull /sdcard/u.xml /tmp/u.xml; XY=$(python3 -c "
