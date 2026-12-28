@@ -1,5 +1,35 @@
 [
 {
+"id": "ahly-omar-fayed-first-choice-centre-back-medical-check-prefers-europe-yassin-marei-stays-if-one-leaves-if-two-kalousha-shakoush",
+"title": "مستقبل ياسين مرعي معلق برقم واحد.. والأهلي يطمئن على إصابات عمر فايد قبل أن يطرق باب إيطاليا",
+"h1": "ياسين مرعي ينتظر<br>وعمر فايد الخيار الأول",
+"sub": "مدافع واحد يبقيه واثنان يرحلانه",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-28T15:42:43+02:00"
+},
+{
+"id": "mohamed-ibrahim-zamalek-right-back-out-since-october-5-knee-bruise-sprain-ulcer-returned-training-october-22-right-back-crisis-wadi-degla",
+"title": "قالوا كدمة ثم جزع ثم قرحة.. 84 يومًا وظهير الزمالك الشاب لم يعد إلى الملعب",
+"h1": "84 يومًا من الغياب<br>ماذا حدث لظهير الزمالك؟",
+"sub": "كدمة ثم جزع ثم قرحة",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-28T15:42:43+02:00"
+},
+{
 "id": "zamalek-fatouh-will-not-leave-january-but-renewal-file-not-opened-four-days-free-to-sign-contract-ends-season",
 "title": "«فتوح لن يرحل في يناير».. وعد من الزمالك ينقصه أهم شيء: العقد",
 "h1": "فتوح لن يرحل في يناير<br>لكن أين العقد؟",
@@ -580,36 +610,5 @@
 "hero": true,
 "section": "cup",
 "time": "2026-12-27T14:42:02+02:00"
-},
-{
-"id": "zamalek-whole-back-four-changed-since-april-pyramids-farag-ismail-hossam-bentayg-omar-gaber-doubt",
-"title": "لا أحد من رباعي أبريل.. الزمالك قد يدخل قمة بيراميدز الليلة بخط دفاع جديد بالكامل",
-"h1": "دفاع الزمالك الجديد<br>أمام بيراميدز",
-"sub": "لا أحد من رباعي أبريل",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"pyramids"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-27T14:42:02+02:00"
-},
-{
-"id": "emam-ashour-back-ahly-squad-ittihad-qamsan-four-days-from-exclusion-may-start-saudi-window-january-3",
-"title": "أربعة أيام من الاستبعاد إلى باب التشكيل.. قمصان يعيد إمام عاشور إلى الأهلي أمام الاتحاد",
-"h1": "إمام عاشور يعود<br>إلى قائمة الأهلي",
-"sub": "وقد يبدأ أساسيًا أمام الاتحاد",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-27T13:42:00+02:00"
 }
 ]
