@@ -59,7 +59,9 @@ public class MatchesWidget extends AppWidgetProvider {
       boolean egy = lid == 233 || lid == 714 || lid == 895 || lid == 12 || lid == 20 || lid == 6 || lid == 29 || lid == 1 || lid == 10; String sh = egy ? Prefs.SLUG.get(h) : null, sw = egy ? Prefs.SLUG.get(w) : null;
       int k1 = sh == null ? -1 : my.indexOf(sh), k2 = sw == null ? -1 : my.indexOf(sw), k = k1 < 0 ? k2 : k2 < 0 ? k1 : Math.min(k1, k2); if (k >= 0) rank = -100 + k;   // my clubs come first
       Match m = new Match(); m.mine = k >= 0; m.id = x.optLong("id"); m.st = st; m.rank = rank; m.gh = x.optInt("gh"); m.ga = x.optInt("ga"); m.min = x.optInt("elapsed");
-      m.home = names.optString(h, h); m.away = names.optString(w, w); m.hc = crests.optString(h, ""); m.ac = crests.optString(w, "");
+      m.home = names.optString(h, h); m.away = names.optString(w, w); JSONObject sn = d.optJSONObject("short");   // a long club name is written short here (site: tools/short_names.py, BOBOS 28 Dec)
+      if (sn != null) { String a1 = sn.optString(h, m.home), a2 = sn.optString(w, m.away); if (!a1.equals(a2)) { m.home = a1; m.away = a2; } }
+      m.hc = crests.optString(h, ""); m.ac = crests.optString(w, "");
       try { m.ts = f.parse(day + " " + x.optString("time")).getTime(); } catch (Exception e) { m.ts = 0; } l.add(m); }
     return l;
   }
