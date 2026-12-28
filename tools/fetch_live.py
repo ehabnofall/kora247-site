@@ -139,6 +139,11 @@ except Exception as e:
     print("round failed:", type(e).__name__); out["errors"]["round"] = type(e).__name__
 if rnd: out["egypt_round"] = rnd
 out["widget"] = ["مباريات اليوم", "أول مباراة بعد"]      # the titles of the Android widget (BOBOS 28 Dec: no «تُلعب الآن», some matches are over)
+try:      # short names for the widget and the lock screen (BOBOS 28 Dec); the app uses them from version 11 on
+    from short_names import SHORT as _SH
+    out["short"] = {t: _SH[a] for t, a in (out.get("names") or {}).items() if a in _SH}
+except Exception as e:
+    print("short names failed:", e)
 # 4) Crest file (assets/clubs/<slug>.png) of each team in the big leagues today, for the iPhone widget. The map is the one of live.html.
 try:
     import re

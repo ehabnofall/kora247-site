@@ -42,6 +42,14 @@ def name(en):
     return SHORT.get(SLUG.get(en)) or ALL.get(en) or ar(en)
 
 
+def card_names(h, a):
+    try:
+        from short_names import pair
+        return pair(h, a)
+    except Exception as e:
+        print("short names:", e); return h, a
+
+
 def crest(en):
     s = SLUG.get(en) or (_load(APP, {}).get("crest") or {}).get(en) or ""
     return "flag-egypt" if s == "egypt" else s
@@ -116,12 +124,13 @@ def events(fixtures, st, get, now, today):
         if not ours(f):
             continue
         k, h, a = str(f["id"]), name(f["home"]), name(f["away"])
+        ch, ca = card_names(h, a)      # long names are short on the card (tools/short_names.py)
         c = fx.setdefault(k, {})
         s, g = f["status"], [f["gh"] or 0, f["ga"] or 0]
         clubs = [SLUG[t] for t in (f["home"], f["away"]) if t in SLUG]
         url, topic = "%s/m/?a=1#match/%s" % (SITE, k), "m" + k
         # what the app draws on the glass card (Card.java): crests, names, the middle (away left, home right) and the line under it
-        add = lambda kind, title, text, mid="×", sub="": out.append((kind, clubs, title, text, url, topic, None, {"hs": crest(f["home"]), "as": crest(f["away"]), "hn": h, "an": a, "m": mid, "s": sub}))
+        add = lambda kind, title, text, mid="×", sub="": out.append((kind, clubs, title, text, url, topic, None, {"hs": crest(f["home"]), "as": crest(f["away"]), "hn": ch, "an": ca, "m": mid, "s": sub}))
         try:
             hh, mm = (int(x) for x in f["time"].split(":"))
             mins = ((datetime.datetime.strptime(today, "%Y-%m-%d") + datetime.timedelta(hours=hh - 2, minutes=mm)).replace(tzinfo=datetime.timezone.utc).timestamp() - now) / 60
@@ -160,7 +169,7 @@ def events(fixtures, st, get, now, today):
                             sc = p if p and not any("a" <= ch.lower() <= "z" for ch in p) else ""
                     except Exception as e:
                         print("app scorer:", e)
-                    add("g", "⚽ هدف %s!" % name(who), txt + (" • " + sc if sc else "") + (" • د%s" % f["elapsed"] if f.get("elapsed") else ""),
+                    add("g", "⚽ هدف %s!" % (ch if who == f["home"] else ca), txt + (" • " + sc if sc else "") + (" • د%s" % f["elapsed"] if f.get("elapsed") else ""),
                         "%d - %d" % (g[1], g[0]), " • ".join(x for x in (sc, "د%s" % f["elapsed"] if f.get("elapsed") else "") if x))
                 else:
                     add("g", "🚫 أُلغي الهدف", "%s %d - %d %s" % (h, g[0], g[1], a), "%d - %d" % (g[1], g[0]), "د%s" % f["elapsed"] if f.get("elapsed") else "")
