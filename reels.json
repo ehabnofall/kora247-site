@@ -1,5 +1,34 @@
 [
 {
+"id": "ahly-ittihad-three-results-gap-seven-nine-or-ten-pyramids-eighteen-points-left-first-stage-second-place-safe-tonight",
+"title": "7 أو 9 أو 10.. ثلاثة أرقام تنتظر الأهلي الليلة، وواحد منها فقط يُبقي حلم الدوري حيًا",
+"h1": "الأهلي الليلة:<br>7 أو 9 أو 10 نقاط؟",
+"sub": "ماذا تعني كل نتيجة أمام الاتحاد",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ittihad"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-28T16:43:03+02:00"
+},
+{
+"id": "referees-committee-postpones-round-12-analysis-busy-with-new-referees-exams-ahly-ceramica-zamalek-talaea-combined-with-round-13",
+"title": "«ضيق الوقت».. لجنة الحكام تؤجل كشف أخطاء الجولة الأكثر جدلًا، والأهلي والزمالك ينتظران",
+"h1": "لجنة الحكام تؤجل<br>تحليل الجولة 12",
+"sub": "السبب: ضيق الوقت",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-28T16:43:03+02:00"
+},
+{
 "id": "ahly-omar-fayed-first-choice-centre-back-medical-check-prefers-europe-yassin-marei-stays-if-one-leaves-if-two-kalousha-shakoush",
 "title": "مستقبل ياسين مرعي معلق برقم واحد.. والأهلي يطمئن على إصابات عمر فايد قبل أن يطرق باب إيطاليا",
 "h1": "ياسين مرعي ينتظر<br>وعمر فايد الخيار الأول",
@@ -580,35 +609,5 @@
 "hero": true,
 "section": "league",
 "time": "2026-12-27T15:41:48+02:00"
-},
-{
-"id": "mohamed-abdelmonem-nice-renewal-talks-wants-big-door-dreams-ahly-captain-contract-2028",
-"title": "نيس يفتح ملف التجديد وعبد المنعم يفكر في الباب الكبير.. وحلم شارة الأهلي ينتظر",
-"h1": "محمد عبد المنعم<br>ونيس يبحثان التجديد",
-"sub": "وعينه على نادٍ أكبر",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"nice"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-27T15:41:48+02:00"
-},
-{
-"id": "ghazl-el-mahalla-request-egyptian-super-cup-ahly-withdrew-2001-first-edition-replaced-history-repeats",
-"title": "اعتذر الأهلي فلعبت المحلة.. ما حدث في السوبر الأول قبل 25 عامًا يطرق الباب من جديد",
-"h1": "غزل المحلة يطلب<br>مقعد الأهلي في السوبر",
-"sub": "حدث من قبل في عام 2001",
-"big": "",
-"tag": "السوبر المصري",
-"clubs": [
-"ghazl-mahalla"
-],
-"club": "",
-"hero": true,
-"section": "cup",
-"time": "2026-12-27T14:42:02+02:00"
 }
 ]
