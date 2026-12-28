@@ -1,0 +1,19 @@
+name: push_test
+# Test push to one device only: tools/push_test.py
+on:
+  workflow_dispatch:
+    inputs:
+      sub: { description: "OneSignal subscription id", required: true }
+permissions:
+  contents: read
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, sparse-checkout: "tools", fetch-depth: 1 }
+      - env:
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+          SUB: ${{ github.event.inputs.sub }}
+        run: python3 tools/push_test.py "$SUB"
