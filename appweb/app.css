@@ -80,4 +80,4 @@ body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.tx,.t
 #top.sub img{height:52px}#top.sub{padding-right:0}#top.sub .bk{width:46px;min-width:46px;height:60px;justify-content:flex-start;padding-right:3px}#top.sub .bk svg{width:34px;height:34px;stroke-width:3;filter:drop-shadow(0 0 3px #000) drop-shadow(0 0 5px #000)}.tx [data-day]>span:last-child{display:none}
 .tx a.n3d,.tx a.b3d{display:block;background:var(--card);border:1px solid var(--edge);border-bottom-color:var(--low);border-radius:14px;padding:11px 14px!important;font-weight:900;line-height:1.5}.tx div:has(>a.n3d){display:grid!important;gap:9px!important}
 .st p{height:12px;border-radius:6px}.dark .st p i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)!important}
-.m>b i.dy{white-space:nowrap;font-size:13px;color:var(--ink)}.k .ls .m>b.fin i.dy{color:var(--pi)}
+.m:has(.dy){flex-wrap:wrap}.m>.dy{flex:0 0 100%;text-align:center;font-style:normal;font-size:14px;font-weight:900;color:var(--time,var(--mut));margin:-3px 0 3px}
