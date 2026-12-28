@@ -1,0 +1,14 @@
+name: App followers check
+# prints only how many phones chose clubs in the app (never the ids)
+on: { workflow_dispatch: {} }
+permissions: { contents: read, id-token: write }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools }
+      - run: |
+          cd tools; python3 -c "
+          import push_app, collections
+          s = push_app.follows(); print('phones:', len(s)); print(collections.Counter(c for _, f in s for c in f))"
