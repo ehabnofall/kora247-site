@@ -75,7 +75,7 @@ public class MatchesWidget extends AppWidgetProvider {
   static RemoteViews build(Context c, List<Match> all, int w, int h) {
     RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget); v.removeAllViews(R.id.rows);
     int n = Math.max(1, Math.min(6, (h - 52) / 46)); List<Match> l = all == null ? new ArrayList<>() : pick(all, n);
-    float rowH = Math.min(76f, (h - 52f) / Math.max(1, l.isEmpty() ? 1 : Math.max(l.size(), Math.min(n, 2)))); long now = System.currentTimeMillis();
+    float rowH = Math.min(Math.max(76f, w * .22f), (h - 52f) / Math.max(1, l.isEmpty() ? 1 : Math.max(l.size(), Math.min(n, 2)))); long now = System.currentTimeMillis();
     Match next = null; boolean live = false; for (Match x : l) { live |= x.live(); if (!x.done() && !x.live() && x.ts > now && (next == null || x.ts < next.ts)) next = x; }
     boolean count = !live && next != null && next.ts - now < 24 * 3600000L;
     v.setImageViewBitmap(R.id.head, text(c, live ? "مباريات تُلعب الآن" : count ? "أول مباراة بعد" : "مباريات اليوم", 18, Color.WHITE));
@@ -83,7 +83,7 @@ public class MatchesWidget extends AppWidgetProvider {
     if (count) { v.setChronometer(R.id.clock, SystemClock.elapsedRealtime() + (next.ts - now), null, true); if (android.os.Build.VERSION.SDK_INT >= 24) v.setChronometerCountDown(R.id.clock, true); }
     for (Match x : l) { RemoteViews r = new RemoteViews(c.getPackageName(), R.layout.row);
       r.setImageViewBitmap(R.id.pic, row(c, x, w - 20, rowH)); r.setContentDescription(R.id.pic, x.home + " " + (x.live() || x.done() ? x.gh + " - " + x.ga : "") + " " + x.away);
-      r.setViewVisibility(R.id.pulse, x.live() && !x.st.equals("HT") && !x.st.equals("P") ? View.VISIBLE : View.GONE); v.addView(R.id.rows, r); }
+      v.addView(R.id.rows, r); }
     if (l.isEmpty()) { RemoteViews r = new RemoteViews(c.getPackageName(), R.layout.row); r.setImageViewBitmap(R.id.pic, text(c, all == null ? "افتح الإنترنت لتظهر المباريات" : "لا توجد مباريات مهمة اليوم", 17, Color.WHITE)); v.addView(R.id.rows, r); }
     Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(SITE + "/m/?a=3#matches"), c, MainActivity.class);
     v.setOnClickPendingIntent(R.id.root, PendingIntent.getActivity(c, 2, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
@@ -99,6 +99,7 @@ public class MatchesWidget extends AppWidgetProvider {
 
   static Bitmap row(Context c, Match m, float wd, float hd) {
     float d = px(c); int W = (int) (wd * d), H = (int) (hd * d); Bitmap b = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888); Canvas k = new Canvas(b); Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+    float g = Math.max(1, Math.min(2.1f, Math.min(hd / 60, wd / 300))); d *= g; hd /= g;   // a tablet's wide row: everything grows with it
     float gap = 2.5f * d; RectF box = new RectF(0, gap, W, H - gap); p.setColor(m.live() ? 0x33FFFFFF : 0x1FFFFFFF); k.drawRoundRect(box, 13 * d, 13 * d, p);
     if (m.live()) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1.3f * d); p.setColor(0xAA22E55C); box.inset(d, d); k.drawRoundRect(box, 12 * d, 12 * d, p); p.setStyle(Paint.Style.FILL); }
     float cx = W / 2f, cy = H / 2f, mid = 43 * d, cr = Math.min(hd - 14, 34) * d;
@@ -106,13 +107,15 @@ public class MatchesWidget extends AppWidgetProvider {
     float room = cx - mid - 8 * d - cr - 6 * d;
     name(c, k, p, m.home, cx + mid + room / 2, cy, room, d); name(c, k, p, m.away, cx - mid - room / 2, cy, room, d);
     p.setTextAlign(Paint.Align.CENTER);
-    if (m.live() || m.done()) { p.setTypeface(tf(c, "latin-900")); p.setColor(Color.WHITE); p.setTextSize(21 * d); String s = m.ga + " - " + m.gh; k.drawText(s, cx, cy + 2 * d, p);   // drawn left to right: away left, home right
+    if (m.live() || m.done()) { p.setTypeface(tf(c, "latin-900")); p.setColor(Color.WHITE); p.setTextSize(21 * d); score(k, p, "" + m.ga, "" + m.gh, cx, cy + 2 * d);   // drawn left to right: away left, home right
       p.setTextSize(12 * d); if (m.done()) { p.setColor(0xFFC9CBD2); p.setTypeface(tf(c, "arabic-700")); k.drawText("انتهت", cx, cy + 17 * d, p); }
-      else { p.setColor(0xFF22E55C); String t = m.st.equals("HT") ? "استراحة" : m.st.equals("P") ? "ركلات" : m.min > 0 ? m.min + "'" : ""; p.setTypeface(tf(c, m.st.equals("HT") || m.st.equals("P") ? "arabic-700" : "latin-900")); k.drawText(t, m.st.equals("HT") || m.st.equals("P") ? cx : cx + 5 * d, cy + 17 * d, p); } }
+      else { p.setColor(0xFF22E55C); String t = m.st.equals("HT") ? "استراحة" : m.st.equals("P") ? "ركلات" : m.min > 0 ? m.min + "'" : ""; p.setTypeface(tf(c, m.st.equals("HT") || m.st.equals("P") ? "arabic-700" : "latin-900")); k.drawText(t, cx, cy + 17 * d, p); } }
     else { java.text.DateFormat f = new SimpleDateFormat("h:mm", Locale.US); Calendar cal = Calendar.getInstance(); cal.setTimeInMillis(m.ts); p.setTypeface(tf(c, "latin-900")); p.setColor(0xFFFFD21F); p.setTextSize(20 * d); k.drawText(f.format(new Date(m.ts)), cx, cy + 3 * d, p);
       p.setTypeface(tf(c, "arabic-700")); p.setTextSize(11.5f * d); p.setColor(0xFFE6E6E6); k.drawText(cal.get(Calendar.AM_PM) == Calendar.PM ? "مساءً" : "صباحًا", cx, cy + 17 * d, p); }
     return b;
   }
+  /** the dash stands exactly in the middle, both numbers equally far from it, whatever their width (BOBOS: symmetry) */
+  static void score(Canvas k, Paint p, String left, String right, float cx, float y) { p.setTextAlign(Paint.Align.CENTER); float z = p.getTextSize(), o = Math.max(p.measureText(left), p.measureText(right)) / 2 + z * .42f; k.drawText("-", cx, y, p); k.drawText(left, cx - o, y, p); k.drawText(right, cx + o, y, p); }
   static void name(Context c, Canvas k, Paint p, String s, float x, float cy, float room, float d) {
     p.setTypeface(tf(c, "arabic-900")); p.setColor(Color.WHITE); p.setTextAlign(Paint.Align.CENTER); float z = 16; p.setTextSize(z * d); int cut = s.length() > 6 ? s.lastIndexOf(' ') : -1;
     if (p.measureText(s) > room && cut > 0) { String a = s.substring(0, cut), b = s.substring(cut + 1); z = 13; do p.setTextSize(z * d); while (Math.max(p.measureText(a), p.measureText(b)) > room && (z -= .5f) > 8); k.drawText(a, x, cy - 2 * d, p); k.drawText(b, x, cy + 13 * d, p); return; }

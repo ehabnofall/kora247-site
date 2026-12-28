@@ -7,7 +7,7 @@ public class MainActivity extends Activity {
   WebView w; View cover, full; WebChromeClient.CustomViewCallback fullDone; FrameLayout root; View top; SwipeRefreshLayout pull; String start = ""; boolean up; long left;
 
   @Override protected void onCreate(Bundle b) { super.onCreate(b);
-    MatchesWidget.later(this, 4000); PushMessage.channels(this); PushMessage.topics(getApplicationContext()); Shell.open(this);
+    MatchesWidget.later(this, 4000); if (!no()) PushMessage.channels(this); PushMessage.topics(getApplicationContext()); Shell.open(this);
     start = address(getIntent());
     root = new FrameLayout(this); root.setBackgroundColor(INK); LinearLayout col = new LinearLayout(this); col.setOrientation(LinearLayout.VERTICAL);
     top = new View(this); top.setBackgroundColor(INK); col.addView(top, new LinearLayout.LayoutParams(-1, 0));
@@ -59,7 +59,7 @@ public class MainActivity extends Activity {
     @JavascriptInterface public String saved() { String t = Prefs.p(MainActivity.this).getString("t", ""); return t.isEmpty() ? "" : t + "|" + (Prefs.lock(MainActivity.this) ? 1 : 0); }
     @JavascriptInterface public void ready() { runOnUiThread(MainActivity.this::show); }
     @JavascriptInterface public void follow(String t, boolean ls) { if (t == null || !t.matches("[a-z:,-]{0,600}")) return; runOnUiThread(() -> { Prefs.save(MainActivity.this, t, ls); PushMessage.topics(getApplicationContext()); MatchesWidget.later(MainActivity.this, 500);
-      SharedPreferences p = Prefs.own(MainActivity.this); if (no() && !p.getBoolean("asked", false)) { p.edit().putBoolean("asked", true).apply(); requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1); } }); }
+      SharedPreferences p = Prefs.own(MainActivity.this); if (no() && !p.getBoolean("asked", false)) { p.edit().putBoolean("asked", true).apply(); PushMessage.channels(MainActivity.this); if (getApplicationInfo().targetSdkVersion >= 33) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1); } }); }
     @JavascriptInterface public void settings() { runOnUiThread(() -> { if (no() && shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
       else startActivity(Build.VERSION.SDK_INT >= 26 ? new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName()) : new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); }); }
     @JavascriptInterface public void widget() { runOnUiThread(() -> AddWidgetActivity.add(MainActivity.this)); }
