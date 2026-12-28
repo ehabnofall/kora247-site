@@ -117,6 +117,7 @@ def send(key, ids, title, text, url, topic=None, image=None):
             r.read()
 
 
+# the text of an alert is what a phone READS ALOUD (the card shows its own): no × («multiply»), no dash between the numbers (BOBOS 28 Dec)
 def events(fixtures, st, get, now, today):
     """[(kind, [clubs], title, text, url, topic, image)] and writes line-ups. First sight of a match in play sends nothing."""
     out, fx, first = [], st.setdefault("fx", {}), not st.get("ready")
@@ -143,23 +144,23 @@ def events(fixtures, st, get, now, today):
                 try:
                     if os.path.exists(os.path.join(XI, k + ".json")) or lineup(f, get("fixtures/lineups?fixture=%s" % k).get("response") or []):      # a line-up put in by hand counts too
                         c["l"] = 1
-                        add("l", "📋 التشكيل الرسمي", "%s × %s" % (h, a))
+                        add("l", "📋 التشكيل الرسمي", "%s ضد %s" % (h, a))
                 except Exception as e:
                     print("app line-up failed", k, e)
             if 0 < mins <= 31 and not c.get("b"):
                 c["b"] = 1
-                add("b", "⏰ باقي %d دقيقة" % max(1, round(mins)), "%s × %s" % (h, a))
+                add("b", "⏰ باقي %d دقيقة" % max(1, round(mins)), "%s ضد %s" % (h, a))
         elif s in ON or s in DONE:
             seen = "g" in c
             if not seen and (first or s in DONE or (f.get("elapsed") or 0) > 6):
                 c["g"], c["st"] = g, s; continue          # we join a match that is already on: no old news
             if not seen:
-                c["g"] = [0, 0]; add("s", "🟢 بدأت المباراة", "%s × %s" % (h, a), "0 - 0", "الشوط الأول")
+                c["g"] = [0, 0]; add("s", "🟢 بدأت المباراة", "%s ضد %s" % (h, a), "0 - 0", "الشوط الأول")
             if g != c["g"]:
                 up = sum(g) > sum(c["g"])
                 if up:
                     who = f["home"] if g[0] > c["g"][0] else f["away"]
-                    txt = "%s %d - %d %s" % (h, g[0], g[1], a)
+                    txt = "%s %d، %s %d" % (h, g[0], a, g[1])
                     sc = ""
                     try:
                         import match_data
@@ -172,10 +173,10 @@ def events(fixtures, st, get, now, today):
                     add("g", "⚽ هدف %s!" % (ch if who == f["home"] else ca), txt + (" • " + sc if sc else "") + (" • د%s" % f["elapsed"] if f.get("elapsed") else ""),
                         "%d - %d" % (g[1], g[0]), " • ".join(x for x in (sc, "د%s" % f["elapsed"] if f.get("elapsed") else "") if x))
                 else:
-                    add("g", "🚫 أُلغي الهدف", "%s %d - %d %s" % (h, g[0], g[1], a), "%d - %d" % (g[1], g[0]), "د%s" % f["elapsed"] if f.get("elapsed") else "")
+                    add("g", "🚫 أُلغي الهدف", "%s %d، %s %d" % (h, g[0], a, g[1]), "%d - %d" % (g[1], g[0]), "د%s" % f["elapsed"] if f.get("elapsed") else "")
                 c["g"] = g
             if s in DONE and c.get("st") not in DONE:
-                add("s", "🏁 انتهت المباراة", "%s %d - %d %s" % (h, g[0], g[1], a), "%d - %d" % (g[1], g[0]), "النتيجة النهائية")
+                add("s", "🏁 انتهت المباراة", "%s %d، %s %d" % (h, g[0], a, g[1]), "%d - %d" % (g[1], g[0]), "النتيجة النهائية")
             c["st"] = s
     st["ready"] = 1
     for k in [k for k, v in fx.items() if v.get("d", today) < (datetime.datetime.strptime(today, "%Y-%m-%d") - datetime.timedelta(days=2)).strftime("%Y-%m-%d")]:
