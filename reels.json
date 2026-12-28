@@ -1,5 +1,35 @@
 [
 {
+"id": "zamalek-two-training-sessions-sharkia-enppi-egypt-cup-thursday-banza-sherif-back-wensh-out-moetamad-returns-enppi-won-with-ten-men",
+"title": "مرانان فقط قبل مباراة لا تعوَّض.. الزمالك يستعيد مدربه وجناحه أمام فريق فاز أمس بعشرة لاعبين",
+"h1": "مرانان فقط قبل<br>الزمالك والشرقية إنبي",
+"sub": "بانزا ومعتمد يعودان والونش يغيب",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "cup",
+"time": "2026-12-28T18:42:06+02:00"
+},
+{
+"id": "pyramids-lose-mohamed-chibi-al-mokawloon-january-4-third-yellow-mokwena-league-road-long-still-far-ten-points-clear",
+"title": "ثمن الفوز على الزمالك.. بيراميدز يخسر ظهيره الأساسي، وموكوينا يرفض الاحتفال باللقب مبكرًا",
+"h1": "بيراميدز يخسر الشيبي<br>أمام المقاولون العرب",
+"sub": "موكوينا: ما زلنا بعيدين عن اللقب",
+"big": "",
+"tag": "بيراميدز",
+"clubs": [
+"pyramids"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-28T18:42:06+02:00"
+},
+{
 "id": "ahly-globe-soccer-historic-club-award-tonight-dubai-vote-58-percent-from-fourth-10-percent-real-madrid-ceremony-same-night-as-ittihad",
 "title": "من 10.6% إلى 58%.. كيف قلبت جماهير الأهلي التصويت على ريال مدريد؟ والجائزة تُعلن الليلة في دبي",
 "h1": "الأهلي أمام الريال<br>على جائزة عالمية الليلة",
@@ -577,37 +607,5 @@
 "hero": true,
 "section": "league",
 "time": "2026-12-27T17:55:59+02:00"
-},
-{
-"id": "joao-pedro-hat-trick-chelsea-3-1-coventry-first-start-two-months-eight-goals-lampard-former-club",
-"title": "غاب شهرين وعاد بهاتريك في 62 دقيقة.. جواو بيدرو يقود تشيلسي إلى الفوز على فريق لامبارد",
-"h1": "هاتريك جواو بيدرو<br>يعيد تشيلسي",
-"sub": "3-1 على كوفنتري بعد غياب شهرين",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"chelsea",
-"coventry"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-27T17:55:59+02:00"
-},
-{
-"id": "nine-players-both-shirts-zamalek-pyramids-obama-fathi-shenawy-nasser-maher-abdallah-said-791-matches",
-"title": "791 مباراة بقميص الزمالك تقف الليلة في صف بيراميدز.. تسعة لاعبين يواجهون ماضيهم في القمة",
-"h1": "9 لاعبين بين القميصين<br>في قمة الليلة",
-"sub": "791 مباراة مع الزمالك في صف بيراميدز",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"pyramids",
-"zamalek"
-],
-"club": "pyramids",
-"hero": true,
-"section": "league",
-"time": "2026-12-27T16:42:17+02:00"
 }
 ]
