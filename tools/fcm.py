@@ -58,7 +58,7 @@ if __name__ == "__main__":
     elif sys.argv[1] == "test":
         club = sys.argv[2]; M = "https://kora247.online/m/?a=2#match/1612327"; V = "الأهلي %d - %d الاتحاد السكندري"
         for a in [("b", "⏰ تجربة: باقي 30 دقيقة", "الأهلي × الاتحاد السكندري", M, "t1"), ("l", "📋 تجربة: التشكيل الرسمي", "الأهلي × الاتحاد السكندري", M, "t2"),
-                  ("s", "🟢 تجربة: بدأت المباراة", "الأهلي × الاتحاد السكندري", M, "t3"), ("g", "⚽ تجربة: هدف الأهلي!", V % (1, 0) + " • د23", M, "t4"), ("s", "🏁 تجربة: انتهت المباراة", V % (1, 0), M, "t5")]:
+                  ("s", "🟢 تجربة: بدأت المباراة", "الأهلي × الاتحاد السكندري", M, "t3"), ("g", "⚽ تجربة: هدف الأهلي!", V % (1, 0) + " • د23", M, "t4"), ("g", "🚫 تجربة: أُلغي الهدف", V % (0, 0), M, "t7"), ("s", "🏁 تجربة: انتهت المباراة", V % (1, 0), M, "t5")]:
             print(a[0], bool(send(a[0], [club], *a[1:], ttl=600)), flush=True); time.sleep(float(sys.argv[3]) if len(sys.argv) > 3 else 8)
         n = next(r for r in json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "m/news.json"), encoding="utf-8")) if club in r["c"])
         print("n", bool(send("n", [club], "Kora247", n["t"], "https://kora247.online/news/%s.html" % n["i"], "t6", "https://kora247.online/" + n["p"] if n.get("p") else None, ttl=600)))
