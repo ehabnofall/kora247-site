@@ -138,6 +138,11 @@ try:
 except Exception as e:
     print("round failed:", type(e).__name__); out["errors"]["round"] = type(e).__name__
 if rnd: out["egypt_round"] = rnd
+# when each match ended (first time we saw it over): the widget puts the last one to finish on top of the finished ones (BOBOS 28 Dec)
+_over, _was = ("FT", "AET", "PEN"), {str(f["id"]): f["status"] for f in prev.get("fixtures", [])}
+out["ended"] = {k: v for k, v in (prev.get("ended") or {}).items() if any(str(f["id"]) == k and f["status"] in _over for f in out["fixtures"])}
+for f in out["fixtures"]:
+    if f["status"] in _over and str(f["id"]) not in out["ended"] and _was.get(str(f["id"]), "FT") not in _over: out["ended"][str(f["id"])] = int(time.time())
 out["widget"] = ["مباريات اليوم", "أول مباراة بعد"]      # the titles of the Android widget (BOBOS 28 Dec: no «تُلعب الآن», some matches are over)
 try:      # short names for the widget and the lock screen (BOBOS 28 Dec); the app uses them from version 11 on
     from short_names import SHORT as _SH
