@@ -68,7 +68,76 @@
      "shares": 0
     }
    ]
+  },
+  {
+   "week_start": "2026-12-21",
+   "week_end": "2026-12-27",
+   "pages": [
+    {
+     "id": "1467601473107029",
+     "name": "Kora247.Online ",
+     "followers": 31,
+     "missing": [
+      "page_media_view",
+      "page_total_media_view_unique",
+      "page_post_engagements",
+      "page_daily_follows_unique",
+      "page_daily_unfollows_unique",
+      "page_video_views",
+      "content_monetization_earnings"
+     ],
+     "refused": {
+      "page_impressions_unique": "(#100) The value must be a valid insights metric"
+     },
+     "posts": 487,
+     "reactions": 15,
+     "comments": 0,
+     "shares": 2
+    },
+    {
+     "id": "1533671636883651",
+     "name": "Kora247 Online",
+     "followers": 26274,
+     "missing": [
+      "page_media_view",
+      "page_total_media_view_unique",
+      "page_post_engagements",
+      "page_daily_follows_unique",
+      "page_daily_unfollows_unique",
+      "page_video_views",
+      "content_monetization_earnings"
+     ],
+     "refused": {
+      "page_impressions_unique": "(#100) The value must be a valid insights metric"
+     },
+     "posts": 315,
+     "reactions": 0,
+     "comments": 0,
+     "shares": 0
+    },
+    {
+     "id": "110776003991053",
+     "name": "Kora247Online",
+     "followers": 136845,
+     "missing": [
+      "page_media_view",
+      "page_total_media_view_unique",
+      "page_post_engagements",
+      "page_daily_follows_unique",
+      "page_daily_unfollows_unique",
+      "page_video_views",
+      "content_monetization_earnings"
+     ],
+     "refused": {
+      "page_impressions_unique": "(#100) The value must be a valid insights metric"
+     },
+     "posts": 284,
+     "reactions": 1,
+     "comments": 0,
+     "shares": 1
+    }
+   ]
   }
  ],
- "updated": "2026-12-23 13:17 UTC"
+ "updated": "2026-12-28 08:16 UTC"
 }
