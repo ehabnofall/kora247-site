@@ -6,7 +6,7 @@ adb shell "echo 'chrome --disable-fre --no-default-browser-check --no-first-run 
 adb shell am set-debug-app --persistent com.android.chrome
 adb shell am start -n online.kora247.app/.MainActivity; sleep 3; adb exec-out screencap -p > out/start.png; sleep 25; adb exec-out screencap -p > out/app.png
 adb shell pm clear online.kora247.app >/dev/null; adb shell am start -n online.kora247.app/.MainActivity; sleep 18; tap(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb pull /sdcard/u.xml /tmp/u.xml >/dev/null; cp /tmp/u.xml out/u.xml; XY=$(python3 find.py "$1"); echo "tap $1 $XY" >> out/taps.txt; adb shell input tap $XY; sleep ${2:-2}; }
-tap 'الأهلي'; tap 'المصري'; adb exec-out screencap -p > out/pick.png; tap 'يلا بينا' 7; adb exec-out screencap -p > out/team.png; tap 'Allow' 5; adb exec-out screencap -p > out/team2.png; adb shell run-as online.kora247.app cat shared_prefs/k.xml >> out/taps.txt
+tap 'الأهلي'; tap 'المصري'; adb exec-out screencap -p > out/pick.png; tap 'يلا بينا' 7; adb exec-out screencap -p > out/team.png; tap 'Allow' 4; tap 'Allow' 30; adb exec-out screencap -p > out/team2.png; adb shell run-as online.kora247.app cat shared_prefs/k.xml >> out/taps.txt
 adb logcat -d | grep -i "kora247\|AndroidRuntime" | tail -80 > out/log.txt
 # the real (shrunk) build, signed here with a throw-away key: opens, and its widget lands on the home screen
 adb uninstall online.kora247.app; sleep 2; adb shell input keyevent BACK
