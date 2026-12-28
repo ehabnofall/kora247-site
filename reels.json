@@ -1,5 +1,36 @@
 [
 {
+"id": "amr-qalawa-two-contracts-ahly-january-or-summer-ceramica-no-offer-abdel-nasser-january-1-four-confirmed-exits-fouad-reda-raafat-kabaka",
+"title": "وقّع عقدين لا عقدًا واحدًا.. حيلة الأهلي لضم عمرو قلاوة مهما كان جواب سيراميكا",
+"h1": "عقدان بدلًا من عقد<br>الأهلي يؤمّن صفقة قلاوة",
+"sub": "وأربعة لاعبين تأكد رحيلهم في يناير",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ceramica"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-28T10:43:07+02:00"
+},
+{
+"id": "mohamed-salah-14-goals-second-trabzonspor-scorer-2026-in-four-months-onuachu-20-returns-january-1-fenerbahce-super-cup-january-5",
+"title": "وصل في أغسطس وكاد يلحق بهداف العام كله.. محمد صلاح يعود في أول يناير وعينه على فنربخشة",
+"h1": "محمد صلاح: 14 هدفًا<br>في أربعة أشهر",
+"sub": "يعود أول يناير قبل فنربخشة",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"trabzonspor"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-28T10:43:07+02:00"
+},
+{
 "id": "ittihad-alexandria-candidate-replace-ahly-egyptian-super-cup-ceramica-mahalla-three-teams-pyramids-masry-winner-zamalek-tonight",
 "title": "يواجهه الليلة وقد يجلس على مقعده في الدوحة.. الاتحاد السكندري يدخل سباق بديل الأهلي في السوبر",
 "h1": "الاتحاد يواجه الأهلي<br>وقد يرث مقعد السوبر",
@@ -586,36 +617,5 @@
 "hero": false,
 "section": "pros",
 "time": "2026-12-27T10:57:14+02:00"
-},
-{
-"id": "tawfik-mohamed-returns-ahly-starting-lineup-ittihad-left-back-ashour-squad-after-final-training",
-"title": "عاد من الإصابة خطوة خطوة.. توفيق محمد أساسي في يسار الأهلي أمام الاتحاد، وعاشور ينتظر كلمة اليوم",
-"h1": "توفيق محمد يعود<br>إلى تشكيل الأهلي",
-"sub": "أمام الاتحاد السكندري الاثنين",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-27T09:59:33+02:00"
-},
-{
-"id": "ittihad-free-buses-fans-al-salam-ahly-monday-fan-id-shatby-one-pm-fourth-place",
-"title": "من الشاطبي إلى السلام مجانًا.. الاتحاد السكندري ينقل جماهيره إلى القاهرة لمواجهة الأهلي",
-"h1": "أوتوبيسات مجانية<br>لجماهير الاتحاد",
-"sub": "إلى استاد السلام لمواجهة الأهلي",
-"big": "",
-"tag": "الاتحاد السكندري",
-"clubs": [
-"ittihad",
-"ahly"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-27T09:59:33+02:00"
 }
 ]
