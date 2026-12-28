@@ -1,5 +1,36 @@
 [
 {
+"id": "ittihad-alexandria-candidate-replace-ahly-egyptian-super-cup-ceramica-mahalla-three-teams-pyramids-masry-winner-zamalek-tonight",
+"title": "يواجهه الليلة وقد يجلس على مقعده في الدوحة.. الاتحاد السكندري يدخل سباق بديل الأهلي في السوبر",
+"h1": "الاتحاد يواجه الأهلي الليلة<br>وقد يرث مقعده في السوبر",
+"sub": "سيراميكا منافسه على المكان",
+"big": "",
+"tag": "السوبر المصري",
+"clubs": [
+"ahly",
+"ittihad"
+],
+"club": "ahly",
+"hero": true,
+"section": "cup",
+"time": "2026-12-28T09:42:20+02:00"
+},
+{
+"id": "ahly-heading-to-refuse-derby-county-friendly-million-dollars-same-as-zamalek-five-matches-17-days-every-four-days-january",
+"title": "مليون دولار ولا يوم واحد فارغ.. لماذا يتجه الأهلي إلى رفض السفر أمام ديربي كاونتي؟",
+"h1": "الأهلي يتجه إلى رفض<br>مليون ديربي كاونتي",
+"sub": "5 مباريات في 17 يومًا بلا يوم فارغ",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-28T09:42:20+02:00"
+},
+{
 "id": "mohamed-maarouf-referee-ahly-ittihad-tonight-31-matches-each-21-wins-16-defeats-penalties-10-for-13-against",
 "title": "31 مباراة لكل فريق وقصتان متناقضتان.. ماذا تقول صافرة محمد معروف للأهلي والاتحاد قبل مواجهة الليلة؟",
 "h1": "معروف يدير الأهلي والاتحاد:<br>31 مباراة وقصتان",
@@ -586,36 +617,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-27T09:59:33+02:00"
-},
-{
-"id": "fatouh-five-days-free-agent-zamalek-offer-20-25-million-three-seasons-libyan-clubs",
-"title": "خمسة أيام ويصبح حرًا.. الزمالك يجهز عرضًا لأحمد فتوح حتى لا يخسره بلا مقابل",
-"h1": "خمسة أيام فقط<br>أمام الزمالك وفتوح",
-"sub": "عرض تجديد لثلاثة مواسم",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-27T09:59:33+02:00"
-},
-{
-"id": "zamalek-attack-pyramids-four-goals-conceded-dabbagh-mansy-summit-tonight-ibrahim-salah",
-"title": "أربعة أهداف فقط في 12 مباراة.. كيف يكسر الزمالك جدار بيراميدز الليلة؟",
-"h1": "جدار بيراميدز<br>أمام الزمالك الليلة",
-"sub": "هل يكفي هدف واحد لحسم القمة؟",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"pyramids"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-27T08:43:16+02:00"
 }
 ]
