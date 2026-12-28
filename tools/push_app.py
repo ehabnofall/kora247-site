@@ -126,7 +126,7 @@ def events(fixtures, st, get, now, today):
             if -10 <= mins <= 60 and not c.get("l") and now - c.get("lt", 0) >= 170:
                 c["lt"] = int(now)
                 try:
-                    if lineup(f, get("fixtures/lineups?fixture=%s" % k).get("response") or []):
+                    if os.path.exists(os.path.join(XI, k + ".json")) or lineup(f, get("fixtures/lineups?fixture=%s" % k).get("response") or []):      # a line-up put in by hand counts too
                         c["l"] = 1
                         add("l", "📋 التشكيل الرسمي", "%s × %s" % (h, a))
                 except Exception as e:
