@@ -92,7 +92,7 @@
      "posts": 487,
      "reactions": 15,
      "comments": 0,
-     "shares": 2
+     "shares": 1
     },
     {
      "id": "1533671636883651",
@@ -118,7 +118,7 @@
     {
      "id": "110776003991053",
      "name": "Kora247Online",
-     "followers": 136845,
+     "followers": 136842,
      "missing": [
       "page_media_view",
       "page_total_media_view_unique",
@@ -139,5 +139,5 @@
    ]
   }
  ],
- "updated": "2026-12-28 08:16 UTC"
+ "updated": "2026-12-28 17:40 UTC"
 }
