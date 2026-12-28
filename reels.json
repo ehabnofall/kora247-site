@@ -1,5 +1,33 @@
 [
 {
+"id": "zamalek-insist-appeal-moetamad-gamal-ban-one-week-before-wadi-degla-appeals-committee-stands-phone-only-zed-january-27-fines-300-thousand",
+"title": "من المدرج وبالهاتف.. الزمالك يقاتل لإعادة معتمد جمال قبل مباراة دجلة، والوقت أسبوع واحد",
+"h1": "الزمالك يقاتل لإعادة<br>مدربه قبل مباراة دجلة",
+"sub": "العقوبة: المدرج والهاتف فقط",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-28T21:42:33+02:00"
+},
+{
+"id": "official-assem-salah-national-bank-head-coach-replaces-ayman-el-ramady-first-match-pyramids-egypt-cup-thursday-three-days",
+"title": "رسميًا.. عاصم صلاح مدربًا للبنك الأهلي، وهدية البداية: بيراميدز بعد ثلاثة أيام",
+"h1": "رسميًا: عاصم صلاح<br>مدربًا للبنك الأهلي",
+"sub": "البداية أمام بيراميدز الخميس",
+"big": "",
+"tag": "كأس مصر",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "cup",
+"time": "2026-12-28T21:42:33+02:00"
+},
+{
 "id": "mamdouh-abbas-donation-zamalek-staff-wages-not-players-hossam-el-mandouh-players-deadline-before-wadi-degla-january-4-dues",
 "title": "ملايين ممدوح عباس تصل إلى الزمالك.. وأمين الصندوق يصدم اللاعبين: ليست لكم",
 "h1": "ملايين ممدوح عباس<br>للموظفين لا للاعبين",
@@ -571,37 +599,5 @@
 "hero": false,
 "section": "world",
 "time": "2026-12-27T20:43:19+02:00"
-},
-{
-"id": "official-ahly-squad-ittihad-emam-ashour-yassin-marei-dabis-moawad-in-hany-yasser-saaey-abdallah-out-23-players",
-"title": "رسميًا.. أربعة يدخلون وأربعة يخرجون: قائمة الأهلي أمام الاتحاد تعيد إمام عاشور وتكشف ثغرة واحدة",
-"h1": "قائمة الأهلي الرسمية<br>أمام الاتحاد",
-"sub": "عاشور يعود وهاني وياسر خارجها",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ittihad"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-27T19:47:01+02:00"
-},
-{
-"id": "omar-gaber-starts-mansy-bench-zamalek-six-survivors-april-win-pyramids-seven-changes-smouha-official",
-"title": "جابر يقلب التوقعات ومنسي يجلس.. ستة ناجين من ليلة أبريل يبدأون مع الزمالك أمام بيراميدز",
-"h1": "جابر يبدأ<br>ومنسي على الدكة",
-"sub": "6 لاعبين من فوز أبريل",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"zamalek",
-"pyramids"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-27T19:47:01+02:00"
 }
 ]
