@@ -3,7 +3,7 @@
 <string name="widget_name">مباريات اليوم</string>
 <string name="widget_desc">أهم مباريات اليوم ومواعيدها والنتيجة لحظة بلحظة</string>
 <string name="s_matches">مباريات اليوم</string><string name="s_news">آخر الأخبار</string><string name="s_table">جدول الدوري</string><string name="s_widget">أضف المباريات لشاشتك</string>
-<string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://kora247.online\"}}]</string>
 <color name="ink">#0d0d0f</color><color name="white">#ffffff</color>
-<style name="Launch" parent="android:Theme.Translucent.NoTitleBar"/>
+<style name="Launch" parent="android:Theme.Material.NoActionBar"><item name="android:windowBackground">@color/ink</item><item name="android:colorAccent">#d01015</item></style>
+<style name="Clear" parent="android:Theme.Translucent.NoTitleBar"/>
 </resources>

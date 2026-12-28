@@ -2,7 +2,7 @@ plugins { id 'com.android.application' version '8.13.0'; id 'com.google.gms.goog
 android { namespace 'online.kora247.app'; compileSdk 36
  defaultConfig { applicationId 'online.kora247.app'; minSdk 24; targetSdk 36; versionCode Integer.parseInt(System.getenv('VCODE') ?: '1'); versionName '1.0.' + versionCode }
  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
- buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt') } }
+ buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-app.pro' } }
  lint { checkReleaseBuilds false; abortOnError false } }
-dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.6.2'; implementation 'com.google.firebase:firebase-messaging:25.0.0' }
+dependencies { implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'; implementation 'com.google.firebase:firebase-messaging:25.0.0' }
 if (file('google-services.json').exists()) apply plugin: 'com.google.gms.google-services'

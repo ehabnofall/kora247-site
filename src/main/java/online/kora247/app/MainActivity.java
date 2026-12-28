@@ -1,10 +1,71 @@
 package online.kora247.app;
-import android.content.pm.PackageManager; import android.os.Bundle; import com.google.androidbrowserhelper.trusted.TwaLauncher;
-public class MainActivity extends com.google.androidbrowserhelper.trusted.LauncherActivity {
-  static final String CHROME = "com.android.chrome";
-  @Override protected void onCreate(Bundle b) { super.onCreate(b); MatchesWidget.later(this, 4000); PushMessage.channels(this); PushMessage.topics(getApplicationContext()); }
-  /** Always Chrome when the phone has it: with Samsung's own browser as default the alerts were accepted but never shown (BOBOS's phone, 28 Dec 2026). */
-  @Override protected TwaLauncher createTwaLauncher() {
-    try { if (getPackageManager().getApplicationInfo(CHROME, 0).enabled) return new TwaLauncher(this, CHROME); } catch (PackageManager.NameNotFoundException e) { /* no Chrome: the default browser */ }
-    return super.createTwaLauncher(); }
+import android.Manifest; import android.app.Activity; import android.content.*; import android.content.pm.*; import android.graphics.Color; import android.net.Uri; import android.os.*; import android.provider.Settings; import android.view.*; import android.webkit.*; import android.widget.*;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout; import org.json.JSONObject;
+/** The app itself: its screens live inside the app (Shell), no browser and no page of the website is ever shown (BOBOS 28 Dec 2026). */
+public class MainActivity extends Activity {
+  static final String HOME = MatchesWidget.SITE + "/m/index.html"; static final int INK = 0xFF0D0D0F;
+  WebView w; View cover, full; WebChromeClient.CustomViewCallback fullDone; FrameLayout root; View top; SwipeRefreshLayout pull; String start = ""; boolean up;
+
+  @Override protected void onCreate(Bundle b) { super.onCreate(b);
+    MatchesWidget.later(this, 4000); PushMessage.channels(this); PushMessage.topics(getApplicationContext()); Shell.open(this);
+    start = address(getIntent());
+    root = new FrameLayout(this); root.setBackgroundColor(INK); LinearLayout col = new LinearLayout(this); col.setOrientation(LinearLayout.VERTICAL);
+    top = new View(this); top.setBackgroundColor(INK); col.addView(top, new LinearLayout.LayoutParams(-1, 0));
+    pull = new SwipeRefreshLayout(this); pull.setColorSchemeColors(0xFFD01015); w = new WebView(this); w.setBackgroundColor(INK); pull.addView(w, new ViewGroup.LayoutParams(-1, -1)); col.addView(pull, new LinearLayout.LayoutParams(-1, 0, 1)); root.addView(col, new FrameLayout.LayoutParams(-1, -1));
+    FrameLayout c = new FrameLayout(this); c.setBackgroundColor(INK); ImageView logo = new ImageView(this); logo.setImageResource(R.drawable.logo); logo.setAdjustViewBounds(true); float d = getResources().getDisplayMetrics().density; c.addView(logo, new FrameLayout.LayoutParams((int) (260 * d), -2, Gravity.CENTER)); cover = c; root.addView(c, new FrameLayout.LayoutParams(-1, -1));
+    setContentView(root); getWindow().setStatusBarColor(Color.TRANSPARENT);
+    if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false); else root.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+    root.setOnApplyWindowInsetsListener((v, i) -> { int t, z, l, r;
+      if (Build.VERSION.SDK_INT >= 30) { android.graphics.Insets s = i.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime()); t = s.top; z = s.bottom; l = s.left; r = s.right; }
+      else { t = i.getSystemWindowInsetTop(); z = i.getSystemWindowInsetBottom(); l = i.getSystemWindowInsetLeft(); r = i.getSystemWindowInsetRight(); }
+      top.getLayoutParams().height = t; top.requestLayout(); col.setPadding(l, 0, r, z); return i; });
+    pull.setOnRefreshListener(() -> { js("k247Refresh()"); new Handler(Looper.getMainLooper()).postDelayed(() -> pull.setRefreshing(false), 1500); });
+    WebSettings s = w.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setMediaPlaybackRequiresUserGesture(false); s.setAllowFileAccess(false); s.setAllowContentAccess(false); s.setSupportZoom(false); s.setTextZoom(Math.max(90, Math.min(115, Math.round(100 * getResources().getConfiguration().fontScale))));
+    w.setOverScrollMode(View.OVER_SCROLL_NEVER); w.setVerticalScrollBarEnabled(false); w.addJavascriptInterface(new Phone(), "K247App");
+    if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
+    w.setWebViewClient(new WebViewClient() {
+      @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return Shell.serve(getApplicationContext(), r); }
+      /** nothing ever takes the place of our screens: addresses of ours become a screen, the rest opens in its own app */
+      @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { Uri u = r.getUrl(); if ("kora247.online".equals(u.getHost())) js("k247Open(" + JSONObject.quote(u.toString()) + ")"); else outside(u.toString()); return true; }
+      @Override public void onPageFinished(WebView v, String u) { new Handler(Looper.getMainLooper()).postDelayed(MainActivity.this::show, 2500); }
+      @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail x) { recreate(); return true; }
+    });
+    w.setWebChromeClient(new WebChromeClient() {
+      @Override public void onShowCustomView(View v, CustomViewCallback k) { if (full != null) { k.onCustomViewHidden(); return; } full = v; fullDone = k; v.setBackgroundColor(Color.BLACK); root.addView(v, new FrameLayout.LayoutParams(-1, -1)); bars(false); }
+      @Override public void onHideCustomView() { if (full == null) return; root.removeView(full); full = null; fullDone = null; bars(true); }
+      @Override public android.graphics.Bitmap getDefaultVideoPoster() { return android.graphics.Bitmap.createBitmap(1, 1, android.graphics.Bitmap.Config.ARGB_8888); }
+      @Override public boolean onConsoleMessage(ConsoleMessage m) { android.util.Log.i("Kora247", "page: " + m.message() + " " + m.lineNumber()); return true; }
+    });
+    w.loadUrl(HOME); }
+
+  void bars(boolean on) { if (Build.VERSION.SDK_INT >= 30) { WindowInsetsController c = getWindow().getInsetsController(); if (c != null) { c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE); if (on) c.show(WindowInsets.Type.systemBars()); else c.hide(WindowInsets.Type.systemBars()); } }
+    else root.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | (on ? 0 : View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY)); }
+  void show() { if (up) return; up = true; cover.animate().alpha(0).setDuration(220).withEndAction(() -> root.removeView(cover)); Shell.fresh(getApplicationContext()); }
+  void js(String x) { w.evaluateJavascript(x, null); }
+  static String address(Intent i) { Uri u = i == null ? null : i.getData(); return u != null && "https".equals(u.getScheme()) && "kora247.online".equals(u.getHost()) ? u.toString() : ""; }
+  void outside(String u) { try { if (u.matches("(?i)(https?|mailto|tel):.*")) startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (ActivityNotFoundException e) { Toast.makeText(this, "لا يوجد تطبيق يفتح هذا الرابط", Toast.LENGTH_SHORT).show(); } }
+
+  @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); String u = address(i); if (!u.isEmpty()) { if (up) js("k247Open(" + JSONObject.quote(u) + ")"); else start = u; } }
+  @Override public void onBackPressed() { if (full != null) { fullDone.onCustomViewHidden(); return; } w.evaluateJavascript("window.k247Back?k247Back():0", r -> { if (!"1".equals(r)) moveTaskToBack(true); }); }
+  @Override protected void onPause() { super.onPause(); w.evaluateJavascript("[].forEach.call(document.querySelectorAll('video'),function(x){x.pause()})", null); w.onPause(); }
+  @Override protected void onResume() { super.onResume(); w.onResume(); }
+  @Override protected void onDestroy() { root.removeAllViews(); w.destroy(); super.onDestroy(); }
+
+  /** what the screens ask of the phone (window.K247App); only our own screens are ever loaded */
+  class Phone {
+    @JavascriptInterface public String start() { String u = start; start = ""; return u; }
+    @JavascriptInterface public String saved() { String t = Prefs.p(MainActivity.this).getString("t", ""); return t.isEmpty() ? "" : t + "|" + (Prefs.lock(MainActivity.this) ? 1 : 0); }
+    @JavascriptInterface public void ready() { runOnUiThread(MainActivity.this::show); }
+    @JavascriptInterface public void follow(String t, boolean ls) { if (t == null || !t.matches("[a-z:,-]{0,600}")) return; runOnUiThread(() -> { Prefs.save(MainActivity.this, t, ls); PushMessage.topics(getApplicationContext()); MatchesWidget.later(MainActivity.this, 500);
+      SharedPreferences p = Prefs.own(MainActivity.this); if (no() && !p.getBoolean("asked", false)) { p.edit().putBoolean("asked", true).apply(); requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1); } }); }
+    @JavascriptInterface public void settings() { runOnUiThread(() -> { if (no() && shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
+      else startActivity(Build.VERSION.SDK_INT >= 26 ? new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName()) : new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); }); }
+    @JavascriptInterface public void widget() { runOnUiThread(() -> AddWidgetActivity.add(MainActivity.this)); }
+    @JavascriptInterface public void share(String t, String u) { runOnUiThread(() -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, t).putExtra(Intent.EXTRA_TEXT, t + "\n" + u), null))); }
+    @JavascriptInterface public void open(String u) { runOnUiThread(() -> outside(u)); }
+    @JavascriptInterface public void bars(boolean dark) { runOnUiThread(() -> { int c = dark ? 0xFF1B1B20 : Color.WHITE; root.setBackgroundColor(c); w.setBackgroundColor(dark ? 0xFF101013 : 0xFFF1F2F5); getWindow().setNavigationBarColor(c);
+      if (Build.VERSION.SDK_INT >= 30) { WindowInsetsController k = getWindow().getInsetsController(); if (k != null) k.setSystemBarsAppearance(dark ? 0 : WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS, WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS | WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS); }
+      else if (!dark) getWindow().setNavigationBarColor(INK); }); }
+    boolean no() { return Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED; }
+  }
 }

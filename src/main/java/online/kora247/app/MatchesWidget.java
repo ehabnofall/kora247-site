@@ -85,7 +85,7 @@ public class MatchesWidget extends AppWidgetProvider {
       r.setImageViewBitmap(R.id.pic, row(c, x, w - 20, rowH)); r.setContentDescription(R.id.pic, x.home + " " + (x.live() || x.done() ? x.gh + " - " + x.ga : "") + " " + x.away);
       r.setViewVisibility(R.id.pulse, x.live() && !x.st.equals("HT") && !x.st.equals("P") ? View.VISIBLE : View.GONE); v.addView(R.id.rows, r); }
     if (l.isEmpty()) { RemoteViews r = new RemoteViews(c.getPackageName(), R.layout.row); r.setImageViewBitmap(R.id.pic, text(c, all == null ? "افتح الإنترنت لتظهر المباريات" : "لا توجد مباريات مهمة اليوم", 17, Color.WHITE)); v.addView(R.id.rows, r); }
-    Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(SITE + "/m/?a=2#matches"), c, MainActivity.class);
+    Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(SITE + "/m/?a=3#matches"), c, MainActivity.class);
     v.setOnClickPendingIntent(R.id.root, PendingIntent.getActivity(c, 2, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
     return v;
   }

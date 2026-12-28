@@ -1,0 +1,1 @@
+<resources><style name="Launch" parent="android:Theme.Material.NoActionBar"><item name="android:windowBackground">@color/ink</item><item name="android:colorAccent">#d01015</item><item name="android:windowSplashScreenBackground">@color/ink</item></style></resources>
