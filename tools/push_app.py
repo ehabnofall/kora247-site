@@ -182,6 +182,30 @@ def lineup(f, resp):
     return True
 
 
+def old_lineups(st, get, most=5):
+    """line-ups of matches already on or over that have none yet (BOBOS 28 Dec): a few at each poll, two tries each, never an alert"""
+    tried, rows = st.setdefault("xt", {}), {}
+    for m in _load(os.path.join(ROOT, "live/matches/index.json"), []):
+        rows[m["id"]] = (m["ts"], m["h"], m["a"], m["st"])
+    for r in _load(APP, {}).get("m") or []:
+        rows[r[0]] = (r[1], r[2], r[3], r[4])
+    n = 0
+    for i, (ts, h, a, s) in sorted(rows.items(), key=lambda x: -x[1][0]):
+        if s in ("NS", "TBD", "PST", "CANC") or tried.get(str(i), 0) >= 2 or os.path.exists(os.path.join(XI, "%s.json" % i)):
+            continue
+        if n >= most:
+            break
+        n += 1
+        try:
+            ok = lineup({"id": i, "home": h, "away": a}, get("fixtures/lineups?fixture=%s" % i).get("response") or [])
+        except Exception as e:
+            print("old line-up:", e); break
+        if not ok:
+            tried[str(i)] = tried.get(str(i), 0) + 1
+    for i in [i for i in tried if int(i) not in rows]:
+        tried.pop(i)
+
+
 def news(st, now):
     """club stories: 5 minutes after they are on the site, 3 at most each time"""
     out, seen = [], st.setdefault("news", {})
@@ -226,5 +250,9 @@ def push(fixtures, get, key, today, now=None, subs=None, post=send):
                     post(key, ids, title, text, url, topic, image); n += len(ids)
                 except Exception as e:
                     print("app push failed:", e)
+    try:
+        old_lineups(st, get)
+    except Exception as e:
+        print("old line-ups:", e)
     _save(STATE, st)
     return [e[2:4] for e in ev], n
