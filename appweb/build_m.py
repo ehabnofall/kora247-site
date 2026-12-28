@@ -46,7 +46,11 @@ def make(SITE, stories, tags):
         for x in json.load(open(f'{SITE}/live/tables.json', encoding='utf-8'))['leagues'].values(): used |= {q['team'] for q in x['rows']}
     except Exception as e: print('app names:', e)
     nm = {k: v for k, v in nm.items() if k in used or not used}
-    names = json.dumps({"l": [[x[1], x[2]] for x in get('LG')], "n": nm, "c": {k: cl[v] for k, v in nm.items() if v in cl}}, ensure_ascii=False, separators=(',', ':'))
+    # shirt colour of every club we know, for matches whose real shirt did not come with the numbers (same as match.html)
+    mh = open(f'{SITE}/match.html', encoding='utf-8').read()
+    kc, cn = (dec.raw_decode(mh[re.search(r'[ ,]%s=' % k, mh).end():])[0] for k in ('KC', 'CL'))
+    shirt = {n: kc[s] for n, s in cn.items() if s in kc}
+    names = json.dumps({"l": [[x[1], x[2]] for x in get('LG')], "n": nm, "c": {k: cl[v] for k, v in nm.items() if v in cl}, "k": shirt}, ensure_ascii=False, separators=(',', ':'))
     open(f'{SITE}/m/names.json', 'w', encoding='utf-8').write(names)
     for x in ('widget', 'bg-blue', 'bg-green', 'hd-red', 'hd-blue', 'hd-green'): shutil.copy(f'{H}/appweb/{x}.webp', f'{SITE}/m/{x}.webp')
     js = 'var CLUBS=' + json.dumps(clubs, ensure_ascii=False) + ';\n' + js
@@ -60,7 +64,7 @@ def make(SITE, stories, tags):
     html = ('<!DOCTYPE html>\n<html lang="ar" dir="rtl" translate="no">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>Kora247</title>\n<meta name="robots" content="noindex">\n<meta name="google" content="notranslate">\n'
             '<meta name="description" content="تطبيق Kora247: فريقك ومبارياته وأخباره وإشعاراته في مكان واحد.">\n<meta name="theme-color" content="#0d0d0f">\n<link rel="icon" href="/assets/icon-192.png">\n<link rel="apple-touch-icon" href="/assets/icon-192.png">\n'
             f'<script>try{{var l=localStorage.getItem("k247app-look")||(localStorage.getItem("k247app-dark")==="1"?"dark":"");document.documentElement.className=l==="dark"?"dark k dk":/^(red|blue|green)$/.test(l)?"dark k "+l:"k wh"}}catch(e){{}}</script>\n<style>{ff}</style>\n<link rel="stylesheet" href="/m/app.css?v={ver(css)}">\n{ga}\n</head>\n<body>\n'
-            '<header id="top"><button class="bk" data-back="1" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><img src="/assets/logo-clear.png" alt="Kora247" width="120" height="46"><span class="en"><button id="sh" data-share="1" aria-label="شارك"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button id="bl" data-go="alerts" aria-label="إشعاراتي">🔔</button></span></header>\n<div id="net" hidden>مفيش إنترنت دلوقتي. دي آخر معلومات وصلت</div>\n<main id="v"></main>\n<nav id="nav">'
+            '<header id="top"><button class="bk" data-back="1" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><img src="/assets/logo-clear.png" alt="Kora247" width="120" height="46"><span class="en"><button id="bl" data-go="alerts" aria-label="إشعاراتي">🔔</button></span></header>\n<div id="net" hidden>مفيش إنترنت دلوقتي. دي آخر معلومات وصلت</div>\n<main id="v"></main>\n<nav id="nav">'
             + ''.join(f'<button data-go="{k}"><svg viewBox="0 0 24 24">{p}</svg>{t}</button>' for k, t, p in ico) +
             f'</nav>\n<script src="/assets/live-core.js?v={core}"></script>\n<script src="/m/app.js?v={ver(js)}"></script>\n</body>\n</html>\n')
     open(f'{SITE}/m/index.html', 'w', encoding='utf-8').write(html)
