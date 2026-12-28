@@ -23,11 +23,11 @@ function row(f){var live=LIVE[f.status],sc=(f.gh==null?'–':f.gh)+' : '+(f.ga==
  '<span dir="ltr" style="unicode-bidi:isolate;font-weight:900;font-size:18px;min-width:64px;text-align:center;'+(live?'color:#ff4d4d':'')+'">'+esc(f.ga==null?'–':f.ga)+' : '+esc(f.gh==null?'–':f.gh)+'</span>'+
  '<span style="font-weight:800;text-align:left">'+tle(f.away)+'</span>'+
  '<span style="font-size:13px;color:'+(live?'#ff4d4d':'#9a9a9a')+';font-weight:700;min-width:70px;text-align:left">'+esc(st)+(KMI[f.id]?'<a href="/match.html?id='+f.id+'" style="display:block;color:#ff7a7a;font-weight:900;text-decoration:underline;margin-top:3px">الأحداث والأرقام</a>':'')+'</span></div>';}
-var prev=null,snd=false;try{snd=localStorage.getItem('k247_snd')==='1';}catch(x){}
-var A={goal:new Audio('/assets/sounds/goal.mp3'),ht:new Audio('/assets/sounds/whistle-half.mp3?v=2'),ft:new Audio('/assets/sounds/whistle-full.mp3?v=2')};
-function play(k){if(snd){try{A[k].muted=false;A[k].currentTime=0;A[k].play();}catch(x){}}}
+var prev=null,snd=false,SC=false;try{SC=!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches||sessionStorage.getItem('k247_app'));}catch(x){}try{snd=localStorage.getItem('k247_snd')==='1'||(SC&&localStorage.getItem('k247_snd')!=='0');}catch(x){}
+var A={goal:new Audio('/assets/sounds/app/goal.mp3'),ht:new Audio('/assets/sounds/app/whistle_start.mp3'),ft:new Audio('/assets/sounds/app/whistle_end.mp3')};
+function play(k,t){if(snd&&(t||!SC)){try{A[k].muted=false;A[k].currentTime=0;A[k].play();}catch(x){}}}
 function sbtn(){var b=document.getElementById('snd-btn');if(b)b.textContent=snd?'🔊 الأصوات مفعّلة (اضغط للإيقاف)':'🔈 فعّل صوت الأهداف وصافرة الحكم';}
-window.k247Snd=function(){unlock();snd=!snd;try{localStorage.setItem('k247_snd',snd?'1':'0');}catch(x){}sbtn();if(snd)play('ft');};
+window.k247Snd=function(){unlock();snd=!snd;try{localStorage.setItem('k247_snd',snd?'1':'0');}catch(x){}sbtn();if(snd)play('ft',1);};
 function events(d){var now={};(d.fixtures||[]).forEach(function(f){if(!TOP[f.league_id])return;now[f.id]=f;
  var o=prev&&prev[f.id];if(!o)return;
  var g0=(o.gh||0)+(o.ga||0),g1=(f.gh||0)+(f.ga||0);
@@ -54,9 +54,9 @@ sbtn();load();setInterval(load,30000);
 function toast(t){var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#d90f0f;color:#fff;font:900 20px Cairo,sans-serif;padding:14px 26px;border-radius:999px;z-index:9999;box-shadow:0 8px 22px rgba(0,0,0,.6)';document.body.appendChild(d);setTimeout(function(){d.remove();},2600);}
 function unlock(){['goal','ht','ft'].forEach(function(k){try{var a=A[k];a.muted=true;var pr=a.play();if(pr&&pr.then)pr.then(function(){if(a.muted){a.pause();a.currentTime=0;a.muted=false;}}).catch(function(){a.muted=false;});}catch(x){}});}
 window.k247Test=function(){unlock();snd=true;try{localStorage.setItem('k247_snd','1');}catch(x){}sbtn();
- setTimeout(function(){toast('⚽ جووول! (تجربة)');play('goal');},700);
- setTimeout(function(){toast('⏸ نهاية الشوط الأول (تجربة)');play('ht');},4000);
- setTimeout(function(){toast('🏁 نهاية المباراة (تجربة)');play('ft');},8000);};
+ setTimeout(function(){toast('⚽ جووول! (تجربة)');play('goal',1);},700);
+ setTimeout(function(){toast('⏸ نهاية الشوط الأول (تجربة)');play('ht',1);},4000);
+ setTimeout(function(){toast('🏁 نهاية المباراة (تجربة)');play('ft',1);},8000);};
 if(/[?&]test/.test(location.search)){var tb=document.createElement('button');tb.textContent='🔔 جرّب أصوات الجون والصافرة';tb.className='b3d';tb.style.cssText='font-family:inherit;font-weight:800;font-size:16px;padding:12px 20px;border-radius:999px;border:0;cursor:pointer';tb.onclick=window.k247Test;var sb=document.getElementById('snd-btn');sb.parentNode.appendChild(tb);}
 })();
 </script>"""

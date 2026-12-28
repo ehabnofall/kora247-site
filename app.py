@@ -327,6 +327,8 @@ _sp.run(['python3', f'{os.path.dirname(os.path.abspath(__file__))}/bot/make_bot.
 BOTTAG = '<script src="/assets/bot.js?v=%s" defer></script>\n' % _hl.md5(open(f'{SITE}/assets/bot.js', 'rb').read()).hexdigest()[:8]
 _sh.copyfile('/home/claude/gen/sky.js', f'{SITE}/assets/sky.js')
 BOTTAG += '<script src="/assets/sky.js?v=%s" defer></script>\n' % _hl.md5(open('/home/claude/gen/sky.js', 'rb').read()).hexdigest()[:8]
+_sh.copyfile('/home/claude/gen/sounds.js', f'{SITE}/assets/sounds.js')   # the app's sounds on the home-screen shortcut
+BOTTAG += '<script src="/assets/sounds.js?v=%s" defer></script>\n' % _hl.md5(open('/home/claude/gen/sounds.js', 'rb').read()).hexdigest()[:8]
 
 # BOBOS 24 Dec: the WhatsApp ad stands in a fixed card on the home page, right under the social icons (tap the picture = plays with sound)
 for _n in ('wa-ad.mp4', 'wa-ad.jpg'):
