@@ -212,6 +212,14 @@ def push(fixtures, get, key, today, now=None, subs=None, post=send):
         except Exception as e:
             print("app followers not read:", e); subs = []
         for kind, clubs, title, text, url, topic, image in ev:
+            if os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL") and post is send:      # the Android app: straight through Firebase
+                try:
+                    import fcm
+                    fcm.send(kind, clubs, title, text, url.replace("?a=1", "?a=2"), topic, image)
+                    if kind in "gs":
+                        fcm.send("x", clubs, ttl=300)
+                except Exception as e:
+                    print("app firebase:", e)
             ids = [s for s, fo in subs if any(kind in fo.get(c, "") for c in clubs)]
             if ids and key:
                 try:
