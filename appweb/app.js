@@ -106,6 +106,8 @@ var sent='',st=0;
 function sync(){clearTimeout(st);st=setTimeout(function(){if(!P||!OS)return;var id;try{id=OS.User.PushSubscription.id;}catch(x){}if(!id)return;try{OS.User.addTag('app','1');}catch(x){}
  var b=JSON.stringify({sub:id,follow:P.f});if(b===sent)return;fetch('https://jhgowslwawyoiqevhivz.supabase.co/functions/v1/kora-follow',{method:'POST',headers:{'Content-Type':'application/json'},body:b}).then(function(r){if(r.ok)sent=b;}).catch(function(){});},900);}
 function perm(){OneSignalDeferred.push(function(o){var p=o.Notifications.permission?o.User.PushSubscription.optIn():o.Notifications.requestPermission();return Promise.resolve(p).catch(function(){}).then(function(){sync();if(R==='alerts')paint(1);});});}
+/* Android: its own permission question comes first; ask the browser's when this page is in front again */
+function later(){var n=0;(function w(){if(asked()!==false)return;if(DROID&&(n<2||!document.hasFocus())&&n<60){n++;setTimeout(w,700);return;}perm();})();}
 /* the Android part (widget + lock screen) learns the clubs through its own private link */
 function tellPhone(){if(!DROID||!P)return;location.href='intent://follow?t='+[P.main].concat(Object.keys(P.f).filter(function(s){return s!==P.main;})).join(',')+'&ls='+(P.ls===0?0:1)+'#Intent;scheme=kora247;package=online.kora247.app;end';}
 document.addEventListener('click',function(ev){var b=ev.target.closest('button,a');if(!b)return;var d=b.dataset;
@@ -113,7 +115,7 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('button,a
  else if(d.md){MD=d.md;paint();show();}else if(d.nf){NF=d.nf;NC=20;paint();show();}else if(d.more){NC+=20;paint(1);}
  else if(d.tab){X[route()[1]].tab=d.tab;paint(1);}
  else if(d.pk){var i=pick.indexOf(d.pk);if(i<0)pick.push(d.pk);else pick.splice(i,1);paint(1);}
- else if(d.done){if(!pick.length)return;var o=P||{},f={};pick.forEach(function(s,i){f[s]=o.f&&o.f[s]!=null?o.f[s]:i?'g':'glbn';});var was=!!P;P={main:pick[0],f:f,ls:o.ls===0?0:1};pick=null;save();tellPhone();setTimeout(function(){if(asked()===false)perm();},DROID?900:50);if(was)history.back();else{location.hash='team';paint();loop();}}
+ else if(d.done){if(!pick.length)return;var o=P||{},f={};pick.forEach(function(s,i){f[s]=o.f&&o.f[s]!=null?o.f[s]:i?'g':'glbn';});var was=!!P;P={main:pick[0],f:f,ls:o.ls===0?0:1};pick=null;save();tellPhone();later();if(was)history.back();else{location.hash='team';paint();loop();}}
  else if(d.al){var x=P.f[d.al];P.f[d.al]=has(x,d.k)?x.replace(d.k,''):x+d.k;save();paint(1);}
  else if(d.main){P.main=d.main;save();paint();tellPhone();}
  else if(d.ls){P.ls=P.ls===0?1:0;save();paint(1);tellPhone();}
