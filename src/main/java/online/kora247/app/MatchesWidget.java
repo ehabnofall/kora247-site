@@ -13,14 +13,13 @@ public class MatchesWidget extends AppWidgetProvider {
   /** order of importance: same competitions as the site's live page */
   static final int[] TOP = {233,714,895,12,20,6,29,1,2,3,39,140,135,78,61,307,48,45,143,137,81,66,203};
 
-  static class Match { long id, ts; String home, away, hc, ac, st; int gh, ga, min, rank; boolean live() { return ON.contains(st); } boolean done() { return DONE.contains(st); } }
+  static class Match { long id, ts; String home, away, hc, ac, st; int gh, ga, min, rank; boolean mine; boolean live() { return ON.contains(st); } boolean done() { return DONE.contains(st); } }
 
   @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) { refresh(c); }
   @Override public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, Bundle o) { refresh(c); }
-  @Override public void onReceive(Context c, Intent i) { if (TICK.equals(i.getAction())) refresh(c); else super.onReceive(c, i); }
-  @Override public void onDisabled(Context c) { alarm(c).cancel(tick(c)); }
   static AlarmManager alarm(Context c) { return (AlarmManager) c.getSystemService(Context.ALARM_SERVICE); }
-  static PendingIntent tick(Context c) { return PendingIntent.getBroadcast(c, 1, new Intent(c, MatchesWidget.class).setAction(TICK), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE); }
+  static PendingIntent tick(Context c, int n) { return PendingIntent.getBroadcast(c, n, new Intent(c, Tick.class).setAction(TICK + n), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE); }
+  static void later(Context c, long ms) { alarm(c).set(AlarmManager.RTC, System.currentTimeMillis() + ms, tick(c, 1)); }
 
   void refresh(Context ctx) {
     final Context c = ctx.getApplicationContext(); final PendingResult r = goAsync();
@@ -29,31 +28,37 @@ public class MatchesWidget extends AppWidgetProvider {
 
   static void work(Context c) {
     AppWidgetManager m = AppWidgetManager.getInstance(c); int[] ids = m.getAppWidgetIds(new ComponentName(c, MatchesWidget.class));
-    if (ids.length == 0) return;
+    List<String> my = Prefs.clubs(c); if (ids.length == 0 && my.isEmpty()) return;
     File cache = new File(c.getFilesDir(), "live.json"); List<Match> list = null; boolean fresh = false;
     try { String s = get(SITE + "/live/data.json?t=" + System.currentTimeMillis()); JSONObject d = new JSONObject(s);
       try { JSONObject k = new JSONObject(get(LIVE)); if ("api".equals(k.optString("source")) && k.optJSONArray("fixtures") != null && k.getJSONArray("fixtures").length() > 0 && k.optString("updated").compareTo(d.optString("updated")) >= 0) { d.put("fixtures", k.get("fixtures")); d.put("updated", k.get("updated")); } } catch (Exception e) { /* the site's file is enough */ }
-      list = parse(d); fresh = true; try (FileOutputStream o = new FileOutputStream(cache)) { o.write(d.toString().getBytes("UTF-8")); }
-    } catch (Exception e) { try { list = parse(new JSONObject(read(new FileInputStream(cache)))); } catch (Exception x) { /* first run with no network */ } }
+      list = parse(d, my); fresh = true; try (FileOutputStream o = new FileOutputStream(cache)) { o.write(d.toString().getBytes("UTF-8")); }
+    } catch (Exception e) { try { list = parse(new JSONObject(read(new FileInputStream(cache))), my); } catch (Exception x) { /* first run with no network */ } }
     // screen on: every minute while a match is played; otherwise at the next kick-off or in 20 minutes. RTC (no wake-up): costs nothing while the phone sleeps
     long now = System.currentTimeMillis(), next = now + (fresh ? 20 : 3) * 60000L;
     if (list != null) for (Match x : list) { if (x.live()) next = Math.min(next, now + 60000L); else if (!x.done() && x.ts > now) next = Math.min(next, x.ts + 45000L); else if (!x.done() && now - x.ts < 1800000L) next = Math.min(next, now + 60000L); }
-    alarm(c).set(AlarmManager.RTC, next, tick(c));
+    alarm(c).set(AlarmManager.RTC, next, tick(c, 1));
+    // my clubs: also wake up for their kick-off, and about every 10 minutes while they play, so the lock screen is right even on a sleeping phone
+    long wake = 0; if (list != null && !my.isEmpty() && Prefs.lock(c)) for (Match x : list) { if (!x.mine || x.done()) continue; long w = x.live() || (x.ts <= now && now - x.ts < 1800000L) ? now + 600000L : x.ts > now ? x.ts + 60000L : 0; if (w > 0 && (wake == 0 || w < wake)) wake = w; }
+    if (wake > 0) { if (android.os.Build.VERSION.SDK_INT >= 23) alarm(c).setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, wake, tick(c, 2)); else alarm(c).set(AlarmManager.RTC_WAKEUP, wake, tick(c, 2)); } else alarm(c).cancel(tick(c, 2));
+    try { LockScore.show(c, list, now); } catch (Exception e) { android.util.Log.e("Kora247", "lock", e); }
     for (int id : ids) { Bundle o = m.getAppWidgetOptions(id);
       int w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 320), h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 200);
       m.updateAppWidget(id, build(c, list, w <= 0 ? 320 : w, h <= 0 ? 200 : h)); }
   }
 
-  static List<Match> parse(JSONObject d) throws Exception {
+  static List<Match> parse(JSONObject d, List<String> my) throws Exception {
     JSONObject names = d.optJSONObject("names"), crests = d.optJSONObject("crests"); if (names == null) names = new JSONObject(); if (crests == null) crests = new JSONObject();
     SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US); f.setTimeZone(TimeZone.getTimeZone("Africa/Cairo"));
     String day = d.getString("updated").substring(0, 10); JSONArray a = d.getJSONArray("fixtures"); List<Match> l = new ArrayList<>();
     for (int i = 0; i < a.length(); i++) { JSONObject x = a.getJSONObject(i); int rank = -1, lid = x.optInt("league_id");
-      for (int k = 0; k < TOP.length; k++) if (TOP[k] == lid) rank = k;
+      for (int q = 0; q < TOP.length; q++) if (TOP[q] == lid) rank = q;
       String h = x.optString("home"), w = x.optString("away"), st = x.optString("status");
-      if (rank < 0 || "PST".equals(st) || "CANC".equals(st)) continue;
+      if ((lid == 10 && (h + w).matches(".*U\\d\\d.*")) || rank < 0 || "PST".equals(st) || "CANC".equals(st)) continue;
       if (h.equals("Al Ahly") || w.equals("Al Ahly") || h.equals("Zamalek SC") || w.equals("Zamalek SC")) rank = -10; else if (h.equals("Egypt") || w.equals("Egypt")) rank = -9; else if (h.equals("Pyramids FC") || w.equals("Pyramids FC")) rank = -5;
-      Match m = new Match(); m.id = x.optLong("id"); m.st = st; m.rank = rank; m.gh = x.optInt("gh"); m.ga = x.optInt("ga"); m.min = x.optInt("elapsed");
+      boolean egy = lid == 233 || lid == 714 || lid == 895 || lid == 12 || lid == 20 || lid == 6 || lid == 29 || lid == 1 || lid == 10; String sh = egy ? Prefs.SLUG.get(h) : null, sw = egy ? Prefs.SLUG.get(w) : null;
+      int k1 = sh == null ? -1 : my.indexOf(sh), k2 = sw == null ? -1 : my.indexOf(sw), k = k1 < 0 ? k2 : k2 < 0 ? k1 : Math.min(k1, k2); if (k >= 0) rank = -100 + k;   // my clubs come first
+      Match m = new Match(); m.mine = k >= 0; m.id = x.optLong("id"); m.st = st; m.rank = rank; m.gh = x.optInt("gh"); m.ga = x.optInt("ga"); m.min = x.optInt("elapsed");
       m.home = names.optString(h, h); m.away = names.optString(w, w); m.hc = crests.optString(h, ""); m.ac = crests.optString(w, "");
       try { m.ts = f.parse(day + " " + x.optString("time")).getTime(); } catch (Exception e) { m.ts = 0; } l.add(m); }
     return l;
@@ -80,7 +85,7 @@ public class MatchesWidget extends AppWidgetProvider {
       r.setImageViewBitmap(R.id.pic, row(c, x, w - 20, rowH)); r.setContentDescription(R.id.pic, x.home + " " + (x.live() || x.done() ? x.gh + " - " + x.ga : "") + " " + x.away);
       r.setViewVisibility(R.id.pulse, x.live() && !x.st.equals("HT") && !x.st.equals("P") ? View.VISIBLE : View.GONE); v.addView(R.id.rows, r); }
     if (l.isEmpty()) { RemoteViews r = new RemoteViews(c.getPackageName(), R.layout.row); r.setImageViewBitmap(R.id.pic, text(c, all == null ? "افتح الإنترنت لتظهر المباريات" : "لا توجد مباريات مهمة اليوم", 17, Color.WHITE)); v.addView(R.id.rows, r); }
-    Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(SITE + "/live.html?app=1"), c, MainActivity.class);
+    Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(SITE + "/m/?a=1#matches"), c, MainActivity.class);
     v.setOnClickPendingIntent(R.id.root, PendingIntent.getActivity(c, 2, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
     return v;
   }
