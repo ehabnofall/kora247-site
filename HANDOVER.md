@@ -400,3 +400,4 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
   Number on the icon: opening the app clears its alerts (PushMessage.seen), the lock-screen score stays. Sounds: 7, channels *4 (goal, start, end, line-up = mixkit 2869, news = 2870, before = 2574, cancelled goal = 2865).
   He asked about protection: told him no app is 100% safe, no secret in the APK, the weak point is the PUBLIC repo (source and app branches): offered to move app + generator to a private repo, step by step, after this version.
 - 28 Dec 16:45 UK: kora247-app-7.apk sent (real app, five looks with ONE structure = the red one, only colours differ: BOBOS). Checked on the emulator: news, story, video, back, looks, save by e-mail, offline, widget, alerts cleared on opening.
+- 28 Dec 16:50 UK (BOBOS): in the app's table the live light follows the score like the site: winning green, losing red, level grey.
