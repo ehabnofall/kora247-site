@@ -124,6 +124,8 @@ def build(site):
             s2[norm(t_)] = e_
         for (t_, v_), (et, ev) in zipit(a.get("lineups", []), en.get("lu", []), "lineups"):
             s2[norm(t_)] = et; s2[norm(v_)] = ev
+        for m_, e_ in zipit(a.get("mid", []), en.get("mid", []), "mid"):   # captions of pictures inside the story
+            s2[norm(m_[2])] = e_
         json.dump({"s": s2}, open(os.path.join(site, "en-news", aid + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         if os.path.exists(os.path.join(site, "assets", "news", a["card"] + "-en-2026-12-10.jpg")):
             data["i"].append(a["card"])
