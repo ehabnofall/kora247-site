@@ -1,5 +1,35 @@
 [
 {
+"id": "official-zamalek-board-five-decisions-hassan-moussa-leaves-kamal-el-kholy-acting-mohamed-ibrahim-germany-football-company-no-word-players-dues",
+"title": "رسميًا.. الزمالك ينهي مهمة حسن موسى ويرسل محمد إبراهيم إلى ألمانيا، والقرار الذي انتظره اللاعبون لم يصدر",
+"h1": "رسميًا: 5 قرارات<br>من مجلس الزمالك",
+"sub": "رحيل حسن موسى وسفر محمد إبراهيم",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-28T23:42:45+02:00"
+},
+{
+"id": "wael-gomaa-league-not-over-ahly-seven-points-behind-pyramids-qamsan-twenty-goals-seven-matches-emam-ashour-marwan-attia-fatigue",
+"title": "«الدوري لم ينتهِ بعد».. وائل جمعة يتحدى بيراميدز، وقمصان يكشف موقف إمام عاشور وإرهاق عطية",
+"h1": "وائل جمعة: الدوري<br>لم ينتهِ بعد",
+"sub": "وقمصان يتحدث عن عاشور وعطية",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-28T23:42:45+02:00"
+},
+{
 "id": "analysis-ahly-3-0-al-ittihad-zizo-double-hady-riyad-header-gap-back-to-seven-thirty-points-second-half-nine-shots-allowed",
 "title": "الأهلي يرد بثلاثية ويعيد الفارق إلى سبع نقاط.. كيف سقط الاتحاد، وما الذي لم يعجبنا رغم الفوز؟",
 "h1": "الأهلي 3-0 الاتحاد<br>والفارق يعود إلى سبع",
@@ -568,36 +598,5 @@
 "hero": false,
 "section": "world",
 "time": "2026-12-27T22:55:59+02:00"
-},
-{
-"id": "pyramids-1-0-zamalek-nasser-maher-penalty-shenawy-saves-dabbagh-two-offside-goals-11-points-clear-expected-goals",
-"title": "ركلة دخلت وركلة أنقذها الشناوي وهدفان ألغاهما التسلل.. بيراميدز يهزم الزمالك ويبتعد بـ11 نقطة",
-"h1": "بيراميدز 1-0 الزمالك<br>والفارق 11 نقطة",
-"sub": "الشناوي يصد ركلة الدباغ",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"pyramids",
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-27T22:04:12+02:00"
-},
-{
-"id": "raja-lose-amal-tiznit-2-1-red-card-chraibi-ahly-january-9-confederation-ten-men-fadiz-three-days-after-derby",
-"title": "تقدم بعد أربع دقائق وخرج مهزومًا بعشرة لاعبين.. الرجاء يسقط قبل 13 يومًا من لقاء الأهلي",
-"h1": "الرجاء يخسر 2-1<br>قبل لقاء الأهلي",
-"sub": "طرد الشرايبي وهدف في الدقيقة 78",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"raja"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-27T22:04:12+02:00"
 }
 ]
