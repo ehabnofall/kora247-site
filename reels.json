@@ -1,5 +1,36 @@
 [
 {
+"id": "analysis-ahly-3-0-al-ittihad-zizo-double-hady-riyad-header-gap-back-to-seven-thirty-points-second-half-nine-shots-allowed",
+"title": "الأهلي يرد بثلاثية ويعيد الفارق إلى سبع نقاط.. كيف سقط الاتحاد، وما الذي لم يعجبنا رغم الفوز؟",
+"h1": "الأهلي 3-0 الاتحاد<br>والفارق يعود إلى سبع",
+"sub": "تحليل المباراة بالأرقام",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ittihad"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-28T22:42:53+02:00"
+},
+{
+"id": "zizo-man-of-the-match-500-days-between-doubles-scored-penalty-two-weeks-after-losing-taker-role-stretcher-calf-cramp-nine-goals",
+"title": "500 يوم بين ثنائيتين.. زيزو يستعيد ركلة الجزاء التي سُحبت منه، ثم يخرج على النقالة",
+"h1": "زيزو رجل المباراة<br>بعد 500 يوم انتظار",
+"sub": "هدفان ثم خروج على النقالة",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-28T22:42:53+02:00"
+},
+{
 "id": "zamalek-insist-appeal-moetamad-gamal-ban-one-week-before-wadi-degla-appeals-committee-stands-phone-only-zed-january-27-fines-300-thousand",
 "title": "من المدرج وبالهاتف.. الزمالك يقاتل لإعادة معتمد جمال قبل مباراة دجلة، والوقت أسبوع واحد",
 "h1": "الزمالك يقاتل لإعادة<br>مدربه قبل مباراة دجلة",
@@ -568,36 +599,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-27T22:04:12+02:00"
-},
-{
-"id": "ali-maher-meets-hamza-abdelkarim-egypt-fa-playing-time-rule-twelve-minutes-barcelona-march-camp-83-days",
-"title": "جلسة في اتحاد الكرة وشرط لا يستوفيه أحد بـ12 دقيقة.. ماذا قال علي ماهر لحمزة عبد الكريم؟",
-"h1": "ماهر يجتمع<br>بحمزة عبد الكريم",
-"sub": "12 دقيقة لا تكفي معسكر مارس",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"barcelona"
-],
-"club": "",
-"hero": true,
-"section": "pros",
-"time": "2026-12-27T20:43:19+02:00"
-},
-{
-"id": "manchester-united-2-0-nottingham-forest-tielemans-rashford-four-minutes-17th-out-of-relegation-expected-goals",
-"title": "أربع دقائق أخرجته من القاع.. مانشستر يونايتد يهزم فورست 2-0 ويتنفس في المركز 17",
-"h1": "يونايتد 2-0 فورست<br>والخروج من القاع",
-"sub": "تيليمانس وراشفورد في 4 دقائق",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"man-united",
-"forest"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-27T20:43:19+02:00"
 }
 ]
