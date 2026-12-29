@@ -206,7 +206,7 @@ window.k247Open=function(u){var h=way(u);if(h)go(h);};
 window.k247Refresh=function(){PG={};MI=null;T=null;last='';X={};L=null;return load().then(function(){paint(1);});};
 function paint(keep){var r=route(),n=r[0]||'team';if(!P&&n!=='pick'&&n!=='save'&&n!=='privacy'&&n!=='look'){n='pick';}if(!S[n])n='team';if(n!=='pick')pick=null;USE='';SH=null;
  var had,y=keep?scrollY:0,cx=keep&&v.querySelector('.chips')?v.querySelector('.chips').scrollLeft:0;had=!!v.querySelector('.chips');R=n;v.innerHTML=S[n](r[1],r[2]);if(keep&&v.querySelector('.chips'))v.querySelector('.chips').scrollLeft=cx;scrollTo(0,y);
- var root=has(TABS,n)&&ST.length<3,top=document.getElementById('top');nav.style.display=P?'':'none';top.style.display=P||n!=='pick'?'':'none';document.documentElement.classList.toggle('nobot',!P||n==='pick');document.getElementById('nt').style.display=P&&n!=='pick'?'':'none';if(BOT.hide&&!keep)BOT.hide();ticker();top.className=root?'':'sub';
+ var root=has(TABS,n)&&ST.length<3,top=document.getElementById('top');nav.style.display=P?'':'none';top.style.display=P||n!=='pick'?'':'none';document.body.classList.toggle('nobot',!P||n==='pick');document.getElementById('nt').style.display=P&&n!=='pick'?'':'none';if(BOT.hide&&!keep)BOT.hide();ticker();top.className=root?'':'sub';
  var on={match:'matches',stats:'matches',read:'news',pros:'news',intl:'table',team:'team'}[n]||(has(TABS,n)?n:'more');[].forEach.call(nav.children,function(b){b.className=b.dataset.go===on?'on':'';});
  if(!keep||!had)show();if(n==='match')detail(r[1],!keep);if(n==='table'&&LT!==233&&!T)big();}
 function big(){j('/live/tables.json').then(function(d){T=d.leagues;if(R==='table')paint(1);}).catch(function(){});}

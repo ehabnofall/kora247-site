@@ -1,6 +1,6 @@
 plugins { id 'com.android.application' version '8.13.0'; id 'com.google.gms.google-services' version '4.4.2' apply false }
 android { namespace 'online.kora247.app'; compileSdk 36
- defaultConfig { applicationId 'online.kora247.app'; minSdk 24; targetSdk Integer.parseInt((findProperty('appTarget') ?: '36').toString()); versionCode Integer.parseInt(System.getenv('VCODE') ?: '1'); versionName '1.16' }
+ defaultConfig { applicationId 'online.kora247.app'; minSdk 24; targetSdk Integer.parseInt((findProperty('appTarget') ?: '36').toString()); versionCode Integer.parseInt(System.getenv('VCODE') ?: '1'); versionName '1.17' }
  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
  buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-app.pro' } }
  lint { checkReleaseBuilds false; abortOnError false } }
