@@ -24,7 +24,9 @@ var C={};CLUBS.forEach(function(c){C[c.s]=c;C[c.e]=c;});
 function nm(t){return C[t]?C[t].a:(D&&D.names&&D.names[t])||(L&&L.names&&L.names[t])||(G&&G.n[t])||HN[t]||t;}
 var HN={};   /* Arabic club names that come with the match files */
 var G=null;
-function im(t,z){var c=C[t],s=c?'/m/c/'+c.s+'.webp':null;if(!s){var x=(D&&D.crests&&D.crests[t])||(L&&L.crest&&L.crest[t])||(G&&G.c[t]);s=x?'/assets/clubs/'+x+'.png':null;}return s?'<img src="'+s+'" alt="" loading="lazy">':'<img alt="" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z%27 fill=%27%23b9bec9%27/%3E%3C/svg%3E">';}
+/* DISC (set by build_m.py from appweb/CRESTS): null = the clubs' real crests; else {slug:[colour,colour]} and every club is a plain disc in its colours. Flags stay. */
+function dsc(k){if(!DISC||/^flag-|^egypt$/.test(k))return '';var a=DISC[k]||['#6a7180','#ffffff'];return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200"><clipPath id="c"><circle cx="50" cy="50" r="43"/></clipPath><g clip-path="url(#c)"><rect width="100" height="100" fill="'+a[0]+'"/><rect x="38" width="24" height="100" fill="'+a[1]+'"/></g><circle cx="50" cy="50" r="43" fill="none" stroke="#fff" stroke-width="5"/><circle cx="50" cy="50" r="46.5" fill="none" stroke="#1b1d24" stroke-opacity=".55" stroke-width="2.5"/></svg>');}
+function im(t,z){var c=C[t],s=c?dsc(c.s)||'/m/c/'+c.s+'.webp':null;if(!s){var x=(D&&D.crests&&D.crests[t])||(L&&L.crest&&L.crest[t])||(G&&G.c[t]);s=x?dsc(x)||'/assets/clubs/'+x+'.png':null;}return s?'<img src="'+s+'" alt="" loading="lazy">':'<img alt="" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z%27 fill=%27%23b9bec9%27/%3E%3C/svg%3E">';}
 /* one shape for every match: {id,ts,h,a,st,gh,ga,l,min,v} */
 function all(){var o={};
  ((L&&L.m)||[]).forEach(function(r){o[r[0]]={id:r[0],ts:r[1],h:r[2],a:r[3],st:r[4],gh:r[5],ga:r[6],l:r[7],v:r[8]};});
@@ -105,6 +107,7 @@ function page(u){var x=PG[u];if(x)return x.ok?x:x.bad?{bad:1}:null;x=PG[u]={};fe
   [].forEach.call(m.querySelectorAll('script,style,.sharebar,.k247-like,iframe,form'),function(b){b.remove();});
   [].forEach.call(m.querySelectorAll('a.b3d'),function(a){if(/^\/?(index|maqalat|videos)\.html$/.test(a.getAttribute('href')||'')||(a.getAttribute('href')||'')==='/')a.remove();});
   [].forEach.call(m.querySelectorAll('[src]'),function(a){a.setAttribute('src',abs(a.getAttribute('src')));});
+  if(DISC)[].forEach.call(m.querySelectorAll('img'),function(a){var k=/\/assets\/clubs\/([\w-]+)\.png/.exec(a.getAttribute('src')||''),q=k&&dsc(k[1]);if(q){a.setAttribute('src',q);a.removeAttribute('srcset');}});
   [].forEach.call(m.querySelectorAll('a[href]'),function(a){a.setAttribute('href',abs(a.getAttribute('href')));a.removeAttribute('target');});
   /* ten-column standings: the app shows place, team, played, difference, points, like its own league table */
   [].forEach.call(m.querySelectorAll('table'),function(t){var hd=[].map.call(t.querySelectorAll('th'),function(q){return q.textContent.trim();});if(hd.length<8||hd.indexOf('نقاط')<0)return;

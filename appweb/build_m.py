@@ -61,8 +61,11 @@ def make(SITE, stories, tags):
     shirt = {n: kc[s] for n, s in cn.items() if s in kc}
     names = json.dumps({"l": [[x[1], x[2]] for x in get('LG')], "n": nm, "c": {k: cl[v] for k, v in nm.items() if v in cl}, "k": shirt}, ensure_ascii=False, separators=(',', ':'))
     open(f'{SITE}/m/names.json', 'w', encoding='utf-8').write(names)
-    for x in ('widget', 'bg-blue', 'bg-green', 'hd-red', 'hd-blue', 'hd-green'): shutil.copy(f'{H}/appweb/{x}.webp', f'{SITE}/m/{x}.webp')
-    js = 'var CLUBS=' + json.dumps(clubs, ensure_ascii=False) + ';\n' + js
+    for x in ('widget', 'bg-blue', 'bg-green', 'hd-red', 'hd-blue', 'hd-green'): shutil.copy(f'{H}/appweb/{x}{"-disc" if x == "widget" and open(f"{H}/appweb/CRESTS").read().strip() == "disc" else ""}.webp', f'{SITE}/m/{x}.webp')
+    # real crests or plain discs in the clubs' colours (29 Dec 2026, in case a club or Google Play objects): one word in appweb/CRESTS, «real» or «disc», then publish
+    disc = json.load(open(f'{H}/appweb/disc.json')) if open(f'{H}/appweb/CRESTS').read().strip() == 'disc' else None
+    json.dump({"on": 1 if disc else 0, "c": disc or {}}, open(f'{SITE}/m/disc.json', 'w'), separators=(',', ':'))
+    js = 'var CLUBS=' + json.dumps(clubs, ensure_ascii=False) + ';\nvar DISC=' + json.dumps(disc, separators=(',', ':')) + ';\n' + js
     for n, s in (('app.css', css), ('app.js', js)): open(f'{SITE}/m/{n}', 'w', encoding='utf-8').write(s)
     ver = lambda s: hashlib.md5(s.encode()).hexdigest()[:8]
     core = ver(open(f'{SITE}/assets/live-core.js', encoding='utf-8').read())
@@ -78,7 +81,7 @@ def make(SITE, stories, tags):
             f'</nav>\n<script src="/assets/live-core.js?v={core}"></script>\n<script src="/m/app.js?v={ver(js)}"></script>\n</body>\n</html>\n')
     open(f'{SITE}/m/index.html', 'w', encoding='utf-8').write(html)
     # the app carries these files inside it and fetches a newer set in the background (Shell.java)
-    fs = ['m/index.html', 'm/app.js', 'm/app.css', 'm/names.json', 'm/widget.webp', 'm/bg-blue.webp', 'm/bg-green.webp', 'm/hd-red.webp', 'm/hd-blue.webp', 'm/hd-green.webp', 'assets/live-core.js', 'assets/logo-clear.png', 'assets/icon-192.png'] + sorted('m/c/' + os.path.basename(x) for x in glob.glob(f'{SITE}/m/c/*.webp')) + sorted('assets/fonts/' + os.path.basename(x) for x in glob.glob(f'{SITE}/assets/fonts/cairo-*-normal.woff2'))
+    fs = ['m/index.html', 'm/app.js', 'm/app.css', 'm/names.json', 'm/disc.json', 'm/widget.webp', 'm/bg-blue.webp', 'm/bg-green.webp', 'm/hd-red.webp', 'm/hd-blue.webp', 'm/hd-green.webp', 'assets/live-core.js', 'assets/logo-clear.png', 'assets/icon-192.png'] + sorted('m/c/' + os.path.basename(x) for x in glob.glob(f'{SITE}/m/c/*.webp')) + sorted('assets/fonts/' + os.path.basename(x) for x in glob.glob(f'{SITE}/assets/fonts/cairo-*-normal.woff2'))
     files = {x: hashlib.md5(open(f'{SITE}/{x}', 'rb').read()).hexdigest() for x in fs}
     old = {}
     if os.path.exists(f'{SITE}/m/shell.json'): old = json.load(open(f'{SITE}/m/shell.json', encoding='utf-8'))
