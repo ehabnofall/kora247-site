@@ -1,5 +1,35 @@
 [
 {
+"id": "shobeir-egyptian-super-cup-three-teams-masry-pyramids-semi-final-cairo-winner-plays-zamalek-final-qatar-one-match-from-trophy",
+"title": "الزمالك في النهائي من دون أن يلعب.. شوبير يكشف الشكل الأقرب للسوبر بين القاهرة والدوحة",
+"h1": "الزمالك في نهائي<br>السوبر مباشرة؟",
+"sub": "المصري وبيراميدز في القاهرة والنهائي في قطر",
+"big": "",
+"tag": "السوبر المصري",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "cup",
+"time": "2026-12-29T13:42:16+02:00"
+},
+{
+"id": "zamalek-fined-ten-thousand-dabbagh-shirt-number-article-10-fines-two-rounds-367-thousand-pounds-talaea-pyramids-moetamad-fans",
+"title": "رقم على قميص بعشرة آلاف جنيه.. فاتورة غرامات الزمالك تتخطى 360 ألفًا في جولتين",
+"h1": "غرامة على الزمالك<br>بسبب رقم قميص",
+"sub": "367 ألف جنيه غرامات في جولتين",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-29T13:42:16+02:00"
+},
+{
 "id": "ahly-zamalek-two-wins-from-egypt-cup-semi-final-derby-suez-petrojet-sharkia-enppi-mokawloon-ittihad-path-history-four-of-five-since-1948",
 "title": "انتصاران فقط يفصلان عن القمة.. الأهلي والزمالك في طريق واحد بالكأس، وعقدة عمرها 78 عامًا في الانتظار",
 "h1": "قمة في الكأس<br>على بعد انتصارين",
@@ -561,36 +591,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-28T11:42:35+02:00"
-},
-{
-"id": "amr-qalawa-two-contracts-ahly-january-or-summer-ceramica-no-offer-abdel-nasser-january-1-four-confirmed-exits-fouad-reda-raafat-kabaka",
-"title": "وقّع عقدين لا عقدًا واحدًا.. حيلة الأهلي لضم عمرو قلاوة مهما كان جواب سيراميكا",
-"h1": "عقدان بدلًا من عقد<br>الأهلي يؤمّن صفقة قلاوة",
-"sub": "وأربعة لاعبين تأكد رحيلهم في يناير",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ceramica"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-28T10:43:07+02:00"
-},
-{
-"id": "mohamed-salah-14-goals-second-trabzonspor-scorer-2026-in-four-months-onuachu-20-returns-january-1-fenerbahce-super-cup-january-5",
-"title": "وصل في أغسطس وكاد يلحق بهداف العام كله.. محمد صلاح يعود في أول يناير وعينه على فنربخشة",
-"h1": "محمد صلاح: 14 هدفًا<br>في أربعة أشهر",
-"sub": "يعود أول يناير قبل فنربخشة",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"trabzonspor"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-28T10:43:07+02:00"
 }
 ]
