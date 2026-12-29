@@ -68,6 +68,8 @@ public class MainActivity extends Activity {
     /** the two switches of «إشعاراتي»: wake = light the screen (on from the start), say = read aloud (off from the start) */
     @JavascriptInterface public boolean opt(String k) { return Prefs.p(MainActivity.this).getBoolean("o_" + k, "wake".equals(k)); }
     @JavascriptInterface public void set(String k, boolean on) { if (!"wake".equals(k) && !"say".equals(k)) return; Prefs.p(MainActivity.this).edit().putBoolean("o_" + k, on).commit(); if (on && "say".equals(k)) Loud.first(MainActivity.this); }
+    /** what each voice says when it is chosen: written in gen/appweb/app.js, so a word can change with no new app */
+    @JavascriptInterface public void intro(String n, String text) { if (("raneem".equals(n) || "basel".equals(n)) && text != null && text.length() > 0 && text.length() < 200) Prefs.p(MainActivity.this).edit().putString("intro_" + n, text).apply(); }
     @JavascriptInterface public String voice() { return Prefs.p(MainActivity.this).getString("voice", "raneem"); }
     @JavascriptInterface public void voice(String n) { if (!"raneem".equals(n) && !"basel".equals(n)) return; Prefs.p(MainActivity.this).edit().putString("voice", n).commit(); Loud.first(MainActivity.this); }
     /** «subscriptions made / wanted»: is this phone signed up with Google for its alerts */
