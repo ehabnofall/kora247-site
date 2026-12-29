@@ -250,14 +250,14 @@ function toast(t){var x=document.createElement('div');x.className='tst';x.setAtt
 if(APP.intro){APP.intro('raneem','أنا رنيم، وهقرا التنبيهات من كورا توينتي فور سِفِن.');APP.intro('basel','أنا باسل، وهقرا التنبيهات من كورا توينتي فور سِفِن.');}
 window.k247Say=function(ok){if(!ok)toast(APP.opt('say')?'الصوت ده مش موجود على موبايلك، فهيقرا بالصوت العربي اللي عندك':'مفيش صوت عربي على موبايلك. نزّله من الصفحة اللي هتفتح وارجع شغّلها');if((route()[0])==='alerts')paint(1);};
 /* clock, city, weather of the header (same sources as the site) */
-var WX=[[[0],'☀️','🌙','صافي'],[[1,2],'🌤️','🌙','غيوم خفيفة'],[[3],'☁️','☁️','غيوم'],[[45,48],'🌫️','🌫️','شبورة'],[[51,53,55,56,57],'🌦️','🌦️','رذاذ'],[[61,63,65,66,67],'🌧️','🌧️','مطر'],[[71,73,75,77,85,86],'🌨️','🌨️','ثلج'],[[80,81,82],'🌦️','🌦️','زخات مطر'],[[95,96,99],'⛈️','⛈️','رعد']],WB=0,SKYK='';
+var WX=[[[0],'☀️','🌙','صافي'],[[1,2],'🌤️','🌙','غيوم خفيفة'],[[3],'☁️','☁️','غيوم'],[[45,48],'🌫️','🌫️','شبورة'],[[51,53,55,56,57],'🌦️','🌦️','رذاذ'],[[61,63,65,66,67],'🌧️','🌧️','مطر'],[[71,73,75,77,85,86],'🌨️','🌨️','ثلج'],[[80,81,82],'🌦️','🌦️','زخات مطر'],[[95,96,99],'⛈️','⛈️','رعد']],WB=0,SKYK='',UPNOW=0;
 function kept(k,ms){try{var o=JSON.parse(localStorage.getItem(k)||'null');return o&&Date.now()-o.t<ms?o.v:null;}catch(x){return null;}}
 function hold(k,x){try{localStorage.setItem(k,JSON.stringify({t:Date.now(),v:x}));}catch(z){}}
 function sky(){var c=document.querySelectorAll('#wt>*');if(c.length<3)return;var k=clock(Date.now()/1000),g=kept('k247app-geo',72*36e5),w=kept('k247app-wx',3*36e5),i=null;
  c[1].textContent=k[0]+' '+k[1];c[0].textContent=g&&g.c?'📍 '+g.c:'';
  if(w)WX.forEach(function(x){if(x[0].indexOf(w.k)>=0)i=x;});c[2].textContent=w?(i?(w.d?i[1]:i[2])+' ':'')+Math.round(w.t)+'°'+(i?' '+i[3]:''):'';
  /* the header is the visitor's real sky, moving, as on the site (assets/sky.js; BOBOS 29 Dec 2026 «بالظبط حركات»); no weather = the stadium picture stays */
- if(w&&w.t+'|'+w.k+'|'+w.d+'|'+w.ss!==SKYK&&window.K247_SKY){SKYK=w.t+'|'+w.k+'|'+w.d+'|'+w.ss;window.K247_SKY({weather_code:w.k,wind_speed_10m:w.w,is_day:w.d,sr:w.sr,ss:w.ss});}}
+ if(w&&w.t+'|'+w.k+'|'+w.d+'|'+w.ss!==SKYK&&UPNOW&&window.K247_SKY){SKYK=w.t+'|'+w.k+'|'+w.d+'|'+w.ss;window.K247_SKY({weather_code:w.k,wind_speed_10m:w.w,is_day:w.d,sr:w.sr,ss:w.ss});}}
 function skyLoad(){if(WB||document.hidden)return;WB=1;var js=function(r){return r.json();},g=kept('k247app-geo',36e5);
  (g?Promise.resolve(g):fetch('https://ipwho.is/?fields=city,latitude,longitude,success').then(js).then(function(d){if(!d||!d.success)throw 0;var o={c:d.city,a:d.latitude,o:d.longitude};
   return fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+o.a+'&longitude='+o.o+'&localityLanguage=ar').then(js).then(function(a){var n=a&&(a.city||a.locality);if(n)o.c=n.replace(/^(مدينة|مركز|قسم)\s+/,'');}).catch(function(){}).then(function(){hold('k247app-geo',o);return o;});}))
@@ -293,6 +293,8 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('button,a
 });
 addEventListener('hashchange',function(){var h=location.hash.slice(1)||'team';if(h!==ST[ST.length-1])go(h);});
 (function(){var h='';if(APP){try{h=way(APP.start()||'');}catch(x){}}h=h||ST[0];ST=['team'];put('team');if(h!=='team')go(h);else paint();if(APP){look(lookNow());if(P)tellPhone();setTimeout(function(){APP.ready();},60);}})();
+/* first the screen, then the extras: the moving sky and the bot start a second later, so the app opens as fast as before */
+setTimeout(function(){UPNOW=1;sky();var b=document.createElement('script');b.src=window.K247BOTSRC||'/assets/bot.js';document.body.appendChild(b);},1000);
 loop();
 if(!APP&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});
 if(!NATIVE)setTimeout(function(){var s=document.createElement('script');s.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';s.defer=true;document.head.appendChild(s);},1200);
