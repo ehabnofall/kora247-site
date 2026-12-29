@@ -68,6 +68,8 @@ public class MainActivity extends Activity {
     /** the two switches of «إشعاراتي»: wake = light the screen (on from the start), say = read aloud (off from the start) */
     @JavascriptInterface public boolean opt(String k) { return Prefs.p(MainActivity.this).getBoolean("o_" + k, "wake".equals(k)); }
     @JavascriptInterface public void set(String k, boolean on) { if (!"wake".equals(k) && !"say".equals(k)) return; Prefs.p(MainActivity.this).edit().putBoolean("o_" + k, on).commit(); if (on && "say".equals(k)) Loud.first(MainActivity.this); }
+    @JavascriptInterface public String voice() { return Prefs.p(MainActivity.this).getString("voice", "raneem"); }
+    @JavascriptInterface public void voice(String n) { if (!"raneem".equals(n) && !"basel".equals(n)) return; Prefs.p(MainActivity.this).edit().putString("voice", n).commit(); Loud.first(MainActivity.this); }
     /** «subscriptions made / wanted»: is this phone signed up with Google for its alerts */
     @JavascriptInterface public String signed() { java.util.Set<String> want = PushMessage.want(MainActivity.this), have = Prefs.own(MainActivity.this).getStringSet("have", new java.util.HashSet<>()); int n = 0; for (String t : want) if (have.contains(t)) n++; if (n < want.size()) PushMessage.topics(getApplicationContext()); return n + "/" + want.size(); }
     /** an alert made by the phone itself, 8 seconds later: he can lock the screen first */
