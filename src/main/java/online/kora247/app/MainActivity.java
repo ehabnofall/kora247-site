@@ -65,6 +65,13 @@ public class MainActivity extends Activity {
     @JavascriptInterface public int alerts() { android.app.NotificationManager m = (android.app.NotificationManager) getSystemService(NOTIFICATION_SERVICE); return Build.VERSION.SDK_INT < 24 || m.areNotificationsEnabled() ? 1 : getApplicationInfo().targetSdkVersion >= 33 && !Prefs.own(MainActivity.this).getBoolean("asked", false) ? 2 : 0; }
     @JavascriptInterface public void settings() { runOnUiThread(() -> { if (no() && shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
       else startActivity(Build.VERSION.SDK_INT >= 26 ? new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName()) : new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); }); }
+    /** the two switches of «إشعاراتي»: wake = light the screen (on from the start), say = read aloud (off from the start) */
+    @JavascriptInterface public boolean opt(String k) { return Prefs.p(MainActivity.this).getBoolean("o_" + k, "wake".equals(k)); }
+    @JavascriptInterface public void set(String k, boolean on) { if (!"wake".equals(k) && !"say".equals(k)) return; Prefs.p(MainActivity.this).edit().putBoolean("o_" + k, on).commit(); if (on && "say".equals(k)) Loud.first(MainActivity.this); }
+    /** «subscriptions made / wanted»: is this phone signed up with Google for its alerts */
+    @JavascriptInterface public String signed() { java.util.Set<String> want = PushMessage.want(MainActivity.this), have = Prefs.own(MainActivity.this).getStringSet("have", new java.util.HashSet<>()); int n = 0; for (String t : want) if (have.contains(t)) n++; if (n < want.size()) PushMessage.topics(getApplicationContext()); return n + "/" + want.size(); }
+    /** an alert made by the phone itself, 8 seconds later: he can lock the screen first */
+    @JavascriptInterface public void test() { Loud.test(getApplicationContext()); }
     @JavascriptInterface public void widget() { runOnUiThread(() -> AddWidgetActivity.add(MainActivity.this)); }
     @JavascriptInterface public void share(String t, String u) { runOnUiThread(() -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, t).putExtra(Intent.EXTRA_TEXT, t + "\n" + u), null))); }
     @JavascriptInterface public void open(String u) { runOnUiThread(() -> outside(u)); }

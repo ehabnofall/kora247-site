@@ -16,7 +16,9 @@ public class PushMessage extends FirebaseMessagingService {
 
   @Override public void onMessageReceived(RemoteMessage r) { Map<String, String> d = r.getData(); String k = d.get("k"); if (k == null) return;
     if (!k.equals("x")) show(this, k, d.get("t"), d.get("b"), d.get("u"), d.get("g"), d.get("i"), d);
-    if ("xgs".contains(k)) try { MatchesWidget.work(getApplicationContext()); } catch (Throwable t) { android.util.Log.e("Kora247", "refresh", t); } }
+    if (!k.equals("x")) Loud.wake(this);
+    try { MatchesWidget.work(getApplicationContext()); } catch (Throwable t) { android.util.Log.e("Kora247", "refresh", t); }   // after the alert: the lock-screen score goes back on top of it
+    if (!k.equals("x")) Loud.say(getApplicationContext(), k, d.get("t"), d.get("b")); }
 
   static void show(Context c, String k, String title, String text, String url, String tag, String img, Map<String, String> d) {
     NotificationManager m = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE); Notification.Builder b;
@@ -34,9 +36,9 @@ public class PushMessage extends FirebaseMessagingService {
   /** the app is open: its alerts are read, so the number on the icon goes away (the lock-screen score, id 7, stays) */
   static void seen(Context c) { NotificationManager m = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE); try { for (android.service.notification.StatusBarNotification n : m.getActiveNotifications()) if (n.getId() != 7) m.cancel(n.getTag(), n.getId()); } catch (RuntimeException e) { /* nothing to clear */ } }
 
+  static Set<String> want(Context c) { Set<String> w = new HashSet<>(); for (String x : Prefs.raw(c)) { String[] a = x.split(":"); if (a.length > 1) for (char k : a[1].toCharArray()) w.add(a[0] + "-" + k); w.add(a[0] + "-x"); } return w; }
   /** subscribe to exactly the chosen topics; what fails (no network) is tried again at the next start */
-  static void topics(Context c) { SharedPreferences p = Prefs.own(c); Set<String> want = new HashSet<>(), have = p.getStringSet("have", new HashSet<>());
-    for (String x : Prefs.raw(c)) { String[] a = x.split(":"); if (a.length > 1) for (char k : a[1].toCharArray()) want.add(a[0] + "-" + k); want.add(a[0] + "-x"); }
+  static void topics(Context c) { SharedPreferences p = Prefs.own(c); Set<String> want = want(c), have = p.getStringSet("have", new HashSet<>());
     for (String t : want) if (!have.contains(t)) FirebaseMessaging.getInstance().subscribeToTopic(t).addOnCompleteListener(z -> { if (z.isSuccessful()) mark(c, t, true); });
     for (String t : have) if (!want.contains(t)) FirebaseMessaging.getInstance().unsubscribeFromTopic(t).addOnCompleteListener(z -> { if (z.isSuccessful()) mark(c, t, false); }); }
   static synchronized void mark(Context c, String t, boolean on) { SharedPreferences p = Prefs.own(c); Set<String> s = new HashSet<>(p.getStringSet("have", new HashSet<>())); if (on) s.add(t); else s.remove(t); p.edit().putStringSet("have", s).commit(); android.util.Log.i("Kora247", (on ? "+" : "-") + t); }
