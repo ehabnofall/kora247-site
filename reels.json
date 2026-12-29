@@ -1,5 +1,35 @@
 [
 {
+"id": "karim-fouad-agrees-national-bank-january-ahly-final-paperwork-loan-or-sale-assem-salah-nine-players-ahly-exit-list",
+"title": "اختار وجهته بنفسه.. كريم فؤاد يتفق مع البنك الأهلي وتبقى ورقة واحدة في يد القلعة الحمراء",
+"h1": "كريم فؤاد يختار<br>البنك الأهلي",
+"sub": "اتفاق في يناير وينتظر موافقة الأهلي",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-29T11:43:26+02:00"
+},
+{
+"id": "zamalek-first-team-return-mit-okba-training-february-helmy-zamora-pitch-save-rent-air-defence-players-homes-financial-crisis",
+"title": "الأزمة المالية تعيد الزمالك إلى بيته.. فبراير موعد مبدئي للتدريب في ميت عقبة",
+"h1": "الزمالك يعود<br>إلى ميت عقبة",
+"sub": "فبراير موعد مبدئي لتوفير الإيجار",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-29T11:43:26+02:00"
+},
+{
 "id": "fatouh-asks-zamalek-to-settle-contract-told-arrears-first-three-days-before-free-to-sign-registration-ban-no-replacement-29-december",
 "title": "فتوح يسأل عن عقده والزمالك يرد: المستحقات أولًا.. ثلاثة أيام تفصل الظهير الدولي عن الحرية",
 "h1": "فتوح يطلب التجديد<br>والزمالك: ليس الآن",
@@ -564,36 +594,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-28T09:42:20+02:00"
-},
-{
-"id": "mohamed-maarouf-referee-ahly-ittihad-tonight-31-matches-each-21-wins-16-defeats-penalties-10-for-13-against",
-"title": "31 مباراة لكل فريق وقصتان متناقضتان.. ماذا تقول صافرة محمد معروف للأهلي والاتحاد قبل مواجهة الليلة؟",
-"h1": "معروف يدير الأهلي والاتحاد:<br>31 مباراة وقصتان",
-"sub": "21 فوزًا للأهلي و16 هزيمة للاتحاد معه",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ittihad"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-28T08:45:37+02:00"
-},
-{
-"id": "zamalek-omar-gaber-shehata-suspended-wadi-degla-january-4-banza-sherif-return-third-yellow-four-players-two-rounds-moetamad-cup",
-"title": "بطاقتان صفراوان بثمن مباراة كاملة.. الزمالك يخسر جابر وشحاتة أمام دجلة ويستعيد بانزا وشريف",
-"h1": "الزمالك يخسر عمر جابر<br>ومحمد شحاتة أمام دجلة",
-"sub": "بانزا وأحمد شريف يعودان",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-28T08:45:37+02:00"
 }
 ]
