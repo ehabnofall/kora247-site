@@ -1,5 +1,33 @@
 [
 {
+"id": "ahly-proposals-ben-sharki-renewal-one-season-or-two-seasons-lower-salary-advertising-clause-three-days-before-free-to-sign",
+"title": "أكثر من ورقة أمام بن شرقي والراتب أقل في كل منها.. الأهلي يسابق يوم الجمعة",
+"h1": "بن شرقي أمام<br>عرضين من الأهلي",
+"sub": "موسم أو موسمان براتب أقل",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-29T15:42:05+02:00"
+},
+{
+"id": "essam-abdel-fattah-referees-chosen-between-media-and-committee-ghandour-osman-no-resignation-referee-academy-opens-january-three-years",
+"title": "الشاشة أم اللجنة؟ عصام عبد الفتاح يؤكد التخيير، ومدرسة للحكام تفتح أبوابها في يناير",
+"h1": "الإعلام أو اللجنة<br>على الحكام الاختيار",
+"sub": "وأكاديمية جديدة للحكام في يناير",
+"big": "",
+"tag": "التحكيم",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-29T15:42:05+02:00"
+},
+{
 "id": "mohamed-abdel-nasser-arrives-ahly-training-today-mokawloon-announce-first-january-signing-45-matches-three-goals-five-seasons-18-million-instalment",
 "title": "أول صفقة تدخل من باب الأهلي.. محمد عبد الناصر يصل قبل ثلاثة أيام من فتح القيد",
 "h1": "أول صفقات الشتاء<br>تصل إلى الأهلي",
@@ -560,36 +588,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-28T12:43:04+02:00"
-},
-{
-"id": "shikabala-attacks-zamalek-board-players-left-alone-pyramids-defeat-board-meeting-tonight-executive-director-hassan-moussa-no-complaint-basiouni",
-"title": "شيكابالا يفتح النار على مجلس الزمالك: تركتم اللاعبين وحدهم.. والرد المنتظر على طاولة الليلة",
-"h1": "شيكابالا يهاجم<br>مجلس الزمالك",
-"sub": "تركتم اللاعبين وحدهم",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-28T12:42:58+02:00"
-},
-{
-"id": "ittihad-last-win-over-ahly-october-2018-4-3-from-17th-to-fourth-one-year-fourteen-points-more-24-signings-mekky-high-spirits",
-"title": "قبل عام كان في المركز السابع عشر.. الاتحاد يواجه الأهلي الليلة رابعًا وبدفاع أقوى من دفاعه",
-"h1": "الاتحاد أمام الأهلي:<br>من الـ17 إلى الرابع",
-"sub": "آخر فوز للاتحاد في أكتوبر 2018",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ittihad"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-28T12:42:58+02:00"
 }
 ]
