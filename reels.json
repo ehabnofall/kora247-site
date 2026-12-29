@@ -1,5 +1,35 @@
 [
 {
+"id": "afsha-wears-ahly-captain-armband-first-time-nine-minutes-ittihad-message-won-everything-never-imagined-contract-ends-summer",
+"title": "فاز بكل شيء ولم يلبسها إلا أمس.. تسع دقائق جعلت أفشة يكتب رسالة مؤثرة للأهلي",
+"h1": "أفشة قائدًا للأهلي<br>للمرة الأولى",
+"sub": "9 دقائق ورسالة مؤثرة",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-29T16:43:14+02:00"
+},
+{
+"id": "ahly-friday-opponent-suez-petrojet-bottom-three-goalless-canal-abdel-raouf-delphi-extra-time-red-card-omar-saey-returns-egypt-cup",
+"title": "تعادل أمس بلا أهداف ويزور السلام الجمعة.. ماذا يحمل خصم الأهلي في الكأس؟ والساعي يعود",
+"h1": "الأهلي ومنتخب السويس<br>أول اختبار في 2027",
+"sub": "الجمعة 5 مساءً، والساعي يعود",
+"big": "",
+"tag": "كأس مصر",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "cup",
+"time": "2026-12-29T16:43:14+02:00"
+},
+{
 "id": "ahly-proposals-ben-sharki-renewal-one-season-or-two-seasons-lower-salary-advertising-clause-three-days-before-free-to-sign",
 "title": "أكثر من ورقة أمام بن شرقي والراتب أقل في كل منها.. الأهلي يسابق يوم الجمعة",
 "h1": "بن شرقي أمام<br>عرضين من الأهلي",
@@ -560,33 +590,5 @@
 "hero": true,
 "section": "cup",
 "time": "2026-12-28T13:41:57+02:00"
-},
-{
-"id": "official-national-bank-part-ways-ayman-el-ramady-51-matches-17-wins-20-draws-lost-enppi-ten-men-assem-salah-interim",
-"title": "رسميًا.. رحيل أيمن الرمادي عن البنك الأهلي بعد خسارة أمام عشرة لاعبين",
-"h1": "رسميًا: الرمادي يرحل<br>عن البنك الأهلي",
-"sub": "خسارة أمام عشرة لاعبين",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-28T13:41:57+02:00"
-},
-{
-"id": "yassin-mansour-ahly-florentino-perez-real-madrid-model-tickets-one-percent-members-fees-bigger-than-football-revenue-stadium-363-million",
-"title": "الأهلي على خطى بيريز؟ أرقام تكشف أن أغنى باب في النادي ليس كرة القدم",
-"h1": "الأهلي على خطى<br>بيريز وريال مدريد؟",
-"sub": "الميزانيتان وجهًا لوجه",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-28T12:43:04+02:00"
 }
 ]
