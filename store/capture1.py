@@ -13,4 +13,5 @@ s+='''
     look('blue');shot('matchb','match/1612327');shot('tableb','table')
     look('white');shot('alerts','alerts');shot('alerts2','alerts','scrollTo(0,520)');shot('matchesw','matches')
 '''
+a="c.route(lambda u:'127.0.0.1' not in u,lambda r:r.abort())";assert a in s;s=s.replace(a,"c.route(lambda u:'127.0.0.1' not in u,lambda r:r.abort());exec(open('/tmp/ps/disc.py').read(),globals());c.route(lambda u:'/m/c/' in u or '/assets/clubs/' in u,lambda r:r.fulfill(content_type='image/svg+xml',body=svg(r.request.url.split('/')[-1].split('.')[0].split('?')[0])))")
 exec(s)
