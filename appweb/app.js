@@ -43,7 +43,7 @@ function hero(m,cap){var s=state(m),c=clock(m.ts);
  return '<button class="hero" data-go="match/'+m.id+'"><small'+(s===1?' class="lv"':'')+'>'+(s===1?'<i class="dot"></i>'+phase(m):cap||dayName(m.ts))+'</small><div class="vs"><span>'+im(m.h)+e(nm(m.h))+'</span><span class="mid">'+(s?'<b>'+(m.gh||0)+' - '+(m.ga||0)+'</b><i>'+(s===2?'انتهت':'')+'</i>':'<b>'+c[0]+'</b><i>'+c[1]+'</i><em data-left="'+m.ts+'">'+left(m.ts)+'</em>')+'</span><span>'+im(m.a)+e(nm(m.a))+'</span></div><div class="hf">'+e(LG[m.l]||'')+' • '+dayName(m.ts)+'</div></button>';}
 function row(m,day){var s=state(m),c=clock(m.ts);return '<button class="m" data-go="match/'+m.id+'">'+(day?'<i class="dy">'+dayName(m.ts)+'</i>':'')+'<span>'+im(m.h)+e(nm(m.h))+'</span><b class="'+(s===1?'on':s===2?'fin':'')+'">'+(s?(m.gh||0)+' - '+(m.ga||0)+'<i>'+(s===2?'انتهت':m.st==='HT'?'استراحة':m.min?ar(m.min)+'′':'مباشر')+'</i>':c[0]+'<i>'+c[1]+'</i>')+'</b><span>'+im(m.a)+e(nm(m.a))+'</span></button>';}
 function list(ms,day){return '<div class="card ls">'+ms.map(function(m){return row(m,day);}).join('')+'</div>';}
-function newsRow(n){return '<a class="card nw" href="#read/news/'+n.i+'">'+(n.p?'<img src="/'+e(n.p)+'" alt="" loading="lazy">':'')+'<span>'+e(n.t)+'<small>'+e(n.d)+'</small></span></a>';}
+function newsRow(n){return '<a class="card nw" href="#read/news/'+n.i+'">'+(n.p?'<img src="/'+e(n.q||n.p)+'"'+(n.q?' data-b="/'+e(n.p)+'"':'')+' alt="" loading="lazy">':'')+'<span>'+e(n.t)+'<small>'+e(n.d)+'</small></span></a>';}
 function no(t){return '<div class="card no">'+t+'</div>';}
 /* screens */
 var S={};
@@ -136,7 +136,7 @@ function vote(id,x){var n=VT[id];if(!n||n.b)return;n.b=1;var me=ls('k247voter');
 var SH=null;   /* what the share button at the top sends */
 S.read=function(k,id){var u='/'+k+'/'+id+'.html',x=use(u),n=k==='news'?(N||[]).filter(function(q){return q.i===id;})[0]:null;
  var t=x&&x.t||n&&n.t||'',p=x&&x.p||(n&&n.p?'/'+n.p:'');SH=t?[t,url(u)]:null;
- var h='<article class="rd"><small>'+e(x&&x.k||n&&n.d||'')+'</small><h1>'+e(t)+'</h1>'+(p?'<img class="big" src="'+e(p)+'" alt="">':'')+(x&&x.ok?'<div class="tx">'+x.h+'</div>':x&&x.bad?OFF:WAIT)+'</article>';
+ var h='<article class="rd"><small>'+e(x&&x.k||n&&n.d||'')+'</small><h1>'+e(t)+'</h1>'+(p?'<img class="big" src="'+e(p)+'"'+(n&&n.q?' data-b="/'+e(n.q)+'"':'')+' alt="">':'')+(x&&x.ok?'<div class="tx">'+x.h+'</div>':x&&x.bad?OFF:WAIT)+'</article>';
  if(x&&x.ok){if(x.like)h+=like(x.like);h+='<button class="btn" data-share="1">شارك</button>';
   if(k==='news'){var c=n&&n.c||[],m=(N||[]).filter(function(q){return q.i!==id&&(!c.length||(q.c||[]).some(function(s){return has(c,s);}));}).slice(0,6);if(m.length)h+='<h2>أخبار أخرى</h2>'+m.map(newsRow).join('');}}
  return h;};
@@ -253,7 +253,7 @@ function look(l){if(!NAVC[l])l='white';ls('k247app-look',l);var h=document.docum
 S.look=function(){var n=lookNow();return '<h1>شكل التطبيق</h1><p class="g">اختار الشكل اللي يعجبك</p><div class="lks">'+LK.map(function(x){return '<button data-lk="'+x[0]+'" class="'+(n===x[0]?'on':'')+'" aria-pressed="'+(n===x[0])+'"><span class="pv '+x[2]+'"><s><img src="/assets/logo-clear.png" alt="" >🔔</s><i><img src="/m/c/'+(P?P.main:'ahly')+'.webp" alt=""><b>'+ar('8:00')+'</b><img src="/m/c/egypt.webp" alt=""></i><u>'+[2,27,12,23].map(function(q){return '<b>'+ar(q)+'</b>';}).join('')+'</u><p></p></span>'+x[1]+(n===x[0]?' ✓':'')+'</button>';}).join('')+'</div>';};
 function share(){if(!SH)return;if(APP)APP.share(SH[0],SH[1]);else if(navigator.share)navigator.share({title:SH[0],url:SH[1]}).catch(function(){});}
 /* a picture that did not arrive (weak net, or the site was just being updated) is asked for again, three times, past any stored failure */
-document.addEventListener('error',function(ev){var i=ev.target;if(!i||i.tagName!=='IMG')return;var n=+(i.dataset.re||0),u=i.getAttribute('src')||'';if(n>2||!u||/^data:/.test(u))return;i.dataset.re=n+1;setTimeout(function(){if(i.isConnected)i.src=u.replace(/[?&]re=\d+$/,'')+(u.replace(/[?&]re=\d+$/,'').indexOf('?')<0?'?':'&')+'re='+Date.now();},[1200,5000,15000][n]);},true);
+document.addEventListener('error',function(ev){var i=ev.target;if(!i||i.tagName!=='IMG')return;var n=+(i.dataset.re||0),u=i.getAttribute('src')||'';if(n>2||!u||/^data:/.test(u))return;i.classList.add('er');i.onload=function(){i.classList.remove('er');};i.dataset.re=n+1;if(i.dataset.b){i.src=i.dataset.b;delete i.dataset.b;return;}setTimeout(function(){if(i.isConnected)i.src=u.replace(/[?&]re=\d+$/,'')+(u.replace(/[?&]re=\d+$/,'').indexOf('?')<0?'?':'&')+'re='+Date.now();},[1200,5000,15000][n]);},true);
 document.addEventListener('click',function(ev){var b=ev.target.closest('button,a');if(!b)return;var d=b.dataset;
  if(b.tagName==='A'&&b.getAttribute('href')){ev.preventDefault();var hr=b.getAttribute('href');if(hr.charAt(0)==='#')return go(hr.slice(1));var w=way(hr);if(w)return go(w);if(/^(https?|mailto|tel):/.test(hr)&&!/kora247\.online/.test(hr)){if(APP)APP.open(hr);else window.open(hr,'_blank');}return;}
  if(d.go){if(d.go==='pick')pick=null;go(d.go);}

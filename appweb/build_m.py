@@ -32,6 +32,15 @@ def make(SITE, stories, tags):
         if a.get('section') == 'national' or 'منتخب' in a['title']: found.append('egypt')
         m = re.search(r'<meta property="og:image" content="https://kora247\.online/([^"?]+)', open(f, encoding='utf-8').read())
         rows.append({"i": a['id'], "t": a['title'], "d": a.get('date_ar', ''), "c": sorted(set(found)), "p": m.group(1) if m else '', **({"s": "pros"} if a.get('section') == 'pros' or a['id'] in PROS else {})})
+    # small pictures with short neutral names for the app: quick lists, and a second address when a phone (or a filter on its net) refuses the long one
+    os.makedirs(f'{SITE}/m/p', exist_ok=True); keep = set()
+    for r in rows[:80]:
+        src = f"{SITE}/{r['p']}"
+        if not r['p'] or not os.path.exists(src): continue
+        q = 'm/p/' + hashlib.md5(open(src, 'rb').read()).hexdigest()[:10] + '.webp'; keep.add(os.path.basename(q)); r['q'] = q
+        if not os.path.exists(f'{SITE}/{q}'): im = Image.open(src).convert('RGB'); im.thumbnail((720, 720), Image.LANCZOS); im.save(f'{SITE}/{q}', quality=78, method=6)
+    old = [x for x in os.listdir(f'{SITE}/m/p') if x not in keep]
+    for x in sorted(old, key=lambda x: os.path.getmtime(f'{SITE}/m/p/{x}'))[:-60]: os.remove(f'{SITE}/m/p/{x}')      # the last 60 stay: a phone may still hold the list before
     json.dump(rows, open(f'{SITE}/m/news.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     css, js = (open(f'{H}/appweb/{x}', encoding='utf-8').read() for x in ('app.css', 'app.js'))
     # the colours and the knock-out tree of the site's own texts, for the competition screens
