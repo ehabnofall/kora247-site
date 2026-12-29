@@ -10,7 +10,7 @@ EN = {
  "So we say: do not cry over Dieng, but judge the replacement. Refusing the past is easy, and choosing the future with a good eye is hard. Did you wish for his return or do you see the decision as right? Write to us in the comments on our pages."],
  l=["Who is Sambou Sissoko?","Qamsan on Attia's fatigue"], c=dict(h1="Ahly close the page<br>on Aliou Dieng",sub="They want a younger foreign midfielder",tag="Ahly")),
 "marmoush-back-tottenham-squad-brighton-tonight-de-zerbi-not-enough-sad-for-him-brighton-third-36-goals-spurs-eleventh-23-points": dict(
- t="'Sad' for Him: Marmoush Returns to the Tottenham Squad Tonight for His Hardest Test in London",
+ t="His Coach Is Sad for Him but Will Not Flatter Him: Marmoush Returns Tonight Against the Premier League's Third Side",
  f=[("Match","Tottenham v Brighton, 9:30 pm Cairo time"),("Marmoush","Back in the squad after being left out"),("Tottenham","11th with 23 points"),("Brighton","Third with 33 points")],
  b=["Only three days between a closed door and an open one. Omar Marmoush returns tonight to Tottenham's squad for Brighton in round 18 of the Premier League, after watching the win over Bournemouth from afar. The coach who left him out is the one who announced his return.",
  "But Roberto De Zerbi did not flatter him. He said what the Egyptian forward is giving is not enough and that his ability is far above what he has shown. He added that he likes Marmoush and is sad about his situation, and that he told him the same words face to face three hours before the press conference. A coach who tells a player what he tells the cameras deserves respect, even if the words hurt.",
