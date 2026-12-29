@@ -126,7 +126,11 @@ public class MatchesWidget extends AppWidgetProvider {
     if (p.measureText(s) > room && cut > 0) { String a = s.substring(0, cut), b = s.substring(cut + 1); z = 13; do p.setTextSize(z * d); while (Math.max(p.measureText(a), p.measureText(b)) > room && (z -= .5f) > 8); k.drawText(a, x, cy - 2 * d, p); k.drawText(b, x, cy + 13 * d, p); return; }
     while (p.measureText(s) > room && z > 8) p.setTextSize((z -= .5f) * d); k.drawText(s, x, cy - (p.ascent() + p.descent()) / 2, p); }
 
-  static void crest(Context c, Canvas k, Paint p, String slug, float x, float y, float s) { Bitmap b = slug.isEmpty() ? null : load(c, slug); if (b == null) return;
+  /** the site can turn every crest into a plain disc in the club's colours (m/disc.json, gen/appweb/CRESTS); flags stay */
+  static boolean disc(Context c, Canvas k, String slug, float x, float y, float s) { if (slug.isEmpty() || slug.startsWith("flag-") || slug.equals("egypt")) return false; JSONObject j = Shell.discs(c); if (j == null) return false;
+    JSONArray a = j.optJSONArray(slug); int one = Color.parseColor(a == null ? "#6a7180" : a.optString(0, "#6a7180")), two = Color.parseColor(a == null ? "#ffffff" : a.optString(1, "#ffffff")); float r = s * .43f, mx = x + s / 2, my = y + s / 2; Paint q = new Paint(Paint.ANTI_ALIAS_FLAG); Path o = new Path(); o.addCircle(mx, my, r, Path.Direction.CW);
+    k.save(); k.clipPath(o); q.setColor(one); k.drawRect(x, y, x + s, y + s, q); q.setColor(two); k.drawRect(mx - s * .12f, y, mx + s * .12f, y + s, q); k.restore(); q.setStyle(Paint.Style.STROKE); q.setStrokeWidth(s * .05f); q.setColor(Color.WHITE); k.drawCircle(mx, my, r, q); return true; }
+  static void crest(Context c, Canvas k, Paint p, String slug, float x, float y, float s) { if (disc(c, k, slug, x, y, s)) return; Bitmap b = slug.isEmpty() ? null : load(c, slug); if (b == null) return;
     float r = Math.min(s / b.getWidth(), s / b.getHeight()), w = b.getWidth() * r, h = b.getHeight() * r; p.setColor(Color.WHITE); k.drawBitmap(b, null, new RectF(x + (s - w) / 2, y + (s - h) / 2, x + (s + w) / 2, y + (s + h) / 2), p); }
   static Bitmap load(Context c, String slug) { slug = slug.replaceAll("[^A-Za-z0-9_-]", "");
     try (InputStream i = c.getAssets().open("crests/" + slug + ".webp")) { return BitmapFactory.decodeStream(i); } catch (IOException e) { /* not in the app: from the site */ }
