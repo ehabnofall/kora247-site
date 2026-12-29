@@ -1,5 +1,35 @@
 [
 {
+"id": "official-moetamad-gamal-ban-cut-three-matches-to-one-fine-ten-thousand-zamalek-appeal-accepted-video-observer-report-available-wadi-degla-january-4",
+"title": "رسميًا.. الزمالك يكسب التظلم ومعتمد جمال يعود فورًا: الإيقاف مباراة واحدة لا ثلاث",
+"h1": "رسميًا: تخفيض<br>عقوبة معتمد جمال",
+"sub": "مباراة واحدة بدلًا من ثلاث",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-29T17:42:22+02:00"
+},
+{
+"id": "bellingham-real-madrid-new-contract-2033-six-and-a-half-years-reports-announcement-january-barcelona-eight-points-clear",
+"title": "ست سنوات ونصف مع الملك.. ريال مدريد يقترب من ربط بيلينجهام حتى 2033",
+"h1": "بيلينجهام مع الريال<br>حتى 2033",
+"sub": "اتفاق مبدئي والإعلان في يناير",
+"big": "",
+"tag": "الدوري الإسباني",
+"clubs": [
+"real-madrid"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-29T17:42:22+02:00"
+},
+{
 "id": "afsha-wears-ahly-captain-armband-first-time-nine-minutes-ittihad-message-won-everything-never-imagined-contract-ends-summer",
 "title": "فاز بكل شيء ولم يلبسها إلا أمس.. تسع دقائق جعلت أفشة يكتب رسالة مؤثرة للأهلي",
 "h1": "أفشة قائدًا للأهلي<br>للمرة الأولى",
@@ -104,9 +134,9 @@
 },
 {
 "id": "zamalek-fined-ten-thousand-dabbagh-shirt-number-article-10-fines-two-rounds-367-thousand-pounds-talaea-pyramids-moetamad-fans",
-"title": "رقم على قميص بعشرة آلاف جنيه.. فاتورة غرامات الزمالك تتخطى 360 ألفًا في جولتين",
+"title": "رقم على قميص بعشرة آلاف جنيه.. فاتورة غرامات الزمالك تقترب من 280 ألفًا في جولتين",
 "h1": "غرامة على الزمالك<br>بسبب رقم قميص",
-"sub": "367 ألف جنيه غرامات في جولتين",
+"sub": "277 ألف جنيه غرامات في جولتين",
 "big": "",
 "tag": "الزمالك",
 "clubs": [
@@ -560,35 +590,5 @@
 "hero": true,
 "section": "league",
 "time": "2026-12-28T14:42:15+02:00"
-},
-{
-"id": "ahmed-el-shenawy-first-penalty-save-against-zamalek-seven-years-mahmoud-alaa-zizo-hossam-abdelmaguid-dabbagh-nine-clean-sheets-national-team",
-"title": "سبع سنوات وثلاث هزائم من النقطة البيضاء.. الشناوي ينتقم أخيرًا من ناديه القديم",
-"h1": "الشناوي يفك عقدة<br>ركلات الزمالك",
-"sub": "بعد 7 سنوات و3 محاولات",
-"big": "",
-"tag": "بيراميدز",
-"clubs": [
-"pyramids"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-28T14:42:15+02:00"
-},
-{
-"id": "doha-holds-on-egyptian-super-cup-without-ahly-january-26-30-ahmad-bin-ali-thumama-contracts-next-week-league-round-moved",
-"title": "الدوحة لم تنتظر الأهلي: السوبر باقٍ في موعده بخمسة أيام وملعبين من المونديال",
-"h1": "السوبر باقٍ في الدوحة<br>من دون الأهلي",
-"sub": "العقود تُوقع الأسبوع المقبل",
-"big": "",
-"tag": "السوبر المصري",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "cup",
-"time": "2026-12-28T13:41:57+02:00"
 }
 ]
