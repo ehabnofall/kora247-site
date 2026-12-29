@@ -5,7 +5,7 @@
    function kora-follow; it answers only this repo's job). kinds: g goals, l line-up, b 30 minutes before, s start and end, n club news.
    App users carry the OneSignal tag app=1; the pushes to everybody (push_live.send, push_news.send) leave them out.
 State: live/app_push.json (keys only, nothing secret). NEVER add predictions or anything like betting (BOBOS)."""
-import json, os, time, urllib.request, datetime
+import json, os, re, time, urllib.request, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP, XI, STATE, NEWS = (os.path.join(ROOT, p) for p in ("live/app.json", "live/xi", "live/app_push.json", "m/news.json"))
@@ -53,6 +53,20 @@ def card_names(h, a):
 def crest(en):
     s = SLUG.get(en) or (_load(APP, {}).get("crest") or {}).get(en) or ""
     return "flag-egypt" if s == "egypt" else s
+
+
+NUM = ["صفر", "واحد", "اثنين", "ثلاثة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية", "تسعة", "عشرة"]
+BRAND = "كورة توينتي فور سِفِن. "
+
+
+def voice(kind, title, h, a, mid):
+    """what the phone SAYS (Loud.java), in BOBOS's order (29 Dec): كورة توينتي فور سفن، هدف، الأهلي واحد الاتحاد صفر. mid is written away - home. Words can be changed here, no new app."""
+    n = lambda x: NUM[int(x)] if int(x) < len(NUM) else x
+    head = "هدف" if "هدف " in title and "أُلغي" not in title else "تم إلغاء الهدف" if "أُلغي" in title else re.sub(r"\d+", lambda m: "ثلاثين" if m[0] == "30" else m[0], re.sub(r"[^\u0600-\u06FF0-9 ]", "", title)).strip()
+    if kind != "s" and " - " not in mid or "بدأت" in title:
+        return "%s%s. %s ضد %s." % (BRAND, head, h, a)
+    x, y = mid.split(" - ")
+    return "%s%s. %s %s، %s %s." % (BRAND, head, h, n(y), a, n(x))
 
 
 def ours(f):
@@ -131,7 +145,7 @@ def events(fixtures, st, get, now, today):
         clubs = [SLUG[t] for t in (f["home"], f["away"]) if t in SLUG]
         url, topic = "%s/m/?a=1#match/%s" % (SITE, k), "m" + k
         # what the app draws on the glass card (Card.java): crests, names, the middle (away left, home right) and the line under it
-        add = lambda kind, title, text, mid="×", sub="": out.append((kind, clubs, title, text, url, topic, None, {"hs": crest(f["home"]), "as": crest(f["away"]), "hn": ch, "an": ca, "m": mid, "s": sub}))
+        add = lambda kind, title, text, mid="×", sub="": out.append((kind, clubs, title, text, url, topic, None, {"hs": crest(f["home"]), "as": crest(f["away"]), "hn": ch, "an": ca, "m": mid, "s": sub, "v": voice(kind, title, ch, ca, mid)}))
         try:
             hh, mm = (int(x) for x in f["time"].split(":"))
             mins = ((datetime.datetime.strptime(today, "%Y-%m-%d") + datetime.timedelta(hours=hh - 2, minutes=mm)).replace(tzinfo=datetime.timezone.utc).timestamp() - now) / 60
@@ -235,7 +249,7 @@ def news(st, now):
         if now - t0 >= 300:
             seen[r["i"]] = 1
             if r.get("c") and len(out) < 3:
-                out.append(("n", r["c"], "Kora247", r["t"], SITE + "/news/%s.html" % r["i"], None, SITE + "/" + r["p"] if r.get("p") else None, None))
+                out.append(("n", r["c"], "Kora247", r["t"], SITE + "/news/%s.html" % r["i"], None, SITE + "/" + r["p"] if r.get("p") else None, {"v": BRAND + "خبر جديد. " + r["t"].replace("..", "،")}))
     ids = {r["i"] for r in rows}
     for i in [i for i in seen if i not in ids]:
         seen.pop(i)
