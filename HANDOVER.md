@@ -435,3 +435,4 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 29 Dec 11:15 UK (BOBOS): رنيم = ar-xa-x-arc (from the start), باسل = ar-xa-x-ard; two buttons under «اقرا التنبيه بصوت» (v1.14, bridge voice()). The brand is written «كورا» for the voice (كورة is read «كورت»).
 - 29 Dec: APK v1.14 sent (all of 1.13 + the two voices, tested on the emulator). He had not installed 1.13. Next = 1.15.
 - 29 Dec 11:40 UK (BOBOS): 1.14 works on his side. The voice read «لك» as «لكِ» → intro is now «أنا رنيم، وهقرا التنبيهات من كورا…» (in 1.15). RULE: nothing the voice says may address a man or a woman (no لك / عندك / فريقك without need).
+- 29 Dec 11:45 UK: what the two voices say when chosen now comes from gen/appweb/app.js (APP.intro, needs 1.15 once); after that a word changes with a publish, no new APK. WHAT NEEDS A NEW APK: only Java (sounds, widget, lock card, permissions). Say this clearly to BOBOS before promising «no new version».
