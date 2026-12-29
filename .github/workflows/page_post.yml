@@ -5,6 +5,7 @@ on:
     inputs:
       name: { description: "file name in tools/posts, without .jpg", required: true }
       delete: { description: "yes = delete that post instead (only after BOBOS said yes)", required: false, default: "" }
+      story: { description: "yes = put tools/posts/<name>-story.jpg up as a story on the 3 pages + Instagram", required: false, default: "" }
 permissions:
   contents: read
 jobs:
@@ -16,8 +17,10 @@ jobs:
         with: { ref: main, sparse-checkout: "tools", fetch-depth: 1 }
       - env:
           NAME: ${{ github.event.inputs.name }}
+          STORY: ${{ github.event.inputs.story }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
           DEL: ${{ github.event.inputs.delete }}
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
           FACEBOOK_PAGE_TOKEN_2: ${{ secrets.FACEBOOK_PAGE_TOKEN_2 }}
           FACEBOOK_PAGE_TOKEN_3: ${{ secrets.FACEBOOK_PAGE_TOKEN_3 }}
-        run: if [ "$DEL" = yes ]; then python3 tools/page_delete.py "$NAME"; else python3 tools/page_post.py "$NAME"; fi
+        run: if [ "$STORY" = yes ]; then python3 tools/page_story.py "$NAME" "$(git rev-parse HEAD)"; elif [ "$DEL" = yes ]; then python3 tools/page_delete.py "$NAME"; else python3 tools/page_post.py "$NAME"; fi
