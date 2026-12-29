@@ -1,2 +1,3 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"><application><activity android:name=".WidgetPreview" android:exported="true" android:theme="@android:style/Theme.Material.Light.NoActionBar"/>
+<activity android:name=".VoiceList" android:exported="true" android:theme="@android:style/Theme.Material.Light.NoActionBar"/>
 <activity android:name=".CardPreview" android:exported="true" android:theme="@android:style/Theme.Material.Light.NoActionBar"/></application></manifest>

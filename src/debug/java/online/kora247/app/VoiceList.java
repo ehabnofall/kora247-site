@@ -1,0 +1,11 @@
+package online.kora247.app;
+import android.app.Activity; import android.os.*; import android.speech.tts.*; import android.util.Log; import java.io.File; import java.util.*; import java.util.concurrent.*;
+/** Test build only: the same sentence in every Arabic voice, each in its own file, for BOBOS to choose from. */
+public class VoiceList extends Activity {
+  @Override protected void onCreate(Bundle b) { super.onCreate(b); new Thread(() -> { try { CountDownLatch up = new CountDownLatch(1); TextToSpeech[] t = new TextToSpeech[1]; t[0] = new TextToSpeech(this, s -> { Log.i("Kora247", "vl init " + s); up.countDown(); }, "com.google.android.tts"); up.await(20, TimeUnit.SECONDS);
+    Log.i("Kora247", "vl engines " + t[0].getEngines()); Log.i("Kora247", "vl set " + t[0].setLanguage(new Locale("ar"))); List<Voice> l = new ArrayList<>(); for (Voice v : t[0].getVoices()) if (v.getLocale().getLanguage().equals("ar")) l.add(v); l.sort((x, y) -> x.getName().compareTo(y.getName()));
+    String text = "كورة توينتي فور سِفِن. هدف. الأهلي واحد، الاتحاد صفر."; Map<String, CountDownLatch> w = new ConcurrentHashMap<>();
+    t[0].setOnUtteranceProgressListener(new UtteranceProgressListener() { @Override public void onStart(String i) {} @Override public void onDone(String i) { Log.i("Kora247", "vl done " + i); w.get(i).countDown(); } @Override public void onError(String i) { Log.i("Kora247", "vl error " + i); w.get(i).countDown(); } @Override public void onError(String i, int c) { Log.i("Kora247", "vl error " + i + " " + c); w.get(i).countDown(); } });
+    for (int round = 0; round < 2; round++) for (Voice v : l) { File f = new File(getFilesDir(), "v_" + v.getName() + ".wav"); if (f.length() > 20000) continue; Log.i("Kora247", "vl voice " + v.getName() + " " + v.getLocale() + " q" + v.getQuality() + " net " + v.isNetworkConnectionRequired() + " " + v.getFeatures()); CountDownLatch c = new CountDownLatch(1); w.put(v.getName(), c); int s = t[0].setVoice(v), y = t[0].synthesizeToFile(text, null, f, v.getName()); boolean z = c.await(25, TimeUnit.SECONDS); Log.i("Kora247", "vl file " + v.getName() + " " + s + " " + y + " " + z + " " + f.length()); }
+    Log.i("Kora247", "vl END"); } catch (Exception e) { Log.e("Kora247", "vl", e); } }).start(); }
+}
