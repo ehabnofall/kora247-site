@@ -1,5 +1,35 @@
 [
 {
+"id": "mohamed-abdel-nasser-arrives-ahly-training-today-mokawloon-announce-first-january-signing-45-matches-three-goals-five-seasons-18-million-instalment",
+"title": "أول صفقة تدخل من باب الأهلي.. محمد عبد الناصر يصل قبل ثلاثة أيام من فتح القيد",
+"h1": "أول صفقات الشتاء<br>تصل إلى الأهلي",
+"sub": "محمد عبد الناصر قادمًا من المقاولون",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-29T14:42:14+02:00"
+},
+{
+"id": "mohamed-salah-turkish-league-first-half-best-eleven-three-trabzonspor-onana-nwaiwu-greenwood-vlahovic-torreira-returns-friday",
+"title": "صلاح ضمن أفضل 11 لاعبًا في تركيا.. وفريقه يتفوق على جالطة سراي وفنربخشة في القائمة",
+"h1": "محمد صلاح في<br>تشكيلة الأفضل بتركيا",
+"sub": "3 لاعبين من طرابزون سبور في القائمة",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"trabzonspor"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-29T14:42:14+02:00"
+},
+{
 "id": "shobeir-egyptian-super-cup-three-teams-masry-pyramids-semi-final-cairo-winner-plays-zamalek-final-qatar-one-match-from-trophy",
 "title": "الزمالك في النهائي من دون أن يلعب.. شوبير يكشف الشكل الأقرب للسوبر بين القاهرة والدوحة",
 "h1": "الزمالك في نهائي<br>السوبر مباشرة؟",
@@ -561,35 +591,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-28T12:42:58+02:00"
-},
-{
-"id": "oday-dabbagh-apologises-zamalek-fans-penalty-miss-pyramids-three-league-goals-title-winner-last-season-ten-goals-enppi-cup",
-"title": "«كنت حابب أفرحكم».. الدباغ يعتذر لجماهير الزمالك، وأرقامه تكشف مشكلة أكبر من ركلة ضائعة",
-"h1": "عدي الدباغ يعتذر<br>لجماهير الزمالك",
-"sub": "3 أهداف هذا الموسم بعد 10 في الماضي",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-28T11:42:35+02:00"
-},
-{
-"id": "dodo-el-gabbas-pyramids-best-this-season-beat-ahly-zamalek-rejects-ahly-fans-claims-mokwena-warning-37-of-39-points",
-"title": "المهاجم يقول «نحن الأفضل» والمدرب يحذر.. من يصدق أكثر في بيراميدز، الجباس أم موكوينا؟",
-"h1": "الجباس: نحن الأفضل<br>وموكوينا يحذر",
-"sub": "37 نقطة من 39 لبيراميدز",
-"big": "",
-"tag": "بيراميدز",
-"clubs": [
-"pyramids"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-28T11:42:35+02:00"
 }
 ]
