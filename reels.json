@@ -1,5 +1,33 @@
 [
 {
+"id": "ibrahim-nour-el-din-moetamad-gamal-red-card-talaea-hasty-decision-no-withdrawal-zamalek-appeal-argument-ahly-penalty-ittihad-correct",
+"title": "«قرار متسرع».. حكم دولي سابق ينصف معتمد جمال ويمنح الزمالك أقوى ورقة قبل حسم التظلم",
+"h1": "حكم دولي سابق: طرد<br>معتمد جمال قرار متسرع",
+"sub": "ورقة جديدة في تظلم الزمالك",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-29T08:43:33+02:00"
+},
+{
+"id": "round-13-finale-tonight-fourth-place-ittihad-22-ceramica-modern-21-talaea-masry-zed-smouha-wadi-degla-asyut-one-win-eight-draws",
+"title": "المركز الرابع ينتظر صاحبه الليلة: سيراميكا ومودرن على بُعد نقطة، ودجلة يبحث عن فوزه الثاني",
+"h1": "من يخطف المركز الرابع<br>من الاتحاد الليلة؟",
+"sub": "أربع مباريات تختتم الجولة 13",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-29T08:43:33+02:00"
+},
+{
 "id": "official-zamalek-board-five-decisions-hassan-moussa-leaves-kamal-el-kholy-acting-mohamed-ibrahim-germany-football-company-no-word-players-dues",
 "title": "رسميًا.. الزمالك ينهي مهمة حسن موسى ويرسل محمد إبراهيم إلى ألمانيا، والقرار الذي انتظره اللاعبون لم يصدر",
 "h1": "رسميًا: 5 قرارات<br>من مجلس الزمالك",
@@ -567,36 +595,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-27T23:42:42+02:00"
-},
-{
-"id": "abdallah-elsaid-man-of-the-match-zamalek-lost-pyramids-aged-41-handball-penalty-pass-dabbagh-offside-most-passes",
-"title": "لمست الكرة يده فخسر فريقه، ثم كان أفضل من في الملعب.. ليلة عبد الله السعيد الغريبة أمام بيراميدز",
-"h1": "السعيد رجل المباراة<br>رغم الخسارة",
-"sub": "41 عامًا والأكثر تمريرًا في القمة",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-27T22:55:59+02:00"
-},
-{
-"id": "crystal-palace-1-1-arsenal-disasi-80-only-shot-on-target-henderson-six-saves-seventh-match-without-clean-sheet-city-four-points",
-"title": "تسديدة واحدة على المرمى كلفته نقطتين.. كريستال بالاس يوقف أرسنال 1-1 ومانشستر سيتي يبتسم",
-"h1": "بالاس 1-1 أرسنال<br>والسيتي يبتسم",
-"sub": "ديساسي يعادل في الدقيقة 80",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"crystal-palace",
-"arsenal"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-27T22:55:59+02:00"
 }
 ]
