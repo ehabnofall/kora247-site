@@ -70,6 +70,12 @@ if 'href="matches.html"' not in HEAD:
     _tb_a = _intl_a.replace('intl.html', 'tables.html').replace('البطولات الدولية', 'جداول الدوريات الكبرى')
     HEAD = HEAD.replace(_tb_a, _tb_a + _intl_a.replace('intl.html', 'matches.html').replace('البطولات الدولية', 'أرقام المباريات'), 1)
 
+# BOBOS 29 Dec: «ميمز الكورة», after the videos (memes.py, memes_btn.py)
+if 'href="memes.html"' not in HEAD:
+    _vd_a = _intl_a.replace('intl.html', 'videos.html').replace('البطولات الدولية', 'فيديوهات')
+    assert _vd_a in HEAD, 'menu: videos button not found'
+    HEAD = HEAD.replace(_vd_a, _vd_a + _intl_a.replace('intl.html', 'memes.html').replace('البطولات الدولية', 'ميمز الكورة'), 1)
+
 import shutil as _sh
 _sh.copytree('/home/claude/gen/navbtn', f'{SITE}/assets/navbtn', dirs_exist_ok=True)
 from clubs import tl, CLUB_AR, has as _club_has
@@ -356,6 +362,7 @@ open(f'{SITE}/table.html', 'w', encoding='utf-8').write(set_title(nav_active(HEA
 print('built')
 
 exec(open('/home/claude/gen/videos.py', encoding='utf-8').read())
+exec(open('/home/claude/gen/memes.py', encoding='utf-8').read())
 exec(open('/home/claude/gen/sections.py', encoding='utf-8').read())
 exec(open('/home/claude/gen/opinion.py', encoding='utf-8').read())
 exec(open('/home/claude/gen/intl.py', encoding='utf-8').read())

@@ -351,7 +351,7 @@ function x(e){if(e.target===d||e.target.tagName==="BUTTON")d.remove();}d.onclick
 """
 
 def inject_app():
-  for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html') + glob.glob(f'{SITE}/maqalat/*.html') + glob.glob(f'{SITE}/videos/*.html'):
+  for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html') + glob.glob(f'{SITE}/maqalat/*.html') + glob.glob(f'{SITE}/videos/*.html') + glob.glob(f'{SITE}/memes/*.html'):
     if 'google' in os.path.basename(f): continue
     s = open(f, encoding='utf-8').read()
     s = s.replace(ADSENSE_OLD, ADSENSE).replace(GTAG_OLD, GTAG_NEW)

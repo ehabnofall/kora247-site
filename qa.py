@@ -51,7 +51,7 @@ def cards():
 
 def site():
     n = 0
-    for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html') + glob.glob(f'{SITE}/maqalat/*.html'):
+    for f in glob.glob(f'{SITE}/*.html') + glob.glob(f'{SITE}/news/*.html') + glob.glob(f'{SITE}/maqalat/*.html') + glob.glob(f'{SITE}/memes/*.html'):
         if 'google' in os.path.basename(f): continue
         s = open(f, encoding='utf-8').read(); n += 1
         rel = os.path.relpath(f, SITE)

@@ -273,3 +273,7 @@ STR.setdefault("الميركاتو الشتوي", "Transfers"); STR.setdefault("
 STR.update({"كل التواريخ":"All dates","أخبار الدوري المصري":"Egyptian League news","أخبار كأس مصر":"Egypt Cup news","أخبار كأس الرابطة":"League Cup news","أخبار المحترفين المصريين":"Egyptians abroad: news","أخبار منتخب مصر":"Egypt national team news","أخبار أفريقيا والعالم":"Africa and world news"})
 
 STR.update({"الأحداث والأرقام": "Events and numbers", "أحداث وأرقام كل المباريات": "Events and numbers of every match", "كل المباريات": "All the matches", "أحداث وأرقام المباراة": "Match events and numbers"})
+
+# 29 Dec: football memes
+STR.update({"ميمز الكورة": "Football Memes", "كل الميمز": "All the memes", "إيه رأيك في الميم؟": "What do you think of this meme?", "مباريات اليوم": "Today's Matches",
+ "طيارة الدوحة بتنادي.. والأهلي رده جاهز 😂✈️": "The Doha flight is calling.. and Al Ahly have their answer ready 😂✈️"})

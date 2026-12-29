@@ -76,7 +76,7 @@ def run(SITE):
     f = f'{SITE}/app.js'; s = open(f, encoding='utf-8').read()          # search results, visitor line
     if not s.startswith('/*light*/'): s = '/*light*/' + light(s); open(f, 'w', encoding='utf-8').write(s)
     app = hashlib.md5(s.encode()).hexdigest()[:8]; n = 0; done = []
-    for f in glob.glob(f'{SITE}/*.html') + [x for d in ('news', 'maqalat', 'videos', 'live') for x in glob.glob(f'{SITE}/{d}/*.html')] + [f'{SITE}/assets/manual-tpl.html']:
+    for f in glob.glob(f'{SITE}/*.html') + [x for d in ('news', 'maqalat', 'videos', 'memes', 'live') for x in glob.glob(f'{SITE}/{d}/*.html')] + [f'{SITE}/assets/manual-tpl.html']:
         s = open(f, encoding='utf-8').read()
         if '<!--light-->' in s or os.path.basename(f).startswith(('google', 'relay')): continue
         s = light(s)
