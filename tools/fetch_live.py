@@ -1,6 +1,6 @@
 """Fetch today's matches and the Egyptian league table from API-Football.
 Runs in GitHub Actions; the key comes from the repository secret API_FOOTBALL_KEY (never stored in the repo)."""
-import json, os, urllib.request, datetime
+import json, os, time, urllib.request, datetime
 
 KEY = os.environ.get("API_FOOTBALL_KEY", "").strip()
 BASE = "https://v3.football.api-sports.io/"

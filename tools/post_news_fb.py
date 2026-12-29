@@ -56,20 +56,22 @@ def run(token, post=None, now=None, state=STATE, page=PAGE, extra_wait=0):
     for sid in new:
         if sid not in seen:
             seen[sid] = now; changed = True
+    many = len(new) > MAX_PER_RUN; last = st.get("last", 0)      # after a break of the job (29 Dec 2026) many wait: one every 5 minutes, never a flood
+    if many and now - last < 300: token = None
     for sid in reversed(new):            # oldest first, so the newest ends on top of the page
-        if len(sent) >= MAX_PER_RUN or now - seen[sid] < WAIT + extra_wait or not token:
+        if len(sent) >= (1 if many else MAX_PER_RUN) or now - seen[sid] < WAIT + extra_wait or not token:
             continue
         try:
             title, img = story_info(sid)
             if not title or not img or not os.path.exists(img):
                 raise ValueError("missing title or image")
             post(token, "%s\n\nالتفاصيل كاملة 👇\nhttps://kora247.online/news/%s.html" % (title, sid), img)
-            posted.add(sid); sent.append(sid); changed = True
+            posted.add(sid); sent.append(sid); changed = True; last = now
         except Exception as e:
             print("facebook news post failed", sid, e)
             seen[sid] = now + 600        # retry in ~14 minutes
             changed = True
     if changed:
-        json.dump({"posted": sorted(posted, key=ids.index) if all(p in ids for p in posted) else sorted(posted), "seen": {k: v for k, v in seen.items() if k not in posted}},
+        json.dump({"posted": sorted(posted, key=ids.index) if all(p in ids for p in posted) else sorted(posted), "seen": {k: v for k, v in seen.items() if k not in posted}, "last": int(last)},
                   open(STATE_, "w", encoding="utf-8"), ensure_ascii=False)
     return sent
