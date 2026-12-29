@@ -266,7 +266,7 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('button,a
  else if(d.done){if(!pick.length)return;var o=P||{},f={};pick.forEach(function(s,i){f[s]=o.f&&o.f[s]!=null?o.f[s]:i?'g':'glbn';});var was=!!P;P={main:pick[0],f:f,ls:o.ls===0?0:1};pick=null;save();tellPhone();later();if(was)back();else{home();paint();if(PEND){var g=PEND;PEND='';go(g);}loop();}setTimeout(sheet,900);}
  else if(d.al){var x=P.f[d.al];P.f[d.al]=has(x,d.k)?x.replace(d.k,''):x+d.k;save();paint(1);}
  else if(d.main){P.main=d.main;save();paint();tellPhone();}
- else if(d.op){APP.set(d.op,!APP.opt(d.op));paint(1);}else if(d.try){APP.test();TRY=1;paint(1);setTimeout(function(){TRY=0;if(route()[0]==='alerts')paint(1);},9000);}
+ else if(d.op){APP.set(d.op,!APP.opt(d.op));paint(1);}else if(d.try){try{APP.test('كورة توينتي فور سِفِن. هدف. الأهلي واحد، الاتحاد صفر.');}catch(x){APP.test();}TRY=1;paint(1);setTimeout(function(){TRY=0;if(route()[0]==='alerts')paint(1);},9000);}
  else if(d.ls){P.ls=P.ls===0?1:0;save();paint(1);tellPhone();}
  else if(d.wg||d.wx){try{localStorage.setItem('k247app-w','1');}catch(x){}paint(1);if(d.wg&&APP)APP.widget();}
  else if(d.perm)perm();else if(d.nosht)noSheet();else if(d.set){noSheet();tellPhone(1);}

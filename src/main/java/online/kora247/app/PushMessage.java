@@ -18,7 +18,7 @@ public class PushMessage extends FirebaseMessagingService {
     if (!k.equals("x")) show(this, k, d.get("t"), d.get("b"), d.get("u"), d.get("g"), d.get("i"), d);
     if (!k.equals("x")) Loud.wake(this);
     try { MatchesWidget.work(getApplicationContext()); } catch (Throwable t) { android.util.Log.e("Kora247", "refresh", t); }   // after the alert: the lock-screen score goes back on top of it
-    if (!k.equals("x")) Loud.say(getApplicationContext(), k, d.get("t"), d.get("b")); }
+    if (!k.equals("x")) Loud.say(getApplicationContext(), k, d.get("t"), d.get("b"), d.get("v")); }
 
   static void show(Context c, String k, String title, String text, String url, String tag, String img, Map<String, String> d) {
     NotificationManager m = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE); Notification.Builder b;

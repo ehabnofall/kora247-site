@@ -71,7 +71,9 @@ public class MainActivity extends Activity {
     /** «subscriptions made / wanted»: is this phone signed up with Google for its alerts */
     @JavascriptInterface public String signed() { java.util.Set<String> want = PushMessage.want(MainActivity.this), have = Prefs.own(MainActivity.this).getStringSet("have", new java.util.HashSet<>()); int n = 0; for (String t : want) if (have.contains(t)) n++; if (n < want.size()) PushMessage.topics(getApplicationContext()); return n + "/" + want.size(); }
     /** an alert made by the phone itself, 8 seconds later: he can lock the screen first */
-    @JavascriptInterface public void test() { Loud.test(getApplicationContext()); }
+    @JavascriptInterface public void test() { Loud.test(getApplicationContext(), ""); }
+    /** with the words to say, so that they can be changed from the site */
+    @JavascriptInterface public void test(String v) { Loud.test(getApplicationContext(), v == null || v.length() > 200 ? "" : v); }
     @JavascriptInterface public void widget() { runOnUiThread(() -> AddWidgetActivity.add(MainActivity.this)); }
     @JavascriptInterface public void share(String t, String u) { runOnUiThread(() -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, t).putExtra(Intent.EXTRA_TEXT, t + "\n" + u), null))); }
     @JavascriptInterface public void open(String u) { runOnUiThread(() -> outside(u)); }
