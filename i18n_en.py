@@ -277,3 +277,5 @@ STR.update({"الأحداث والأرقام": "Events and numbers", "أحداث
 # 29 Dec: football memes
 STR.update({"ميمز الكورة": "Football Memes", "كل الميمز": "All the memes", "إيه رأيك في الميم؟": "What do you think of this meme?", "مباريات اليوم": "Today's Matches",
  "طيارة الدوحة بتنادي.. والأهلي رده جاهز 😂✈️": "The Doha flight is calling.. and Al Ahly have their answer ready 😂✈️"})
+STR.update({"خسرتوا ليه يا زملكاوي؟ 😂": "So why did you lose, Zamalek fan? 😂", "أهلاوي بيتفرج على ماتش الزمالك وبيراميدز 😂": "An Al Ahly fan watching Zamalek v Pyramids 😂",
+ "الأهلي اعتذر عن السوبر.. تيجي تلعب مكانه؟ 😂": "Al Ahly pulled out of the Super Cup.. want their place? 😂", "32 دقيقة بدل ضائع.. زي مديري بالظبط 😂": "32 minutes of stoppage time.. just like my boss 😂"})
