@@ -1,5 +1,36 @@
 [
 {
+"id": "ahly-source-denies-juan-bizera-loan-shabab-al-ahli-dubai-offer-reports-zamalek-priority-clause-six-matches-no-goal-20-contributions",
+"title": "بيزيرا بالقميص الأحمر؟ الأهلي ينفي تمامًا، وبند في عقده يعيد الزمالك إلى القصة",
+"h1": "الأهلي ينفي التفاوض<br>لضم خوان بيزيرا",
+"sub": "والزمالك صاحب الأولوية إذا عاد إلى مصر",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"zamalek"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-29T23:42:39+02:00"
+},
+{
+"id": "marmoush-scores-4th-minute-tottenham-1-1-brighton-first-goal-in-71-days-second-in-17-matches-tel-assist-kostoulas-xg-2-24-off-72",
+"title": "71 يومًا من الصمت كسرها في أربع دقائق.. مرموش يرد على مدربه بهدف، وتوتنهام يضيع الفوز",
+"h1": "عمر مرموش يسجل<br>بعد غياب 71 يومًا",
+"sub": "توتنهام 1-1 برايتون",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"tottenham"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-29T23:42:39+02:00"
+},
+{
 "id": "moetamad-gamal-warns-zamalek-cup-surprises-sharkia-enppi-thursday-close-league-file-recovery-session-starters-3-2-insurance-nineteen-conceded",
 "title": "لا فرصة ثانية في الكأس.. معتمد جمال يغلق ملف الدوري، والدرس الأقسى أمام الزمالك جاء من الأهلي",
 "h1": "معتمد جمال يحذر الزمالك<br>من مفاجآت الكأس",
@@ -564,33 +595,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-28T20:42:38+02:00"
-},
-{
-"id": "official-ahly-win-globe-soccer-fans-favourite-historic-club-2026-beat-real-madrid-barcelona-fifteen-rivals-dubai-minutes-before-ittihad",
-"title": "رسميًا.. الأهلي يهزم ريال مدريد وبرشلونة في دبي ويتوج بجائزة النادي التاريخي المفضل للجماهير",
-"h1": "رسميًا: الأهلي النادي<br>التاريخي المفضل في العالم",
-"sub": "تفوق على الريال وبرشلونة",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "world",
-"time": "2026-12-28T19:41:56+02:00"
-},
-{
-"id": "ghazl-el-mahalla-1-0-el-gouna-thirteen-matches-without-win-ahly-next-january-5-mokawloon-beat-abu-qir-kahraba-78-eighth",
-"title": "13 مباراة بلا فوز واحد.. الجونة يسقط من جديد، والأهلي هو الموعد التالي",
-"h1": "الجونة بلا فوز<br>بعد 13 مباراة",
-"sub": "والأهلي ضيفه المقبل يوم 5 يناير",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-28T19:41:56+02:00"
 }
 ]
