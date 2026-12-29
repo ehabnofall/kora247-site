@@ -1,5 +1,35 @@
 [
 {
+"id": "ahly-2026-year-without-trophy-three-coaches-torup-50-percent-amouta-one-defeat-qamsan-six-wins-of-seven-esperance-third-place-no-champions-league",
+"title": "ثلاثة مدربين وصفر بطولات.. الأهلي يودع 2026، والرقم الأغرب يخص المدرب الذي أُقيل بعد هزيمة واحدة",
+"h1": "الأهلي في 2026<br>3 مدربين وصفر بطولات",
+"sub": "عام للنسيان وثلاث فرص في 2027",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-29T21:42:43+02:00"
+},
+{
+"id": "konyaspor-vice-president-mostafa-mohamed-price-more-than-one-million-euros-libyan-offer-other-clubs-asked-or-stays-until-end-of-season-goal-rate",
+"title": "نائب رئيس كونيا سبور يحدد ثمن مصطفى محمد.. ويلوّح بخيار لا يريده أحد",
+"h1": "كونيا سبور يحدد<br>ثمن مصطفى محمد",
+"sub": "أكثر من مليون يورو أو البقاء",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"konyaspor"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-29T21:42:43+02:00"
+},
+{
 "id": "zamalek-players-receive-up-to-35-percent-late-dues-today-rest-tomorrow-first-payment-this-season-mamdouh-abbas-grant-two-days-before-cup",
 "title": "أول أموال تدخل جيوب اللاعبين هذا الموسم.. الزمالك يصرف 35% من المستحقات قبل الكأس بيومين",
 "h1": "لاعبو الزمالك يقبضون<br>35% من المستحقات",
@@ -562,35 +592,5 @@
 "hero": true,
 "section": "cup",
 "time": "2026-12-28T18:42:06+02:00"
-},
-{
-"id": "pyramids-lose-mohamed-chibi-al-mokawloon-january-4-third-yellow-mokwena-league-road-long-still-far-ten-points-clear",
-"title": "ثمن الفوز على الزمالك.. بيراميدز يخسر ظهيره الأساسي، وموكوينا يرفض الاحتفال باللقب مبكرًا",
-"h1": "بيراميدز يخسر الشيبي<br>أمام المقاولون العرب",
-"sub": "موكوينا: ما زلنا بعيدين عن اللقب",
-"big": "",
-"tag": "بيراميدز",
-"clubs": [
-"pyramids"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-28T18:42:06+02:00"
-},
-{
-"id": "ahly-globe-soccer-historic-club-award-tonight-dubai-vote-58-percent-from-fourth-10-percent-real-madrid-ceremony-same-night-as-ittihad",
-"title": "من 10.6% إلى 58%.. كيف قلبت جماهير الأهلي التصويت على ريال مدريد؟ والجائزة تُعلن الليلة في دبي",
-"h1": "الأهلي أمام الريال<br>على جائزة عالمية الليلة",
-"sub": "من 10.6% إلى 58% في التصويت",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "world",
-"time": "2026-12-28T17:42:16+02:00"
 }
 ]
