@@ -70,6 +70,15 @@ def site():
     miss = [i for i in ids if not i.startswith('m-') and not os.path.exists(f'{SITE}/en-news/{i}.json')]
     if miss: print('note: %d stories without English version (fall back to Arabic): %s' % (len(miss), ', '.join(miss[:6])))
     import subprocess
+    # the live job's own programs (29 Dec 2026: one missing import stopped Facebook, alerts and live scores for 14 hours, silently)
+    try: import pyflakes
+    except ImportError: subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'pyflakes', '--break-system-packages'], capture_output=True)
+    r = subprocess.run([sys.executable, '-m', 'pyflakes'] + glob.glob(f'{SITE}/tools/*.py') + glob.glob(f'{SITE}/tools/reel/*.py'), capture_output=True, text=True)
+    bad.extend('TOOLS ' + l.replace(SITE, '') for l in (r.stdout + r.stderr).splitlines() if 'undefined name' in l or 'syntax' in l.lower() or 'indent' in l.lower())
+    try:
+        import datetime as _d; u = _d.datetime.strptime(json.load(open(f'{SITE}/live/data.json', encoding='utf-8'))['updated'], '%Y-%m-%d %H:%M'); late = (_d.datetime.utcnow() + _d.timedelta(hours=2) - u).total_seconds() / 60
+        if late > 40: print('!!! LIVE JOB IS STOPPED: live/data.json is %d minutes old. Facebook, alerts and scores stand still. Read the log of live.yml NOW and tell BOBOS.' % late)
+    except Exception as e: print('live age:', e)
     for jf in ('app.js', 'lang.js'):
         fp = f'{SITE}/{jf}'
         if os.path.exists(fp):
