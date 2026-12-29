@@ -21,7 +21,8 @@ function j(u){return fetch(u+(u.indexOf('?')<0?'?':'&')+'t='+Math.floor(Date.now
 function save(){try{localStorage.setItem(K,JSON.stringify(P));}catch(x){}if(NATIVE)tellSoon();else sync();keep();}
 /* clubs */
 var C={};CLUBS.forEach(function(c){C[c.s]=c;C[c.e]=c;});
-function nm(t){return C[t]?C[t].a:(D&&D.names&&D.names[t])||(L&&L.names&&L.names[t])||(G&&G.n[t])||t;}
+function nm(t){return C[t]?C[t].a:(D&&D.names&&D.names[t])||(L&&L.names&&L.names[t])||(G&&G.n[t])||HN[t]||t;}
+var HN={};   /* Arabic club names that come with the match files */
 var G=null;
 function im(t,z){var c=C[t],s=c?'/m/c/'+c.s+'.webp':null;if(!s){var x=(D&&D.crests&&D.crests[t])||(L&&L.crest&&L.crest[t])||(G&&G.c[t]);s=x?'/assets/clubs/'+x+'.png':null;}return s?'<img src="'+s+'" alt="" loading="lazy">':'<img alt="" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z%27 fill=%27%23b9bec9%27/%3E%3C/svg%3E">';}
 /* one shape for every match: {id,ts,h,a,st,gh,ga,l,min,v} */
@@ -155,7 +156,7 @@ var TB=null;
 S.page=function(k){var x=use('/'+k+'.html');if(!x)return WAIT;if(x.bad)return OFF;return '<h1>'+e(x.t)+'</h1><div class="tx in">'+x.h+'</div>';};
 S.pros=function(){var f=(N||[]).filter(function(n){return n.s==='pros';});return '<h1>المحترفون المصريون</h1><p class="g">أخبار نجومنا في كل الدوريات</p>'+(f.map(newsRow).join('')||no(N?'لا توجد أخبار جديدة الآن':'لحظة واحدة…'));};
 var MI=null;
-S.stats=function(){if(!MI){j('/live/matches/index.json').then(function(d){MI=d;if(R==='stats')paint(1);}).catch(function(){});return '<h1>أرقام المباريات</h1>'+WAIT;}
+S.stats=function(){if(!MI){j('/live/matches/index.json').then(function(d){MI=d;d.forEach(function(m){HN[m.h]=m.ha;HN[m.a]=m.aa;});if(R==='stats')paint(1);}).catch(function(){});return '<h1>أرقام المباريات</h1>'+WAIT;}
  var g={},o=[];MI.forEach(function(m){var k=dayName(m.ts);if(!g[k]){g[k]=[];o.push(k);}g[k].push({id:m.id,ts:m.ts,h:m.h,a:m.a,st:m.st,gh:m.gh,ga:m.ga,min:m.el});});
  return '<h1>أرقام المباريات</h1><p class="g">افتح أي مباراة لتشاهد أحداثها وتشكيلها وأرقامها</p>'+o.map(function(k){return '<div class="day">'+e(k)+'</div>'+list(g[k]);}).join('');};
 /* my settings under my e-mail: no password (BOBOS 28 Dec 2026). The server keeps a fingerprint of the address, not the address */
