@@ -1,5 +1,33 @@
 [
 {
+"id": "ahmed-abdel-rahim-eisho-replaces-banza-zamalek-sharkia-enppi-cup-with-dabbagh-sherif-summer-contract-dispute-six-goals-four-assists-gap",
+"title": "كاد يرحل في الصيف بسبب راتبه.. معتمد جمال يسلّم إيشو مكان بانزا في ليلة لا تقبل الغلط",
+"h1": "إيشو يعوض بانزا<br>في كأس مصر",
+"sub": "مع الدباغ وأحمد شريف أمام إنبي",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "cup",
+"time": "2026-12-30T18:42:05+02:00"
+},
+{
+"id": "mostafa-mohamed-turns-down-al-ittihad-tripoli-reports-benzarti-second-half-season-konyaspor-14-matches-three-starts-contract-2029-europe",
+"title": "ملايين ليبيا لم تغره.. مصطفى محمد يرفض عرض الاتحاد ويراهن على أوروبا وهو بلا مكان في فريقه",
+"h1": "مصطفى محمد يرفض<br>عرض الاتحاد الليبي",
+"sub": "ويتمسك بالبقاء في أوروبا",
+"big": "",
+"tag": "المحترفون",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-30T18:42:05+02:00"
+},
+{
 "id": "hossam-abdelmaguid-complaint-zamalek-700-thousand-pounds-rejected-club-says-filed-player-side-says-appeal-ludogorets-fines-41-matches",
 "title": "رُفضت أم حُفظت؟ كلمة واحدة تفصل بين الزمالك وحسام عبد المجيد، والمعركة على 700 ألف جنيه لم تنته",
 "h1": "شكوى حسام عبد المجيد<br>رُفضت أم حُفظت؟",
@@ -569,35 +597,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-29T15:42:05+02:00"
-},
-{
-"id": "mohamed-abdel-nasser-arrives-ahly-training-today-mokawloon-announce-first-january-signing-45-matches-three-goals-five-seasons-18-million-instalment",
-"title": "أول صفقة تدخل من باب الأهلي.. محمد عبد الناصر يصل قبل ثلاثة أيام من فتح القيد",
-"h1": "أول صفقات الشتاء<br>تصل إلى الأهلي",
-"sub": "محمد عبد الناصر قادمًا من المقاولون",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-29T14:42:14+02:00"
-},
-{
-"id": "mohamed-salah-turkish-league-first-half-best-eleven-three-trabzonspor-onana-nwaiwu-greenwood-vlahovic-torreira-returns-friday",
-"title": "صلاح ضمن أفضل 11 لاعبًا في تركيا.. وفريقه يتفوق على جالطة سراي وفنربخشة في القائمة",
-"h1": "محمد صلاح في<br>تشكيلة الأفضل بتركيا",
-"sub": "3 لاعبين من طرابزون سبور في القائمة",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"trabzonspor"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-29T14:42:14+02:00"
 }
 ]
