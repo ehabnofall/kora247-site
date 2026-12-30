@@ -1,5 +1,35 @@
 [
 {
+"id": "ahly-agree-terms-mahmoud-el-gazzar-national-bank-defender-five-seasons-80-million-returns-after-seven-years-109-matches-bank-talks-left-pyramids-tomorrow",
+"title": "خرج من الأهلي بمباراتين ويعود بـ80 مليونًا.. اتفاق مع محمود الجزار على خمسة مواسم، وتوقيع البنك لم يأتِ بعد",
+"h1": "الأهلي يتفق مع مدافع<br>البنك الأهلي",
+"sub": "محمود الجزار.. 5 مواسم و80 مليونًا",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-30T20:42:21+02:00"
+},
+{
+"id": "haitham-hassan-celtic-set-january-price-four-to-four-and-half-million-pounds-paid-six-last-summer-out-of-last-nine-matches-ahly-link",
+"title": "اشتراه بستة ويبيعه بأربعة.. سيلتك يضع سعرًا لهيثم حسن بعد تسع مباريات بلا دقيقة واحدة",
+"h1": "سيلتك يحدد سعر<br>هيثم حسن",
+"sub": "4 ملايين إسترليني بعد 9 مباريات غياب",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"flag-egypt"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2026-12-30T20:42:21+02:00"
+},
+{
 "id": "sami-qamsan-first-seven-matches-same-record-mosimane-koller-six-wins-one-draw-20-goals-vs-14-13-five-conceded-three-clean-sheets-assistant-to-both",
 "title": "التلميذ يكرر بداية أستاذيه.. قمصان يعادل موسيماني وكولر بالنقطة، ويتفوق عليهما في الأهداف، ويخسر أمامهما في رقم واحد",
 "h1": "قمصان يكرر بداية<br>موسيماني وكولر",
@@ -572,35 +602,5 @@
 "hero": false,
 "section": "world",
 "time": "2026-12-29T17:42:22+02:00"
-},
-{
-"id": "afsha-wears-ahly-captain-armband-first-time-nine-minutes-ittihad-message-won-everything-never-imagined-contract-ends-summer",
-"title": "فاز بكل شيء ولم يلبسها إلا أمس.. تسع دقائق جعلت أفشة يكتب رسالة مؤثرة للأهلي",
-"h1": "أفشة قائدًا للأهلي<br>للمرة الأولى",
-"sub": "9 دقائق ورسالة مؤثرة",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-29T16:43:14+02:00"
-},
-{
-"id": "ahly-friday-opponent-suez-petrojet-bottom-three-goalless-canal-abdel-raouf-delphi-extra-time-red-card-omar-saey-returns-egypt-cup",
-"title": "تعادل أمس بلا أهداف ويزور السلام الجمعة.. ماذا يحمل خصم الأهلي في الكأس؟ والساعي يعود",
-"h1": "الأهلي ومنتخب السويس<br>أول اختبار في 2027",
-"sub": "الجمعة 5 مساءً، والساعي يعود",
-"big": "",
-"tag": "كأس مصر",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "cup",
-"time": "2026-12-29T16:43:14+02:00"
 }
 ]
