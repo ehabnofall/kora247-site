@@ -1,5 +1,35 @@
 [
 {
+"id": "nasser-mansy-asks-zamalek-settle-future-contract-ends-season-free-to-sign-january-registration-ban-enppi-cup-chance-two-seasons-cup-goal",
+"title": "منسي يطلب جوابًا قبل أن تدق ساعة يناير.. مهاجم الزمالك قد يرحل مجانًا، والقيد الموقوف يمنع البديل",
+"h1": "ناصر منسي يطالب<br>الزمالك بحسم مصيره",
+"sub": "عقده ينتهي والقيد موقوف",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-30T10:42:35+02:00"
+},
+{
+"id": "ahly-three-foreign-midfielders-january-james-atoula-file-closed-august-dari-josaphat-bada-jsk-played-ahly-twice-dean-marico-orlando-pirates",
+"title": "أغلق الأهلي ملفه في أغسطس من أجل داري.. أتولا يعود إلى الطاولة، وبادا لعب أمام الأحمر مرتين",
+"h1": "3 أجانب أمام قمصان<br>لوسط ملعب الأهلي",
+"sub": "أتولا يعود إلى الطاولة من جديد",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-30T10:42:35+02:00"
+},
+{
 "id": "mohamed-el-shenawy-close-to-ahly-start-suez-petrojet-cup-shobeir-rest-first-since-december-14-yasser-ibrahim-saey-return-ban-league-only",
 "title": "الشناوي ينتظر منذ 14 ديسمبر.. قمصان يجهز مفاجأة الحراسة للجمعة، ولائحة العقوبات تعيد ياسر إبراهيم",
 "h1": "محمد الشناوي يقترب<br>من حراسة مرمى الأهلي",
@@ -566,36 +596,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-28T23:42:45+02:00"
-},
-{
-"id": "analysis-ahly-3-0-al-ittihad-zizo-double-hady-riyad-header-gap-back-to-seven-thirty-points-second-half-nine-shots-allowed",
-"title": "الأهلي يرد بثلاثية ويعيد الفارق إلى سبع نقاط.. كيف سقط الاتحاد، وما الذي لم يعجبنا رغم الفوز؟",
-"h1": "الأهلي 3-0 الاتحاد<br>والفارق يعود إلى سبع",
-"sub": "تحليل المباراة بالأرقام",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ittihad"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-28T22:42:53+02:00"
-},
-{
-"id": "zizo-man-of-the-match-500-days-between-doubles-scored-penalty-two-weeks-after-losing-taker-role-stretcher-calf-cramp-nine-goals",
-"title": "500 يوم بين ثنائيتين.. زيزو يستعيد ركلة الجزاء التي سُحبت منه، ثم يخرج على النقالة",
-"h1": "زيزو رجل المباراة<br>بعد 500 يوم انتظار",
-"sub": "هدفان ثم خروج على النقالة",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-28T22:42:53+02:00"
 }
 ]
