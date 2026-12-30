@@ -1,5 +1,37 @@
 [
 {
+"id": "ibrahim-mohamed-referee-zamalek-sharkia-enppi-cup-was-fourth-official-pyramids-boudi-samir-returns-var-el-shahdi-amin-omar-pyramids-bank",
+"title": "كان الحكم الرابع ليلة الهدفين الملغيين.. إبراهيم محمد يقود الزمالك وإنبي غدًا، ومفاجأة في مرمى المنافس",
+"h1": "إبراهيم محمد حكمًا<br>للزمالك وإنبي غدًا",
+"sub": "وبودي سمير يعود إلى مرمى إنبي",
+"big": "",
+"tag": "كأس مصر",
+"clubs": [
+"zamalek",
+"enppi"
+],
+"club": "zamalek",
+"hero": true,
+"section": "cup",
+"time": "2026-12-30T23:44:35+02:00"
+},
+{
+"id": "arsenal-2-1-fulham-comeback-bassey-hincapie-tzolis-41-points-six-clear-end-2026-top-rice-50-starts-fulham-fourth-defeat",
+"title": "تأخر 12 دقيقة ثم رد في 30.. أرسنال يقلب الطاولة على فولهام ويودع 2026 بست نقاط فوق الجميع",
+"h1": "أرسنال يقلب الطاولة<br>على فولهام 2-1",
+"sub": "ويودع 2026 بفارق ست نقاط",
+"big": "",
+"tag": "الدوري الإنجليزي",
+"clubs": [
+"arsenal",
+"fulham"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2026-12-30T23:44:35+02:00"
+},
+{
 "id": "abdel-halim-ali-first-words-after-accident-i-am-fine-scan-to-be-reassured-chest-airbag-zamalek-night-before-cup",
 "title": "«أنا بخير الحمد لله».. عبد الحليم علي يتحدث بنفسه بعد الحادث ويكشف سبب الأشعة",
 "h1": "عبد الحليم علي يتحدث<br>«أنا بخير الحمد لله»",
@@ -573,35 +605,5 @@
 "hero": true,
 "section": "league",
 "time": "2026-12-29T20:43:17+02:00"
-},
-{
-"id": "ahly-first-league-clean-sheet-60-days-mostafa-shobeir-six-of-thirteen-all-won-12-conceded-league-two-in-eight-other-matches",
-"title": "رقم صغير يفسر موسم الأهلي كله.. حين لا يستقبل هدفًا يفوز دائمًا، وقد انتظر ذلك 60 يومًا",
-"h1": "مصطفى شوبير يحمي<br>شباك الأهلي بعد 60 يومًا",
-"sub": "6 مباريات بلا أهداف و6 انتصارات",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-29T20:43:17+02:00"
-},
-{
-"id": "chico-banza-leave-adductor-misses-three-zamalek-matches-sharkia-enppi-wadi-degla-young-africans-yellow-cards-six-goals-four-assists-20-matches",
-"title": "قالوا جاهز للخميس فحصل على إجازة.. شيكو بانزا يغيب عن الزمالك في ثلاث مباريات خلال عشرة أيام",
-"h1": "شيكو بانزا يغيب<br>عن ثلاث مباريات",
-"sub": "إجازة بسبب التهاب في الضامة",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-29T19:42:44+02:00"
 }
 ]
