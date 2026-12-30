@@ -108,3 +108,4 @@ img.er{opacity:0}
 
 /* taller header so the sky can be seen as on the site (BOBOS 30 Dec 2026: «مش حلو زي اللي على الموقع») */
 .k #top>img{height:68px;width:auto;top:16px}.k #kb#kb{right:36px}@media(max-width:375px){.k #top>img{height:56px;top:22px}.k #kb#kb{width:70px;height:79px;top:12px;right:38px}}
+.hv{font-size:14px;font-weight:700;margin-top:5px;color:#fff}
