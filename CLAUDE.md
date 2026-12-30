@@ -429,7 +429,9 @@ This REPLACES the section structure in POST-MATCH ANALYSIS above: the analysis i
 ### INDEXING QUEUE (mark done with the date; both accounts use this one list, never quick news before it)
 - 30 Dec 13:46 UK BOBOS said yes: the daily 00:15 task sends this queue first (articles + table pages), then the rest of maqalat/intl pages, quick news last. It marks "done" here itself.
 - done 27 Dec: maqalat/ahmed-radwan, maqalat/hist-ahly, maqalat/hist-football-origins, live.html; both sitemaps resubmitted 27 Dec (sitemap.xml read: 714 pages). Home page is indexed.
-- to do (daily quota was used up on 27 Dec): maqalat/hist-zamalek, league.html, table.html, maqalat/hist-worldcup, maqalat.html, maqalat/hist-women, maqalat/hist-beach, maqalat/hist-leagues, maqalat/hist-federations, tables.html, cup.html, league-cup.html, pros.html, maqalat/hist-liverpool, maqalat/hist-real-madrid, maqalat/hist-barcelona, then the strongest analysis stories
+- BOBOS 30 Dec 23:06 UK: the most important stories of the day go FIRST, then this queue. Since 30 Dec 22:55 UK the reel stories (10:12, 11:43, 16:43, 00:11 Cairo) and this indexing run come from the BACKUP chat itself (send_later chain "Kora247 stories + indexing (this chat)"); the four old separate tasks are switched off, do not switch them on again.
+- done 30 Dec: maqalat/hist-zamalek, league.html, table.html, maqalat/hist-worldcup, maqalat.html; news: abdel-halim-ali-first-words-after-accident, referees-committee-backs-basiouny, ahly-agree-terms-mahmoud-el-gazzar, sami-qamsan-first-seven-matches, moetamad-gamal-never-beaten-enppi
+- to do: maqalat/hist-women, maqalat/hist-beach, maqalat/hist-leagues, maqalat/hist-federations, tables.html, cup.html, league-cup.html, pros.html, maqalat/hist-liverpool, maqalat/hist-real-madrid, maqalat/hist-barcelona, then the strongest analysis stories
 
 - TWO LOOKS since 27 Dec: white (default) and dark, the visitor's sun/moon button. Check BOTH after any colour change: `python3 theme_check.py` and `LOOK=dark python3 theme_check.py`, `python3 theme_icons.py`.
 
