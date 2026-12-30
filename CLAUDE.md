@@ -24,6 +24,7 @@ T5. WEEKLY VIDEO «حصيلة الأسبوع» (Thu 31 Dec 22:30 Cairo, with his
 T6. PRIVATE MAIL CHECK (Thu 11:23 Cairo, once): TASKS-BACKUP.md in ehabnofall/kora247-private. Never write its contents here (this repo is public).
 NOT for you, leave for MAIN: the Android app and Google Play, any look change, and all rules above and in HANDOVER stay in force (no sources, QA gate, Really ? rule).
 LOG (tick here: task, time, result):
+- 30 Dec 13:06 UK, BOBOS in chat (WINS over T4/T5 above): BOTH videos go out Thu 31 Dec. Year review T4 at 20:00; weekly T5 AFTER the evening reel (~23:46 Cairo), so late news can go in. Year review: only lines that changed are re-recorded (none so far; slides already updated to 13 rounds: 37/30/26; Ronaldo to be checked again before posting). Weekly text weekly/voice-2026-12-31.py sent to him; part 9 (Egypt Cup) follows after Thursday's matches.
 - 30 Dec 13:05 UK BACKUP: BOBOS confirmed in chat; Mac Chrome connected and tested (Studio, Business Suite, Search Console open); bobosfm repos restored, push OK; no Make connection on this account (phone push skipped).
 ################################################################################
 ################################################################################
