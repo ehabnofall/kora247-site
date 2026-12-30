@@ -1,5 +1,36 @@
 [
 {
+"id": "sami-qamsan-first-seven-matches-same-record-mosimane-koller-six-wins-one-draw-20-goals-vs-14-13-five-conceded-three-clean-sheets-assistant-to-both",
+"title": "التلميذ يكرر بداية أستاذيه.. قمصان يعادل موسيماني وكولر بالنقطة، ويتفوق عليهما في الأهداف، ويخسر أمامهما في رقم واحد",
+"h1": "قمصان يكرر بداية<br>موسيماني وكولر",
+"sub": "20 هدفًا في أول سبع مباريات",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-30T19:42:04+02:00"
+},
+{
+"id": "egyptian-super-cup-plan-pyramids-masry-ismailia-january-20-21-winner-faces-zamalek-doha-january-27-28-pyramids-not-agreed-official-letter",
+"title": "الزمالك في النهائي قبل أن يلعب، وبيراميدز يقول: أرونا خطابًا رسميًا.. السوبر يولد من جديد بمواعيد وخلاف",
+"h1": "السوبر المصري بثلاثة<br>فرق والنهائي في الدوحة",
+"sub": "بيراميدز لم يوافق حتى الآن",
+"big": "",
+"tag": "السوبر المصري",
+"clubs": [
+"zamalek",
+"pyramids"
+],
+"club": "",
+"hero": false,
+"section": "cup",
+"time": "2026-12-30T19:42:04+02:00"
+},
+{
 "id": "ahmed-abdel-rahim-eisho-replaces-banza-zamalek-sharkia-enppi-cup-with-dabbagh-sherif-summer-contract-dispute-six-goals-four-assists-gap",
 "title": "كاد يرحل في الصيف بسبب راتبه.. معتمد جمال يسلّم إيشو مكان بانزا في ليلة لا تقبل الغلط",
 "h1": "إيشو يعوض بانزا<br>في كأس مصر",
@@ -571,33 +602,5 @@
 "hero": false,
 "section": "cup",
 "time": "2026-12-29T16:43:14+02:00"
-},
-{
-"id": "ahly-proposals-ben-sharki-renewal-one-season-or-two-seasons-lower-salary-advertising-clause-three-days-before-free-to-sign",
-"title": "أكثر من ورقة أمام بن شرقي والراتب أقل في كل منها.. الأهلي يسابق يوم الجمعة",
-"h1": "بن شرقي أمام<br>عرضين من الأهلي",
-"sub": "موسم أو موسمان براتب أقل",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-29T15:42:05+02:00"
-},
-{
-"id": "essam-abdel-fattah-referees-chosen-between-media-and-committee-ghandour-osman-no-resignation-referee-academy-opens-january-three-years",
-"title": "الشاشة أم اللجنة؟ عصام عبد الفتاح يؤكد التخيير، ومدرسة للحكام تفتح أبوابها في يناير",
-"h1": "الإعلام أو اللجنة<br>على الحكام الاختيار",
-"sub": "وأكاديمية جديدة للحكام في يناير",
-"big": "",
-"tag": "التحكيم",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-29T15:42:05+02:00"
 }
 ]
