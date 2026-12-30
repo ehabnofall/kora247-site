@@ -24,6 +24,7 @@ T5. WEEKLY VIDEO «حصيلة الأسبوع» (Thu 31 Dec 22:30 Cairo, with his
 T6. PRIVATE MAIL CHECK (Thu 11:23 Cairo, once): TASKS-BACKUP.md in ehabnofall/kora247-private. Never write its contents here (this repo is public).
 NOT for you, leave for MAIN: the Android app and Google Play, any look change, and all rules above and in HANDOVER stay in force (no sources, QA gate, Really ? rule).
 LOG (tick here: task, time, result):
+- 30 Dec 13:05 UK BACKUP: BOBOS confirmed in chat; Mac Chrome connected and tested (Studio, Business Suite, Search Console open); bobosfm repos restored, push OK; no Make connection on this account (phone push skipped).
 ################################################################################
 ################################################################################
 ## !!! NO SOURCES — EVER (BOBOS 21 Dec 2026: «عدم ذكر اي مصادر نهائيا») !!!
