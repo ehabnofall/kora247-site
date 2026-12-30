@@ -20,14 +20,16 @@ lock='<div class="ph" style="left:200px;top:300px;width:680px;height:1200px"><di
 S={'1-try-the-app':W('جرّب كورة 247<br>قبل الناس كلها','لازم يكون موبايلك أندرويد',P('look_blue',60,470,430,900)+P('look_green',590,470,430,900)+P('team',310,400,460,980,2),'ابعتلي إيميل حساب جوجل بلاي بتاعك'),
 '2-live-weather':W('الجو الحقيقي لايف','سما مدينتك بتتحرك فوق التطبيق',''.join(f'<div class="sk" style="top:{t}px"><img src="{R(n)}"></div>' for t,n in((248,'look_green'),(584,'look_red'),(920,'look_blue')))),
 '3-ask-the-bot':W('اسأل بوت كورة 247','ترتيب، مواعيد، نتايج، وأخبار فريقك',P('bot',200,250,680,1300)),
-'4-voice-alerts':W('الهدف يوصلك بصوت','والنتيجة على شاشة القفل',lock),
-'5-match-details':W('كل تفاصيل الماتش','أحداث وتشكيل وأرقام والأعلى تقييمًا',P('ev',45,270,480,1000)+P('st',555,270,480,1000)),
-'6-five-colours':W('اختار لونك','خمسة أشكال، والتطبيق كله بيتغيّر',P('look_white',50,270,340,690)+P('look_dark',690,270,340,690)+P('look_blue',50,860,340,690,2)+P('look_green',690,860,340,690,2)+P('look_red',310,330,460,960,3))}
+'4-whatsapp-share':W('واتساب وشير','كل الكورة في الشات، وأي جدول بدوسة واحدة',P('more',45,270,480,1000)+P('share',555,270,480,1000)),
+'5-voice-alerts':W('الهدف يوصلك بصوت','والنتيجة على شاشة القفل',lock),
+'6-match-details':W('كل تفاصيل الماتش','أحداث وتشكيل وأرقام والأعلى تقييمًا',P('ev',45,270,480,1000)+P('st',555,270,480,1000)),
+'7-five-colours':W('اختار لونك','خمسة أشكال، والتطبيق كله بيتغيّر',P('look_white',50,270,340,690)+P('look_dark',690,270,340,690)+P('look_blue',50,860,340,690,2)+P('look_green',690,860,340,690,2)+P('look_red',310,330,460,960,3)),
+'8-how-to-join':W('إزاي تجرّب؟','أربع خطوات بس',''.join(f'<div style="position:absolute;left:80px;width:920px;top:{250+i*250}px;height:226px;background:rgba(255,255,255,.09);border:3px solid rgba(255,255,255,.22);border-radius:44px;padding-top:22px"><div style="font:900 54px/1.35 C">{a}</div><div style="font:700 38px/1.45 C;color:#ffe3e4;padding:4px 24px 0">{b}</div></div>' for i,(a,b) in enumerate([('1. ابعت إيميلك','إيميل حساب جوجل بلاي، على الماسنجر'),('2. استنى اللينك','هبعتهولك على الماسنجر لما التجربة تفتح'),('3. افتح ووافق','من موبايلك، وبنفس الإيميل'),('4. نزّل التطبيق','من جوجل بلاي، وسيبه 14 يوم')])))}
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':1080,'height':1350})
     for k,h in S.items():
         open('x.html','w').write('<!doctype html><meta charset=utf-8>'+h);g.goto('file:///tmp/fb/x.html');g.evaluate('document.fonts.ready');g.wait_for_timeout(300)
         print(k,g.evaluate("[...document.images].filter(i=>!i.naturalWidth).length"));g.screenshot(path=f'o/{k}.png');Image.open(f'o/{k}.png').convert('RGB').save(f'o/{k}.jpg',quality=93);os.remove(f'o/{k}.png')
-T=Image.new('RGB',(3*550,2*690),'#fff')
-for i,k in enumerate(S):T.paste(Image.open(f'o/{k}.jpg').resize((540,675)),((i%3)*550+5,(i//3)*690+5))
+T=Image.new('RGB',(4*550,2*690),'#fff')
+for i,k in enumerate(S):T.paste(Image.open(f'o/{k}.jpg').resize((540,675)),((i%4)*550+5,(i//4)*690+5))
 T.save('sheet.jpg',quality=90)
