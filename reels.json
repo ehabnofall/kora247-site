@@ -1,5 +1,36 @@
 [
 {
+"id": "amr-qalawa-agent-denies-signing-ahly-ceramica-demand-three-players-ahmed-reda-mohamed-abdallah-omar-moawad-pyramids-no-talks-january-1-free",
+"title": "ثلاثة مقابل واحد؟ سيراميكا يرفع ثمن قلاوة، ووكيل اللاعب ينفي التوقيع للأهلي",
+"h1": "سيراميكا يطلب 3 لاعبين<br>من الأهلي مقابل قلاوة",
+"sub": "ووكيله: لم يوقع حتى الآن",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ceramica"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-30T14:42:19+02:00"
+},
+{
+"id": "jose-ribeiro-ahly-spell-felt-foreign-egypt-translator-language-south-africa-orlando-pirates-may-august-2025-aik-exit",
+"title": "كان يحتاج إلى مترجم ليقول «اضغطوا».. ريبيرو يحكي عن غربته مع الأهلي، والحكاية تخص المدرب القادم",
+"h1": "ريبيرو عن الأهلي:<br>شعرت بالغربة في مصر",
+"sub": "مدرب احتاج إلى مترجم في كل تعليمة",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-30T14:42:19+02:00"
+},
+{
 "id": "zamalek-january-closed-even-if-debts-paid-salah-mosaddak-disciplinary-ban-second-window-five-fifa-cases-summer-2027-open",
 "title": "حتى لو دفع الزمالك كل ديونه غدًا.. قضية لاعب رحل تغلق يناير، والباب الحقيقي يفتح في الصيف",
 "h1": "يناير مغلق<br>في وجه الزمالك",
@@ -566,35 +597,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-29T11:43:26+02:00"
-},
-{
-"id": "fatouh-asks-zamalek-to-settle-contract-told-arrears-first-three-days-before-free-to-sign-registration-ban-no-replacement-29-december",
-"title": "فتوح يسأل عن عقده والزمالك يرد: المستحقات أولًا.. ثلاثة أيام تفصل الظهير الدولي عن الحرية",
-"h1": "فتوح يطلب التجديد<br>والزمالك: ليس الآن",
-"sub": "3 أيام قبل حق التوقيع لأي نادٍ",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-29T10:42:21+02:00"
-},
-{
-"id": "dabbagh-shirt-88-shorts-98-pyramids-zamalek-fourth-official-assistants-missed-mahmoud-ashour-administrative-error-fixed-second-half",
-"title": "قميص 88 وشورت 98.. لقطة غريبة في قمة بيراميدز والزمالك",
-"h1": "عدي الدباغ لعب القمة<br>برقمين مختلفين",
-"sub": "88 على القميص و98 على الشورت",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-29T10:42:21+02:00"
 }
 ]
