@@ -1,5 +1,35 @@
 [
 {
+"id": "hossam-abdelmaguid-complaint-zamalek-700-thousand-pounds-rejected-club-says-filed-player-side-says-appeal-ludogorets-fines-41-matches",
+"title": "رُفضت أم حُفظت؟ كلمة واحدة تفصل بين الزمالك وحسام عبد المجيد، والمعركة على 700 ألف جنيه لم تنته",
+"h1": "شكوى حسام عبد المجيد<br>رُفضت أم حُفظت؟",
+"sub": "700 ألف جنيه بينه وبين الزمالك",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-30T17:42:42+02:00"
+},
+{
+"id": "mohamed-abdel-nasser-ahly-medical-trains-meets-qamsan-wael-gomaa-four-and-half-years-25-million-mokawloon-two-injuries-six-matches",
+"title": "كشف طبي ومران وجلسة مع قمصان.. 25 مليون جنيه تنقل محمد عبد الناصر إلى الأهلي، وسر المباريات الست",
+"h1": "الأهلي ينهي صفقة<br>محمد عبد الناصر",
+"sub": "25 مليون جنيه وأربع سنوات ونصف",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-30T17:42:42+02:00"
+},
+{
 "id": "ahly-medical-staff-clear-zizo-suez-petrojet-cup-friday-rotation-may-rest-him-bencharki-dari-yassin-marei-chance-four-of-last-five-goals",
 "title": "الطبيب قال نعم والمدرب يفكر في لا.. زيزو جاهز، وقمصان قد يبدأ الكأس من دون صاحبَي أربعة من آخر خمسة أهداف",
 "h1": "زيزو جاهز للجمعة<br>والراحة تهدده",
@@ -569,35 +599,5 @@
 "hero": false,
 "section": "pros",
 "time": "2026-12-29T14:42:14+02:00"
-},
-{
-"id": "shobeir-egyptian-super-cup-three-teams-masry-pyramids-semi-final-cairo-winner-plays-zamalek-final-qatar-one-match-from-trophy",
-"title": "الزمالك في النهائي من دون أن يلعب.. شوبير يكشف الشكل الأقرب للسوبر بين القاهرة والدوحة",
-"h1": "الزمالك في نهائي<br>السوبر مباشرة؟",
-"sub": "المصري وبيراميدز في القاهرة والنهائي في قطر",
-"big": "",
-"tag": "السوبر المصري",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "cup",
-"time": "2026-12-29T13:42:16+02:00"
-},
-{
-"id": "zamalek-fined-ten-thousand-dabbagh-shirt-number-article-10-fines-two-rounds-367-thousand-pounds-talaea-pyramids-moetamad-fans",
-"title": "رقم على قميص بعشرة آلاف جنيه.. فاتورة غرامات الزمالك تقترب من 280 ألفًا في جولتين",
-"h1": "غرامة على الزمالك<br>بسبب رقم قميص",
-"sub": "277 ألف جنيه غرامات في جولتين",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-29T13:42:16+02:00"
 }
 ]
