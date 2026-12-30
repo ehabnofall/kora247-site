@@ -25,6 +25,7 @@ T6. PRIVATE MAIL CHECK (Thu 11:23 Cairo, once): TASKS-BACKUP.md in ehabnofall/ko
 NOT for you, leave for MAIN: the Android app and Google Play, any look change, and all rules above and in HANDOVER stay in force (no sources, QA gate, Really ? rule).
 LOG (tick here: task, time, result):
 - 30 Dec 13:06 UK, BOBOS in chat (WINS over T4/T5 above): BOTH videos go out Thu 31 Dec. Year review T4 at 20:00; weekly T5 AFTER the evening reel (~23:46 Cairo), so late news can go in. Year review: only lines that changed are re-recorded (none so far; slides already updated to 13 rounds: 37/30/26; Ronaldo to be checked again before posting). Weekly text weekly/voice-2026-12-31.py sent to him; part 9 (Egypt Cup) follows after Thursday's matches.
+- 30 Dec 15:47 UK T3 done: noon Short ODfR93Q1ha8 had lost the red cover (log said "thumbnail set"), uploaded by hand in Studio. Check the evening one too.
 - 30 Dec 13:46 UK BOBOS: TIKTOK: send him the evening reel file + caption in the chat every night, HE posts it himself. No Metricool.
 - 30 Dec 13:05 UK BACKUP: BOBOS confirmed in chat; Mac Chrome connected and tested (Studio, Business Suite, Search Console open); bobosfm repos restored, push OK; Make connector CONNECTED 13:22 UK (scenario 8452816 active, on-demand: run once per new BOBOS FM item).
 ################################################################################
