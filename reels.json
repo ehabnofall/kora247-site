@@ -1,5 +1,35 @@
 [
 {
+"id": "mohamed-el-shenawy-close-to-ahly-start-suez-petrojet-cup-shobeir-rest-first-since-december-14-yasser-ibrahim-saey-return-ban-league-only",
+"title": "الشناوي ينتظر منذ 14 ديسمبر.. قمصان يجهز مفاجأة الحراسة للجمعة، ولائحة العقوبات تعيد ياسر إبراهيم",
+"h1": "محمد الشناوي يقترب<br>من حراسة مرمى الأهلي",
+"sub": "وياسر إبراهيم يعود في الكأس",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "cup",
+"time": "2026-12-30T09:42:10+02:00"
+},
+{
+"id": "flavio-amado-47th-birthday-one-goal-first-ahly-season-back-of-head-mahalla-58-goals-160-matches-jose-patience-lesson-bakrar",
+"title": "سجل هدفًا واحدًا «بقفاه» في موسم كامل ولم يبعه الأهلي.. حكاية فلافيو في يوم ميلاده، ودرس يصل إلى بقرار",
+"h1": "فلافيو في عيد ميلاده<br>من هدف وحيد إلى 58 هدفًا",
+"sub": "سجل مرة واحدة وصبر عليه جوزيه",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-30T09:42:10+02:00"
+},
+{
 "id": "ahly-rules-out-foreign-defender-iyad-medhat-2007-hamza-el-degwy-omar-abu-ghazala-2008-train-first-team-omar-fayed-four-local-options-january",
 "title": "الأهلي يغلق باب المدافع الأجنبي.. والحل قد يكون في غرفة الناشئين لا في سوق يناير",
 "h1": "الأهلي يستبعد<br>المدافع الأجنبي",
@@ -567,33 +597,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-28T22:42:53+02:00"
-},
-{
-"id": "zamalek-insist-appeal-moetamad-gamal-ban-one-week-before-wadi-degla-appeals-committee-stands-phone-only-zed-january-27-fines-300-thousand",
-"title": "من المدرج وبالهاتف.. الزمالك يقاتل لإعادة معتمد جمال قبل مباراة دجلة، والوقت أسبوع واحد",
-"h1": "الزمالك يقاتل لإعادة<br>مدربه قبل مباراة دجلة",
-"sub": "العقوبة: المدرج والهاتف فقط",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-28T21:42:33+02:00"
-},
-{
-"id": "official-assem-salah-national-bank-head-coach-replaces-ayman-el-ramady-first-match-pyramids-egypt-cup-thursday-three-days",
-"title": "رسميًا.. عاصم صلاح مدربًا للبنك الأهلي، وهدية البداية: بيراميدز بعد ثلاثة أيام",
-"h1": "رسميًا: البنك الأهلي<br>يعلن مدربه الجديد",
-"sub": "أول مباراة أمام بيراميدز الخميس",
-"big": "",
-"tag": "كأس مصر",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "cup",
-"time": "2026-12-28T21:42:33+02:00"
 }
 ]
