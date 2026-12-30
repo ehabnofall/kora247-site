@@ -1,5 +1,35 @@
 [
 {
+"id": "ahly-rules-out-foreign-defender-iyad-medhat-2007-hamza-el-degwy-omar-abu-ghazala-2008-train-first-team-omar-fayed-four-local-options-january",
+"title": "الأهلي يغلق باب المدافع الأجنبي.. والحل قد يكون في غرفة الناشئين لا في سوق يناير",
+"h1": "الأهلي يستبعد<br>المدافع الأجنبي",
+"sub": "فايد أو مدافع محلي أو ناشئ من النادي",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-30T08:43:19+02:00"
+},
+{
+"id": "ismaily-maleyet-kafr-el-zayat-today-18th-15-points-half-season-one-point-from-nine-kahraba-34-second-ayman-el-gamal",
+"title": "مدينة واحدة وحكايتان.. الإسماعيلي يلعب اليوم للهروب من الدرجة الثالثة، وجاره على بعد نقطتين من الصدارة",
+"h1": "الإسماعيلي يلعب اليوم<br>للهروب من القاع",
+"sub": "وجاره كهرباء الإسماعيلية ثانيًا",
+"big": "",
+"tag": "دوري المحترفين",
+"clubs": [
+"ismaily"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-30T08:43:19+02:00"
+},
+{
 "id": "ahly-source-denies-juan-bizera-loan-shabab-al-ahli-dubai-offer-reports-zamalek-priority-clause-six-matches-no-goal-20-contributions",
 "title": "بيزيرا بالقميص الأحمر؟ الأهلي ينفي تمامًا، وبند في عقده يعيد الزمالك إلى القصة",
 "h1": "الأهلي ينفي التفاوض<br>لضم خوان بيزيرا",
@@ -565,35 +595,5 @@
 "hero": false,
 "section": "cup",
 "time": "2026-12-28T21:42:33+02:00"
-},
-{
-"id": "mamdouh-abbas-donation-zamalek-staff-wages-not-players-hossam-el-mandouh-players-deadline-before-wadi-degla-january-4-dues",
-"title": "ملايين ممدوح عباس تصل إلى الزمالك.. وأمين الصندوق يصدم اللاعبين: ليست لكم",
-"h1": "ملايين ممدوح عباس<br>للموظفين لا للاعبين",
-"sub": "واللاعبون يمهلون الإدارة حتى 4 يناير",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-28T20:42:38+02:00"
-},
-{
-"id": "oday-dabbagh-rejects-iraqi-club-oral-offer-half-million-dollars-january-zamalek-keep-him-three-goals-three-assists-conditions",
-"title": "نصف مليون دولار لم تقنعه.. الدباغ يغلق الباب أمام العراق ويضع شروطًا للرحيل عن الزمالك",
-"h1": "عدي الدباغ يرفض<br>عرضًا من العراق",
-"sub": "نصف مليون دولار لم تقنعه",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-28T20:42:38+02:00"
 }
 ]
