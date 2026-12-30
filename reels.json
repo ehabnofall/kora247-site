@@ -1,5 +1,35 @@
 [
 {
+"id": "ahly-medical-staff-clear-zizo-suez-petrojet-cup-friday-rotation-may-rest-him-bencharki-dari-yassin-marei-chance-four-of-last-five-goals",
+"title": "الطبيب قال نعم والمدرب يفكر في لا.. زيزو جاهز، وقمصان قد يبدأ الكأس من دون صاحبَي أربعة من آخر خمسة أهداف",
+"h1": "زيزو جاهز للجمعة<br>والراحة تهدده",
+"sub": "وبن شرقي وداري في القائمة نفسها",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "cup",
+"time": "2026-12-30T16:44:19+02:00"
+},
+{
+"id": "ismaily-lose-3-1-maleyet-kafr-el-zayat-second-half-collapse-half-season-18th-15-points-one-of-twelve-kahraba-37-gap-22",
+"title": "كان متعادلًا في الاستراحة ثم انهار.. الإسماعيلي يخسر 3-1 في كفر الزيات وينهي نصف الموسم بين الهابطين",
+"h1": "الإسماعيلي يخسر 3-1<br>ويبقى بين الهابطين",
+"sub": "ختام الدور الأول من دوري المحترفين",
+"big": "",
+"tag": "دوري المحترفين",
+"clubs": [
+"ismaily"
+],
+"club": "",
+"hero": false,
+"section": "league",
+"time": "2026-12-30T16:44:19+02:00"
+},
+{
 "id": "moetamad-gamal-never-beaten-enppi-three-matches-two-draws-one-defeat-goalless-cup-tomorrow-suez-canal-stadium-el-agouz-penalty",
 "title": "180 دقيقة بلا هدف واحد.. الفريق الذي لم يهزمه معتمد جمال قط يقف بينه وبين ربع النهائي",
 "h1": "معتمد جمال لم يفز<br>على إنبي أبدًا",
@@ -569,34 +599,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-29T13:42:16+02:00"
-},
-{
-"id": "ahly-zamalek-two-wins-from-egypt-cup-semi-final-derby-suez-petrojet-sharkia-enppi-mokawloon-ittihad-path-history-four-of-five-since-1948",
-"title": "انتصاران فقط يفصلان عن القمة.. الأهلي والزمالك في طريق واحد بالكأس، وعقدة عمرها 78 عامًا في الانتظار",
-"h1": "قمة في الكأس<br>على بعد انتصارين",
-"sub": "الأهلي والزمالك في طريق واحد",
-"big": "",
-"tag": "كأس مصر",
-"clubs": [
-"ahly",
-"zamalek"
-],
-"club": "ahly",
-"hero": true,
-"section": "cup",
-"time": "2026-12-29T12:42:23+02:00"
-},
-{
-"id": "ali-maher-asks-league-start-march-camp-three-days-early-march-17-angola-luanda-two-points-gap-two-friendlies-may-june-league-ends-may-20",
-"title": "ثلاثة أيام قد تساوي بطاقة أفريقيا.. علي ماهر يطلب تقديم معسكر مارس، ووديتان على الطاولة",
-"h1": "علي ماهر يطلب<br>3 أيام إضافية",
-"sub": "تقديم معسكر مارس قبل مواجهة أنجولا",
-"big": "",
-"tag": "منتخب مصر",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "national",
-"time": "2026-12-29T12:42:23+02:00"
 }
 ]
