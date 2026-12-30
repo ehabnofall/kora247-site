@@ -25,6 +25,7 @@ T6. PRIVATE MAIL CHECK (Thu 11:23 Cairo, once): TASKS-BACKUP.md in ehabnofall/ko
 NOT for you, leave for MAIN: the Android app and Google Play, any look change, and all rules above and in HANDOVER stay in force (no sources, QA gate, Really ? rule).
 LOG (tick here: task, time, result):
 - 30 Dec 13:06 UK, BOBOS in chat (WINS over T4/T5 above): BOTH videos go out Thu 31 Dec. Year review T4 at 20:00; weekly T5 AFTER the evening reel (~23:46 Cairo), so late news can go in. Year review: only lines that changed are re-recorded (none so far; slides already updated to 13 rounds: 37/30/26; Ronaldo to be checked again before posting). Weekly text weekly/voice-2026-12-31.py sent to him; part 9 (Egypt Cup) follows after Thursday's matches.
+- 30 Dec 13:46 UK BOBOS: TIKTOK: send him the evening reel file + caption in the chat every night, HE posts it himself. No Metricool.
 - 30 Dec 13:05 UK BACKUP: BOBOS confirmed in chat; Mac Chrome connected and tested (Studio, Business Suite, Search Console open); bobosfm repos restored, push OK; Make connector CONNECTED 13:22 UK (scenario 8452816 active, on-demand: run once per new BOBOS FM item).
 ################################################################################
 ################################################################################
@@ -423,6 +424,7 @@ This REPLACES the section structure in POST-MATCH ANALYSIS above: the analysis i
 - Do NOT apply for AdSense while so few pages are indexed.
 
 ### INDEXING QUEUE (mark done with the date; both accounts use this one list, never quick news before it)
+- 30 Dec 13:46 UK BOBOS said yes: the daily 00:15 task sends this queue first (articles + table pages), then the rest of maqalat/intl pages, quick news last. It marks "done" here itself.
 - done 27 Dec: maqalat/ahmed-radwan, maqalat/hist-ahly, maqalat/hist-football-origins, live.html; both sitemaps resubmitted 27 Dec (sitemap.xml read: 714 pages). Home page is indexed.
 - to do (daily quota was used up on 27 Dec): maqalat/hist-zamalek, league.html, table.html, maqalat/hist-worldcup, maqalat.html, maqalat/hist-women, maqalat/hist-beach, maqalat/hist-leagues, maqalat/hist-federations, tables.html, cup.html, league-cup.html, pros.html, maqalat/hist-liverpool, maqalat/hist-real-madrid, maqalat/hist-barcelona, then the strongest analysis stories
 
