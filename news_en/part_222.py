@@ -10,7 +10,7 @@ EN = {
  "We believe the fair offer is clear: Ahmed Reda and a small sum, or wait for the summer. Anything beyond that is overpaying. If you were negotiating with Ceramica, would you give them three players or wait six months? Write to us in the comments on our pages."],
  l=["The story of the two contracts","Ceramica want a player and not money"], c=dict(h1="Ceramica want 3 Ahly<br>players for Qalawa",sub="And his agent says nothing is signed",tag="Ahly")),
 "jose-ribeiro-ahly-spell-felt-foreign-egypt-translator-language-south-africa-orlando-pirates-may-august-2025-aik-exit": dict(
- t="He Needed a Translator to Say Press.. Ribeiro on Feeling a Stranger at Al Ahly, and Why It Matters for the Next Coach",
+ t="Every Instruction Went Through a Translator.. Ribeiro on Feeling a Stranger at Al Ahly, and Why It Matters for the Next Coach",
  f=[("His time at Al Ahly","May to August 2025"),("Hardest part","Language and needing a translator"),("Closest to his heart","South Africa"),("His latest club","AIK of Sweden")],
  b=["The Spaniard Jose Ribeiro spent only three months at Al Ahly, and more than a year later he still remembers them. The coach said Egypt was the place where he felt more of a stranger than in any other country he has worked in, and called the experience complicated.",
  "For him the reason was neither money nor the crowd but language. Ribeiro believes a coach must talk to his player directly, and in Cairo every instruction went through a translator before it arrived. Imagine a coach shouting in the 80th minute and then waiting for someone to pass his shout on. Part of the idea is lost on the way every time.",
