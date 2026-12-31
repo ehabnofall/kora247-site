@@ -1,9 +1,9 @@
 """Head-to-head race: every official Ahly v Zamalek match on a time line (BOBOS 31 Dec 2026, layout approved «ممتاز نفذ»).
-python3 make.py out.mp4 [sheet]   data in data.py (totals must pass python3 data.py). Two matches a beat, famous ones stop 4 beats."""
+python3 make.py out.mp4 [sheet]   data in data.py (totals must pass python3 data.py). One match a beat at 110 bpm (first cut with two a beat was far too fast for BOBOS): the card slides in, then stands still; famous ones stand 5 beats."""
 import sys,os,re,json,subprocess,wave,numpy as np
 from playwright.sync_api import sync_playwright
 from data import load,tally
-H=os.path.dirname(os.path.abspath(__file__));os.chdir(H);out=os.path.abspath(sys.argv[1]);BT=60/128;FPS=30
+H=os.path.dirname(os.path.abspath(__file__));os.chdir(H);out=os.path.abspath(sys.argv[1]);BT=60/110;FPS=30
 src=open('../weekly/short.py').read();exec(src[src.index('def music('):src.index('ST=[0]')])
 F=''.join(re.findall(r'@font-face\{[^}]*\}',open('../weekly/week.html',encoding='utf-8').read()))
 L='../../kora247-site/assets/logo-original.png';A='../club_logos/ahly.png';Z='../club_logos/zamalek.png';B='../../kora247-site/assets/btn/tag-long.png'
@@ -16,9 +16,9 @@ t=6;TT=[]
 for i,m in enumerate(M):
     s=m['d'] in SP
     if s and t%1:TT[-1][1]+=.5;t+=.5
-    n=4 if s else .5;TT.append([t,n]);t+=n
+    n=5 if s else 1;TT.append([t,n]);t+=n
 if t%1:TT[-1][1]+=.5;t+=.5
-END=t;T=(END+21)*BT
+END=t;T=(END+18)*BT
 D=[];a=z=d=0
 for m,(s,n) in zip(M,TT):
     a+=m['a']>m['z'];z+=m['z']>m['a'];d+=m['a']==m['z']
@@ -49,10 +49,10 @@ JS='const D='+json.dumps(D,ensure_ascii=False)+f',BT={BT},E={END*BT};'+'''const 
 const st=(e,o,g)=>{e.style.outlineColor=`rgba(255,210,31,${o})`;e.style.transform=`scale(${1+g})`};
 function render(t){const s0=D[0].s;$('#in').style.display=t<s0?'block':'none';if(t<s0){const a=bk(t/.4),cr=document.querySelectorAll('.cr');cr[0].style.transform=`translateX(${(1-a)*600+0}px)`;cr[1].style.transform=`translateX(${-(1-a)*600}px)`;$('.i1').style.transform=`scale(${bk((t-.47)/.3)})`;$('.i2').style.transform=`scale(${bk((t-.94)/.3)})`;$('#in').style.opacity=1;}
 $('.st').style.transform=`translateX(${(t*18)%129}px)`;
-let i=D.findIndex(m=>t<m.s+m.n-1e-6);const end=i<0;if(end)i=D.length-1;const m=D[i],l=t-m.s;let pos;const mv=.3*BT;
-if(end)pos=i;else if(t<s0)pos=-.5;else if(m.n>1.2*BT){pos=l<mv?i-.5+.5*eo(l/mv):(l>m.n-mv&&i<D.length-1)?i+.5*Math.pow((l-m.n+mv)/mv,2):i}else pos=i-.5+l/m.n;
-const hit=t>=m.s+Math.min(m.n/2,mv)-1e-6,q=end?D[i]:hit?m:(D[i-1]||{A:0,Z:0,D:0}),since=hit?t-(m.s+Math.min(m.n/2,mv)):9,p=Math.max(0,1-since/.28);
-$('.a b').textContent=q.A;$('.z b').textContent=q.Z;$('.dr b').textContent=q.D;const w=end?'e':m.a>m.z?'a':m.z>m.a?'z':'d';const o=m.n>1.2*BT?1:.55+.45*p;
+let i=D.findIndex(m=>t<m.s+m.n-1e-6);const end=i<0;if(end)i=D.length-1;const m=D[i],l=t-m.s;let pos;const mv=.38*BT;
+if(end)pos=i;else if(t<s0)pos=-1;else{const x=cl(l/mv);pos=i-1+x*x*(3-2*x)}
+const hit=t>=m.s+mv*.8-1e-6,q=end?D[i]:hit?m:(D[i-1]||{A:0,Z:0,D:0}),since=hit?t-(m.s+mv*.8):9,p=Math.max(0,1-since/.3);
+$('.a b').textContent=q.A;$('.z b').textContent=q.Z;$('.dr b').textContent=q.D;const w=end?'e':m.a>m.z?'a':m.z>m.a?'z':'d';const o=1;
 st($('.a'),end?1:hit&&w=='a'?o:0,hit&&w=='a'?.045*p:0);st($('.z'),hit&&w=='z'?o:0,hit&&w=='z'?.045*p:0);$('.dr').style.transform=`scale(${1+(hit&&w=='d'?.2*p:0)})`;$('.dr').style.borderColor=hit&&w=='d'?'#ffd21f':'#fff';$('.br i').style.width=(q.A+q.Z?100*q.A/(q.A+q.Z):50)+'%';
 hid($('#tl'),!end);hid($('.tag'),!end&&t>=s0);
 C.forEach((c,j)=>{const d=j-pos,ad=Math.abs(d),v=ad<3.2&&!end;c.style.display=v?'block':'none';if(!v)return;const f=1-cl(ad),e=f*f*(3-2*f),sc=.55+.45*e;c.style.transform=`translateX(${540-(d*250+100*cl(d,-1,1))}px)`;c.style.zIndex=Math.round(e*9);c.style.opacity=.6+.4*e;K[j][0].style.transform=`scale(${.58+.42*e})`;K[j][0].style.top=(-116-10*e)+'px';K[j][0].style.color=f>.5?'#ffd21f':'#fff';K[j][1].style.transform=`scale(${.62+.38*e})`;K[j][1].style.background=f>.5?'#ffd21f':'#fff';
