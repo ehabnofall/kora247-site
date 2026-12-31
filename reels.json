@@ -1,5 +1,35 @@
 [
 {
+"id": "zamalek-2026-year-league-shield-15-after-four-years-confederation-final-lost-penalties-seven-wins-of-seven-champions-league-no-winter-signings-both-derbies-lost",
+"title": "بكى السبت وتُوج الأربعاء.. الزمالك في 2026: درع بلا صفقات، وسبعة انتصارات من سبعة في أفريقيا",
+"h1": "الزمالك في 2026<br>درع بلا صفقات",
+"sub": "7 من 7 في أفريقيا وقمتان ضائعتان",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-31T13:43:01+02:00"
+},
+{
+"id": "ahly-january-2027-eight-matches-four-competitions-asko-kara-27-suez-petrojet-28-clash-24-hours-half-against-gouna-and-petrojet-raja-9",
+"title": "مباراتان في 24 ساعة.. جدول الأهلي في يناير يخفي أزمة لم يلتفت إليها أحد",
+"h1": "الأهلي في يناير<br>مباراتان في 24 ساعة",
+"sub": "8 مباريات في 4 بطولات",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-31T13:43:01+02:00"
+},
+{
 "id": "ahly-expected-six-changes-suez-petrojet-egypt-cup-friday-shenawy-yasser-ibrahim-koka-taher-bakrar-benjdida-bencharki-zizo-rest",
 "title": "ستة وجوه تتغير دفعة واحدة.. قمصان يغامر أمام منتخب السويس وبتروجت، وبقرار وبنجديدة معًا في الهجوم",
 "h1": "ستة تغييرات منتظرة<br>في الأهلي أمام السويس",
@@ -579,35 +609,5 @@
 "hero": true,
 "section": "league",
 "time": "2026-12-30T10:42:35+02:00"
-},
-{
-"id": "ahly-three-foreign-midfielders-january-james-atoula-file-closed-august-dari-josaphat-bada-jsk-played-ahly-twice-dean-marico-orlando-pirates",
-"title": "أغلق الأهلي ملفه في أغسطس من أجل داري.. أتولا يعود إلى الطاولة، وبادا لعب أمام الأحمر مرتين",
-"h1": "3 أجانب أمام قمصان<br>لوسط ملعب الأهلي",
-"sub": "أتولا يعود إلى الطاولة من جديد",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-30T10:42:35+02:00"
-},
-{
-"id": "mohamed-el-shenawy-close-to-ahly-start-suez-petrojet-cup-shobeir-rest-first-since-december-14-yasser-ibrahim-saey-return-ban-league-only",
-"title": "الشناوي ينتظر منذ 14 ديسمبر.. قمصان يجهز مفاجأة الحراسة للجمعة، ولائحة العقوبات تعيد ياسر إبراهيم",
-"h1": "محمد الشناوي يقترب<br>من حراسة مرمى الأهلي",
-"sub": "وياسر إبراهيم يعود في الكأس",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "cup",
-"time": "2026-12-30T09:42:10+02:00"
 }
 ]
