@@ -27,6 +27,7 @@ NOT for you, leave for MAIN: the Android app and Google Play, any look change, a
 LOG (tick here: task, time, result):
 - 31 Dec 06:47 UK T3 done: evening Short of 30 Dec (IrW-_vd_ef4) had no red cover, uploaded by hand in Studio.
 - 31 Dec 09:55 UK T6 done (reported to BOBOS in chat).
+- 31 Dec 10:50 UK T1 done: Tamer Ashour + Haifa, Ahmed Saad, Fadl Shaker with his son (AR+EN). Make not run. T3 done: covers of the morning Short and the match-day Short uploaded by hand.
 - 30 Dec 19:58 UK T1 done: Elissa, Wael Jassar, Essam Karika (AR+EN); Tamer Hosny story of noon corrected on the site (31 Dec is Kayan City, not the New Capital). T2: all three posted on BOBOS FM + BOBOS Official. NOTE Make 8452816 sends the OLDEST unsent item of the feed, about 5-6 items behind (tonight: three stories of 29 Dec), and the site takes up to 5 minutes to show a push: run Make only after the page is live.
 - 30 Dec 13:06 UK, BOBOS in chat (WINS over T4/T5 above): BOTH videos go out Thu 31 Dec. Year review T4 at 20:00; weekly T5 AFTER the evening reel (~23:46 Cairo), so late news can go in. Year review: only lines that changed are re-recorded (none so far; slides already updated to 13 rounds: 37/30/26; Ronaldo to be checked again before posting). Weekly text weekly/voice-2026-12-31.py sent to him; part 9 (Egypt Cup) follows after Thursday's matches.
 - 30 Dec 15:47 UK T3 done: noon Short ODfR93Q1ha8 had lost the red cover (log said "thumbnail set"), uploaded by hand in Studio. Check the evening one too.
