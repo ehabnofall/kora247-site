@@ -1,5 +1,21 @@
 [
 {
+"id": "official-lineup-1649993",
+"title": "أحمد شريف يقود الهجوم.. التشكيل الرسمي للزمالك أمام الشرقية إنبي",
+"h1": "التشكيل الرسمي للزمالك<br>أمام الشرقية إنبي",
+"sub": "أحمد شريف في الهجوم وخطة ⁦4-3-3⁩",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek",
+"enppi"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2026-12-31T14:45:49+02:00"
+},
+{
 "id": "zamalek-2026-year-league-shield-15-after-four-years-confederation-final-lost-penalties-seven-wins-of-seven-champions-league-no-winter-signings-both-derbies-lost",
 "title": "بكى السبت وتُوج الأربعاء.. الزمالك في 2026: درع بلا صفقات، وسبعة انتصارات من سبعة في أفريقيا",
 "h1": "الزمالك في 2026<br>درع بلا صفقات",
@@ -594,20 +610,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-30T11:43:05+02:00"
-},
-{
-"id": "nasser-mansy-asks-zamalek-settle-future-contract-ends-season-free-to-sign-january-registration-ban-enppi-cup-chance-two-seasons-cup-goal",
-"title": "منسي يطلب جوابًا قبل أن تدق ساعة يناير.. مهاجم الزمالك قد يرحل مجانًا، والقيد الموقوف يمنع البديل",
-"h1": "ناصر منسي يطالب<br>الزمالك بحسم مصيره",
-"sub": "عقده ينتهي والقيد موقوف",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-30T10:42:35+02:00"
 }
 ]
