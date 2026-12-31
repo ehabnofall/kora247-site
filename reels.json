@@ -1,5 +1,35 @@
 [
 {
+"id": "el-khatib-leaves-intensive-care-after-14-days-germany-regular-room-first-question-did-we-win-recovery-hotel-return-date-not-set",
+"title": "بعد 14 يومًا في العناية المركزة.. الخطيب ينتقل إلى غرفة عادية، وأول ما سأل عنه: هل فاز الأهلي؟",
+"h1": "الخطيب يغادر<br>العناية المركزة",
+"sub": "بعد 14 يومًا.. وأول سؤال عن الأهلي",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-31T11:45:49+02:00"
+},
+{
+"id": "trabzonspor-coach-thomas-reis-mohamed-salah-very-ambitious-role-model-learn-every-day-best-spell-14-goals-return-january-boateng-assistant",
+"title": "مدرب طرابزون يعترف: أتعلم من محمد صلاح كل يوم.. ونجم الـ14 هدفًا يستعد للعودة مع السنة الجديدة",
+"h1": "مدرب طرابزون عن<br>محمد صلاح: أتعلم منه",
+"sub": "14 هدفًا وعودة مع السنة الجديدة",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"trabzonspor"
+],
+"club": "None",
+"hero": false,
+"section": "pros",
+"time": "2026-12-31T11:45:49+02:00"
+},
+{
 "id": "zamalek-enppi-egypt-cup-history-minute-81-decided-two-finals-2008-amr-zaki-2011-abdel-zaher-18-second-goal-2006-omar-gaber-15-years",
 "title": "الدقيقة 81 حسمت نهائيين كاملين.. حكاية الزمالك وإنبي في الكأس من هدف بعد 18 ثانية إلى ليلة المئوية الحزينة",
 "h1": "الدقيقة 81<br>حسمت نهائيين للكأس",
@@ -577,36 +607,5 @@
 "hero": true,
 "section": "league",
 "time": "2026-12-30T08:43:19+02:00"
-},
-{
-"id": "ismaily-maleyet-kafr-el-zayat-today-18th-15-points-half-season-one-point-from-nine-kahraba-34-second-ayman-el-gamal",
-"title": "مدينة واحدة وحكايتان.. الإسماعيلي يلعب اليوم للهروب من الدرجة الثالثة، وجاره على بعد نقطتين من الصدارة",
-"h1": "الإسماعيلي يلعب اليوم<br>للهروب من القاع",
-"sub": "وجاره كهرباء الإسماعيلية ثانيًا",
-"big": "",
-"tag": "دوري المحترفين",
-"clubs": [
-"ismaily"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-30T08:43:19+02:00"
-},
-{
-"id": "ahly-source-denies-juan-bizera-loan-shabab-al-ahli-dubai-offer-reports-zamalek-priority-clause-six-matches-no-goal-20-contributions",
-"title": "بيزيرا بالقميص الأحمر؟ الأهلي ينفي تمامًا، وبند في عقده يعيد الزمالك إلى القصة",
-"h1": "الأهلي ينفي التفاوض<br>لضم خوان بيزيرا",
-"sub": "والزمالك صاحب الأولوية إذا عاد إلى مصر",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"zamalek"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-29T23:42:39+02:00"
 }
 ]
