@@ -68,6 +68,7 @@ These are BOBOS's own instructions, they override everything else in this file a
   * The automatic reels (11:00, 16:00, 23:30 Cairo) are also posted as STORIES on: BOBOS's personal profile, Kora247.Online, Really ?, and فرحة. BOBOS explicitly approved Really ? for these stories.
   * Get the video: git fetch origin reels && git show origin/reels:reel-latest.mp4 > reel-latest.mp4 (origin/reels:latest.json says slot + date; only post if it is today's newest slot and not posted yet).
   * Pages (Kora247.Online, Really ?, فرحة): BOBOS approved Meta Business Suite (business.facebook.com) ONLY for these page stories, because only there a clickable link works: story composer → the page only (untick Instagram) → add the video → "Add link" https://kora247.online → Share. (See the old Business Suite method under DAILY LOGO STORIES.)
+- 31 Dec 13:40 run: T2 done: 3 news posted on BOBOS FM + BOBOS Official (published). Google bobosfm: tamer-ashour requested, then Quota Exceeded; ahmed-saad and fadl-shaker + the lyrics list wait for the next quota.
   * Personal profile: facebook.com/stories/create → upload the video → Share to Story (no link possible on desktop).
   * Everything else on Facebook stays facebook.com only. Never type passwords or codes.
 ################################################################################
