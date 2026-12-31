@@ -1,6 +1,6 @@
 EN = {
 "ahly-youth-duo-mohamed-abdallah-omar-sayed-moawad-one-loan-january-closer-decision-after-cup-ceramica-wants-winger-qalawa-makhlouf-masry-foreign-midfielder-first": dict(
- t="One Stays, One Goes.. Al Ahly Put Off the Fate of Moawad and Abdallah Until After Tomorrow's Match",
+ t="One Stays, One May Go.. Al Ahly Put Off the Fate of Moawad and Abdallah Until After Tomorrow's Match",
  f=[("Decision","After the cup match tomorrow"),("Most likely","One of the two on loan in January"),("Who is asking","Ceramica, as part of the Qalawa file"),("Midfield priority","A foreign player, then Makhlouf")],
  b=["Two of Al Ahly's own sons will watch tomorrow's match through different eyes. Omar Sayed Moawad and Mohamed Abdallah are waiting for what follows the final whistle more than for the match itself, because the club has decided to settle their fate as soon as the Egypt Cup tie with Suez Petrojet is over.",
  "A source at Al Ahly said the pair have two roads ahead: both stay, or one of them leaves on loan in January, and the second road is the more likely. That means both leaving together is no longer on the table, and Ceramica, who asked for the two of them in the Amr Qalawa deal, will get no more than one at best.",
@@ -8,7 +8,7 @@ EN = {
  "The file is tied to another thread, the midfield. Al Ahly's first option is a foreign player, followed by Al Masry's Mohamed Makhlouf, who is only of interest, with no talks begun. The whole position will be assessed again after tomorrow's match, a few hours before the first real working day of the January market.",
  "The timing of the decision deserves a pause. Registration opens tomorrow, and Al Ahly have eight matches in January, three of them in the Confederation Cup. A team with that schedule needs fresh legs, and a young player sitting on the bench helps nobody: he does not grow, and the coach does not use him.",
  "Our view is that a loan is no punishment if the right club is chosen and minutes are guaranteed. The real mistake is for a youngster to become a card in another player's deal, because those who leave as the price rarely come back as stars. Whom would you keep if the decision were yours: Moawad or Abdallah? Write to us in the comments on our pages."],
- l=["What did Ceramica ask for Qalawa?","Eight matches in January"], c=dict(h1="Moawad or Abdallah?<br>Al Ahly will loan one",sub="Decision after the cup match tomorrow",tag="Ahly")),
+ l=["What did Ceramica ask for Qalawa?","Eight matches in January"], c=dict(h1="Moawad or Abdallah?<br>One loan looks likely",sub="Decision after the cup match tomorrow",tag="Ahly")),
 "omar-gaber-adductor-pain-played-pyramids-injured-out-enppi-cup-suspended-wadi-degla-next-possible-january-9-young-africans-farag-right-back-contract-ends": dict(
  t="He Played Through Pain and Paid for It.. Why Did Omar Gaber Miss Zamalek v Enppi, and When Is He Back?",
  f=[("Injury","Pain in the adductor muscle"),("Missed","Sharkia Enppi, Egypt Cup"),("Suspended for","Wadi Degla, 4 January"),("Earliest return","9 January v Young Africans")],
