@@ -1,13 +1,14 @@
 """Cut BOBOS's voice recordings into lines, one per slide.
 Usage: python3 voice.py voice-YYYY-MM-DD.py outdir part1.m4a part2.m4a ...   (one file per part, same order as V; "-" = no recording)
 A line that is None = a slide with no voice (keeps its normal time). Every part: silence between lines splits it. If the count differs from the script, prints the pieces so they can be mapped by hand (map.json {part:[[[from,to],..] per line]}, which also drops false starts)."""
-import sys,os,json,subprocess,runpy,wave
+import sys,os,json,runpy,wave
 import numpy as np
+from voice_clean import clean
 V=runpy.run_path(sys.argv[1])['V'];out=sys.argv[2];os.makedirs(out,exist_ok=True);SR=44100
 MAP=json.load(open(out+'/map.json')) if os.path.exists(out+'/map.json') else {}
-AF='highpass=f=80,afftdn=nf=-28,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=3,loudnorm=I=-16:TP=-1.5:LRA=7'
+AF_OLD='highpass=f=80,afftdn=nf=-28,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=3,loudnorm=I=-16:TP=-1.5:LRA=7'
 def load(p):
-    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',p,'-af',AF,'-ac','1','-ar',str(SR),'/tmp/vo.wav'],check=True);w=wave.open('/tmp/vo.wav');return np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(float)/32768
+    clean(p,'/tmp/vo.wav',SR);w=wave.open('/tmp/vo.wav');return np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(float)/32768
 def size(t):  # how long a line should take, in letters
     import re
     t=re.sub('[\u064b-\u0652]','',t);return len(re.findall('[\u0621-\u064a]',t))+9*len(re.findall(r'\d+',t))+2.5*len(re.findall('[.،:؟]',t))
