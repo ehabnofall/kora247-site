@@ -1,5 +1,37 @@
 [
 {
+"id": "ahly-expected-six-changes-suez-petrojet-egypt-cup-friday-shenawy-yasser-ibrahim-koka-taher-bakrar-benjdida-bencharki-zizo-rest",
+"title": "ستة وجوه تتغير دفعة واحدة.. قمصان يغامر أمام منتخب السويس وبتروجت، وبقرار وبنجديدة معًا في الهجوم",
+"h1": "ستة تغييرات منتظرة<br>في الأهلي أمام السويس",
+"sub": "الشناوي يعود وراحة للنجوم",
+"big": "",
+"tag": "كأس مصر",
+"clubs": [
+"ahly",
+"montakhab-suez"
+],
+"club": "ahly",
+"hero": true,
+"section": "cup",
+"time": "2026-12-31T12:42:31+02:00"
+},
+{
+"id": "cairo-derby-235-official-matches-numbers-zamalek-never-won-october-twelve-derbies-sixties-only-decade-ahead-ahly-21-unbeaten-never-three-straight",
+"title": "235 قمة تكشف سرًا غريبًا: الزمالك لم يفز في أكتوبر أبدًا.. وعقد واحد فقط تفوق فيه على الأهلي",
+"h1": "235 قمة رسمية<br>وسر شهر أكتوبر",
+"sub": "12 مباراة بلا فوز للزمالك",
+"big": "",
+"tag": "أرقام القمة",
+"clubs": [
+"ahly",
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "league",
+"time": "2026-12-31T12:42:31+02:00"
+},
+{
 "id": "el-khatib-leaves-intensive-care-after-14-days-germany-regular-room-first-question-did-we-win-recovery-hotel-return-date-not-set",
 "title": "بعد 14 يومًا في العناية المركزة.. الخطيب ينتقل إلى غرفة عادية، وأول ما سأل عنه: هل فاز الأهلي؟",
 "h1": "الخطيب يغادر<br>العناية المركزة",
@@ -577,35 +609,5 @@
 "hero": true,
 "section": "cup",
 "time": "2026-12-30T09:42:10+02:00"
-},
-{
-"id": "flavio-amado-47th-birthday-one-goal-first-ahly-season-back-of-head-mahalla-58-goals-160-matches-jose-patience-lesson-bakrar",
-"title": "سجل هدفًا واحدًا «بقفاه» في موسم كامل ولم يبعه الأهلي.. حكاية فلافيو في يوم ميلاده، ودرس يصل إلى بقرار",
-"h1": "فلافيو في عيد ميلاده<br>من هدف وحيد إلى 58 هدفًا",
-"sub": "سجل مرة واحدة وصبر عليه جوزيه",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-30T09:42:10+02:00"
-},
-{
-"id": "ahly-rules-out-foreign-defender-iyad-medhat-2007-hamza-el-degwy-omar-abu-ghazala-2008-train-first-team-omar-fayed-four-local-options-january",
-"title": "الأهلي يغلق باب المدافع الأجنبي.. والحل قد يكون في غرفة الناشئين لا في سوق يناير",
-"h1": "الأهلي يستبعد<br>المدافع الأجنبي",
-"sub": "فايد أو مدافع محلي أو ناشئ من النادي",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-30T08:43:19+02:00"
 }
 ]
