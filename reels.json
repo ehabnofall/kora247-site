@@ -1,5 +1,21 @@
 [
 {
+"id": "ahly-national-bank-agree-mahmoud-el-gazzar-deal-clubs-agreement-player-not-signed-yet-four-and-half-years-second-winter-signing-lost-to-pyramids-hours-before",
+"title": "لعب ضد بيراميدز عصرًا وجاءه الخبر ليلًا: الأهلي يتفق مع البنك على ضم محمود الجزار.. ولم يبق سوى التوقيع",
+"h1": "الأهلي يتفق مع البنك<br>على ضم محمود الجزار",
+"sub": "4 سنوات ونصف.. ولم يبق سوى التوقيع",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"nbe"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-31T20:48:26+02:00"
+},
+{
 "id": "ahly-official-mohamed-abdel-nasser-mokawloon-five-seasons-first-winter-signing-qamsan-recommended-him-in-august-now-his-coach-shirt-74-trains-tetsh-cup-draw-irony",
 "title": "رسميًا: الأهلي يعلن أولى صفقات الشتاء.. رشحه قمصان وهو مدرب المقاولون فوجده الآن في انتظاره!",
 "h1": "رسميًا في الأهلي<br>محمد عبد الناصر",
@@ -597,20 +613,5 @@
 "hero": false,
 "section": "pros",
 "time": "2026-12-30T18:42:05+02:00"
-},
-{
-"id": "hossam-abdelmaguid-complaint-zamalek-700-thousand-pounds-rejected-club-says-filed-player-side-says-appeal-ludogorets-fines-41-matches",
-"title": "رُفضت أم حُفظت؟ كلمة واحدة تفصل بين الزمالك وحسام عبد المجيد، والمعركة على 700 ألف جنيه لم تنته",
-"h1": "شكوى حسام عبد المجيد<br>رُفضت أم حُفظت؟",
-"sub": "700 ألف جنيه بينه وبين الزمالك",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-30T17:42:42+02:00"
 }
 ]
