@@ -1,5 +1,36 @@
 [
 {
+"id": "zamalek-same-stadium-same-round-same-coach-2026-opens-closes-egypt-cup-exit-ceramica-17-february-enppi-31-december-rivals-missed-penalty-both-times-three-round-16-exits-four-seasons",
+"title": "الملعب نفسه والدور نفسه والمدرب نفسه.. كيف عاش الزمالك الكابوس ذاته مرتين في سنة واحدة؟",
+"h1": "الزمالك وكأس مصر 2026<br>كابوس واحد مرتين",
+"sub": "الملعب نفسه والدور نفسه والمدرب نفسه",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "cup",
+"time": "2026-12-31T17:44:05+02:00"
+},
+{
+"id": "pyramids-1-0-national-bank-extra-time-ahmed-abdelkader-penalty-94-benbouali-red-card-103-ten-men-obama-post-holders-reach-quarter-final-al-masry",
+"title": "ثلاث دقائق في الوقت الإضافي تنقذ حامل اللقب.. بيراميدز يعبر البنك الأهلي بعشرة لاعبين",
+"h1": "بيراميدز 1-0 البنك الأهلي<br>بعد الوقت الإضافي",
+"sub": "عبد القادر 94 وبيراميدز بعشرة لاعبين",
+"big": "",
+"tag": "كأس مصر",
+"clubs": [
+"pyramids",
+"nbe"
+],
+"club": "pyramids",
+"hero": false,
+"section": "cup",
+"time": "2026-12-31T17:44:05+02:00"
+},
+{
 "id": "enppi-knock-zamalek-out-egypt-cup-1-0-seif-el-khashab-header-67-crossbar-mahdi-soliman-saves-mayhoub-penalty-second-1-0-loss-four-days-ittihad-next-analysis",
 "title": "الزمالك يودع 2026 وكأس مصر في ليلة واحدة.. رأسية الخشاب تفضح فريقًا نسي طريق المرمى",
 "h1": "الشرقية إنبي 1-0 الزمالك<br>وداع مبكر للكأس",
@@ -582,35 +613,5 @@
 "hero": true,
 "section": "league",
 "time": "2026-12-30T14:42:19+02:00"
-},
-{
-"id": "jose-ribeiro-ahly-spell-felt-foreign-egypt-translator-language-south-africa-orlando-pirates-may-august-2025-aik-exit",
-"title": "كل تعليمة كانت تمر عبر مترجم.. ريبيرو يحكي عن غربته مع الأهلي، والحكاية تخص المدرب القادم",
-"h1": "ريبيرو عن الأهلي:<br>شعرت بالغربة في مصر",
-"sub": "مدرب احتاج إلى مترجم في كل تعليمة",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-30T14:42:19+02:00"
-},
-{
-"id": "zamalek-january-closed-even-if-debts-paid-salah-mosaddak-disciplinary-ban-second-window-five-fifa-cases-summer-2027-open",
-"title": "حتى لو دفع الزمالك كل ديونه غدًا.. قضية لاعب رحل تغلق يناير، والباب الحقيقي يفتح في الصيف",
-"h1": "يناير مغلق<br>في وجه الزمالك",
-"sub": "حتى لو دفع كل ديونه",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-30T13:42:36+02:00"
 }
 ]
