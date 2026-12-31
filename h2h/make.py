@@ -18,7 +18,7 @@ for i,m in enumerate(M):
     if s and t%1:TT[-1][1]+=.5;t+=.5
     n=5 if s else 1;TT.append([t,n]);t+=n
 if t%1:TT[-1][1]+=.5;t+=.5
-END=t;T=(END+18)*BT
+END=t;T=(END+12)*BT  # results table; then finish() adds the end card of our news reels (logo + site + voice, BOBOS 31 Dec)
 D=[];a=z=d=0
 for m,(s,n) in zip(M,TT):
     a+=m['a']>m['z'];z+=m['z']>m['a'];d+=m['a']==m['z']
@@ -60,6 +60,14 @@ const pu=j===i&&m.sp&&hit?1+.05*Math.max(0,1-since/.35):1;K[j][2].style.transfor
 if(!end){$('.tag span').textContent=m.c;const Q=$('.q');Q.textContent=m.sp||m.p||('المباراة رقم '+(i+1));Q.style.color=m.sp?'#ffd21f':'#ffffffcc';Q.style.fontSize=m.sp?(m.sp.length>32?'46px':'58px'):'42px';Q.style.transform=m.sp?`scale(${.7+.3*bk((l-mv)/.25)})`:'none'}
 else{const x=t-E;R.forEach((r,j)=>{r.style.opacity=cl((x-.15-j*.23)/.15);r.style.transform=`translateY(${(1-eo((x-.15-j*.23)/.3))*70}px)`});const Q=$('.q');Q.textContent='أجمل قمة شفتها في حياتك؟ اكتبها لنا 👇';Q.style.color='#ffd21f';Q.style.fontSize='50px';Q.style.transform=`scale(${bk((x-1.4)/.3)})`}
 if(!end)R.forEach(r=>r.style.opacity=0)}'''
+def finish(race):
+    """race pictures (first T seconds) + music + end card of the news reels, cut from a normal reel (endcard.mp4: last 2.9 s of reel-morning.mp4)"""
+    cuts=[m['s'] for m in D if m['sp']]+[END*BT];music(T+.5,cuts,END*BT+4*BT,'_h.wav');X=.3;C=4.4
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',race,'-i','endcard.mp4','-i','_h.wav','-i','../../kora247-site/assets/sounds/outro-kora247.mp3','-filter_complex',
+     f'[0:v]trim=0:{T},setpts=PTS-STARTPTS,settb=AVTB,fps=30,setsar=1,format=yuv420p[a];[1:v]settb=AVTB,fps=30,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=3,trim=0:{C},setpts=PTS-STARTPTS[b];[a][b]xfade=transition=fade:duration={X}:offset={T-X}[v];'
+     f'[2:a]aformat=channel_layouts=stereo:sample_rates=44100,atrim=0:{T},afade=t=out:st={T-.9}:d=0.9,loudnorm=I=-15:TP=-1.5,aresample=44100,apad=pad_dur=6[m];[3:a]aformat=channel_layouts=stereo:sample_rates=44100,adelay={int((T-X+.1)*1000)}|{int((T-X+.1)*1000)}[n];[m][n]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.9[s]',
+     '-map','[v]','-map','[s]','-c:v','libx264','-preset','medium','-crf','24','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-ar','44100','-movflags','+faststart','-t',str(T-X+C),out],check=True);os.remove('_h.wav')
+if sys.argv[2:3]==['finish']:finish(sys.argv[3]);sys.exit()
 with sync_playwright() as p:
     open('_h.html','w',encoding='utf-8').write(HTML);b=p.chromium.launch(args=['--allow-file-access-from-files']);g=b.new_page(viewport={'width':1080,'height':1920});g.on('pageerror',lambda e:print('ERR',e))
     g.goto('file://'+H+'/_h.html');g.wait_for_timeout(1500);g.add_script_tag(content=JS+';window.render=render');print('missing',g.evaluate('[...document.images].filter(i=>!i.naturalWidth).map(i=>i.src)'),round(T,1),'s')
@@ -69,8 +77,7 @@ with sync_playwright() as p:
         for i,x in enumerate(TS):g.evaluate(f'render({x})');g.screenshot(path='/tmp/s.png');I.paste(Image.open('/tmp/s.png').convert('RGB').resize((300,533)),(i%8*300,i//8*533))
         I.save('/tmp/h2h.jpg',quality=92)
     else:
-        cuts=[m['s'] for m in D if m['sp']]+[END*BT];music(T,cuts,END*BT+4*BT,'_h.wav');O=T-6.2
-        ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-framerate',str(FPS),'-c:v','mjpeg','-i','-','-i','_h.wav','-i','../../kora247-site/assets/sounds/outro-kora247.mp3','-filter_complex',f'[1:a]aformat=channel_layouts=stereo:sample_rates=44100,afade=t=out:st={O-.4}:d=0.5[m];[2:a]aformat=channel_layouts=stereo:sample_rates=44100,adelay={int(O*1000)}|{int(O*1000)}[n];[m][n]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-15:TP=-1.5[s]','-map','0:v','-map','[s]','-ar','44100','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart','-t',str(T),out],stdin=subprocess.PIPE)
+        ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-framerate',str(FPS),'-c:v','mjpeg','-i','-','-c:v','libx264','-preset','veryfast','-crf','16','-pix_fmt','yuv420p','_race.mp4'],stdin=subprocess.PIPE)
         for f in range(round(T*FPS)):g.evaluate(f'render({f/FPS})');ff.stdin.write(g.screenshot(type='jpeg',quality=90))
-        ff.stdin.close();ff.wait();os.remove('_h.wav')
+        ff.stdin.close();ff.wait();finish('_race.mp4')
 os.remove('_h.html')
