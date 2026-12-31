@@ -1,5 +1,36 @@
 [
 {
+"id": "zamalek-last-match-of-2026-sharkia-enppi-cup-today-3pm-awad-returns-goal-instead-of-mahdi-soliman-farag-right-back-mansy-or-sherif",
+"title": "آخر ليلة في 2026 بلا فرصة ثانية.. الزمالك أمام إنبي اليوم، وتغيير منتظر يبدأ من حراسة المرمى",
+"h1": "الزمالك أمام إنبي اليوم<br>آخر ليلة في 2026",
+"sub": "عواد يقترب من حراسة المرمى",
+"big": "",
+"tag": "كأس مصر",
+"clubs": [
+"zamalek",
+"enppi"
+],
+"club": "zamalek",
+"hero": true,
+"section": "cup",
+"time": "2026-12-31T08:44:10+02:00"
+},
+{
+"id": "bakrar-croatia-door-closes-rijeka-deny-talks-hajduk-out-al-rayyan-study-loan-al-taawoun-permanent-gulf-contest-ahly-666-minutes",
+"title": "كرواتيا تغلق الباب والخليج يفتحه.. الريان والتعاون على خط منصف بقرار، والأهلي يربح قبل أن يبيع",
+"h1": "الريان والتعاون<br>يتنافسان على بقرار",
+"sub": "وكرواتيا تغلق الباب",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-31T08:44:10+02:00"
+},
+{
 "id": "ibrahim-mohamed-referee-zamalek-sharkia-enppi-cup-was-fourth-official-pyramids-boudi-samir-returns-var-el-shahdi-amin-omar-pyramids-bank",
 "title": "كان الحكم الرابع ليلة الهدفين الملغيين.. إبراهيم محمد يقود الزمالك وإنبي غدًا، ومفاجأة في مرمى المنافس",
 "h1": "إبراهيم محمد حكمًا<br>للزمالك وإنبي غدًا",
@@ -575,35 +606,5 @@
 "hero": true,
 "section": "league",
 "time": "2026-12-29T21:42:43+02:00"
-},
-{
-"id": "konyaspor-vice-president-mostafa-mohamed-price-more-than-one-million-euros-libyan-offer-other-clubs-asked-or-stays-until-end-of-season-goal-rate",
-"title": "نائب رئيس كونيا سبور يحدد ثمن مصطفى محمد.. ويلوّح بخيار لا يريده أحد",
-"h1": "كونيا سبور يحدد<br>ثمن مصطفى محمد",
-"sub": "أكثر من مليون يورو أو البقاء",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"konyaspor"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-29T21:42:43+02:00"
-},
-{
-"id": "zamalek-players-receive-up-to-35-percent-late-dues-today-rest-tomorrow-first-payment-this-season-mamdouh-abbas-grant-two-days-before-cup",
-"title": "أول أموال تدخل جيوب اللاعبين هذا الموسم.. الزمالك يصرف 35% من المستحقات قبل الكأس بيومين",
-"h1": "لاعبو الزمالك يقبضون<br>35% من المستحقات",
-"sub": "والباقون غدًا قبل مباراة الكأس",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-29T20:43:17+02:00"
 }
 ]
