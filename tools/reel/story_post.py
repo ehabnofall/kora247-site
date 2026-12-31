@@ -20,12 +20,12 @@ def facebook(token, mp4, page=None):
 def instagram(token, url):
     ig = I.call(I.PAGE, dict(fields='instagram_business_account', access_token=token))['instagram_business_account']['id']
     c = I.call(f'{ig}/media', dict(media_type='STORIES', video_url=url, access_token=token), post=True)['id']
-    for _ in range(60):
+    for _ in range(25):
+        time.sleep(20)  # few status calls: every one counts for Meta's hourly limit
         st = I.call(c, dict(fields='status_code,status', access_token=token))
         if st.get('status_code') == 'FINISHED':
             return I.call(f'{ig}/media_publish', dict(creation_id=c, access_token=token), post=True)
         if st.get('status_code') in ('ERROR', 'EXPIRED'): raise SystemExit(f'story: processing failed {st}')
-        time.sleep(10)
     raise SystemExit('story: still processing after 10 minutes')
 
 
