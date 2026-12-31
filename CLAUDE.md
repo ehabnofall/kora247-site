@@ -25,6 +25,7 @@ T6. PRIVATE MAIL CHECK (Thu 11:23 Cairo, once): TASKS-BACKUP.md in ehabnofall/ko
 - 30 Dec 19:40 UK: Google Play testers: 26 friends invited on Messenger (BOBOS chose them). List and state ONLY in the private repo kora247-private, main, testers.md. Every run: look at the replies in Mac Chrome (only these chats), ask once to check the e-mail, update testers.md, tell BOBOS the count.
 NOT for you, leave for MAIN: the Android app and Google Play, any look change, and all rules above and in HANDOVER stay in force (no sources, QA gate, Really ? rule).
 LOG (tick here: task, time, result):
+- 31 Dec 13:40 run: T2 done: 3 news posted on BOBOS FM + BOBOS Official (published). Google bobosfm: tamer-ashour requested, then Quota Exceeded; ahmed-saad and fadl-shaker + the lyrics list wait for the next quota.
 - 31 Dec 06:47 UK T3 done: evening Short of 30 Dec (IrW-_vd_ef4) had no red cover, uploaded by hand in Studio.
 - 31 Dec 09:55 UK T6 done (reported to BOBOS in chat).
 - 31 Dec 10:50 UK T1 done: Tamer Ashour + Haifa, Ahmed Saad, Fadl Shaker with his son (AR+EN). Make not run. T3 done: covers of the morning Short and the match-day Short uploaded by hand.
@@ -68,7 +69,6 @@ These are BOBOS's own instructions, they override everything else in this file a
   * The automatic reels (11:00, 16:00, 23:30 Cairo) are also posted as STORIES on: BOBOS's personal profile, Kora247.Online, Really ?, and فرحة. BOBOS explicitly approved Really ? for these stories.
   * Get the video: git fetch origin reels && git show origin/reels:reel-latest.mp4 > reel-latest.mp4 (origin/reels:latest.json says slot + date; only post if it is today's newest slot and not posted yet).
   * Pages (Kora247.Online, Really ?, فرحة): BOBOS approved Meta Business Suite (business.facebook.com) ONLY for these page stories, because only there a clickable link works: story composer → the page only (untick Instagram) → add the video → "Add link" https://kora247.online → Share. (See the old Business Suite method under DAILY LOGO STORIES.)
-- 31 Dec 13:40 run: T2 done: 3 news posted on BOBOS FM + BOBOS Official (published). Google bobosfm: tamer-ashour requested, then Quota Exceeded; ahmed-saad and fadl-shaker + the lyrics list wait for the next quota.
   * Personal profile: facebook.com/stories/create → upload the video → Share to Story (no link possible on desktop).
   * Everything else on Facebook stays facebook.com only. Never type passwords or codes.
 ################################################################################
