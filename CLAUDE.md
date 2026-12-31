@@ -26,6 +26,7 @@ T6. PRIVATE MAIL CHECK (Thu 11:23 Cairo, once): TASKS-BACKUP.md in ehabnofall/ko
 NOT for you, leave for MAIN: the Android app and Google Play, any look change, and all rules above and in HANDOVER stay in force (no sources, QA gate, Really ? rule).
 LOG (tick here: task, time, result):
 - 31 Dec 17:55 Cairo: T4 files + captions ready on branch year, sha 82b005ed2cd719beb4f6d2e64350bfc724daa68b; only the 20:00 dispatch is left.
+- 31 Dec 19:20 Cairo: T5 weekly video READY (7:00, BOBOS's voice), branch week, sha e3f15992de718c26c9cd70d30f46b4d3208e04dd; dispatch weekly.yml (youtube,short,facebook,instagram,stories) only after the evening reel (~23:50), then the hand steps as for T4.
 - 31 Dec 17:17 Cairo: T3 noon Short (s5EV55_Hvt0) had no red cover, uploaded by hand. Noon stories on profile, Kora247.Online, Really ? done.
 - 31 Dec 13:40 run: T2 done: 3 news posted on BOBOS FM + BOBOS Official (published). Google bobosfm: tamer-ashour requested, then Quota Exceeded; ahmed-saad and fadl-shaker + the lyrics list wait for the next quota.
 - 31 Dec 06:47 UK T3 done: evening Short of 30 Dec (IrW-_vd_ef4) had no red cover, uploaded by hand in Studio.
