@@ -14,4 +14,18 @@ for i, (pg, tk) in enumerate([(fbpages.MAIN, os.environ['FACEBOOK_PAGE_TOKEN'].s
         print(pg, 'post', P.fb_send(tk, t, U, f'{H}/posts/{n}.jpg', page=pg), flush=True); time.sleep(15); print(pg, 'now', find(pg, tk), flush=True)
     except urllib.error.HTTPError as e: bad = 1; print(pg, 'FAILED', e.code, flush=True)
     except (Exception, SystemExit) as e: bad = 1; print(pg, 'FAILED', str(e)[:200], flush=True)
+# <name>.ig = also a feed picture on Instagram (31 Dec 2026)
+if os.path.exists(f'{H}/posts/{n}.ig'):
+    try:
+        tk = os.environ['IG_TOKEN'].strip(); ig = I.call(I.PAGE, dict(fields='instagram_business_account', access_token=tk))['instagram_business_account']['id']
+        old = [x['permalink'] for x in I.call(ig + '/media', dict(fields='caption,permalink', limit=30, access_token=tk)).get('data', []) if (x.get('caption') or '').startswith(t[:150])]
+        if old: print('instagram already there', old)
+        else:
+            c = I.call(ig + '/media', dict(image_url=f'https://raw.githubusercontent.com/{I.REPO}/{os.environ["GITHUB_SHA"]}/tools/posts/{n}.jpg', caption=t, access_token=tk), post=True)['id']
+            for _ in range(20):
+                if I.call(c, dict(fields='status_code', access_token=tk)).get('status_code') == 'FINISHED': break
+                time.sleep(4)
+            m = I.call(ig + '/media_publish', dict(creation_id=c, access_token=tk), post=True)['id']; print('instagram ok', m, I.call(m, dict(fields='permalink', access_token=tk)).get('permalink'), flush=True)
+    except urllib.error.HTTPError as e: bad = 1; print('instagram FAILED', e.code, flush=True)
+    except (Exception, SystemExit) as e: bad = 1; print('instagram FAILED', type(e).__name__, flush=True)
 sys.exit(bad)
