@@ -29,13 +29,16 @@ def main():
     when = None
     if '--when' in args:
         i = args.index('--when'); when = args[i + 1]; del args[i:i + 2]
+    pos = '8'  # second of the poster picture
+    if '--poster' in args:
+        i = args.index('--poster'); pos = args[i + 1]; del args[i:i + 2]
     mp4, vid = args[0], args[1]
     meta = json.load(open(args[2], encoding='utf-8')) if len(args) > 2 and os.path.exists(args[2]) else {}
     tmp = tempfile.mkdtemp()
     web, jpg = os.path.join(tmp, vid + '.mp4'), os.path.join(tmp, vid + '.jpg')
     sh('ffmpeg', '-y', '-loglevel', 'error', '-i', mp4, '-vf', 'scale=720:1280', '-c:v', 'libx264', '-preset', 'veryfast',
        '-crf', '28', '-c:a', 'aac', '-b:a', '112k', '-movflags', '+faststart', web)
-    sh('ffmpeg', '-y', '-loglevel', 'error', '-ss', '8', '-i', mp4, '-frames:v', '1', '-vf', 'scale=720:1280', '-q:v', '4', jpg)
+    sh('ffmpeg', '-y', '-loglevel', 'error', '-ss', pos, '-i', mp4, '-frames:v', '1', '-vf', 'scale=720:1280', '-q:v', '4', jpg)
     dur = float(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', web) or 0)
     # branch "videos": only the new files travel (blobless, sparse clone); history is kept
     rep = os.path.join(tmp, 'rep')
