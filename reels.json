@@ -1,5 +1,36 @@
 [
 {
+"id": "zamalek-enppi-egypt-cup-history-minute-81-decided-two-finals-2008-amr-zaki-2011-abdel-zaher-18-second-goal-2006-omar-gaber-15-years",
+"title": "الدقيقة 81 حسمت نهائيين كاملين.. حكاية الزمالك وإنبي في الكأس من هدف بعد 18 ثانية إلى ليلة المئوية الحزينة",
+"h1": "الدقيقة 81<br>حسمت نهائيين للكأس",
+"sub": "الزمالك وإنبي: مرة فرح ومرة قهر",
+"big": "",
+"tag": "كأس مصر",
+"clubs": [
+"zamalek",
+"enppi"
+],
+"club": "zamalek",
+"hero": true,
+"section": "cup",
+"time": "2026-12-31T10:42:21+02:00"
+},
+{
+"id": "ahmed-eid-from-ahly-exit-list-to-likely-stay-several-local-offers-january-qamsan-karim-fouad-leaving-hany-only-right-back-ittihad-start",
+"title": "قبل أسبوع كان اسمه في قائمة الراحلين.. أحمد عيد يتلقى عروضًا من كل جانب، والأهلي بدأ يعيد الحساب",
+"h1": "أحمد عيد من قائمة<br>الراحلين إلى الباقين",
+"sub": "عروض محلية والقرار عند قمصان",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "league",
+"time": "2026-12-31T10:42:21+02:00"
+},
+{
 "id": "midnight-sixteen-egyptian-league-players-free-to-sign-january-1-four-ahly-bencharki-afsha-yasser-ibrahim-slim-six-zamalek-fatouh-gaber-mansy-goalkeepers",
 "title": "مع دقات منتصف الليل يصبح القلم في أيديهم.. 4 من الأهلي و6 من الزمالك أحرار في التوقيع بداية من الغد",
 "h1": "أحرار بعد منتصف الليل<br>4 من الأهلي و6 من الزمالك",
@@ -577,35 +608,5 @@
 "hero": true,
 "section": "league",
 "time": "2026-12-29T23:42:39+02:00"
-},
-{
-"id": "marmoush-scores-4th-minute-tottenham-1-1-brighton-first-goal-in-71-days-second-in-17-matches-tel-assist-kostoulas-xg-2-24-off-72",
-"title": "71 يومًا من الصمت كسرها في أربع دقائق.. مرموش يرد على مدربه بهدف، وتوتنهام يضيع الفوز",
-"h1": "عمر مرموش يسجل<br>بعد غياب 71 يومًا",
-"sub": "توتنهام 1-1 برايتون",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"tottenham"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-29T23:42:39+02:00"
-},
-{
-"id": "moetamad-gamal-warns-zamalek-cup-surprises-sharkia-enppi-thursday-close-league-file-recovery-session-starters-3-2-insurance-nineteen-conceded",
-"title": "لا فرصة ثانية في الكأس.. معتمد جمال يغلق ملف الدوري، والدرس الأقسى أمام الزمالك جاء من الأهلي",
-"h1": "معتمد جمال يحذر الزمالك<br>من مفاجآت الكأس",
-"sub": "يومان قبل الشرقية إنبي",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "cup",
-"time": "2026-12-29T22:44:35+02:00"
 }
 ]
