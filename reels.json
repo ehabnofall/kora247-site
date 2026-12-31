@@ -1,5 +1,35 @@
 [
 {
+"id": "moatamed-gamal-nobody-is-slacking-zamalek-fatigue-no-rotation-after-enppi-cup-exit-barakat-same-tired-legs-young-africans-9-january-not-throwing-towel",
+"title": "معتمد جمال يدافع عن لاعبيه: «مفيش حد بيتدلع».. ومدرب إنبي اشتكى من الإجهاد نفسه!",
+"h1": "معتمد جمال بعد وداع الكأس<br>«مفيش حد بيتدلع»",
+"sub": "ومدرب إنبي اشتكى من الإجهاد نفسه",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "cup",
+"time": "2026-12-31T18:44:55+02:00"
+},
+{
+"id": "ahly-road-to-egypt-cup-final-after-zamalek-exit-no-derby-semi-final-suez-petrojet-mokawloon-enppi-or-ittihad-pyramids-other-half-no-cup-since-march-2024",
+"title": "خروج الزمالك يلغي قمة نصف النهائي.. ماذا بقي في طريق الأهلي إلى كأس لم يلمسها منذ 2024؟",
+"h1": "لا قمة في كأس مصر<br>طريق الأهلي بعد خروج الزمالك",
+"sub": "المقاولون ثم إنبي أو الاتحاد.. إن عبر الغد",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": false,
+"section": "cup",
+"time": "2026-12-31T18:44:55+02:00"
+},
+{
 "id": "zamalek-same-stadium-same-round-same-coach-2026-opens-closes-egypt-cup-exit-ceramica-17-february-enppi-31-december-rivals-missed-penalty-both-times-three-round-16-exits-four-seasons",
 "title": "الملعب نفسه والدور نفسه والمدرب نفسه.. كيف عاش الزمالك الكابوس ذاته مرتين في سنة واحدة؟",
 "h1": "الزمالك وكأس مصر 2026<br>كابوس واحد مرتين",
@@ -582,36 +612,5 @@
 "hero": true,
 "section": "cup",
 "time": "2026-12-30T15:42:21+02:00"
-},
-{
-"id": "zamalek-promote-omar-yasser-2007-defender-first-team-training-before-enppi-cup-wensh-gaber-ibrahim-banza-out-fatouh-doubt",
-"title": "أربعة غائبون وخامس ينتظر الطبيب.. الزمالك يفتح باب الفريق الأول لمدافع مواليد 2007 قبل ليلة الكأس",
-"h1": "الزمالك يصعّد مدافعًا<br>من مواليد 2007",
-"sub": "قبل مواجهة إنبي بيوم واحد",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "cup",
-"time": "2026-12-30T15:42:21+02:00"
-},
-{
-"id": "amr-qalawa-agent-denies-signing-ahly-ceramica-demand-three-players-ahmed-reda-mohamed-abdallah-omar-moawad-pyramids-no-talks-january-1-free",
-"title": "ثلاثة مقابل واحد؟ سيراميكا يرفع ثمن قلاوة، ووكيل اللاعب ينفي التوقيع للأهلي",
-"h1": "سيراميكا يطلب 3 لاعبين<br>من الأهلي مقابل قلاوة",
-"sub": "ووكيله: لم يوقع حتى الآن",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"ceramica"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-30T14:42:19+02:00"
 }
 ]
