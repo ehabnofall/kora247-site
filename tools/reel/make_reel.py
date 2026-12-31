@@ -89,6 +89,26 @@ def matches_today(now, crest_dir, n=2):
     return out
 
 
+def sound(tmp, out_mp4, total, segs, ticks, kind):
+    """silent video + BOBOS's track + scene sounds + whistles + the Kora247 stamp"""
+    wav = out_mp4 + '.wav'
+    audio(total, segs, wav, ticks, kind)
+    # BOBOS 20 Dec 2026: the Kora247 identity sound closes EVERY reel (assets/sounds/outro-kora247.mp3, ~4 s)
+    outro = os.path.join(ROOT, 'assets', 'sounds', 'outro-kora247.mp3')
+    if os.path.exists(outro):
+        st = max(0.0, stamp_at(total) - .07)   # its first hit comes 0.07 s in
+        mixed = wav + '.mix.wav'
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-i', outro, '-filter_complex',
+                        f"[0:a]aformat=sample_rates=44100:channel_layouts=stereo,anull[b];"
+                        f"[1:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay={int(st*1000)}|{int(st*1000)}[o];"
+                        f"[b][o]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.82:level=disabled[a]",
+                        '-map', '[a]', mixed], check=True)
+        os.replace(mixed, wav)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k',
+                    '-shortest', '-movflags', '+faststart', out_mp4], check=True)
+    os.remove(wav)
+
+
 def render(data, out_mp4, page='reel.html'):
     from playwright.sync_api import sync_playwright
     open(os.path.join(HERE, 'data.js'), 'w', encoding='utf-8').write('window.DATA=' + json.dumps(data, ensure_ascii=False) + ';')
@@ -106,7 +126,7 @@ def render(data, out_mp4, page='reel.html'):
         total = pg.evaluate('TOTAL'); segs = pg.evaluate('SEGS')
         # match-day clock: one tick each time the minute hand passes a 30-degree mark, a bell when it stops
         ticks = pg.evaluate("""(()=>{if(typeof SEG==='undefined'||!SEG.S5)return [];const a=SEG.S5[0],out=[];let last=0;
-          for(let lt=.25;lt<=1.16;lt+=.002){const n=Math.floor(eio(p(lt,.25,1.15))*24);if(n>last){out.push(a+lt);last=n;}}return out;})()""")
+          for(let lt=.4;lt<=1.37;lt+=.002){const n=Math.floor(eio(p(lt,.4,1.36))*24);if(n>last){out.push(a+lt);last=n;}}return out;})()""")
         n = int(total * FPS)
         ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', str(FPS), '-c:v', 'mjpeg', '-i', '-',
                                '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-r', str(FPS), tmp], stdin=subprocess.PIPE)
@@ -115,26 +135,12 @@ def render(data, out_mp4, page='reel.html'):
             ff.stdin.write(pg.screenshot(type='jpeg', quality=90))
         ff.stdin.close(); rc = ff.wait(); b.close()
     if rc: raise SystemExit('ffmpeg failed')
-    wav = out_mp4 + '.wav'
-    audio(total, segs, wav, ticks)
-    # BOBOS 20 Dec 2026: the Kora247 identity sound closes EVERY reel (assets/sounds/outro-kora247.mp3, ~4 s)
-    outro = os.path.join(ROOT, 'assets', 'sounds', 'outro-kora247.mp3')
-    if os.path.exists(outro):
-        st = max(0.0, total - 4.05)
-        mixed = wav + '.mix.wav'
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-i', outro, '-filter_complex',
-                        f"[0:a]aformat=sample_rates=44100:channel_layouts=stereo,afade=t=out:st={st:.2f}:d=0.4[b];"
-                        f"[1:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay={int(st*1000)}|{int(st*1000)}[o];"
-                        f"[b][o]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]",
-                        '-map', '[a]', mixed], check=True)
-        os.replace(mixed, wav)
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k',
-                    '-shortest', '-movflags', '+faststart', out_mp4], check=True)
-    os.remove(tmp); os.remove(wav)
+    sound(tmp, out_mp4, total, segs, ticks, 'matchday' if page == 'matchday.html' else 'news')
+    os.remove(tmp)
     return total
 
 
-# ---------------- original sound (no copyrighted music) ----------------
+# ---------------- sound: BOBOS's own tracks + our scene sounds (no copyrighted music) ----------------
 SR = 44100
 def _lp(x, fc):
     a = np.exp(-2 * np.pi * fc / SR)
@@ -147,9 +153,39 @@ def _lp(x, fc):
         return y
 
 
-def audio(total, segs, path, ticks=()):
+# BOBOS 31 Dec 2026: his own two tracks replace the generated theme: music-news.mp3 for the news round-ups, music-matchday.mp3 for the match-day reel.
+# (file, tempo factor to 125 bpm = the 0.48 s beat of the scenes, seconds to cut (+) or wait (-) so a bar starts on the first hit at 0.4 s, semitones)
+# the stamp (outro) is in G: the match-day track is in E minor (same notes), the news track in E flat goes down one semitone to D, which leads home to G
+MUSIC = {'news': ('music-news.mp3', 125 / 127.22, .141, -1), 'matchday': ('music-matchday.mp3', 125 / 126.22, -.341, 0)}
+BEAT, FIRST = .48, .4   # every hit of the music falls on FIRST + k * BEAT
+
+
+def stamp_at(total):
+    """the beat on which the Kora247 stamp enters: the last bar line (else the last beat) that leaves it its 3.9 seconds"""
+    k = int((total - 3.9 - FIRST) / BEAT + 1e-6); b = k - k % 4
+    return FIRST + BEAT * (b if k - b <= 1 else k)
+
+
+CLOCK = .8
+
+
+def track(kind, need):
+    """BOBOS's track, stereo float, on the 0.48 s grid; if the reel is longer than the track it jumps back 8 bars on a bar line"""
+    f, tempo, cut, semi = MUSIC[kind]; pf = 2 ** (semi / 12)
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', os.path.join(ROOT, 'assets', 'sounds', f), '-af', f'aresample=48000,asetrate={round(48000 * pf)},aresample={SR},atempo={tempo / pf:.5f}',
+                          '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], check=True, capture_output=True).stdout
+    x = np.frombuffer(raw, '<f4').reshape(-1, 2).astype(float); c = int(round(cut * SR))
+    x = x[c:] if c > 0 else np.vstack([np.zeros((-c, 2)), x])
+    bar = 4 * .48
+    while len(x) < need * SR:
+        b = int(len(x) / SR / bar) - 1; at = int((.4 + b * bar) * SR); back = int((.4 + max(1, b - 8) * bar) * SR); k = int(.03 * SR)
+        w = np.linspace(0, 1, k)[:, None]; x = np.vstack([x[:at], x[at:at + k] * (1 - w) + x[back:back + k] * w, x[back + k:at]] + [x[at:]])
+    return x[:int(need * SR)]
+
+
+def audio(total, segs, path, ticks=(), kind='news'):
     rng = np.random.default_rng(7)
-    n = int(SR * total); t = np.arange(n) / SR; out = np.zeros(n)
+    n = int(SR * total); out = np.zeros(n)
     def add(sig, at, g=1.0):
         i = int(at * SR); j = min(n, i + len(sig))
         if i < n: out[i:j] += g * sig[:j - i]
@@ -169,30 +205,48 @@ def audio(total, segs, path, ticks=()):
         for i in range(0, len(w), ch):
             fc = 300 + 5000 * i / len(w); seg = w[i:i + ch]; y[i:i + ch] = _lp(seg, fc) - _lp(seg, fc * .35)
         return y * np.sin(np.pi * np.linspace(0, 1, len(x))) ** 2 * 3
-    def shimmer():
-        x = X(2.0)
-        return sum(np.sin(2 * np.pi * f * x + i) * np.exp(-x * (1.5 + i * .3)) for i, f in enumerate([1318.5, 1760, 2217, 2637])) * np.minimum(1, x / .01) * .25
-    pad = sum(np.sin(2 * np.pi * f * t) * g for f, g in [(55, .5), (110, .35), (130.81, .18), (164.81, .15), (220, .08)])
-    pad *= (0.55 + 0.45 * np.sin(2 * np.pi * t * 0.25)) * np.minimum(1, t / 1.0) * np.minimum(1, (total - t) / 1.2)
-    out += _lp(pad, 700) * 0.22
-    beat = 0.48; ends = segs[-1][0]
     cuts = [s[0] for s in segs[1:]]
-    for k in np.arange(0.4, ends, beat):
-        if any(c - .35 < k < c + .1 for c in cuts): continue
-        add(kick(), k, .9); add(hat(), k + beat / 2, .22)
-    for k in np.arange(0.4 + beat, ends, beat * 2): add(clap(), k, .32)
-    for c in cuts: add(whoosh(.6), c - .4, .55); add(boom(), c + .2, .7)
-    add(boom(), .35, .75); add(shimmer(), ends + .6, 1.0)
+    for c in cuts: add(whoosh(.6), c - .4, .5); add(boom(), c + .2, .35)
+    add(whoosh(.45), 0, .5); add(boom(), .4, .5); add(whoosh(.9), stamp_at(total) - .85, .45)
     def tick(hi):
         x = X(.05); w = rng.normal(0, 1, len(x)); w = w - _lp(w, 2500)
         return (w * .6 + np.sin(2 * np.pi * (3200 if hi else 2400) * x)) * np.exp(-x * 140)
     def bell():
         x = X(1.4)
         return sum(np.sin(2 * np.pi * f * x) * g * np.exp(-x * d) for f, g, d in [(880, 1, 3), (1760, .5, 5), (2640, .25, 7), (1318.5, .3, 4)])
+    # the clock on its own, at full level (BOBOS 31 Dec 2026: it must be heard like in the reels before his music)
+    fx = out; out = np.zeros(n)
     for i, k in enumerate(ticks): add(tick(i % 2 == 0), k, .55)
     if ticks: add(bell(), ticks[-1] + .03, .5)
-    out = np.tanh(out * 1.2); out /= np.max(np.abs(out)) * 1.12
-    pcm = (np.stack([out, out], 1) * 32767).astype('<i2')
+    clock = np.tanh(out * 1.2) * CLOCK
+    # the track carries the reel and lands on a bar line; on that same hit the stamp enters, and the track rings out behind it (short hall echo)
+    hit = stamp_at(total); mus = track(kind, hit + 1.5); m = np.zeros((n, 2)); k = min(n, len(mus)); m[:k] = mus[:k]
+    if ticks:   # the clock: the track dives under water on the beat before it, and opens again on the beat where the hand stops
+        on = FIRST + BEAT * int((ticks[0] - .2 - FIRST) / BEAT); off = FIRST + BEAT * round((ticks[-1] - FIRST) / BEAT)
+        lp = np.stack([_lp(_lp(_lp(m[:, c], 260), 260), 260) for c in (0, 1)], 1) * .75
+        tt = np.arange(n) / SR; w = np.clip((tt - on) / .3, 0, 1) * np.clip((off - tt) / .015, 0, 1); w = (np.sin(w * np.pi / 2) ** 2)[:, None]
+        m = m * (1 - w) + lp * w
+    a = int(hit * SR); seg = m[max(0, a - int(2 * BEAT * SR)):a + int(.1 * SR)]
+    ir = rng.normal(0, 1, (int(1.6 * SR), 2)) * np.exp(-np.arange(int(1.6 * SR)) / SR * 4.2)[:, None]; ir[:int(.01 * SR)] *= .2
+    sz = 1 << int(np.ceil(np.log2(len(seg) + len(ir))))
+    hall = np.fft.irfft(np.fft.rfft(seg, sz, 0) * np.fft.rfft(ir, sz, 0), sz, 0)
+    hall = np.stack([_lp(hall[:, c], 2600) for c in (0, 1)], 1); hall *= .5 * np.sqrt((seg ** 2).mean()) / max(1e-9, np.sqrt((hall[len(seg):len(seg) + SR // 4] ** 2).mean()))
+    dec = np.arange(n - a) / SR; m[a:] *= (np.where(dec < .06, 1, np.exp(-(dec - .06) * 7)))[:, None]
+    h0 = len(seg) - int(.1 * SR); z = hall[h0:h0 + n - a]; z = z * np.minimum(1, np.arange(len(z)) / (.02 * SR))[:, None]; m[a:a + len(z)] += z * .8
+    m *= {'news': 1.12, 'matchday': 1.26}[kind]
+    # our own whistle (the one of the app alerts): one blast to open; news = the final whistle just before the stamp;
+    # match day = one blast on the cut to the 4th scene. BOBOS 31 Dec 2026: NEVER over the clock's ticking (its scene keeps only ticks + bell)
+    whistles = [('whistle-half.mp3', .4, .30)]
+    if not ticks: whistles.append(('whistle-full.mp3', hit - 4 * BEAT, .32))
+    elif len(segs) > 4: whistles.append(('whistle-half.mp3', segs[3][0] + .4, .30))
+    for f, at, g in whistles:
+        w = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', os.path.join(ROOT, 'assets', 'sounds', f), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
+                           check=True, capture_output=True).stdout
+        w = np.frombuffer(w, '<f4').astype(float); i = int(at * SR); w = w[:max(0, n - i)]; k = len(w); r = min(k // 3, int(.12 * SR))
+        duck = np.ones(k); duck[:r] = np.linspace(1, .6, r); duck[r:k - r] = .6; duck[k - r:] = np.linspace(.6, 1, r)
+        m[i:i + k] = m[i:i + k] * duck[:, None] + (w * g / max(1e-6, np.max(np.abs(w))))[:, None]
+    fx = fx / max(1e-6, np.max(np.abs(fx))) * .2; out = np.tanh(m + (fx + clock)[:, None])
+    pcm = (out * 32000).astype('<i2')
     w = wave.open(path, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes()); w.close()
 
 

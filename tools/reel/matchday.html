@@ -225,7 +225,7 @@ function render(t){
   if(lt<.25)fl=Math.max(fl,(1-p(lt,0,.25))*.5);}
  if(sc('S5')){const [a,b]=SEG.S5,lt=t-a,out=ei(p(t,b-.35,b));
   const kc=back(p(lt,.1,.6)); T($('clock'),{o:p(lt,.1,.25)*(1-out),s:kc,r:(1-kc)*-90});
-  const ka=eio(p(lt,.25,1.15)); $('arc').setAttribute('stroke-dashoffset',1194*(1-ka*(D.clock_h||6)/12));
+  const ka=eio(p(lt,.4,1.36)); $('arc').setAttribute('stroke-dashoffset',1194*(1-ka*(D.clock_h||6)/12));
   $('hh').setAttribute('transform',`rotate(${ka*(D.clock_h||6)*30} 210 210)`); $('mh').setAttribute('transform',`rotate(${ka*360*2} 210 210)`);
   T($('s5a'),{o:p(lt,.4,.55)*(1-out),s:1.4-.4*eo(p(lt,.4,.8)),b:(1-eo(p(lt,.4,.75)))*20});
   $('s5b').style.clipPath=wipeIn(eo(p(lt,.7,1.15)));$('s5b').style.opacity=1-out;
