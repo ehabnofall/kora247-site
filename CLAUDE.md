@@ -25,6 +25,7 @@ T6. PRIVATE MAIL CHECK (Thu 11:23 Cairo, once): TASKS-BACKUP.md in ehabnofall/ko
 - 30 Dec 19:40 UK: Google Play testers: 26 friends invited on Messenger (BOBOS chose them). List and state ONLY in the private repo kora247-private, main, testers.md. Every run: look at the replies in Mac Chrome (only these chats), ask once to check the e-mail, update testers.md, tell BOBOS the count.
 NOT for you, leave for MAIN: the Android app and Google Play, any look change, and all rules above and in HANDOVER stay in force (no sources, QA gate, Really ? rule).
 LOG (tick here: task, time, result):
+- 31 Dec 17:55 Cairo: T4 files + captions ready on branch year, sha 401bad5e837f2fd89cf82b6bf62b29ffe2378dd5; only the 20:00 dispatch is left.
 - 31 Dec 17:17 Cairo: T3 noon Short (s5EV55_Hvt0) had no red cover, uploaded by hand. Noon stories on profile, Kora247.Online, Really ? done.
 - 31 Dec 13:40 run: T2 done: 3 news posted on BOBOS FM + BOBOS Official (published). Google bobosfm: tamer-ashour requested, then Quota Exceeded; ahmed-saad and fadl-shaker + the lyrics list wait for the next quota.
 - 31 Dec 06:47 UK T3 done: evening Short of 30 Dec (IrW-_vd_ef4) had no red cover, uploaded by hand in Studio.
