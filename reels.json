@@ -1,5 +1,35 @@
 [
 {
+"id": "ahly-youth-duo-mohamed-abdallah-omar-sayed-moawad-one-loan-january-closer-decision-after-cup-ceramica-wants-winger-qalawa-makhlouf-masry-foreign-midfielder-first",
+"title": "واحد يبقى وواحد يرحل.. الأهلي يؤجل مصير معوض وعبد الله إلى ما بعد مباراة الغد",
+"h1": "معوض أم عبد الله؟<br>الأهلي يعير واحدًا",
+"sub": "القرار بعد مباراة الكأس غدًا",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-31T14:48:22+02:00"
+},
+{
+"id": "omar-gaber-adductor-pain-played-pyramids-injured-out-enppi-cup-suspended-wadi-degla-next-possible-january-9-young-africans-farag-right-back-contract-ends",
+"title": "لعب وهو يتألم فدفع الثمن.. لماذا غاب عمر جابر عن الزمالك أمام إنبي ومتى يعود؟",
+"h1": "عمر جابر لعب متألمًا<br>ودفع الثمن",
+"sub": "غاب اليوم وموقوف أمام دجلة",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": false,
+"section": "cup",
+"time": "2026-12-31T14:48:22+02:00"
+},
+{
 "id": "official-lineup-1649993",
 "title": "أحمد شريف يقود الهجوم.. التشكيل الرسمي للزمالك أمام الشرقية إنبي",
 "h1": "التشكيل الرسمي للزمالك<br>أمام الشرقية إنبي",
@@ -582,33 +612,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-30T12:42:21+02:00"
-},
-{
-"id": "qamsan-private-session-emam-ashour-close-exit-file-drop-in-level-best-way-to-better-offers-saudi-window-january-3-squad-petrojet",
-"title": "الطريق إلى عرض أكبر يمر من هنا.. ماذا قال قمصان لإمام عاشور في الجلسة المغلقة قبل فتح السوق السعودي؟",
-"h1": "قمصان يطلب من إمام عاشور<br>إغلاق ملف الرحيل",
-"sub": "جلسة خاصة قبل فتح السوق السعودي",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-30T11:43:05+02:00"
-},
-{
-"id": "official-el-gouna-part-ways-alaa-abdel-aal-nine-matches-one-win-cup-only-bottom-four-points-ahly-january-5-new-coach-bounce",
-"title": "رسميًا.. الجونة يغير مدربه قبل ستة أيام من الأهلي، وتسع مباريات أنهت عودة علاء عبد العال",
-"h1": "رسميًا.. الجونة يعلن<br>رحيل علاء عبد العال",
-"sub": "قبل 6 أيام من مواجهة الأهلي",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-30T11:43:05+02:00"
 }
 ]
