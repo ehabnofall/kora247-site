@@ -8,7 +8,7 @@ import urllib.error, urllib.request
 import fbpages, ig_post as I, story_post as ST, yt_upload
 sha = sys.argv[1]; parts = (sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] else 'youtube,short,facebook,instagram,stories').split(',')
 m = json.load(open('weekly.json', encoding='utf-8')); RAW = f'https://raw.githubusercontent.com/{I.REPO}/{sha}/'
-TAGS = ["Kora247", "الكرة المصرية", "الأهلي", "الزمالك", "الدوري المصري", "حصيلة الأسبوع"]; bad = 0
+TAGS = m.get('tags') or ["Kora247", "الكرة المصرية", "الأهلي", "الزمالك", "الدوري المصري", "حصيلة الأسبوع"]; bad = 0
 
 
 def fb_video(page, token, mp4, title, desc, thumb):
@@ -54,6 +54,14 @@ if 'short' in parts: go('SHORT', short)
 if 'stories' in parts:
     for p, tk in pages: go('STORY ' + p, lambda: ST.facebook(tk, 'weekly-teaser.mp4', p))
     go('STORY instagram', lambda: ST.instagram(os.environ['IG_TOKEN'].strip(), RAW + 'weekly-teaser.mp4'))
+if 'clips' in parts:
+    # a long video cut into story pieces weekly-clip-1..8.mp4 (30 s each), one after the other on every page (BOBOS 31 Dec 2026)
+    for c in sorted(x for x in os.listdir('.') if x.startswith('weekly-clip-')):
+        for p, tk in pages: go(f'STORY {c} {p}', lambda: ST.facebook(tk, c, p))
+        go(f'STORY {c} instagram', lambda: ST.instagram(os.environ['IG_TOKEN'].strip(), RAW + c))
+        time.sleep(15)
+
+
 def drop(token, i):
     # takes one story down by its id
     for x in ([i] if ':' not in i else [i.split(':')[1], i.replace(':', '_')]):
