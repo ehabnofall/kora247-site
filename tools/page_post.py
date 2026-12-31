@@ -16,12 +16,13 @@ for i, (pg, tk) in enumerate([(fbpages.MAIN, os.environ['FACEBOOK_PAGE_TOKEN'].s
     except (Exception, SystemExit) as e: bad = 1; print(pg, 'FAILED', str(e)[:200], flush=True)
 # <name>.ig = also a feed picture on Instagram (31 Dec 2026)
 if os.path.exists(f'{H}/posts/{n}.ig'):
+    pic = f'{n}-ig' if os.path.exists(f'{H}/posts/{n}-ig.jpg') else n   # Instagram refuses a picture taller than 4:5
     try:
         tk = os.environ['IG_TOKEN'].strip(); ig = I.call(I.PAGE, dict(fields='instagram_business_account', access_token=tk))['instagram_business_account']['id']
         old = [x['permalink'] for x in I.call(ig + '/media', dict(fields='caption,permalink', limit=30, access_token=tk)).get('data', []) if (x.get('caption') or '').startswith(t[:150])]
         if old: print('instagram already there', old)
         else:
-            c = I.call(ig + '/media', dict(image_url=f'https://raw.githubusercontent.com/{I.REPO}/{os.environ["GITHUB_SHA"]}/tools/posts/{n}.jpg', caption=t, access_token=tk), post=True)['id']
+            c = I.call(ig + '/media', dict(image_url=f'https://raw.githubusercontent.com/{I.REPO}/{os.environ["GITHUB_SHA"]}/tools/posts/{pic}.jpg', caption=t, access_token=tk), post=True)['id']
             for _ in range(20):
                 if I.call(c, dict(fields='status_code', access_token=tk)).get('status_code') == 'FINISHED': break
                 time.sleep(4)
