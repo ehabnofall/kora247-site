@@ -1,5 +1,37 @@
 [
 {
+"id": "midnight-sixteen-egyptian-league-players-free-to-sign-january-1-four-ahly-bencharki-afsha-yasser-ibrahim-slim-six-zamalek-fatouh-gaber-mansy-goalkeepers",
+"title": "مع دقات منتصف الليل يصبح القلم في أيديهم.. 4 من الأهلي و6 من الزمالك أحرار في التوقيع بداية من الغد",
+"h1": "أحرار بعد منتصف الليل<br>4 من الأهلي و6 من الزمالك",
+"sub": "التوقيع لأي نادٍ يبدأ غدًا",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"ahly",
+"zamalek"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2026-12-31T09:44:14+02:00"
+},
+{
+"id": "pyramids-defend-egypt-cup-national-bank-today-five-absent-zico-still-pays-last-final-red-card-assem-salah-first-match-el-gazzar-meets-old-ahly-link",
+"title": "بطاقة حمراء من نهائي مايو ما زالت تُدفع اليوم.. بيراميدز يدافع عن الكأس بخمسة غيابات أمام مدرب في يومه الأول",
+"h1": "بيراميدز يدافع عن الكأس<br>بخمسة غيابات",
+"sub": "البنك الأهلي بمدرب جديد اليوم",
+"big": "",
+"tag": "كأس مصر",
+"clubs": [
+"pyramids",
+"nbe"
+],
+"club": "pyramids",
+"hero": false,
+"section": "cup",
+"time": "2026-12-31T09:44:14+02:00"
+},
+{
 "id": "zamalek-last-match-of-2026-sharkia-enppi-cup-today-3pm-awad-returns-goal-instead-of-mahdi-soliman-farag-right-back-mansy-or-sherif",
 "title": "آخر ليلة في 2026 بلا فرصة ثانية.. الزمالك أمام إنبي اليوم، وتغيير منتظر يبدأ من حراسة المرمى",
 "h1": "الزمالك أمام إنبي اليوم<br>آخر ليلة في 2026",
@@ -575,36 +607,5 @@
 "hero": true,
 "section": "cup",
 "time": "2026-12-29T22:44:35+02:00"
-},
-{
-"id": "round-13-ends-12-goals-ten-matches-only-ahly-scored-more-than-one-modern-0-0-masry-zed-1-0-smouha-banouby-90-three-teams-22-points-ceramica-fourth",
-"title": "12 هدفًا في عشر مباريات.. فريق واحد فقط سجل أكثر من هدف في الجولة 13، والمركز الرابع يخص ثلاثة",
-"h1": "12 هدفًا فقط<br>في الجولة 13 من الدوري",
-"sub": "ثلاثة فرق عند 22 نقطة",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"modern-sport",
-"zed"
-],
-"club": "",
-"hero": false,
-"section": "league",
-"time": "2026-12-29T22:44:35+02:00"
-},
-{
-"id": "ahly-2026-year-without-trophy-three-coaches-torup-50-percent-amouta-one-defeat-qamsan-six-wins-of-seven-esperance-third-place-no-champions-league",
-"title": "ثلاثة مدربين وصفر بطولات.. الأهلي يودع 2026، والرقم الأغرب يخص المدرب الذي أُقيل بعد هزيمة واحدة",
-"h1": "الأهلي في 2026<br>3 مدربين وصفر بطولات",
-"sub": "عام للنسيان وثلاث فرص في 2027",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-29T21:42:43+02:00"
 }
 ]
