@@ -55,7 +55,7 @@ if 'stories' in parts:
     for p, tk in pages: go('STORY ' + p, lambda: ST.facebook(tk, 'weekly-teaser.mp4', p))
     go('STORY instagram', lambda: ST.instagram(os.environ['IG_TOKEN'].strip(), RAW + 'weekly-teaser.mp4'))
 if 'clips' in parts:
-    # a long video cut into story pieces weekly-clip-1..8.mp4 (30 s each), one after the other on every page (BOBOS 31 Dec 2026)
+    # a long video cut into story pieces weekly-clip-01..NN.mp4 (up to 30 s each, two digits so they sort), one after the other on every page (BOBOS 31 Dec 2026)
     for c in sorted(x for x in os.listdir('.') if x.startswith('weekly-clip-')):
         for p, tk in pages: go(f'STORY {c} {p}', lambda: ST.facebook(tk, c, p))
         go(f'STORY {c} instagram', lambda: ST.instagram(os.environ['IG_TOKEN'].strip(), RAW + c))
