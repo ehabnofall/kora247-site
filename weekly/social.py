@@ -4,7 +4,7 @@ import sys,os,re,subprocess
 from playwright.sync_api import sync_playwright
 H=os.path.dirname(os.path.abspath(__file__));os.chdir(H);src,day,out=os.path.abspath(sys.argv[1]),sys.argv[2],os.path.abspath(sys.argv[3]);TS=float(sys.argv[4]) if len(sys.argv)>4 else 22
 os.makedirs(out,exist_ok=True);F=''.join(re.findall(r'@font-face\{[^}]*\}',open('week.html',encoding='utf-8').read()));L='../../kora247-site/assets/logo-original.png'
-WH='كل خميس 10:30 مساءً';C='بتوقيت القاهرة'
+WH=os.environ.get('WH','كل خميس 10:30 مساءً');C=os.environ.get('WC','بتوقيت القاهرة')
 def pg(w,h,body,bg='#c8101a'):return f'''<!doctype html><html dir="rtl"><meta charset="utf-8"><style>{F}*{{margin:0;box-sizing:border-box}}body{{width:{w}px;height:{h}px;overflow:hidden;font-family:C;font-weight:900;color:#fff;text-align:center;position:relative}}
 .b{{position:absolute;left:0;right:0;background:{bg};overflow:hidden}}.b:before{{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff26 2.2px,transparent 2.6px);background-size:22px 22px}}.x{{position:absolute;left:0;right:0;line-height:1.25;white-space:nowrap}}.p{{display:inline-block;background:#fff;color:#c8101a;border-radius:70px;padding:4px 50px 14px}}.y{{color:#ffd21f}}</style>{body}</html>'''
 A=dict(

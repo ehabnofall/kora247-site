@@ -466,3 +466,4 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 31 Dec 14:45 Cairo: line-up of Zamalek v Enppi sent by flash.py (API had none 19 min before kick-off; GitHub answered 500 once, retried). When flash gets ARABIC names the automatic story puts them into its ENGLISH text too: fix news_en/part_auto_<fid>.py by hand right after.
 
 - STORY 30s cut since the new music (31 Dec): video 0-25.5 + 32.4-end, AUDIO 0-24.31 + 31.0-35.32 (14 beats jump) so the stamp stays whole. Same numbers for every 6-story round-up of 35.5 s.
+- 31 Dec 17:05 UK (BOBOS: add what is missing to the year review, voice from the weekly recordings): year-2026.py got 4 slides before «جيل قادم» (Super Cup withdrawal, Globe Soccer, Zamalek out of the cup) and a new spoken ending; 7:02. Files on branch year = 82b005ed. Weekly recordings: line cuts in weekly/voice-2026-12-31-map.json; social.py takes WH / WC from the environment (time line on the vertical frame).
