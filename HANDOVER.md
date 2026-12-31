@@ -462,3 +462,5 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 31 Dec 11:04 UK: DERBY RACE POSTED on BOBOS's order («انزل في كل مكان»): 3 Facebook pages, Instagram reel, YouTube Short okBfME84Sb4, site videos/2026-12-31-derby-235; stories as his 6 clips of 30 s one after the other on the 3 pages, Instagram, his profile and Really ?. Files on branch derby (c576d3c8). Do NOT post it again. New: weekly.yml part "clips" posts weekly-clip-1..8.mp4 as consecutive stories; archive.py --poster SEC.
 
 - 31 Dec 12:15 (UK) BOBOS: his two tracks are the reel music now (news / match day), whistle, clock like before, stamp on the beat. First used by the noon reel of 31 Dec. Old generated theme is gone from make_reel.py (git history has it).
+
+- 31 Dec 14:45 Cairo: line-up of Zamalek v Enppi sent by flash.py (API had none 19 min before kick-off; GitHub answered 500 once, retried). When flash gets ARABIC names the automatic story puts them into its ENGLISH text too: fix news_en/part_auto_<fid>.py by hand right after.
