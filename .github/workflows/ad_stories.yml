@@ -1,0 +1,30 @@
+name: ad-stories
+# BOBOS 1 Jan 2027: both app ads as stories, each 3 times a day over 12 hours, for a week (2-8 Jan 2027, Cairo 11:00-21:00).
+# Here: the two extra Kora247 pages. The big page + Instagram are scheduled in Business Suite, because only there a story can carry a clickable link.
+on:
+  schedule:
+    - cron: "3 9,13,17 2-8 1 *"     # ad 2
+    - cron: "3 11,15,19 2-8 1 *"    # ad 1
+permissions: { contents: read }
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          FACEBOOK_PAGE_TOKEN_2: ${{ secrets.FACEBOOK_PAGE_TOKEN_2 }}
+          FACEBOOK_PAGE_TOKEN_3: ${{ secrets.FACEBOOK_PAGE_TOKEN_3 }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          [ "$(date -u +%Y%m%d)" -le 20270108 ] && [ "$(date -u +%Y)" = 2027 ] || { echo over; exit 0; }
+          python3 - <<'PY'
+          import os, sys
+          sys.path[:0] = ['tools', 'tools/reel']
+          import fbpages, story_post as S
+          f = 'tools/ads/ad2.mp4' if ' 9,13,17 ' in os.environ['CRON'] else 'tools/ads/ad1.mp4'; bad = 0
+          for pid, tk in fbpages.extra():
+              try: r = S.facebook(tk, f, pid); print(f, pid, 'ok', r.get('post_id') or r.get('success'))
+              except Exception as e: bad = 1; print(f, pid, 'FAILED', type(e).__name__, getattr(e, 'code', ''))
+          sys.exit(bad)
+          PY
