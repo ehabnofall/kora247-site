@@ -164,6 +164,10 @@ def live(fixtures, getter):
     n = []
     for f in fixtures:
         if not (f.get("league_id") in (233, 714, 895) or {f["home"], f["away"]} & COVER or f["id"] in ix):
+            try:
+                if light(f, getter): n.append(f["id"])
+            except Exception as e:
+                print("world match failed", f["id"], repr(e))
             continue
         r, now = ix.get(f["id"]), time.time()
         on, end = f["status"] in ("1H", "HT", "2H", "ET", "BT", "P", "LIVE", "INT"), f["status"] in ("FT", "AET", "PEN")
@@ -174,6 +178,29 @@ def live(fixtures, getter):
             except Exception as e:
                 print("match page failed", f["id"], repr(e))
     return n
+
+
+def light(f, getter):
+    """matches of the clubs people follow in the seven big leagues (app, 1 Jan 2027): only the numbers file, no picture, no list; on a goal, and every 10 minutes"""
+    import push_app
+    if f.get("league_id") not in push_app.WLEAGUES or not push_app.ours(f):
+        return False
+    p, now = os.path.join(DIR, "%s.json" % f["id"]), time.time()
+    try:
+        r = json.load(open(p, encoding="utf-8"))
+    except Exception:
+        r = None
+    on, end = f["status"] in ("1H", "HT", "2H", "ET", "BT", "P", "LIVE", "INT"), f["status"] in ("FT", "AET", "PEN")
+    changed = r and (r["st"], r["gh"], r["ga"]) != (f["status"], f["gh"], f["ga"])
+    if not ((on and (not r or changed or now - r.get("up", 0) > 600)) or (end and (not r or changed))):
+        return False
+    x = (getter("fixtures?id=%s" % f["id"]).get("response") or [None])[0]
+    if not x:
+        return False
+    o = compact(x, None); o["up"] = int(now); o["w"] = 1
+    os.makedirs(DIR, exist_ok=True)
+    json.dump(o, open(p, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    return True
 
 
 def fetch(fid, getter=None):

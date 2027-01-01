@@ -152,7 +152,7 @@ except Exception as e:
 # 4) Crest file (assets/clubs/<slug>.png) of each team in the big leagues today, for the iPhone widget. The map is the one of live.html.
 try:      # which clubs of a match can be followed in the app: {match id: [home, away]}, "" = none (the widget and the lock screen read it, MatchesWidget.java)
     import push_app as _pa
-    out["own"] = {str(f["id"]): [_pa.SLUG.get(f["home"], ""), _pa.SLUG.get(f["away"], "")] for f in out["fixtures"] if _pa.ours(f)}
+    out["own"] = {str(f["id"]): _pa.sides(f) for f in out["fixtures"] if _pa.ours(f)}
 except Exception as e:
     print("own:", e)
 
@@ -207,6 +207,8 @@ except Exception as e:
 try:
     import push_app
     print("app data:", push_app.data(get, season))
+    try: print("world data:", push_app.world(get, season))
+    except Exception as e: print("world data failed:", e)
     print("app pushes:", push_app.push(out["fixtures"], get, os.environ.get("ONESIGNAL_API_KEY", "").strip() or None, now.strftime("%Y-%m-%d")))
 except Exception as e:
     print("app step failed:", e)

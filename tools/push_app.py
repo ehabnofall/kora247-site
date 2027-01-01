@@ -20,6 +20,13 @@ SLUG = {"Pyramids FC": "pyramids", "Al Ahly": "ahly", "Zamalek SC": "zamalek", "
 SHORT = {"enppi": "إنبي", "ceramica": "سيراميكا", "egypt": "منتخب مصر"}
 VENUE = {1649987: "Al Salam Stadium"}      # where the data service has the wrong ground
 LEAGUES = {233, 714, 895, 12, 20, 6, 29, 1, 10}
+# the clubs of the seven big leagues (tools/world_clubs.py), followed in all their competitions
+try:
+    from world_clubs import WORLD
+except Exception as _e:
+    print("world clubs:", _e); WORLD = {}
+WLEAGUES = {39, 140, 135, 78, 61, 307, 203, 45, 48, 143, 137, 81, 66, 2, 3, 848, 206, 551, 504, 528, 531, 556, 547, 529, 526, 17}
+WAPP = os.path.join(ROOT, "live/world.json")
 
 
 def _load(p, d):
@@ -52,7 +59,8 @@ def card_names(h, a):
 
 
 def crest(en):
-    s = SLUG.get(en) or (_load(APP, {}).get("crest") or {}).get(en) or ""
+    w = WORLD.get(en)
+    s = SLUG.get(en) or (w and w[2 if len(w) > 2 else 0]) or (_load(APP, {}).get("crest") or {}).get(en) or (_load(WAPP, {}).get("crest") or {}).get(en) or ""
     return "flag-egypt" if s == "egypt" else s
 
 
@@ -75,6 +83,13 @@ CLUB = set(SLUG.values())
 SAYS = {"ASC Kara": "asc-kara", "Raja Casablanca": "raja", "Maghreb Fès": "fes", "Club Africain": "club-africain", "Al Hilal Omdurman": "hilal-sudan", "1º de Agosto": "primeiro", "Horoya": "horoya", "MC Alger": "mc-alger", "Young Africans": "young-africans"}
 
 
+try:
+    from say_world import SAY as _S
+    WSAY = {WORLD[t][0]: i for t, i in _S.items() if t in WORLD}      # followed id -> recording of the name
+except Exception as _e:
+    print("world names:", _e); WSAY = {}
+
+
 def clips(kind, title, home, away, mid):
     """the same words as voice(), as ids of the recordings. A club without a recording: only what happened is said"""
     try:
@@ -94,8 +109,17 @@ def clips(kind, title, home, away, mid):
     return q + " _250 %s _40 n%d _200 %s _40 n%d" % (h, y, a, x) if max(x, y) <= 10 else q
 
 
+def sides(f):
+    """[home, away] as the ids people follow, "" = a team nobody can follow. Egyptian clubs in Egyptian and African competitions, the big clubs of the world in theirs"""
+    if f.get("league_id") in WLEAGUES:
+        return [(WORLD.get(f[x]) or [""])[0] for x in ("home", "away")]
+    return [SLUG.get(f[x], "") for x in ("home", "away")]
+
+
 def ours(f):
     """our clubs only in Egyptian and African competitions (there are other teams called Al Ittihad), the national team in its own"""
+    if f.get("league_id") in WLEAGUES:
+        return any(sides(f))
     return f.get("league_id") in LEAGUES and bool({f["home"], f["away"]} & set(SLUG)) and (f.get("league_id") != 10 or "Egypt" in (f["home"], f["away"]))
 
 
@@ -133,6 +157,39 @@ def data(get, season, now=None):
     return True
 
 
+def world(get, season, now=None):
+    """live/world.json: the matches of the clubs of the seven big leagues (last 10 days, next 35), asked every two hours; the app loads it only for people who follow one of them"""
+    now = now or time.time()
+    old = _load(WAPP, {})
+    if now - old.get("t", 0) < 7200 or now - old.get("try", 0) < 900:
+        return False
+    d0, d1 = (datetime.datetime.fromtimestamp(now + x * 86400, datetime.timezone.utc).strftime("%Y-%m-%d") for x in (-10, 35))
+    rows, bad = {}, 0
+    for l in sorted(WLEAGUES):
+        try:
+            a = get("fixtures?league=%d&season=%s&from=%s&to=%s&timezone=Africa/Cairo" % (l, season, d0, d1))
+            if a.get("errors"):
+                raise RuntimeError(str(a["errors"])[:120])
+            r = a.get("response") or []
+        except Exception as e:
+            print("world data failed", l, e); bad += 1; continue
+        for x in r:
+            f = {"home": x["teams"]["home"]["name"], "away": x["teams"]["away"]["name"], "league_id": x["league"]["id"]}
+            if ours(f):
+                rows[x["fixture"]["id"]] = [x["fixture"]["id"], x["fixture"]["timestamp"], f["home"], f["away"], x["fixture"]["status"]["short"], x["goals"]["home"], x["goals"]["away"], f["league_id"], (x["fixture"].get("venue") or {}).get("name") or ""]
+    if bad or not rows:      # keep the last good file, ask again in 15 minutes
+        old["try"] = int(now); _save(WAPP, old); return False
+    names = {t: name(t) for r in rows.values() for t in (r[2], r[3]) if t not in WORLD}
+    crest_ = {}
+    try:
+        cl = json.loads(re.search(r"var CL=(\{.*?\})", open(os.path.join(ROOT, "live.html"), encoding="utf-8").read(), re.S).group(1))
+        crest_ = {t: cl[a] for t, a in names.items() if a in cl and os.path.exists(os.path.join(ROOT, "assets/clubs/%s.png" % cl[a]))}
+    except Exception as e:
+        print("world crests:", e)
+    _save(WAPP, {"t": int(now), "names": names, "crest": crest_, "m": sorted(rows.values(), key=lambda r: (r[1], r[0]))})
+    return len(rows)
+
+
 def follows():
     """[(subscription id, {club: kinds})] ; needs the job's own identity (permission id-token: write)"""
     u, t = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL"), os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN")
@@ -167,7 +224,7 @@ def events(fixtures, st, get, now, today):
         ch, ca = card_names(h, a)      # long names are short on the card (tools/short_names.py)
         c = fx.setdefault(k, {})
         s, g = f["status"], [f["gh"] or 0, f["ga"] or 0]
-        clubs = [SLUG[t] for t in (f["home"], f["away"]) if t in SLUG]
+        clubs, big = [x for x in sides(f) if x], f.get("league_id") in WLEAGUES
         url, topic = "%s/m/?a=1#match/%s" % (SITE, k), "m" + k
         # what the app draws on the glass card (Card.java): crests, names, the middle (away left, home right) and the line under it
         add = lambda kind, title, text, mid="×", sub="": out.append((kind, clubs, title, text, url, topic, None, {"hs": crest(f["home"]), "as": crest(f["away"]), "hn": ch, "an": ca, "m": mid, "s": sub, "v": voice(kind, title, ch, ca, mid), "q": clips(kind, title, f["home"], f["away"], mid)}))
@@ -178,7 +235,7 @@ def events(fixtures, st, get, now, today):
             mins = None
         c.setdefault("d", today)
         if s in ("NS", "TBD") and mins is not None:
-            if -10 <= mins <= 60 and not c.get("l") and now - c.get("lt", 0) >= 170:
+            if (-5 <= mins <= 45 and now - c.get("lt", 0) >= 420 if big else -10 <= mins <= 60 and now - c.get("lt", 0) >= 170) and not c.get("l"):
                 c["lt"] = int(now)
                 try:
                     if os.path.exists(os.path.join(XI, k + ".json")) or lineup(f, get("fixtures/lineups?fixture=%s" % k).get("response") or []):      # a line-up put in by hand counts too
@@ -274,7 +331,7 @@ def news(st, now):
         if now - t0 >= 300:
             seen[r["i"]] = 1
             if r.get("c") and len(out) < 3:
-                out.append(("n", r["c"], "Kora247", r["t"], SITE + "/news/%s.html" % r["i"], None, SITE + "/" + r["p"] if r.get("p") else None, {"v": BRAND + "خبر جديد. " + r["t"].replace("..", "،"), "q": "brand" + "".join((" _180 news _30 " if not i else " _120 ") + s for i, s in enumerate([s for s in r["c"] if s in CLUB][:2]))}))
+                out.append(("n", r["c"], "Kora247", r["t"], SITE + "/news/%s.html" % r["i"], None, SITE + "/" + r["p"] if r.get("p") else None, {"v": BRAND + "خبر جديد. " + r["t"].replace("..", "،"), "q": "brand" + "".join((" _180 news _30 " if not i else " _120 ") + s for i, s in enumerate([WSAY.get(s, s) for s in r["c"] if s in CLUB or s in WSAY][:2]))}))
     ids = {r["i"] for r in rows}
     for i in [i for i in seen if i not in ids]:
         seen.pop(i)
