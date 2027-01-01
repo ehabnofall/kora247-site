@@ -37,7 +37,7 @@ class Loud {
       for (int i = 0; i < 40 && t.getPlaybackHeadPosition() < s.length / 2; i++) SystemClock.sleep(60); SystemClock.sleep(120); android.util.Log.i("Kora247", "voice said " + n + " of " + s.length + ", heard " + t.getPlaybackHeadPosition() * 2);
     } catch (java.io.IOException | RuntimeException e) { android.util.Log.e("Kora247", "voice", e); } finally { a.abandonAudioFocus(null); if (t != null) t.release(); } } }
   /** the switch was just turned on, or another voice was chosen: it introduces itself */
-  static void first(MainActivity m) { new Thread(() -> { m.runOnUiThread(() -> m.js("window.k247Say&&k247Say(true)")); speak(m.getApplicationContext(), "intro"); }).start(); }
+  static void first(MainActivity m) { new Thread(() -> { m.runOnUiThread(() -> m.js("window.k247Say&&k247Say(true)")); String q = Prefs.p(m).getString("intro_" + who(m), ""); speak(m.getApplicationContext(), ids(q) ? q : "intro"); }).start(); }
   static void test(Context c, String v) { PowerManager.WakeLock w = ((PowerManager) c.getSystemService(Context.POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "kora247:test"); w.acquire(40000);
     new Thread(() -> { SystemClock.sleep(8000); Map<String, String> d = new HashMap<>(); String[] x = {"hs", "ahly", "as", "ittihad", "hn", "الأهلي", "an", "الاتحاد", "m", "0 - 1", "s", "د23"}; for (int i = 0; i < x.length; i += 2) d.put(x[i], x[i + 1]);
       String t = "⚽ تجربة: هدف الأهلي!", b = "الأهلي 1، الاتحاد 0 • د23"; PushMessage.show(c, "g", t, b, null, "try", null, d); Loud.wake(c); Loud.say(c, "g", t, ids(v) ? v : "brand _180 goal _250 ahly _40 n1 _200 ittihad _40 n0"); if (w.isHeld()) w.release(); }).start(); }

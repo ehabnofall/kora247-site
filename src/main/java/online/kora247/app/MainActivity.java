@@ -59,7 +59,7 @@ public class MainActivity extends Activity {
     @JavascriptInterface public String start() { String u = start; start = ""; return u; }
     @JavascriptInterface public String saved() { String t = Prefs.p(MainActivity.this).getString("t", ""); return t.isEmpty() ? "" : t + "|" + (Prefs.lock(MainActivity.this) ? 1 : 0); }
     @JavascriptInterface public void ready() { runOnUiThread(MainActivity.this::show); }
-    @JavascriptInterface public void follow(String t, boolean ls) { if (t == null || !t.matches("[a-z:,-]{0,600}")) return; runOnUiThread(() -> { Prefs.save(MainActivity.this, t, ls); PushMessage.topics(getApplicationContext()); MatchesWidget.later(MainActivity.this, 500);
+    @JavascriptInterface public void follow(String t, boolean ls) { if (t == null || !t.matches("[a-z0-9:,-]{0,2000}")) return; runOnUiThread(() -> { Prefs.save(MainActivity.this, t, ls); PushMessage.topics(getApplicationContext()); MatchesWidget.later(MainActivity.this, 500);
       SharedPreferences p = Prefs.own(MainActivity.this); if (no() && !p.getBoolean("asked", false)) { p.edit().putBoolean("asked", true).apply(); PushMessage.channels(MainActivity.this); if (getApplicationInfo().targetSdkVersion >= 33) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1); } }); }
     /** 1 = alerts reach him, 2 = the phone is asking him now, 0 = closed: only the phone's settings can open them */
     @JavascriptInterface public int alerts() { android.app.NotificationManager m = (android.app.NotificationManager) getSystemService(NOTIFICATION_SERVICE); return Build.VERSION.SDK_INT < 24 || m.areNotificationsEnabled() ? 1 : getApplicationInfo().targetSdkVersion >= 33 && !Prefs.own(MainActivity.this).getBoolean("asked", false) ? 2 : 0; }
