@@ -551,3 +551,5 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
   post_reel.yml: pages=instagram = retry only Instagram. ALWAYS read the log of the Instagram step: it can fail while the run stays green.
 
 - 1 Jan 2027 23:08 Cairo: GOOGLE PLAY: 12 testers reached, the 14 days count from tonight. About Fri 15 Jan: dashboard > Apply for production (questions about the test). Check the tester count every morning; it must not fall below 12.
+
+- 1 Jan 2027 23:16 Cairo: BOBOS: «ما تنساش الاوترو عشان دايما بتنساها». GATE: kora247-site/tools/reel/ending.py VIDEO checks our end card (last frame) and the voice outro; post_reel.yml refuses a video without them. RUN IT ALSO before sending ANY video to BOBOS in the chat and before any Business Suite story. The weekly Short of the last week had no outro: from Thu 7 Jan on, add it after the line about the comments link (h2h/sign.py), and check the weekly video too.
