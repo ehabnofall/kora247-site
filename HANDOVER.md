@@ -549,3 +549,5 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
   b) Kora247.Online + Instagram: Business Suite story composer > Schedule, with Add link. Sat 2 Jan is all scheduled (6). EVERY EVENING schedule the next day's 6 the same way (to 8 Jan). Composer hours are the MAC's hours = UK (Cairo minus 2): 09 13 17 ad 2, 11 15 19 ad 1. Order that works: hook file click, Add photo/video (556,421), file ref_134, upload, Schedule (847,664), scroll down, dates: triple click (330,510)/(330,586) type dd/mm/yyyy Tab, hours (592,y) minutes (616,y), wait 15 s, scroll up, Add link (787,287), box (553,243), Apply (1110,673), Schedule (1340,716).
   Story copies WITH our ending: app_ad/story/ad1-story.mp4 (clubs scene cut out to stay under 30 s), ad2-story.mp4.
   post_reel.yml: pages=instagram = retry only Instagram. ALWAYS read the log of the Instagram step: it can fail while the run stays green.
+
+- 1 Jan 2027 23:08 Cairo: GOOGLE PLAY: 12 testers reached, the 14 days count from tonight. About Fri 15 Jan: dashboard > Apply for production (questions about the test). Check the tester count every morning; it must not fall below 12.
