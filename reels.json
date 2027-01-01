@@ -1,5 +1,21 @@
 [
 {
+"id": "official-lineup-1649987",
+"title": "الشناوي يعود وكوكا في الوسط وبن جديدة على الدكة.. التشكيل الرسمي للأهلي أمام منتخب السويس",
+"h1": "التشكيل الرسمي للأهلي<br>أمام منتخب السويس",
+"sub": "الشناوي يعود وبن جديدة على الدكة",
+"big": "",
+"tag": "كأس مصر",
+"clubs": [
+"ahly",
+"montakhab-suez"
+],
+"club": "ahly",
+"hero": true,
+"section": "cup",
+"time": "2027-01-01T15:53:37+02:00"
+},
+{
 "id": "mohamed-salah-ready-fenerbahce-super-cup-5-january-trabzonspor-official-confirms-first-group-training-today-four-days-street-named-after-him-yomra",
 "title": "ناديه يؤكد: محمد صلاح جاهز لفنربخشة.. أربعة أيام تفصله عن أول لقب، وشارع يحمل اسمه ينتظره في طرابزون",
 "h1": "محمد صلاح جاهز<br>لمواجهة فنربخشة",
@@ -591,21 +607,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-31T10:42:21+02:00"
-},
-{
-"id": "midnight-sixteen-egyptian-league-players-free-to-sign-january-1-four-ahly-bencharki-afsha-yasser-ibrahim-slim-six-zamalek-fatouh-gaber-mansy-goalkeepers",
-"title": "مع دقات منتصف الليل يصبح القلم في أيديهم.. 4 من الأهلي و6 من الزمالك أحرار في التوقيع بداية من الغد",
-"h1": "أحرار بعد منتصف الليل<br>4 من الأهلي و6 من الزمالك",
-"sub": "التوقيع لأي نادٍ يبدأ غدًا",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"ahly",
-"zamalek"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-31T09:44:14+02:00"
 }
 ]
