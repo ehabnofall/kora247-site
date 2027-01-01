@@ -1,5 +1,36 @@
 [
 {
+"id": "official-badr-hamed-declines-zamalek-football-sectors-day-after-appointment-hazem-emam-crisis-nine-players-first-team-chair-empty",
+"title": "رسميًا.. رئيس لم يجلس على الكرسي يومًا واحدًا: بدر حامد يعتذر للزمالك، والأزمة تبحث الآن عن صاحب",
+"h1": "بدر حامد يعتذر<br>للزمالك رسميًا",
+"sub": "بعد أقل من يوم على تعيينه",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2027-01-01T17:43:14+02:00"
+},
+{
+"id": "al-fayha-offer-ben-sharki-2-8-million-dollars-a-year-double-ahly-renewal-1-4-free-to-sign-from-today-ahly-give-him-time-15-goal-contributions",
+"title": "ضعف الراتب ومن دون أن يدفع للأهلي جنيهًا.. عرض سعودي يصل بن شرقي في أول يوم من حريته",
+"h1": "عرض سعودي بضعف الراتب<br>لأشرف بن شرقي",
+"sub": "والأهلي يمنحه وقتًا للقرار",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"fayha"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2027-01-01T17:43:14+02:00"
+},
+{
 "id": "zamalek-2007-players-statement-hazem-emam-review-badr-hamed-decision-hussein-el-sayed-collective-board-decision-youth-sector-crisis",
 "title": "الشباب يكتبون بيانًا للكبار.. فريق 2007 بالزمالك يتمسك بحازم إمام، وعضو المجلس يرد: القرار ليس قراري وحدي",
 "h1": "لاعبو 2007 بالزمالك<br>يتمسكون بحازم إمام",
@@ -576,35 +607,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-31T12:42:31+02:00"
-},
-{
-"id": "el-khatib-leaves-intensive-care-after-14-days-germany-regular-room-first-question-did-we-win-recovery-hotel-return-date-not-set",
-"title": "بعد 14 يومًا في العناية المركزة.. الخطيب ينتقل إلى غرفة عادية، وأول ما سأل عنه: هل فاز الأهلي؟",
-"h1": "الخطيب يغادر<br>العناية المركزة",
-"sub": "بعد 14 يومًا.. وأول سؤال عن الأهلي",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-31T11:45:49+02:00"
-},
-{
-"id": "trabzonspor-coach-thomas-reis-mohamed-salah-very-ambitious-role-model-learn-every-day-best-spell-14-goals-return-january-boateng-assistant",
-"title": "مدرب طرابزون يعترف: أتعلم من محمد صلاح كل يوم.. ونجم الـ14 هدفًا يستعد للعودة مع السنة الجديدة",
-"h1": "مدرب طرابزون عن<br>محمد صلاح: أتعلم منه",
-"sub": "14 هدفًا وعودة مع السنة الجديدة",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"trabzonspor"
-],
-"club": "None",
-"hero": false,
-"section": "pros",
-"time": "2026-12-31T11:45:49+02:00"
 }
 ]
