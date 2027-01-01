@@ -1,5 +1,36 @@
 [
 {
+"id": "egyptian-super-cup-final-doha-january-27-same-day-three-clubs-league-matches-zed-zamalek-canal-pyramids-enppi-masry-details-tomorrow-pyramids-five-matches-19-days",
+"title": "نهائي السوبر يوم 27 يناير.. وفي اليوم نفسه للأندية الثلاثة مباريات في الدوري! فمن سيغير موعده؟",
+"h1": "نهائي السوبر 27 يناير<br>والدوري في اليوم نفسه!",
+"sub": "التفاصيل الرسمية غدًا السبت",
+"big": "",
+"tag": "السوبر المصري",
+"clubs": [
+"zamalek",
+"pyramids"
+],
+"club": "",
+"hero": true,
+"section": "cup",
+"time": "2027-01-01T12:43:30+02:00"
+},
+{
+"id": "pyramids-away-19-points-of-21-only-draw-smouha-borg-el-arab-home-18-of-18-ahly-unbeaten-away-14-gouna-home-two-points-zamalek-12-league-table-road",
+"title": "نقطتان فقط ضاعتا من بيراميدز في 13 مباراة، وفي ملعب واحد.. جدول «خارج الأرض» يشرح سر الصدارة",
+"h1": "نقطتان فقط ضاعتا<br>من بيراميدز في 13 مباراة",
+"sub": "19 نقطة من 21 خارج أرضه",
+"big": "",
+"tag": "الدوري المصري",
+"clubs": [
+"pyramids"
+],
+"club": "pyramids",
+"hero": true,
+"section": "league",
+"time": "2027-01-01T12:43:30+02:00"
+},
+{
 "id": "ronaldo-eight-goals-from-1000-riyadh-derby-tonight-nassr-hilal-43-40-points-level-if-win-watkins-11-goals-6-assists-xg-54-34-first-match-2027",
 "title": "ثمانية أهداف ويدخل الألف.. رونالدو يبدأ 2027 بأصعب امتحان: الهلال الليلة، والفوز وحده يمسح الفارق",
 "h1": "رونالدو ينتظر الألف<br>والهلال أول امتحان",
@@ -582,36 +613,5 @@
 "hero": true,
 "section": "league",
 "time": "2026-12-30T22:42:14+02:00"
-},
-{
-"id": "ahly-refuse-karim-el-debes-january-exit-qamsan-recommendation-left-back-28-minutes-injuries-five-assists-koka-tawfik-mohamed",
-"title": "من قائمة الراحلين إلى لا أحد يلمسه.. قمصان يغلق باب يناير أمام كريم الدبيس",
-"h1": "قمصان يرفض رحيل<br>كريم الدبيس في يناير",
-"sub": "فرصة جديدة في الجبهة اليسرى",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-30T22:42:14+02:00"
-},
-{
-"id": "referees-committee-backs-basiouny-zamalek-pyramids-both-goals-offside-two-penalties-correct-no-complaint-assistant-ahmed-hossam-taha",
-"title": "بعد ثلاثة أيام من الجدل.. لجنة الحكام تغلق ملف هدفي الزمالك أمام بيراميدز بكلمة واحدة: تسلل",
-"h1": "لجنة الحكام تحسم<br>هدفي الزمالك الملغيين",
-"sub": "القرارات الأربعة صحيحة أمام بيراميدز",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"pyramids"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-30T21:44:05+02:00"
 }
 ]
