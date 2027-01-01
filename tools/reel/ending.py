@@ -14,7 +14,7 @@ def voice(a):  # loudness envelope of the speech band, 20 ms steps
 
 def check(v):
     pic = lambda a: np.frombuffer(raw(a + ['-frames:v', '1', '-vf', 'scale=108:192', '-pix_fmt', 'gray', '-f', 'rawvideo', '-']), np.uint8).astype(float)
-    a, b = pic(['-sseof', '-0.4', '-i', v]), pic(['-i', H + '/endcard.png']); card = float(np.corrcoef(a, b)[0, 1])
+    a = pic(['-sseof', '-0.4', '-i', v]); card = max(float(np.corrcoef(a, pic(['-i', H + '/' + f]))[0, 1]) for f in ('endcard.png', 'endcard2.png'))  # the quiet card, or the new look (1 Jan 2027)
     af = ['-vn', '-ac', '1', '-ar', '16000', '-af', 'highpass=f=250,lowpass=f=3500', '-f', 'f32le', '-']
     x, o = voice(raw(['-sseof', '-6', '-i', v] + af)), voice(raw(['-i', H + '/../../assets/sounds/outro-kora247.mp3'] + af)); o = o[:190]; best = 0
     for i in range(0, max(1, len(x) - len(o) + 1)):
