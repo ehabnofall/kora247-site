@@ -1,0 +1,28 @@
+name: team-last
+# Line-ups, substitutions, goals, statistics (by half) and minutes of a team's last N matches, for written analyses.
+on:
+  workflow_dispatch:
+    inputs:
+      team: { description: "API-Football team id", required: true }
+      last: { description: "how many matches", required: true, default: "10" }
+permissions:
+  contents: read
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { KEY: "${{ secrets.API_FOOTBALL_KEY }}", T: "${{ github.event.inputs.team }}", N: "${{ github.event.inputs.last }}" }
+        run: |
+          python3 - <<'PY'
+          import json,os,time,urllib.request
+          def g(p): time.sleep(.3); return json.load(urllib.request.urlopen(urllib.request.Request('https://v3.football.api-sports.io/'+p,headers={'x-apisports-key':os.environ['KEY'].strip()}),timeout=30))['response']
+          L=g(f"fixtures?team={int(os.environ['T'])}&last={int(os.environ['N'])}"); out=[]
+          for f in L:
+              i=f['fixture']['id']; r=g(f'fixtures?id={i}')[0]
+              try: r['half']=g(f'fixtures/statistics?fixture={i}&half=true')
+              except Exception: r['half']=[]
+              out.append(r); print(i,f['fixture']['date'],f['league']['name'],f['teams']['home']['name'],f['goals'],f['teams']['away']['name'],len(r['events']),[len(x['startXI']) for x in r['lineups']],len(r['players']))
+          json.dump(out,open('team.json','w'),ensure_ascii=False)
+          PY
+      - uses: actions/upload-artifact@v4
+        with: { name: team, path: team.json, retention-days: 3 }
