@@ -216,7 +216,8 @@ var BOT=window.K247APPBOT={disc:function(k){return dsc(k);},round:function(){SH=
 /* moving news line under the header, like the one in the weekly video: black, white headlines, yellow dots; hold = stop, tap = the story */
 function ticker(){var t=document.getElementById('nt'),x=(N||[]).slice(0,12),k=x.map(function(q){return q.i;}).join();if(!t||!x.length||t.dataset.k===k)return;t.dataset.k=k;
  var h=x.map(function(q){return '<a href="#read/news/'+q.i+'">'+e(q.t)+'</a><i></i>';}).join('');t.innerHTML='<div><span>'+h+'</span><span aria-hidden="true">'+h+'</span></div>';
- var w=t.querySelector('span').offsetWidth;t.firstChild.style.setProperty('--w',w+'px');t.firstChild.style.animationDuration=(w/52).toFixed(1)+'s';}
+ var w=t.querySelector('span').offsetWidth;if(!w){t.dataset.k='';return;}   /* hidden now (the club screen of the first start): measured again when it shows, or it stood still for good */
+ t.firstChild.style.setProperty('--w',w+'px');t.firstChild.style.animationDuration=(w/52).toFixed(1)+'s';}
 window.k247Open=function(u){var h=way(u);if(h)go(h);};
 window.k247Refresh=function(){PG={};MI=null;T=null;last='';X={};L=null;if(W)W.at=0;return load().then(function(){paint(1);});};
 function paint(keep){var r=route(),n=r[0]||'team';if(!P&&n!=='pick'&&n!=='save'&&n!=='privacy'&&n!=='look'){n='pick';}if(!S[n])n='team';if(n!=='pick')pick=null;USE='';SH=null;
