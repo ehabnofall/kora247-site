@@ -26,6 +26,10 @@ jobs:
           echo "SHA=$SHA" >> $GITHUB_ENV; echo "F=$F" >> $GITHUB_ENV
           ls -la "$F" "$F.json"
       - run: pip install -q numpy
+      - name: Our ending is there (end card + voice outro), else nothing is posted
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python3 tools/reel/ending.py "$F"
       - name: Facebook Reel
         if: ${{ github.event.inputs.pages != 'instagram' }}
         env:
