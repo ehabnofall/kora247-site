@@ -150,6 +150,12 @@ try:      # short names for the widget and the lock screen (BOBOS 28 Dec); the a
 except Exception as e:
     print("short names failed:", e)
 # 4) Crest file (assets/clubs/<slug>.png) of each team in the big leagues today, for the iPhone widget. The map is the one of live.html.
+try:      # which clubs of a match can be followed in the app: {match id: [home, away]}, "" = none (the widget and the lock screen read it, MatchesWidget.java)
+    import push_app as _pa
+    out["own"] = {str(f["id"]): [_pa.SLUG.get(f["home"], ""), _pa.SLUG.get(f["away"], "")] for f in out["fixtures"] if _pa.ours(f)}
+except Exception as e:
+    print("own:", e)
+
 try:
     import re
     _cl = json.loads(re.search(r"var CL=(\{.*?\})", open("live.html", encoding="utf-8").read(), re.S).group(1))
