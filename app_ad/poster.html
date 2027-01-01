@@ -1,0 +1,21 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:C;src:url(cairo-arabic-900-normal.woff2);font-weight:900;unicode-range:U+600-6FF,U+200C-200F,U+FE70-FEFF}
+@font-face{font-family:C;src:url(cairo-latin-900-normal.woff2);font-weight:900;unicode-range:U+0-5FF}
+*{margin:0;padding:0;box-sizing:border-box}body{overflow:hidden;background:#200;font-family:C;font-weight:900;color:#fff;width:100vw;height:100vh;position:relative}
+.a{position:absolute}.bg{inset:0;background:radial-gradient(90% 70% at 50% 46%,#b3131d,#4a070c 50%,#0b0203)}
+.ray{left:50%;top:46%;width:3200px;height:3200px;margin:-1600px 0 0 -1600px;direction:ltr;background:repeating-conic-gradient(#ff5a5a26 0 6deg,#0000 6deg 18deg);-webkit-mask:radial-gradient(circle,#000,#0008 25%,transparent 55%)}
+.t{text-align:center;white-space:nowrap;line-height:1.3;text-shadow:0 6px 22px #000}.g{color:#ffd21f}
+.ph{width:900px;height:1950px;border-radius:100px;overflow:hidden;box-shadow:0 0 0 14px #17171a,0 0 0 20px #6d6d75,0 40px 120px #000;transform-origin:50% 0}.ph img{width:900px;display:block}
+.bt{border-radius:60px;background:linear-gradient(#ff3d49,#a90613);box-shadow:0 20px 60px #000c,inset 0 5px 0 #fff6;text-align:center}
+</style></head><body><div style="position:fixed;inset:0;overflow:hidden"><div class="a bg"></div><div class="a ray"></div><div id="r" style="position:absolute;inset:0;overflow:hidden"></div></div><script>
+function go(k){const P=(l,x,y,s,r,z)=>`<div class="a ph" style="left:calc(50% - 450px + ${x}px);top:${y}px;transform:rotate(${r}deg) scale(${s});z-index:${z}"><img src="l-${l}.png"></div>`;
+const fan=(y,s,d)=>P('blue',-2*d,y+70,s*.9,-10,1)+P('green',2*d,y+70,s*.9,10,1)+P('dark',-d,y+30,s*.95,-5,2)+P('red',d,y+30,s*.95,5,2)+P('white',0,y,s,0,3);
+const card=(y,w)=>`<img class="a" src="goalcard.png" style="z-index:5;left:calc(50% - ${w/2}px);width:${w}px;top:${y}px;filter:drop-shadow(0 24px 40px #000)">`;
+const EX=(y,f)=>`<div class="a" style="z-index:8;left:0;right:0;top:${y}px;text-align:center"><span style="background:#ffd21f;color:#200;border-radius:99px;padding:.1em 1em .25em;font-size:${f}px">🔊 مثال للتنبيه</span></div>`;
+const T=(y,f,c,t)=>`<div class="a t ${c}" style="left:0;right:0;top:${y}px;font-size:${f}px;z-index:6">${t}</div>`,L=(y,w)=>`<img class="a" src="logo.png" style="left:calc(50% - ${w/2}px);width:${w}px;top:${y}px;z-index:6;filter:drop-shadow(0 12px 24px #000)">`,
+B=(y,w,h,f)=>`<div class="a bt" style="z-index:7;left:calc(50% - ${w/2}px);width:${w}px;height:${h}px;top:${y}px;display:flex;align-items:center;justify-content:center;gap:24px;font-size:${f}px;white-space:nowrap"><span>قريبًا على</span><span dir="ltr">Google Play</span></div>`;
+const H='تطبيق كورة',H2='بيتكلّم مصري!';let h='';
+if(k=='tall')h=L(170,620)+T(420,120,'',H)+T(565,140,'g',H2)+card(830,940)+EX(1170,40)+fan(1000,.6,190)+B(1560,860,170,76);
+if(k=='post')h=L(40,480)+T(230,84,'',H)+T(325,124,'g',H2)+card(520,860)+EX(828,36)+fan(660,.52,190)+B(1165,760,140,64);
+if(k=='wide')h=`<div class="a" style="left:640px;right:0;top:0;bottom:0">${L(36,420)+T(205,74,'',H)+T(300,84,'g',H2)+B(520,560,120,48)}</div><div class="a" style="left:0;width:640px;top:0;bottom:0">${fan(40,.37,120)+card(330,520)+EX(512,24)}</div>`;
+document.getElementById('r').innerHTML=h;return document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>0)))).then(()=>1)}</script></body></html>
