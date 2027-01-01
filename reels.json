@@ -1,5 +1,36 @@
 [
 {
+"id": "official-hussein-el-sayed-asks-to-leave-zamalek-football-supervision-hours-after-badr-hamed-second-withdrawal-one-day-board-to-study-wadi-degla-monday",
+"title": "رسميًا.. الكرسي الثاني يفرغ في يوم واحد: حسين السيد يطلب ترك ملف الكرة في الزمالك قبل دجلة بثلاثة أيام",
+"h1": "حسين السيد يعتذر<br>عن ملف الكرة",
+"sub": "الاعتذار الثاني في يوم واحد",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2027-01-01T20:43:05+02:00"
+},
+{
+"id": "qamsan-took-mokawloon-to-egypt-cup-quarter-final-now-faces-them-with-ahly-same-season-abdel-raouf-strange-penalty-tawfik-mohamed-knee-bruise-benjdida-confidence",
+"title": "صعد بهم ثم صار خصمهم! قمصان قاد فريقين إلى ربع نهائي الكأس نفسها، وعليه الآن أن يُخرج أحدهما بيده",
+"h1": "قمصان يواجه<br>فريقه السابق",
+"sub": "قاد الفريقين إلى ربع النهائي",
+"big": "",
+"tag": "كأس مصر",
+"clubs": [
+"ahly",
+"mokawloon"
+],
+"club": "ahly",
+"hero": true,
+"section": "cup",
+"time": "2027-01-01T20:43:05+02:00"
+},
+{
 "id": "ahmed-reda-agrees-personal-terms-masry-port-said-ahly-decision-pending-ceramica-want-him-amr-kalawa-deal-january-2027",
 "title": "لاعب واحد قد يفسد صفقة كاملة.. أحمد رضا يتفق مع المصري، والأهلي يحتاجه ورقة لإقناع سيراميكا!",
 "h1": "أحمد رضا<br>يتفق مع المصري",
@@ -577,36 +608,5 @@
 "hero": false,
 "section": "cup",
 "time": "2026-12-31T14:48:22+02:00"
-},
-{
-"id": "official-lineup-1649993",
-"title": "أحمد شريف يقود الهجوم.. التشكيل الرسمي للزمالك أمام الشرقية إنبي",
-"h1": "التشكيل الرسمي للزمالك<br>أمام الشرقية إنبي",
-"sub": "أحمد شريف في الهجوم وخطة ⁦4-3-3⁩",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek",
-"enppi"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-31T14:45:49+02:00"
-},
-{
-"id": "zamalek-2026-year-league-shield-15-after-four-years-confederation-final-lost-penalties-seven-wins-of-seven-champions-league-no-winter-signings-both-derbies-lost",
-"title": "بكى السبت وتُوج الأربعاء.. الزمالك في 2026: درع بلا صفقات، وسبعة انتصارات من سبعة في أفريقيا",
-"h1": "الزمالك في 2026<br>درع بلا صفقات",
-"sub": "7 من 7 في أفريقيا وقمتان ضائعتان",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-31T13:43:01+02:00"
 }
 ]
