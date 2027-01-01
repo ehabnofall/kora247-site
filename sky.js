@@ -110,7 +110,7 @@ function go(){if(!wx||typeof wx.weather_code!=='number')return;
  if(!sky){if(getComputedStyle(h).position==='static')h.style.position='relative';
   [].forEach.call(h.children,function(e){if(getComputedStyle(e).position==='static'){e.style.position='relative';e.style.zIndex='2';}});
   /* the phone app: the sky is drawn at the site's full size and the header shows its top part, with the sun and the moon left of the bell (30 Dec 2026) */
-  sky=K247Sky(h,window.K247APPBOT?{height:function(){return 250;},sx:.062}:{height:zone});if(!sky)return;H.classList.add('k-skyon');window.K247_SKYON=true;}
+  sky=K247Sky(h,window.K247APPBOT?{height:function(){return 250;},sx:.0694}:{height:zone});if(!sky)return;H.classList.add('k-skyon');window.K247_SKYON=true;}
  var l=light(wx),dark=H.getAttribute('data-theme')==='dark';sky.set({code:wx.weather_code,wind:wx.wind_speed_10m,day:l[0],dusk:l[1],dim:dark?.72:1});}
 window.K247_SKY=function(w){wx=w;go();};
 try{var o=JSON.parse(localStorage.getItem('k247-wx')||'null');if(o&&Date.now()-o.t<18e5)wx=o.v;}catch(e){}
