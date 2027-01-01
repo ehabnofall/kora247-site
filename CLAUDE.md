@@ -1,5 +1,5 @@
 ################################################################################
-## !!! MAIN IS PAUSED — ORDER FROM BOBOS, Wed 30 Dec 2026 12:34 UK. VALID UNTIL THU 31 DEC 2026, 23:59 CAIRO. BACKUP DOES THESE TASKS !!!
+## (EXPIRED 31 Dec 23:59 Cairo, MAIN is back Fri 1 Jan) MAIN IS PAUSED — ORDER FROM BOBOS, Wed 30 Dec 2026 12:34 UK. VALID UNTIL THU 31 DEC 2026, 23:59 CAIRO. BACKUP DOES THESE TASKS !!!
 MAIN is at 99% of its usage and does nothing until Fri 1 Jan 02:00 UK. BOBOS ordered: the BACKUP account takes over MAIN's scheduled tasks until the end of Thursday. After Thu 23:59 Cairo ignore this whole block: MAIN runs them again. MAIN's own copies are switched off, so nothing runs twice.
 HOW: no new scheduled tasks. In your normal hourly news run (:40), after the news is published, do whatever below is due and not yet ticked in the LOG; if you were late, do it in the next run. Then tick it in the LOG, commit and push gen. Reply to BOBOS in short Egyptian Arabic, his name only "BOBOS". Never type passwords or codes; a login page = tell him in one line and stop that task. Mac Chrome only (macOS, never Windows), own new tab, close it after. If the Mac or Chrome cannot be reached, tell him once and go on with the rest.
 If your usage runs short: the hourly Kora247 news comes first, then T1, T2, T3.
