@@ -16,37 +16,7 @@ def page(pw):
     g.goto('file://'+H+'/week.html');g.wait_for_timeout(2500);g.evaluate("document.fonts.ready.then(()=>1)");g.evaluate('fit()')
     bad=g.evaluate("[...document.images].filter(i=>!i.naturalWidth).map(i=>i.src)");print('missing images',set(bad));return b,g
 def music(T,cuts,chaps,path):
-    # calm original bed (92 bpm, A minor), not the reels' theme
-    SR=44100;n=int(T*SR);o=np.zeros(n+SR*3);bt=60/92;rng=np.random.default_rng(3)
-    def add(s,t,g):
-        i=int(t*SR)
-        if 0<=i<n:o[i:i+len(s)]+=g*s[:len(o)-i]
-    X=lambda L:np.arange(int(L*SR))/SR
-    def note(f,L,d):x=X(L);return (np.sin(2*np.pi*f*x)+.35*np.sin(4*np.pi*f*x)+.12*np.sin(6*np.pi*f*x))*np.exp(-x*d)*np.minimum(1,x/.006)
-    def pad(f,L):x=X(L);return np.sin(2*np.pi*f*x+.6*np.sin(2*np.pi*.4*x))*np.minimum(1,x/.5)*np.minimum(1,(L-x)/.6)
-    x=X(.3);kick=np.sin(2*np.pi*np.cumsum(48+70*np.exp(-x*35))/SR)*np.exp(-x*11)
-    x=X(.05);w=rng.normal(0,1,len(x));hat=np.diff(w,prepend=0)*np.exp(-x*90)
-    x=X(.16);w=rng.normal(0,1,len(x));snap=np.diff(w,prepend=0)*np.exp(-x*32)
-    ch=[(220,261.63,329.63,110),(174.61,220,261.63,87.31),(130.81*2,329.63,392,130.81),(196,246.94,293.66,98)]
-    bars=int(T/(bt*4))+1;P={}
-    for c in ch:
-        for f in c:P[f]=note(f*2,.9,5);P[('b',f)]=note(f/1,bt*1.6,2.4);P[('p',f)]=pad(f,bt*4+.5)
-    for b in range(bars):
-        t0=b*bt*4;c=ch[b%4];sec=(b//8)%3
-        for f in c[:3]:add(P[('p',f)],t0,.035)
-        for k in (0,1.5,2,3.5):add(P[('b',c[3])],t0+k*bt,.17)
-        for k in range(8):
-            if sec==1 or k%2==0:add(P[c[[0,1,2,1,0,2,1,2][k]]],t0+k*bt/2,.06)
-        if b>0:
-            for k in (0,2):add(kick,t0+k*bt,.38)
-            for k in (1,3):add(snap,t0+k*bt,.045)
-            for k in range(8):add(hat,t0+k*bt/2,.016+.008*(k%2))
-    x=X(.32);w=rng.normal(0,1,len(x));sw=np.convolve(w,np.ones(14)/14,'same')*np.sin(np.pi*x/.32)**2
-    for c in cuts:add(sw,c+.02,.16)
-    x=X(1.3);boom=np.sin(2*np.pi*np.cumsum(42+60*np.exp(-x*9))/SR)*np.exp(-x*3)
-    for c in chaps:add(boom,c+.35,.5)
-    o=o[:n];o*=np.minimum(1,np.arange(n)/SR/1.0);o=np.tanh(o*1.3);o/=abs(o).max()*1.25
-    w=wave.open(path,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((o*32767).astype('<i2').tobytes());w.close()
+    import his_music;his_music.bed(T,cuts,path,125,'news')   # BOBOS's own track (1 Jan 2027)
 if __name__=='__main__':
     with sync_playwright() as pw:
         b,g=page(pw);D=g.evaluate('D.map(d=>Math.round(d*30)/30)');AN=g.evaluate('AN');N=len(D);print(N,'slides',round(sum(D),1),'s')

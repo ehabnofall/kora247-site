@@ -34,29 +34,7 @@ P.forEach(e=>{const b=e.querySelector('.box'),h=[...b.children].reduce((q,x)=>q+
 function render(i,l){P.forEach((e,j)=>e.style.visibility=j===i||(j===i-1&&l<.24)?'visible':'hidden');const e=P[i],q=eo(c(l/.22));e.style.transform=i?(i%2?`translateX(${(1-q)*100}%)`:`translateY(${(1-q)*100}%)`):'none';if(i)P[i-1].style.transform='none';
 e.querySelectorAll('.a').forEach((x,j)=>{const b=i?bk(c((l-.1-j*.1)/.26)):1;x.style.opacity=i?c((l-.1-j*.1)*9):1;x.style.transform=`scale(${(1.35-.35*b)*(1+.012*l)}) `+(x.classList.contains('arr')?`translateY(${Math.abs(Math.sin((l*128/60)*Math.PI))*34}px)`:'')});}'''
 def music(T,cuts,end,path):
-    SR=44100;n=int(T*SR);o=np.zeros(n+SR*3);rng=np.random.default_rng(7);X=lambda s:np.arange(int(s*SR))/SR
-    def add(s,t,g):
-        i=int(t*SR)
-        if 0<=i<n:o[i:i+len(s)]+=g*s[:len(o)-i]
-    x=X(.28);kick=np.tanh(2*np.sin(2*np.pi*np.cumsum(46+130*np.exp(-x*38))/SR)*np.exp(-x*9))
-    x=X(.18);w=rng.normal(0,1,len(x));clap=np.diff(w,prepend=0)*np.exp(-x*26);x=X(.05);w=rng.normal(0,1,len(x));hat=np.diff(np.diff(w,prepend=0),prepend=0)*np.exp(-x*80)
-    def saw(f,s,d):x=X(s);y=sum(np.sin(2*np.pi*f*k*x)/k*np.exp(-x*k*1.5) for k in range(1,9));return y*np.exp(-x*d)*np.minimum(1,x/.004)
-    ch=[(55,220,261.63,329.63),(43.65,174.61,220,261.63),(65.41,196,261.63,329.63),(49,196,246.94,293.66)]
-    for b in range(int(T/BT)+1):
-        t=b*BT;c=ch[(b//4)%4];last=t>end
-        add(kick,t,.6)
-        if b%2:add(clap,t,.13)
-        for h in range(4):add(hat,t+h*BT/4,.035 if h==2 else .014)
-        for h in (.5,.75):add(saw(c[0]*2,BT/2,7),t+h*BT,.24)
-        for h,k in ((0,1),(.75,2),(1.5,3)) if b%2==0 else ((.25,2),):
-            for m in (1,2):add(saw(c[k]*m,.35,8),t+h*BT,.10/m)
-        if b%4==0:
-            for f in c[1:]:add(saw(f,BT*2.2,2.2),t,.09)
-    x=X(.34);w=rng.normal(0,1,len(x));sw=np.convolve(w,np.ones(9)/9,'same')*(x/.34)**2
-    x=X(.9);im=np.tanh(3*np.sin(2*np.pi*np.cumsum(38+90*np.exp(-x*14))/SR)*np.exp(-x*4.5))
-    for c in cuts:add(sw,c-.30,.3);add(im,c,.42)
-    o=o[:n];o[-int(.7*SR):]*=np.linspace(1,0,int(.7*SR));o=np.tanh(o*1.25);o*=.86/abs(o).max()
-    w=wave.open(path,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((o*32767).astype('<i2').tobytes());w.close()
+    import sys as _s;_s.path.insert(0,'/home/claude/gen/weekly');import his_music;his_music.bed(T,cuts,path,128,'news',.7)   # BOBOS's own track (1 Jan 2027)
 ST=[0]
 for s in SL:ST.append(ST[-1]+s['n']*BT)
 T=ST[-1]
