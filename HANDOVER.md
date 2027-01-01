@@ -496,3 +496,4 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - Sources and tools: gen/appvoice (clips.py cuts by silence, hear.py = speech recognition check, mix.py = sample). «هدف» etc. must stay free of man/woman words.
 - QAF: in club names it is a real ق, never a glottal stop (BOBOS: «القناه مش الأناه»). Write القَناة، المُقاولون، and for رنيم «أبو قَير»; say so in the Style box. Check by hear.py.
 - Google Play: testers must get THIS build, not 54.
+- 1 Jan 2027 10:35 UK: build 56 (2.0, recorded voices) passed the emulator run, signed: play/kora247-2.0-voices.aab for Google, .apk for BOBOS's own phone. Commit messages on branch app must not hold the word "voices" (it starts the old voice-list run, no full test). 14 testers in the list. Build 54 is to be replaced in the Alpha release; NOT sent for review until BOBOS says so.
