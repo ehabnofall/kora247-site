@@ -5,7 +5,7 @@ on:
     inputs:
       file: { description: "mp4 file name on branch reels", required: true }
       story: { description: "also as a Story: yes = main page + Instagram; facebook = the 3 Facebook pages; no", required: false, default: "no" }
-      pages: { description: "all = main page + extra pages + Instagram; extra = only the extra Facebook pages (tools/fbpages.py); facebook = the 3 Facebook pages, no Instagram", required: false, default: "all" }
+      pages: { description: "all = main page + extra pages + Instagram; extra = only the extra Facebook pages (tools/fbpages.py); facebook = the 3 Facebook pages, no Instagram; instagram = only Instagram", required: false, default: "all" }
       youtube: { description: "also on YouTube, Short + 16:9 video (yes/no)", required: false, default: "no" }
 permissions:
   contents: read
@@ -27,6 +27,7 @@ jobs:
           ls -la "$F" "$F.json"
       - run: pip install -q numpy
       - name: Facebook Reel
+        if: ${{ github.event.inputs.pages != 'instagram' }}
         env:
           PAGES: ${{ github.event.inputs.pages }}
           FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
@@ -48,7 +49,7 @@ jobs:
               print('facebook', M.fb_reel(os.environ['FACEBOOK_PAGE_TOKEN'], f, cap, cov))
           PY
       - name: Instagram Reel
-        if: ${{ github.event.inputs.pages == 'all' }}
+        if: ${{ github.event.inputs.pages == 'all' || github.event.inputs.pages == 'instagram' }}
         continue-on-error: true
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
