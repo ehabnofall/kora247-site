@@ -22,7 +22,7 @@ jobs:
               try: r['half']=g(f'fixtures/statistics?fixture={i}&half=true')
               except Exception: r['half']=[]
               out.append(r); print(i,f['fixture']['date'],f['league']['name'],f['teams']['home']['name'],f['goals'],f['teams']['away']['name'],len(r['events']),[len(x['startXI']) for x in r['lineups']],len(r['players']))
-          json.dump(out,open('team.json','w'),ensure_ascii=False)
+          for r in out:
+              pl=[[p['player']['name'],p['statistics'][0]['games']['minutes'],p['statistics'][0]['games']['rating'],p['statistics'][0]['goals']['total'],p['statistics'][0]['goals']['assists']] for t in r.get('players',[]) if t['team']['id']==int(os.environ['T']) for p in t['players']]
+              print('DATA '+json.dumps(dict(d=r['fixture']['date'],l=r['league']['name'],h=r['teams']['home']['name'],a=r['teams']['away']['name'],g=r['goals'],ht=r['score']['halftime'],ev=[[e['time']['elapsed'],e['time']['extra'],e['team']['id'],e['type'],e['detail'],e['player']['name'],(e.get('assist') or {}).get('name')] for e in r['events']],lu=[[x['team']['id'],x['formation'],[[p['player']['name'],p['player']['pos'],p['player']['grid']] for p in x['startXI']],[p['player']['name'] for p in x['substitutes']]] for x in r['lineups']],half=[[x['team']['id'],{q['type']:q['value'] for q in x.get('statistics_1h') or []},{q['type']:q['value'] for q in x.get('statistics_2h') or []}] for x in r['half']],pl=pl),ensure_ascii=False))
           PY
-      - uses: actions/upload-artifact@v4
-        with: { name: team, path: team.json, retention-days: 3 }
