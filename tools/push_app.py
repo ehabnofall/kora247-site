@@ -291,7 +291,7 @@ def events(fixtures, st, get, now, today):
             z = c.get("x", "")   # w waiting, 1 first, a its end, 2 second, b its end, p penalties
             x = ("b" if "2" in z else "a" if "1" in z else "w") if s == "BT" and "p" not in z else ("2" if "a" in z or "2" in z or el > 105 else "1") if s == "ET" else "p" if s == "P" else ""
             if x and x not in c.get("x", ""):
-                if seen:
+                if seen and not (x == "2" and el > 109):      # found too late: no old news
                     add("s", {"w": "⏳ في انتظار شوطين إضافيين", "1": "🟢 بداية الشوط الإضافي الأول", "a": "⏸️ نهاية الشوط الإضافي الأول", "b": "⏸️ نهاية الشوط الإضافي الثاني", "2": "🟢 بداية الشوط الإضافي الثاني", "p": "🥅 بدء ركلات الترجيح"}[x], "%s %d، %s %d" % (h, g[0], a, g[1]), "%d - %d" % (g[1], g[0]), {"w": "وقت إضافي", "a": "نهاية الشوط الإضافي الأول", "b": "نهاية الشوط الإضافي الثاني", "1": "الشوط الإضافي الأول", "2": "الشوط الإضافي الثاني", "p": "ركلات الترجيح"}[x])
                 c["x"] = c.get("x", "") + x
             if g != c["g"]:

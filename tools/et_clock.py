@@ -15,6 +15,8 @@ def minute(i, st, el, now=None, path=P):
         new = [s[0] if s else 0, 0, "BT"]
     elif not s: new = [2 if (el or 0) > 105 else 1, 0, "ET"]      # the beginning was not seen: the API's own minute stays
     else: new = s if s[2] == "ET" else [min(2, s[0] + 1), int(now), "ET"]
+    # the API may not report the change of ends at all (1 Jan 2027: ET straight from 105 to 106): then it is right by now, take its minute
+    if st == "ET" and new[0] == 1 and (el or 0) > 105 and now - new[1] >= 900: new = [2, 0, "ET"]
     if new != s:
         S[i] = new
         S = dict(list(S.items())[-20:])
