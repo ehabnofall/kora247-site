@@ -13,13 +13,13 @@ def minute(i, st, el, now=None, path=P):
     s = S.get(i)
     if st == "BT":
         new = [s[0] if s else 0, 0, "BT"]
-    elif not s: return el      # the beginning was not seen: the API's own minute
+    elif not s: new = [2 if (el or 0) > 105 else 1, 0, "ET"]      # the beginning was not seen: the API's own minute stays
     else: new = s if s[2] == "ET" else [min(2, s[0] + 1), int(now), "ET"]
     if new != s:
         S[i] = new
         S = dict(list(S.items())[-20:])
         json.dump(S, open(path, "w"))
-    if st == "BT": return el
+    if st == "BT" or not new[1]: return el
     base = 90 if new[0] == 1 else 105
     m = min(base + 15, base + 1 + int((now - new[1]) // 60))
     return min(el, m) if el and el > base else m
