@@ -506,3 +506,5 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 1 Jan 15:55 Cairo: Ahly line-up v Suez posted about 3 min after the club. LESSON: on the club's line-up pictures TAWFIK = Tawfik Mohamed (24, left back) and AKRAM = Akram Tawfik (12); never guess from the forecasts. Only one team known: draw with tools/lineup_team.make (script pattern: side + title + info), save as assets/inline/lineup-<fid>-1.jpg, flash as text + img, set lineup_manual {fid: {"posted": true}}, story id official-lineup-<fid> by hand.
 - LESSON: the top post of a club page can be PINNED and old (Khatib, 16 December). Check its date before calling anything news.
 - 1 Jan: app/site data had the wrong ground for fixture 1649987: VENUE in tools/push_app.py and the same map in tools/fetch_live.py.
+
+- 1 Jan 14:20 UK: GOOGLE APPROVED the closed test (about 2.5 hours after sending). Tester link: https://play.google.com/apps/testing/online.kora247.app ; BOBOS sends it himself. Watch the number of opted-in testers (12 for 14 days without a break). The UK is not in the countries: a tester whose Google account is British sees "not available".
