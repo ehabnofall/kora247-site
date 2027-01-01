@@ -96,7 +96,10 @@ def compact(r, half=None):
     top.sort(key=lambda x: -x[0])
     best = [next(({"n": x[2], "ne": x[3], "r": round(x[0], 1)} for x in top if x[1] == i), None) for i in (0, 1)]
     sc = r.get("score") or {}
-    o = {"id": fx["id"], "ts": fx["timestamp"], "st": fx["status"]["short"], "el": fx["status"].get("elapsed"), "lid": r["league"]["id"], "lg": r["league"]["name"], "ct": r["league"].get("country"), "rd": r["league"].get("round"),
+    try:
+        import et_clock; el = et_clock.minute(fx["id"], fx["status"]["short"], fx["status"].get("elapsed"))
+    except Exception: el = fx["status"].get("elapsed")
+    o = {"id": fx["id"], "ts": fx["timestamp"], "st": fx["status"]["short"], "el": el, "lid": r["league"]["id"], "lg": r["league"]["name"], "ct": r["league"].get("country"), "rd": r["league"].get("round"),
          "h": h["name"], "a": a["name"], "ha": ar(h["name"]), "aa": ar(a["name"]), "hi": h["id"], "ai": a["id"], "gh": r["goals"]["home"], "ga": r["goals"]["away"],
          "ht": [(sc.get("halftime") or {}).get("home"), (sc.get("halftime") or {}).get("away")], "ph": [(sc.get("penalty") or {}).get("home"), (sc.get("penalty") or {}).get("away")],
          "ref": fx.get("referee"), "ven": (fx.get("venue") or {}).get("name"), "f": form, "kit": kits, "ev": ev, "s": _stats(r.get("statistics"), h["name"]), "best": best}

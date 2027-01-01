@@ -22,6 +22,12 @@ out["fixtures"] = [{
     "country": f["league"]["country"], "round": f["league"].get("round"),
     "home": f["teams"]["home"]["name"], "away": f["teams"]["away"]["name"],
     "gh": f["goals"]["home"], "ga": f["goals"]["away"]} for f in d.get("response", [])]
+try:      # extra time: our own minute, the API's runs ahead by the length of the break
+    import sys as _s0; _s0.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from et_clock import minute as _mn
+    for f in out["fixtures"]: f["elapsed"] = _mn(f["id"], f["status"], f["elapsed"])
+except Exception as e:
+    print("extra time clock:", e)
 # 1b) Arabic name for every team (ar_names.py first, then automatic transliteration) so no Latin name ever shows
 try:
     import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
