@@ -69,6 +69,26 @@ def voice(kind, title, h, a, mid):
     return "%s%s. %s %s، %s %s." % (BRAND, head, h, n(y), a, n(x))
 
 
+# the app's own recorded voices (1 Jan 2027, Loud.java): a phrase = an id, «_200» = 200 ms of silence. A new club needs a recording for BOTH voices in m/v/<raneem|basel>/<id>.pcm
+CLUB = set(SLUG.values())
+SAYS = {"ASC Kara": "asc-kara", "Raja Casablanca": "raja", "Maghreb Fès": "fes", "Club Africain": "club-africain", "Al Hilal Omdurman": "hilal-sudan", "1º de Agosto": "primeiro", "Horoya": "horoya", "MC Alger": "mc-alger", "Young Africans": "young-africans"}
+
+
+def clips(kind, title, home, away, mid):
+    """the same words as voice(), as ids of the recordings. A club without a recording: only what happened is said"""
+    h, a = (SLUG.get(x) or SAYS.get(x) for x in (home, away))
+    head = "cancel" if "أُلغي" in title else "goal" if "هدف " in title else "lineup" if kind == "l" else "start" if "بدأت" in title else "end" if "انتهت" in title else "soon"
+    if kind == "b" and int((re.findall(r"\d+", title) or [0])[0]) >= 26:
+        head = "half"
+    q = "brand _180 " + head
+    if not h or not a:
+        return q
+    if head in ("lineup", "start", "soon", "half"):
+        return q + " _250 %s _60 vs _60 %s" % (h, a)
+    x, y = (int(z) for z in mid.split(" - "))      # away - home
+    return q + " _250 %s _40 n%d _200 %s _40 n%d" % (h, y, a, x) if max(x, y) <= 10 else q
+
+
 def ours(f):
     """our clubs only in Egyptian and African competitions (there are other teams called Al Ittihad), the national team in its own"""
     return f.get("league_id") in LEAGUES and bool({f["home"], f["away"]} & set(SLUG)) and (f.get("league_id") != 10 or "Egypt" in (f["home"], f["away"]))
@@ -145,7 +165,7 @@ def events(fixtures, st, get, now, today):
         clubs = [SLUG[t] for t in (f["home"], f["away"]) if t in SLUG]
         url, topic = "%s/m/?a=1#match/%s" % (SITE, k), "m" + k
         # what the app draws on the glass card (Card.java): crests, names, the middle (away left, home right) and the line under it
-        add = lambda kind, title, text, mid="×", sub="": out.append((kind, clubs, title, text, url, topic, None, {"hs": crest(f["home"]), "as": crest(f["away"]), "hn": ch, "an": ca, "m": mid, "s": sub, "v": voice(kind, title, ch, ca, mid)}))
+        add = lambda kind, title, text, mid="×", sub="": out.append((kind, clubs, title, text, url, topic, None, {"hs": crest(f["home"]), "as": crest(f["away"]), "hn": ch, "an": ca, "m": mid, "s": sub, "v": voice(kind, title, ch, ca, mid), "q": clips(kind, title, f["home"], f["away"], mid)}))
         try:
             hh, mm = (int(x) for x in f["time"].split(":"))
             mins = ((datetime.datetime.strptime(today, "%Y-%m-%d") + datetime.timedelta(hours=hh - 2, minutes=mm)).replace(tzinfo=datetime.timezone.utc).timestamp() - now) / 60
@@ -249,7 +269,7 @@ def news(st, now):
         if now - t0 >= 300:
             seen[r["i"]] = 1
             if r.get("c") and len(out) < 3:
-                out.append(("n", r["c"], "Kora247", r["t"], SITE + "/news/%s.html" % r["i"], None, SITE + "/" + r["p"] if r.get("p") else None, {"v": BRAND + "خبر جديد. " + r["t"].replace("..", "،")}))
+                out.append(("n", r["c"], "Kora247", r["t"], SITE + "/news/%s.html" % r["i"], None, SITE + "/" + r["p"] if r.get("p") else None, {"v": BRAND + "خبر جديد. " + r["t"].replace("..", "،"), "q": "brand" + "".join((" _180 news _30 " if not i else " _120 ") + s for i, s in enumerate([s for s in r["c"] if s in CLUB][:2]))}))
     ids = {r["i"] for r in rows}
     for i in [i for i in seen if i not in ids]:
         seen.pop(i)
