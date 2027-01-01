@@ -71,8 +71,8 @@ BRAND = "كورا توينتي فور سِفِن. "
 def voice(kind, title, h, a, mid):
     """what the phone SAYS (Loud.java), in BOBOS's order (29 Dec): كورة توينتي فور سفن، هدف، الأهلي واحد الاتحاد صفر. mid is written away - home. Words can be changed here, no new app."""
     n = lambda x: NUM[int(x)] if int(x) < len(NUM) else x
-    head = "هدف" if "هدف " in title and "أُلغي" not in title else "تم إلغاء الهدف" if "أُلغي" in title else re.sub(r"\d+", lambda m: "ثلاثين" if m[0] == "30" else m[0], re.sub(r"[^\u0600-\u06FF0-9 ]", "", title)).strip()
-    if kind != "s" and " - " not in mid or "بدأت" in title:
+    head = "هدف" if "هدف " in title and "أُلغي" not in title else "تم إلغاء الهدف" if "أُلغي الهدف" in title else re.sub(r"\d+", lambda m: "ثلاثين" if m[0] == "30" else m[0], re.sub(r"[^\u0600-\u06FF0-9 ]", "", title)).strip()
+    if " - " not in mid or "بدأت" in title:
         return "%s%s. %s ضد %s." % (BRAND, head, h, a)
     x, y = mid.split(" - ")
     return "%s%s. %s %s، %s %s." % (BRAND, head, h, n(y), a, n(x))
@@ -90,6 +90,9 @@ except Exception as _e:
     print("world names:", _e); WSAY = {}
 
 
+HEADS = (("نهاية الشوط الأول", "h1-end"), ("بداية الشوط الثاني", "h2"), ("كارت أحمر", "red"), ("ضربة جزاء ضائعة", "miss"), ("توقفت المباراة", "stop"), ("تأجلت المباراة", "post"), ("أُلغيت المباراة", "off"))
+
+
 def clips(kind, title, home, away, mid):
     """the same words as voice(), as ids of the recordings. A club without a recording: only what happened is said"""
     try:
@@ -97,13 +100,17 @@ def clips(kind, title, home, away, mid):
     except Exception:
         SAY = {}
     h, a = (SLUG.get(x) or SAYS.get(x) or SAY.get(x) for x in (home, away))
+    new = next((v for w, v in HEADS if w in title), "")
+    if new and not os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "m", "v", "basel", new + ".pcm")):
+        return "brand"      # not recorded yet: the card says it
     head = "cancel" if "أُلغي" in title else "goal" if "هدف " in title else "lineup" if kind == "l" else "et-wait" if "انتظار" in title else "et1-end" if "نهاية الشوط الإضافي الأول" in title else "et2-end" if "نهاية الشوط الإضافي الثاني" in title else "et1" if "الإضافي الأول" in title else "et2" if "الإضافي الثاني" in title else "pens" if "بدء ركلات" in title else "start" if "بدأت" in title else "end" if "انتهت" in title else "soon"
+    head = new or head
     if kind == "b" and int((re.findall(r"\d+", title) or [0])[0]) >= 26:
         head = "half"
     q = "brand _180 " + head
     if not h or not a:
         return q
-    if head in ("lineup", "start", "soon", "half"):
+    if head in ("lineup", "start", "soon", "half", "post", "off"):
         return q + " _250 %s _60 vs _60 %s" % (h, a)
     x, y = (int(z) for z in mid.split(" - "))      # away - home
     return q + " _250 %s _40 n%d _200 %s _40 n%d" % (h, y, a, x) if max(x, y) <= 10 else q
@@ -234,6 +241,7 @@ def events(fixtures, st, get, now, today):
         except Exception:
             mins = None
         c.setdefault("d", today)
+        if s in ("NS", "TBD"): c["ns"] = 1; c.pop("off", None)
         if s in ("NS", "TBD") and mins is not None:
             if (-5 <= mins <= 45 and now - c.get("lt", 0) >= 420 if big else -10 <= mins <= 60 and now - c.get("lt", 0) >= 170) and not c.get("l"):
                 c["lt"] = int(now)
@@ -246,12 +254,38 @@ def events(fixtures, st, get, now, today):
             if 0 < mins <= 31 and not c.get("b"):
                 c["b"] = 1
                 add("b", "⏰ باقي %d دقيقة" % max(1, round(mins)), "%s ضد %s" % (h, a))
+        elif s in ("PST", "CANC", "ABD"):
+            if (c.get("ns") or "g" in c) and not c.get("off"):
+                add("s", "📅 تأجلت المباراة" if s == "PST" else "🚫 أُلغيت المباراة", "%s ضد %s" % (h, a), "×", "مؤجلة" if s == "PST" else "أُلغيت")
+            c["off"] = 1
         elif s in ON or s in DONE:
             seen = "g" in c
             if not seen and (first or s in DONE or (f.get("elapsed") or 0) > 6):
                 c["g"], c["st"] = g, s; continue          # we join a match that is already on: no old news
             if not seen:
                 c["g"] = [0, 0]; add("s", "🟢 بدأت المباراة", "%s ضد %s" % (h, a), "0 - 0", "الشوط الأول")
+            score, mid0 = "%s %d، %s %d" % (h, g[0], a, g[1]), "%d - %d" % (g[1], g[0])
+            y, was = c.get("y", ""), c.get("st")      # h half time, 2 second half, i interrupted (BOBOS 1 Jan 2027: nothing may be missing)
+            if s == "HT" and "h" not in y:
+                c["y"] = y = y + "h"
+                if was in ("1H", "LIVE"): add("s", "⏸️ نهاية الشوط الأول", score, mid0, "استراحة")
+            if s == "2H" and "2" not in y:
+                c["y"] = y = y + "2"
+                if was == "HT": add("s", "🟢 بداية الشوط الثاني", score, mid0, "الشوط الثاني")
+            if s in ("SUSP", "INT") and "i" not in y:
+                c["y"] = y = y + "i"
+                if seen: add("s", "⚠️ توقفت المباراة", score, mid0, "المباراة متوقفة")
+            # red cards and missed penalties, out of the match file (written by the same job); the shoot-out is not a missed penalty
+            try: ev = json.load(open("live/matches/%s.json" % k, encoding="utf-8")).get("ev") or []
+            except Exception: ev = []
+            for kk, tt in (("red", "🟥 كارت أحمر: %s"), ("miss", "❌ ضربة جزاء ضائعة: %s")):
+                mine = [e for e in ev if e.get("k") == kk and not (kk == "miss" and (s in ("P", "PEN") or (e.get("m") or 0) >= 120))]
+                n0 = c.get(kk)
+                if n0 is not None and len(mine) > n0 and s in ON:
+                    for e in mine[n0:]:
+                        pl = e.get("p") or ""
+                        add("s", tt % (ca if e.get("s") else ch), score + (" • " + pl if pl else ""), mid0, " • ".join(q for q in (pl, "د%s" % e["m"] if e.get("m") else "") if q))
+                if n0 is None or len(mine) > n0: c[kk] = len(mine)
             # extra time and penalties, each once (BOBOS 1 Jan 2027: «في انتظار شوطين إضافيين، الشوط الإضافي الأول، الشوط الإضافي الثاني»)
             el = f.get("elapsed") or 0
             z = c.get("x", "")   # w waiting, 1 first, a its end, 2 second, b its end, p penalties
