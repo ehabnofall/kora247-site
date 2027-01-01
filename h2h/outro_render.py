@@ -10,9 +10,10 @@ with sync_playwright() as p:
         for i,t in enumerate([.05,.15,.25,.4,.7,1.05,1.2,1.4,1.6,1.9,2.35,2.6,3,3.5,4,4.5]):g.evaluate(f'R({t},{T})');I.paste(Image.open(io.BytesIO(g.screenshot(type='jpeg',quality=90))).resize((240,427)),(i%8*240,i//8*427))
         I.save('/tmp/outro.jpg',quality=88)
     else:
+        from PIL import Image
         os.makedirs(H+'/wipe',exist_ok=True)
         ff=subprocess.Popen(f'ffmpeg -y -loglevel error -f image2pipe -framerate 30 -c:v mjpeg -i - -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p {H}/outro2.mp4'.split(),stdin=subprocess.PIPE)
         for k in range(int(D*30)):g.evaluate(f'R({k/30},{T})');ff.stdin.write(g.screenshot(type='jpeg',quality=92))
         ff.stdin.close();assert ff.wait()==0
-        for k in range(19):g.evaluate(f'P({k/30})');g.screenshot(path=f'{H}/wipe/{k:02d}.png',omit_background=True)
+        for k in range(19):g.evaluate(f'P({k/30})');Image.open(io.BytesIO(g.screenshot(omit_background=True))).convert('RGBA').save(f'{H}/wipe/{k:02d}.png',optimize=True)  # always RGBA: one picture without alpha cuts the video short
     b.close()
