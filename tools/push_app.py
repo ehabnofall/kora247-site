@@ -101,10 +101,11 @@ def clips(kind, title, home, away, mid):
         SAY = {}
     h, a = (SLUG.get(x) or SAYS.get(x) or SAY.get(x) for x in (home, away))
     new = next((v for w, v in HEADS if w in title), "")
-    if new and not os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "m", "v", "basel", new + ".pcm")):
+    if new in ("h1-end", "h2"): new += "-2"
+    if new and not os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "m", "v", "raneem", new + ".pcm")):
         return "brand"      # not recorded yet: the card says it
     head = "cancel" if "أُلغي" in title else "goal" if "هدف " in title else "lineup" if kind == "l" else "et-wait" if "انتظار" in title else "et1-end" if "نهاية الشوط الإضافي الأول" in title else "et2-end" if "نهاية الشوط الإضافي الثاني" in title else "et1" if "الإضافي الأول" in title else "et2" if "الإضافي الثاني" in title else "pens" if "بدء ركلات" in title else "start" if "بدأت" in title else "end" if "انتهت" in title else "soon"
-    head = new or head
+    head = new or (head + "-2" if head in ("et-wait", "et1", "et1-end", "et2", "et2-end", "pens") else head)      # -2 = رنيم in her own voice (phones keep the first files)
     if kind == "b" and int((re.findall(r"\d+", title) or [0])[0]) >= 26:
         head = "half"
     q = "brand _180 " + head
