@@ -508,3 +508,4 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 1 Jan: app/site data had the wrong ground for fixture 1649987: VENUE in tools/push_app.py and the same map in tools/fetch_live.py.
 
 - 1 Jan 14:20 UK: GOOGLE APPROVED the closed test (about 2.5 hours after sending). Tester link: https://play.google.com/apps/testing/online.kora247.app ; BOBOS sends it himself. Watch the number of opted-in testers (12 for 14 days without a break). The UK is not in the countries: a tester whose Google account is British sees "not available".
+- 1 Jan 14:36 UK, BOBOS «اه ياريت»: United Kingdom ADDED to the CLOSED TEST ONLY (so he can install on his own devices; Play goes by the country of the Google account, VPN does not help) and sent for review. PRODUCTION must still be «كل العالم ماعدا انجلترا»: untick the UK there.
