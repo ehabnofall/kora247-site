@@ -102,7 +102,7 @@ try:
         if r:
             f = r[0]; home = f["teams"]["home"]["id"] == AHLY
             nxt = {"id": f["fixture"]["id"], "ts": f["fixture"]["timestamp"], "date": f["fixture"]["date"][:10], "time": f["fixture"]["date"][11:16],
-                   "status": f["fixture"]["status"]["short"], "league": f["league"]["name"], "venue": (f["fixture"].get("venue") or {}).get("name"),
+                   "status": f["fixture"]["status"]["short"], "league": f["league"]["name"], "venue": {1649987: "Al Salam Stadium"}.get(f["fixture"]["id"]) or (f["fixture"].get("venue") or {}).get("name"),
                    "home": f["teams"]["home"]["name"], "away": f["teams"]["away"]["name"],
                    "opponent": f["teams"]["away" if home else "home"]["name"], "is_home": home, "checked": ts}
 except Exception as e:
