@@ -1,5 +1,35 @@
 [
 {
+"id": "omar-fayed-frosinone-hard-to-leave-italy-for-egypt-ahly-honour-agent-handles-talks-115-minutes-four-matches-gazzar-deal-yassin-marei-stays-roma-tomorrow",
+"title": "«شرف لأي لاعب».. لكن ليس الآن! عمر فايد يغلق باب العودة أمام الأهلي، وياسين مرعي أكبر الرابحين",
+"h1": "عمر فايد يرد على الأهلي<br>صعب أترك إيطاليا الآن",
+"sub": "وياسين مرعي أكبر الرابحين",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2027-01-01T08:51:37+02:00"
+},
+{
+"id": "zamalek-badr-hamed-returns-head-of-football-sectors-hazem-emam-emad-el-mandouh-deputies-ahmed-gaafar-youth-technical-director-night-of-cup-exit-transfer-ban",
+"title": "ساعات بعد السقوط في الكأس.. الزمالك يعيد رجلًا رحل قبل عام ويسلمه المفتاح الوحيد الذي لا يستطيع فيفا إغلاقه",
+"h1": "رسميًا في الزمالك<br>بدر حامد يعود إلى قطاعات الكرة",
+"sub": "وحازم إمام والمندوه نائبان.. وجعفر للناشئين",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2027-01-01T08:51:37+02:00"
+},
+{
 "id": "ahly-national-bank-agree-mahmoud-el-gazzar-deal-clubs-agreement-player-not-signed-yet-four-and-half-years-second-winter-signing-lost-to-pyramids-hours-before",
 "title": "لعب ضد بيراميدز عصرًا وجاءه الخبر ليلًا: الأهلي يتفق مع البنك على ضم محمود الجزار.. ولم يبق سوى التوقيع",
 "h1": "الأهلي يتفق مع البنك<br>على ضم محمود الجزار",
@@ -583,35 +613,5 @@
 "hero": false,
 "section": "cup",
 "time": "2026-12-30T19:42:04+02:00"
-},
-{
-"id": "ahmed-abdel-rahim-eisho-replaces-banza-zamalek-sharkia-enppi-cup-with-dabbagh-sherif-summer-contract-dispute-six-goals-four-assists-gap",
-"title": "كاد يرحل في الصيف بسبب راتبه.. معتمد جمال يسلّم إيشو مكان بانزا في ليلة لا تقبل الغلط",
-"h1": "إيشو يعوض بانزا<br>في كأس مصر",
-"sub": "مع الدباغ وأحمد شريف أمام إنبي",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "cup",
-"time": "2026-12-30T18:42:05+02:00"
-},
-{
-"id": "mostafa-mohamed-turns-down-al-ittihad-tripoli-reports-benzarti-second-half-season-konyaspor-14-matches-three-starts-contract-2029-europe",
-"title": "ملايين ليبيا لم تغره.. مصطفى محمد يرفض عرض الاتحاد ويراهن على أوروبا وهو بلا مكان في فريقه",
-"h1": "مصطفى محمد يرفض<br>عرض الاتحاد الليبي",
-"sub": "ويتمسك بالبقاء في أوروبا",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"konyaspor"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-30T18:42:05+02:00"
 }
 ]

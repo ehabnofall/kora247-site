@@ -1,40 +1,40 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "matches": [
   {
-   "club": "zamalek",
-   "home": "الزمالك",
-   "away": "الشرقية إنبي",
+   "club": "ahly",
+   "home": "الأهلي",
+   "away": "منتخب السويس",
    "comp": "كأس مصر",
    "round": "دور الـ16",
-   "kickoff": "15:00",
-   "venue": "استاد هيئة قناة السويس",
+   "kickoff": "17:00",
+   "venue": "استاد السلام",
    "status": [
     "مباراة بلا تعويض",
     "الخاسر يودع الكأس"
    ],
    "chips": [
-    "آخر مباراة في 2026",
+    "أول مباراة في 2027",
     "دور الـ16"
    ],
    "importance": [
-    "الفائز يواجه الاتحاد السكندري في ربع النهائي",
-    "الزمالك يبحث عن الرد بعد خسارة بيراميدز",
-    "إنبي يستعيد حارسه بودي سمير"
+    "الفائز يواجه المقاولون العرب في ربع النهائي",
+    "الأهلي يبحث عن كأس غابت منذ 2024",
+    "عودة ياسر إبراهيم وعمر الساعي بعد الإيقاف"
    ],
-   "question": "هل يعبر الزمالك إلى ربع النهائي؟",
+   "question": "هل يعبر الأهلي إلى ربع النهائي؟",
    "hashtags": [
-    "#الزمالك",
-    "#Zamalek",
+    "#الأهلي",
+    "#AlAhly",
     "#كأس_مصر"
    ],
    "players": [
-    "zamalek/abdalla-el-said",
-    "zamalek/oday-dabbagh",
-    "zamalek/ahmed-esho",
-    "zamalek/naser-mansy",
-    "zamalek/mohamed-shehata",
-    "zamalek/mohamed-awad"
+    "ahly/zizo",
+    "ahly/achraf-bencharki",
+    "ahly/emam-ashour",
+    "ahly/marwan-attia",
+    "ahly/hussein-el-shahat",
+    "ahly/mohamed-el-shenawy"
    ]
   }
  ]
