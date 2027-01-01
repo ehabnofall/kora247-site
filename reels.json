@@ -1,5 +1,21 @@
 [
 {
+"id": "ahmed-reda-agrees-personal-terms-masry-port-said-ahly-decision-pending-ceramica-want-him-amr-kalawa-deal-january-2027",
+"title": "لاعب واحد قد يفسد صفقة كاملة.. أحمد رضا يتفق مع المصري، والأهلي يحتاجه ورقة لإقناع سيراميكا!",
+"h1": "أحمد رضا<br>يتفق مع المصري",
+"sub": "والأهلي لم يوافق بعد",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"masry"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2027-01-01T19:45:51+02:00"
+},
+{
 "id": "ahly-2-0-suez-petrojet-extra-time-shahat-penalty-115-benjdida-120-bench-saves-qamsan-egypt-cup-quarter-final-mokawloon-same-story-2023",
 "title": "115 دقيقة من القلق ثم أنقذته الدكة! الشحات وبنجديدة يعبران بالأهلي إلى ربع النهائي، والمقاولون في الانتظار",
 "h1": "الشحات وبنجديدة<br>ينقذان الأهلي",
@@ -590,21 +606,6 @@
 ],
 "club": "zamalek",
 "hero": true,
-"section": "league",
-"time": "2026-12-31T13:43:01+02:00"
-},
-{
-"id": "ahly-january-2027-eight-matches-four-competitions-asko-kara-27-suez-petrojet-28-clash-24-hours-half-against-gouna-and-petrojet-raja-9",
-"title": "مباراتان في 24 ساعة.. جدول الأهلي في يناير يخفي أزمة لم يلتفت إليها أحد",
-"h1": "الأهلي في يناير<br>مباراتان في 24 ساعة",
-"sub": "8 مباريات في 4 بطولات",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
 "section": "league",
 "time": "2026-12-31T13:43:01+02:00"
 }
