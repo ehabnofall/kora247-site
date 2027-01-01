@@ -542,3 +542,10 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 1 Jan 2027 21:46 Cairo: part_262 published (Hilal 1-0 Nassr, 103-match run; Benjdida on Qamsan). Next English part = 263. Play Console: 8 testers opted in of 15 in the list (12 needed). NOTE: el-ahly.com fixture list of pros was WRONG (Al Fayha v Al Riyadh is April), always check fixtures in a second source.
 
 - 1 Jan 2027 21:50 Cairo: BOBOS: «النهايه بتاعتنا بصمتنا هويتنا مش موجوده». RULE, no exception any more (bulletin AND app ads too): every hand-made video ends with OUR end card + voice outro: `python3 h2h/sign.py IN OUT CUT`. v2 of the bulletin (50.7 s) and ad 2 (29.6 s) made that way, waiting for his yes.
+
+- 1 Jan 2027 22:16 Cairo: BOBOS said «انزل» = yes to all: bulletin PUBLISHED (3 Kora247 pages, Instagram on the 2nd try, YouTube), app ad 2 PUBLISHED (3 pages, Instagram, his profile).
+  REPEAT PLAN 2-8 Jan: each ad 3 times a day as a story. Ad 2 at 11:00, 15:00, 19:00 Cairo; ad 1 at 13:00, 17:00, 21:00 Cairo.
+  a) pages 1533671636883651 and 110776003991053: by itself, .github/workflows/ad_stories.yml (site repo), files tools/ads/ad1.mp4 and ad2.mp4. No clickable link there (the address is on the screen).
+  b) Kora247.Online + Instagram: Business Suite story composer > Schedule, with Add link. Sat 2 Jan is all scheduled (6). EVERY EVENING schedule the next day's 6 the same way (to 8 Jan). Composer hours are the MAC's hours = UK (Cairo minus 2): 09 13 17 ad 2, 11 15 19 ad 1. Order that works: hook file click, Add photo/video (556,421), file ref_134, upload, Schedule (847,664), scroll down, dates: triple click (330,510)/(330,586) type dd/mm/yyyy Tab, hours (592,y) minutes (616,y), wait 15 s, scroll up, Add link (787,287), box (553,243), Apply (1110,673), Schedule (1340,716).
+  Story copies WITH our ending: app_ad/story/ad1-story.mp4 (clubs scene cut out to stay under 30 s), ad2-story.mp4.
+  post_reel.yml: pages=instagram = retry only Instagram. ALWAYS read the log of the Instagram step: it can fail while the run stays green.
