@@ -50,7 +50,7 @@ function load(){(window.K247L?K247L.get():fetch('/live/data.json?t='+Date.now())
   t.map(function(r){return '<tr style="border-top:1px solid #26262b;text-align:center"><td style="padding:8px">'+r.rank+'</td><td style="padding:8px;text-align:right;font-weight:800"'+(r.live?' class="k247-on k247-'+r.live+'" title="تلعب الآن"':'')+'>'+tle(r.team)+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td class="xs-h">'+r.gf+'</td><td class="xs-h">'+r.ga+'</td><td dir="ltr">'+(r.gd>0?'+':'')+r.gd+'</td><td style="font-weight:900;color:#ff7a7a">'+r.pts+'</td></tr>';}).join('')+'</tbody></table></div>';}
  else{var hh=document.getElementById('live-th');if(hh)hh.style.display='none';}
 }).catch(function(){});}
-sbtn();load();setInterval(load,30000);
+sbtn();load();setInterval(load,15000);
 function toast(t){var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#d90f0f;color:#fff;font:900 20px Cairo,sans-serif;padding:14px 26px;border-radius:999px;z-index:9999;box-shadow:0 8px 22px rgba(0,0,0,.6)';document.body.appendChild(d);setTimeout(function(){d.remove();},2600);}
 function unlock(){['goal','ht','ft'].forEach(function(k){try{var a=A[k];a.muted=true;var pr=a.play();if(pr&&pr.then)pr.then(function(){if(a.muted){a.pause();a.currentTime=0;a.muted=false;}}).catch(function(){a.muted=false;});}catch(x){}});}
 window.k247Test=function(){unlock();snd=true;try{localStorage.setItem('k247_snd','1');}catch(x){}sbtn();
