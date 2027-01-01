@@ -1,5 +1,36 @@
 [
 {
+"id": "hilal-1-0-nassr-riyadh-derby-sultan-mandash-sub-six-minutes-goal-29-ends-nassr-103-league-matches-scoring-run-since-december-2023-ronaldo-992-six-points-clear",
+"title": "الفريق نفسه يفعلها مرتين.. الهلال يوقف النصر بعد 103 مباريات لم يصمت فيها، وبديل الست دقائق يسرق ليلة رونالدو",
+"h1": "الهلال يوقف النصر<br>بعد 103 مباريات",
+"sub": "النصر 0-1 الهلال والفارق ست نقاط",
+"big": "",
+"tag": "الدوري السعودي",
+"clubs": [
+"hilal",
+"nassr"
+],
+"club": "",
+"hero": true,
+"section": "world",
+"time": "2027-01-01T21:44:08+02:00"
+},
+{
+"id": "benjdida-says-qamsan-told-him-will-score-before-suez-goal-120-left-out-month-ago-gradisar-comparison-ahly-gouna-tuesday-chance-to-start",
+"title": "ظل يقول له: ستسجل.. فسجل! بنجديدة يكشف دور قمصان في هدف أنهى شهرًا صعبًا",
+"h1": "ظل يقول له: ستسجل<br>فسجل بنجديدة",
+"sub": "من خارج القائمة إلى هدف الدقيقة 120",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2027-01-01T21:44:08+02:00"
+},
+{
 "id": "official-hussein-el-sayed-asks-to-leave-zamalek-football-supervision-hours-after-badr-hamed-second-withdrawal-one-day-board-to-study-wadi-degla-monday",
 "title": "رسميًا.. الكرسي الثاني يفرغ في يوم واحد: حسين السيد يطلب ترك ملف الكرة في الزمالك قبل دجلة بثلاثة أيام",
 "h1": "حسين السيد يعتذر<br>عن ملف الكرة",
@@ -578,35 +609,5 @@
 "hero": false,
 "section": "pros",
 "time": "2026-12-31T15:42:05+02:00"
-},
-{
-"id": "ahly-youth-duo-mohamed-abdallah-omar-sayed-moawad-one-loan-january-closer-decision-after-cup-ceramica-wants-winger-qalawa-makhlouf-masry-foreign-midfielder-first",
-"title": "واحد يبقى وواحد قد يرحل.. الأهلي يؤجل مصير معوض وعبد الله إلى ما بعد مباراة الغد",
-"h1": "معوض أم عبد الله؟<br>إعارة واحد هي الأقرب",
-"sub": "القرار بعد مباراة الكأس غدًا",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-31T14:48:22+02:00"
-},
-{
-"id": "omar-gaber-adductor-pain-played-pyramids-injured-out-enppi-cup-suspended-wadi-degla-next-possible-january-9-young-africans-farag-right-back-contract-ends",
-"title": "لعب وهو يتألم فدفع الثمن.. لماذا غاب عمر جابر عن الزمالك أمام إنبي ومتى يعود؟",
-"h1": "عمر جابر لعب متألمًا<br>ودفع الثمن",
-"sub": "غاب اليوم وموقوف أمام دجلة",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "cup",
-"time": "2026-12-31T14:48:22+02:00"
 }
 ]
