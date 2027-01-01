@@ -1,5 +1,35 @@
 [
 {
+"id": "hazem-emam-refuses-deputy-post-zamalek-badr-hamed-return-threatens-resignation-surprised-by-statement-hisham-nasr-did-not-know-youth-coaches-statement",
+"title": "قرأ اسمه في البيان مثلنا جميعًا.. حازم إمام يرفض منصب النائب، والزمالك يشعل أزمة في ليلة أراد فيها أن يهدأ",
+"h1": "حازم إمام يرفض<br>منصب النائب في الزمالك",
+"sub": "والأزمة في الطريقة لا في الاسم",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2027-01-01T10:43:45+02:00"
+},
+{
+"id": "ahmed-abdel-raouf-faces-ahly-again-after-super-cup-final-loss-2-0-november-2025-zamalek-coach-now-suez-petrojet-egypt-cup-today-striker-words-april",
+"title": "لم ينم ثلاثة أيام قبل نهائي خسره أمام الأهلي.. أحمد عبد الرؤوف يعود اليوم بقميص آخر وحساب قديم",
+"h1": "أحمد عبد الرؤوف أمام الأهلي<br>حساب قديم من السوبر",
+"sub": "اليوم 5 مساءً على استاد السلام",
+"big": "",
+"tag": "كأس مصر",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "cup",
+"time": "2027-01-01T10:43:45+02:00"
+},
+{
 "id": "ahly-refuse-to-pay-reda-slim-to-leave-january-sale-offer-or-stay-until-contract-ends-june-500000-dollars-price-800000-demand-free-to-sign-now",
 "title": "يريدون رحيله ولا يدفعون ثمن رحيله.. معركة أعصاب بين الأهلي ورضا سليم، والوقت يلعب مع اللاعب",
 "h1": "الأهلي لرضا سليم<br>لا فسخ.. هات عرضًا",
@@ -583,35 +613,5 @@
 "hero": true,
 "section": "league",
 "time": "2026-12-30T20:50:52+02:00"
-},
-{
-"id": "ahly-agree-terms-mahmoud-el-gazzar-national-bank-defender-five-seasons-80-million-returns-after-seven-years-109-matches-bank-talks-left-pyramids-tomorrow",
-"title": "خرج من الأهلي بمباراتين ويعود بـ80 مليونًا.. اتفاق مع محمود الجزار على خمسة مواسم، وتوقيع البنك لم يأتِ بعد",
-"h1": "الأهلي يتفق مع مدافع<br>البنك الأهلي",
-"sub": "محمود الجزار.. 5 مواسم و80 مليونًا",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-30T20:42:21+02:00"
-},
-{
-"id": "haitham-hassan-celtic-set-january-price-four-to-four-and-half-million-pounds-paid-six-last-summer-out-of-last-nine-matches-ahly-link",
-"title": "اشتراه بستة ويبيعه بأربعة.. سيلتك يضع سعرًا لهيثم حسن بعد تسع مباريات بلا دقيقة واحدة",
-"h1": "سيلتك يحدد سعر<br>هيثم حسن",
-"sub": "4 ملايين إسترليني بعد 9 مباريات غياب",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"flag-egypt"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-30T20:42:21+02:00"
 }
 ]
