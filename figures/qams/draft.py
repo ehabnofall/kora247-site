@@ -28,8 +28,8 @@ def fig(after,n,c):
 A=dict(id=I,section="league",tag="الأهلي",club="ahly",hero=True,date_ar="السبت 2 يناير 2027",date_iso="2027-01-02",
  title='هل يبدأ قمصان بالتشكيل الخاطئ وتنقذه الدكة كل مرة قبل فوات الأوان؟ ثماني مباريات تجيب بالأرقام',
  facts=[['سجل قمصان','8 مباريات: 7 انتصارات وتعادل'],['متقدم عند الاستراحة','3 مرات من 8'],['أهداف الأهلي','5 في الشوط الأول و17 بعده'],['نصيب البدلاء','سجلوا أو صنعوا 9 من 22']],
- body=body,mid=[fig('ثم سيراميكا','matches','مباريات الأهلي الثماني مع قمصان: الاستراحة والنهاية ومن غيّر النتيجة'),fig('اجمعوا الصورة','halves','أهداف الأهلي قبل الاستراحة وبعدها'),fig('في هذه المباراة','ceramica-35','تغييرا الدقيقة 35 وما حدث بعدهما')],
+ body=body,mid=[(1,'assets/news/in/qamsan-line-2027-01-02.webp','سامي قمصان، المدير الفني للأهلي',1368,1150),fig('ثم سيراميكا','matches','مباريات الأهلي الثماني مع قمصان: الاستراحة والنهاية ومن غيّر النتيجة'),fig('اجمعوا الصورة','halves','أهداف الأهلي قبل الاستراحة وبعدها'),fig('في هذه المباراة','ceramica-35','تغييرا الدقيقة 35 وما حدث بعدهما')],
  links=[['ahly-ceramica-2-2-analysis-ben-sharki-double-saves-qamsan-first-half-bassam-nine-saves','تحليل مباراة سيراميكا'],['sami-qamsan-first-seven-matches-same-record-mosimane-koller-six-wins-one-draw-20-goals-vs-14-13-five-conceded-three-clean-sheets-assistant-to-both','بداية قمصان بين موسيماني وكولر']],
- card=I,cardspec=dict(tag="الأهلي",date="السبت 2 يناير 2027",big="",h1="هل تنقذ الدكة<br>قمصان كل مرة؟",sub="8 مباريات و22 هدفًا تحت المجهر",clubs=['ahly'],noplayer=True))
+ card=I,cardspec=dict(tag="الأهلي",date="السبت 2 يناير 2027",big="",h1="هل تنقذ الدكة<br>قمصان كل مرة؟",sub="8 مباريات و22 هدفًا تحت المجهر",clubs=['ahly'],players=['ahly/sami-qamsan']))
 if __name__=='__main__':
     s='_n('+', '.join(f'{k}={v!r}' for k,v in A.items())+')\n'; p='/home/claude/gen/articles_new.py'; t=open(p).read(); assert I not in t; open(p,'a').write(('' if t.endswith('\n') else '\n')+s); print(len(body),sum(len(x.split()) for x in body))
