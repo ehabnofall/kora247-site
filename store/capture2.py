@@ -13,4 +13,7 @@ s+='''
     look('red');shot('team','team',HIDE)
 '''
 a="c.route(lambda u:'127.0.0.1' not in u,lambda r:r.abort())";assert a in s;s=s.replace(a,"c.route(lambda u:'127.0.0.1' not in u,lambda r:r.abort());exec(open('/tmp/ps/disc.py').read(),globals());c.route(lambda u:'/m/c/' in u or '/assets/clubs/' in u,lambda r:r.fulfill(content_type='image/svg+xml',body=svg(r.request.url.split('/')[-1].split('.')[0].split('?')[0])))")
+s=s.replace("p.chromium.launch()","p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])")
+s=s.replace("g.goto('http://127.0.0.1:8127/m/index.html')","g.add_init_script(\"localStorage.setItem('k247app-geo',JSON.stringify({t:Date.now(),v:{c:'القاهرة',a:30,o:31}}));localStorage.setItem('k247app-wx',JSON.stringify({t:Date.now(),v:{t:19,k:1,d:1,w:12}}))\");g.goto('http://127.0.0.1:8127/m/index.html')")
+s=s.replace("g.wait_for_timeout(1200)","g.wait_for_timeout(2600)")
 exec(s)
