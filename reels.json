@@ -1,5 +1,37 @@
 [
 {
+"id": "leeds-3-1-everton-okafor-longstaff-calvert-lewin-against-former-club-fourth-above-liverpool-tanaka-never-lost-elland-road",
+"title": "كان ينافس على البقاء وصار فوق ليفربول! ليدز يضرب إيفرتون 3-1، والثالث سجله ابن إيفرتون القديم",
+"h1": "ليدز يهزم إيفرتون 3-1<br>ويصعد فوق ليفربول",
+"sub": "أوكافور ولونجستاف وكالفيرت لوين",
+"big": "",
+"tag": "الدوري الإنجليزي",
+"clubs": [
+"leeds",
+"everton"
+],
+"club": "",
+"hero": false,
+"section": "world",
+"time": "2027-01-01T23:55:27+02:00"
+},
+{
+"id": "ahly-zamalek-basketball-tomorrow-8pm-meet-okba-revenge-100-77-super-cup-el-garhy-first-match-four-of-last-five-ahly",
+"title": "قمة غدًا، لكن بالأيدي! الأهلي يدخل صالة الزمالك ومعه جرح الـ23 نقطة ومدرب في أول يوم عمل",
+"h1": "قمة السلة غدًا<br>الزمالك والأهلي",
+"sub": "السبت 8 مساءً في ميت عقبة",
+"big": "",
+"tag": "كرة السلة",
+"clubs": [
+"zamalek",
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2027-01-01T23:55:27+02:00"
+},
+{
 "id": "gazzar-signs-ahly-five-years-late-night-bank-ahly-ask-for-afsha-in-deal-ahly-offer-karim-fouad-or-yassin-merei-loan-40-million-not-official",
 "title": "وقّع الجزار.. لكن البنك طلب أفشة! توقيع في آخر الليل يترك صفقة الأهلي معلقة على اسم واحد",
 "h1": "الجزار يوقع للأهلي<br>والبنك يطلب أفشة",
@@ -579,37 +611,5 @@
 "hero": true,
 "section": "cup",
 "time": "2026-12-31T17:44:05+02:00"
-},
-{
-"id": "pyramids-1-0-national-bank-extra-time-ahmed-abdelkader-penalty-94-benbouali-red-card-103-ten-men-obama-post-holders-reach-quarter-final-al-masry",
-"title": "ثلاث دقائق في الوقت الإضافي تنقذ حامل اللقب.. بيراميدز يعبر البنك الأهلي بعشرة لاعبين",
-"h1": "بيراميدز 1-0 البنك الأهلي<br>بعد الوقت الإضافي",
-"sub": "عبد القادر 94 وبيراميدز بعشرة لاعبين",
-"big": "",
-"tag": "كأس مصر",
-"clubs": [
-"pyramids",
-"nbe"
-],
-"club": "pyramids",
-"hero": false,
-"section": "cup",
-"time": "2026-12-31T17:44:05+02:00"
-},
-{
-"id": "enppi-knock-zamalek-out-egypt-cup-1-0-seif-el-khashab-header-67-crossbar-mahdi-soliman-saves-mayhoub-penalty-second-1-0-loss-four-days-ittihad-next-analysis",
-"title": "الزمالك يودع 2026 وكأس مصر في ليلة واحدة.. رأسية الخشاب تفضح فريقًا نسي طريق المرمى",
-"h1": "الشرقية إنبي 1-0 الزمالك<br>وداع مبكر للكأس",
-"sub": "رأسية الخشاب في الدقيقة 67",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"enppi",
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "cup",
-"time": "2026-12-31T17:02:57+02:00"
 }
 ]
