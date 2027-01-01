@@ -245,7 +245,8 @@ function perm(){OneSignalDeferred.push(function(o){var p=o.Notifications.permiss
 function later(){if(NATIVE)return;var n=0;(function w(){if(asked()!==false)return;if(DROID&&(n<2||!document.hasFocus())&&n<60){n++;setTimeout(w,700);return;}perm();})();}
 /* the phone keeps our alerts closed: say it, and open its settings (a card on «فريقي», and a sheet right after he chose his club) */
 function shut(){try{return !!(APP&&APP.alerts&&APP.alerts()===0);}catch(x){return false;}}
-function sheet(){if(!shut()||document.querySelector('.sht'))return;var e=document.createElement('div');e.className='sht';e.innerHTML='<div role="dialog" aria-modal="true" aria-label="الإشعارات مقفولة"><b>🔔</b><h2>الإشعارات مقفولة</h2><p>افتحها عشان يوصلك الهدف والتشكيل</p><button data-set="1" class="go">افتح الإشعارات</button><button data-nosht="1">مش دلوقتي</button></div>';document.body.appendChild(e);}
+/* while the phone's own question is open we wait for the answer (v2.0, Android 13+: the sheet stayed although he had pressed Allow) */
+function sheet(n){n=n>0?n:0;if(!shut()){if(n&&route()[0]==='team')paint(1);return;}if(document.querySelector('.sht'))return;if(!document.hasFocus()&&n<90){setTimeout(function(){sheet(n+1);},700);return;}var e=document.createElement('div');e.className='sht';e.innerHTML='<div role="dialog" aria-modal="true" aria-label="الإشعارات مقفولة"><b>🔔</b><h2>الإشعارات مقفولة</h2><p>افتحها عشان يوصلك الهدف والتشكيل</p><button data-set="1" class="go">افتح الإشعارات</button><button data-nosht="1">مش دلوقتي</button></div>';document.body.appendChild(e);var t=setInterval(function(){if(!document.body.contains(e))clearInterval(t);else if(!shut()){clearInterval(t);noSheet();if(route()[0]==='team')paint(1);}},700);}
 function noSheet(){var e=document.querySelector('.sht');if(e)e.remove();}
 var SHUT=null;document.addEventListener('visibilitychange',function(){if(document.hidden||!APP)return;var s=shut();if(s!==SHUT){SHUT=s;if(!s)noSheet();if(route()[0]==='team')paint(1);}});
 function wOff(){try{return localStorage.getItem('k247app-w');}catch(x){return 1;}}
@@ -292,7 +293,7 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('button,a
  else if(d.md){MD=d.md;paint();show();}else if(d.nf){NF=d.nf;NC=20;paint();show();}else if(d.more){NC+=20;paint(1);}
  else if(d.tab){X[route()[1]].tab=d.tab;paint(1);}
  else if(d.pk){var i=pick.indexOf(d.pk);if(i<0)pick.push(d.pk);else pick.splice(i,1);paint(1);}
- else if(d.done){if(!pick.length)return;var o=P||{},f={};pick.forEach(function(s,i){f[s]=o.f&&o.f[s]!=null?o.f[s]:i?'g':'glbn';});var was=!!P;P={main:pick[0],f:f,ls:o.ls===0?0:1};pick=null;save();tellPhone();later();if(was)back();else{home();paint();if(PEND){var g=PEND;PEND='';go(g);}loop();}setTimeout(sheet,900);}
+ else if(d.done){if(!pick.length)return;var o=P||{},f={};pick.forEach(function(s,i){f[s]=o.f&&o.f[s]!=null?o.f[s]:i?'g':'glbn';});var was=!!P;P={main:pick[0],f:f,ls:o.ls===0?0:1};pick=null;save();tellPhone();later();if(was)back();else{home();paint();if(PEND){var g=PEND;PEND='';go(g);}loop();}setTimeout(function(){sheet(0);},900);}
  else if(d.al){var x=P.f[d.al];P.f[d.al]=has(x,d.k)?x.replace(d.k,''):x+d.k;save();paint(1);}
  else if(d.main){P.main=d.main;save();paint();tellPhone();}
  else if(d.vo){APP.voice(d.vo);paint(1);}else if(d.op){APP.set(d.op,!APP.opt(d.op));paint(1);}else if(d.try){try{APP.test('كورا توينتي فور سِفِن. هدف. الأهلي واحد، الاتحاد صفر.');}catch(x){APP.test();}TRY=1;paint(1);setTimeout(function(){TRY=0;if(route()[0]==='alerts')paint(1);},9000);}
