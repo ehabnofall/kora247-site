@@ -1,5 +1,35 @@
 [
 {
+"id": "zamalek-2007-players-statement-hazem-emam-review-badr-hamed-decision-hussein-el-sayed-collective-board-decision-youth-sector-crisis",
+"title": "الشباب يكتبون بيانًا للكبار.. فريق 2007 بالزمالك يتمسك بحازم إمام، وعضو المجلس يرد: القرار ليس قراري وحدي",
+"h1": "لاعبو 2007 بالزمالك<br>يتمسكون بحازم إمام",
+"sub": "وعضو المجلس: القرار جماعي",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2027-01-01T16:42:37+02:00"
+},
+{
+"id": "nabil-emad-donga-free-after-najma-open-to-zamalek-return-transfer-ban-blocks-even-free-players-january-2027-second-window-mosaddak-case-summer",
+"title": "حر وبلا مقابل ويريد العودة.. فلماذا لا يستطيع الزمالك أن يضم نبيل دونجا؟",
+"h1": "دونجا حر<br>والزمالك ممنوع",
+"sub": "لماذا لا يستطيع أن يضمه مجانًا؟",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2027-01-01T16:42:37+02:00"
+},
+{
 "id": "official-lineup-1649987",
 "title": "الشناوي يعود وكوكا في الوسط وبن جديدة على الدكة.. التشكيل الرسمي للأهلي أمام منتخب السويس",
 "h1": "تشكيل الأهلي الرسمي<br>أمام منتخب السويس",
@@ -576,36 +606,5 @@
 "hero": false,
 "section": "pros",
 "time": "2026-12-31T11:45:49+02:00"
-},
-{
-"id": "zamalek-enppi-egypt-cup-history-minute-81-decided-two-finals-2008-amr-zaki-2011-abdel-zaher-18-second-goal-2006-omar-gaber-15-years",
-"title": "الدقيقة 81 حسمت نهائيين كاملين.. حكاية الزمالك وإنبي في الكأس من هدف بعد 18 ثانية إلى ليلة المئوية الحزينة",
-"h1": "الدقيقة 81<br>حسمت نهائيين للكأس",
-"sub": "الزمالك وإنبي: مرة فرح ومرة قهر",
-"big": "",
-"tag": "كأس مصر",
-"clubs": [
-"zamalek",
-"enppi"
-],
-"club": "zamalek",
-"hero": true,
-"section": "cup",
-"time": "2026-12-31T10:42:21+02:00"
-},
-{
-"id": "ahmed-eid-from-ahly-exit-list-to-likely-stay-several-local-offers-january-qamsan-karim-fouad-leaving-hany-only-right-back-ittihad-start",
-"title": "قبل أسبوع كان اسمه في قائمة الراحلين.. أحمد عيد يتلقى عروضًا من كل جانب، والأهلي بدأ يعيد الحساب",
-"h1": "أحمد عيد من قائمة<br>الراحلين إلى الباقين",
-"sub": "عروض محلية والقرار عند قمصان",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "league",
-"time": "2026-12-31T10:42:21+02:00"
 }
 ]
