@@ -11,4 +11,5 @@ J=S+'players/players.json';d=json.load(open(J,encoding='utf-8'));d['ahly']['sami
 for n in('matches','halves','ceramica-35'):Image.open(Q+n+'.png').convert('RGB').save(S+f'news/in/qamsan-{n}-2027-01-02.webp',quality=90,method=6)
 P
 python3 $Q/draft.py
+[ "$1" = publish ] && { python3 $Q/en.py; exit 0; }
 DRYRUN=1 timeout 560 bash publish.sh draft 2>&1 | grep -E "QA|DRY|FAIL|rror"
