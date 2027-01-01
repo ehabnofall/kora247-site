@@ -97,7 +97,7 @@ def clips(kind, title, home, away, mid):
     except Exception:
         SAY = {}
     h, a = (SLUG.get(x) or SAYS.get(x) or SAY.get(x) for x in (home, away))
-    head = "cancel" if "أُلغي" in title else "goal" if "هدف " in title else "lineup" if kind == "l" else "et-wait" if "انتظار" in title else "et1" if "الإضافي الأول" in title else "et2" if "الإضافي الثاني" in title else "pens" if "بدء ركلات" in title else "start" if "بدأت" in title else "end" if "انتهت" in title else "soon"
+    head = "cancel" if "أُلغي" in title else "goal" if "هدف " in title else "lineup" if kind == "l" else "et-wait" if "انتظار" in title else "et1-end" if "نهاية الشوط الإضافي الأول" in title else "et2-end" if "نهاية الشوط الإضافي الثاني" in title else "et1" if "الإضافي الأول" in title else "et2" if "الإضافي الثاني" in title else "pens" if "بدء ركلات" in title else "start" if "بدأت" in title else "end" if "انتهت" in title else "soon"
     if kind == "b" and int((re.findall(r"\d+", title) or [0])[0]) >= 26:
         head = "half"
     q = "brand _180 " + head
@@ -254,10 +254,11 @@ def events(fixtures, st, get, now, today):
                 c["g"] = [0, 0]; add("s", "🟢 بدأت المباراة", "%s ضد %s" % (h, a), "0 - 0", "الشوط الأول")
             # extra time and penalties, each once (BOBOS 1 Jan 2027: «في انتظار شوطين إضافيين، الشوط الإضافي الأول، الشوط الإضافي الثاني»)
             el = f.get("elapsed") or 0
-            x = "w" if s == "BT" and not set(c.get("x", "")) & set("12p") else "1" if s == "ET" and el <= 105 and "2" not in c.get("x", "") else "2" if s == "ET" else "p" if s == "P" else ""
+            z = c.get("x", "")   # w waiting, 1 first, a its end, 2 second, b its end, p penalties
+            x = ("b" if "2" in z else "a" if "1" in z else "w") if s == "BT" and "p" not in z else ("2" if "a" in z or "2" in z or el > 105 else "1") if s == "ET" else "p" if s == "P" else ""
             if x and x not in c.get("x", ""):
                 if seen:
-                    add("s", {"w": "⏳ في انتظار شوطين إضافيين", "1": "🟢 بداية الشوط الإضافي الأول", "2": "🟢 بداية الشوط الإضافي الثاني", "p": "🥅 بدء ركلات الترجيح"}[x], "%s %d، %s %d" % (h, g[0], a, g[1]), "%d - %d" % (g[1], g[0]), {"w": "وقت إضافي", "1": "الشوط الإضافي الأول", "2": "الشوط الإضافي الثاني", "p": "ركلات الترجيح"}[x])
+                    add("s", {"w": "⏳ في انتظار شوطين إضافيين", "1": "🟢 بداية الشوط الإضافي الأول", "a": "⏸️ نهاية الشوط الإضافي الأول", "b": "⏸️ نهاية الشوط الإضافي الثاني", "2": "🟢 بداية الشوط الإضافي الثاني", "p": "🥅 بدء ركلات الترجيح"}[x], "%s %d، %s %d" % (h, g[0], a, g[1]), "%d - %d" % (g[1], g[0]), {"w": "وقت إضافي", "a": "نهاية الشوط الإضافي الأول", "b": "نهاية الشوط الإضافي الثاني", "1": "الشوط الإضافي الأول", "2": "الشوط الإضافي الثاني", "p": "ركلات الترجيح"}[x])
                 c["x"] = c.get("x", "") + x
             if g != c["g"]:
                 up = sum(g) > sum(c["g"])
