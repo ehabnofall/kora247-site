@@ -1,5 +1,34 @@
 [
 {
+"id": "mostafa-mohamed-libyan-ittihad-raise-offer-3-million-dollars-a-year-konyaspor-want-over-one-million-bought-750-thousand-euros-september-talks-advanced-answer-awaited",
+"title": "قال لا فرفعوا الرقم.. 3 ملايين دولار سنويًا على طاولة مصطفى محمد، وكونيا سبور يريد أن يربح من لاعب لا يريده",
+"h1": "مصطفى محمد<br>3 ملايين دولار تنتظر رده",
+"sub": "الاتحاد الليبي يرفع العرض",
+"big": "",
+"tag": "المحترفون",
+"clubs": [],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2027-01-01T13:42:54+02:00"
+},
+{
+"id": "qamsan-warns-ahly-zamalek-cup-exit-scenario-suez-petrojet-210-minutes-one-penalty-goal-big-two-seventh-win-of-eight-salam-stadium-5pm",
+"title": "210 دقيقة وهدف واحد من ركلة جزاء! ليلة الكبار في الكأس تقلق قمصان قبل الأهلي والسويس اليوم",
+"h1": "قمصان يحذر الأهلي<br>من سيناريو الزمالك",
+"sub": "الأهلي ومنتخب السويس اليوم 5 مساءً",
+"big": "",
+"tag": "كأس مصر",
+"clubs": [
+"ahly",
+"montakhab-suez"
+],
+"club": "ahly",
+"hero": true,
+"section": "cup",
+"time": "2027-01-01T13:42:54+02:00"
+},
+{
 "id": "egyptian-super-cup-final-doha-january-27-same-day-three-clubs-league-matches-zed-zamalek-canal-pyramids-enppi-masry-details-tomorrow-pyramids-five-matches-19-days",
 "title": "نهائي السوبر يوم 27 يناير.. وفي اليوم نفسه للأندية الثلاثة مباريات في الدوري! فمن سيغير موعده؟",
 "h1": "نهائي السوبر 27 يناير<br>والدوري في اليوم نفسه!",
@@ -582,36 +611,5 @@
 "hero": true,
 "section": "cup",
 "time": "2026-12-30T23:44:35+02:00"
-},
-{
-"id": "arsenal-2-1-fulham-comeback-bassey-hincapie-tzolis-41-points-six-clear-end-2026-top-rice-50-starts-fulham-fourth-defeat",
-"title": "تأخر 12 دقيقة ثم رد في 30.. أرسنال يقلب الطاولة على فولهام ويودع 2026 بست نقاط فوق الجميع",
-"h1": "أرسنال يقلب الطاولة<br>على فولهام 2-1",
-"sub": "ويودع 2026 بفارق ست نقاط",
-"big": "",
-"tag": "الدوري الإنجليزي",
-"clubs": [
-"arsenal",
-"fulham"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2026-12-30T23:44:35+02:00"
-},
-{
-"id": "abdel-halim-ali-first-words-after-accident-i-am-fine-scan-to-be-reassured-chest-airbag-zamalek-night-before-cup",
-"title": "«أنا بخير الحمد لله».. عبد الحليم علي يتحدث بنفسه بعد الحادث ويكشف سبب الأشعة",
-"h1": "عبد الحليم علي يتحدث<br>«أنا بخير الحمد لله»",
-"sub": "أشعة للاطمئنان بعد حادث السير",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2026-12-30T22:42:14+02:00"
 }
 ]

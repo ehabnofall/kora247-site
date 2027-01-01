@@ -18,6 +18,7 @@ SLUG = {"Pyramids FC": "pyramids", "Al Ahly": "ahly", "Zamalek SC": "zamalek", "
         "Masr": "zed", "AL Masry": "masry", "El Mokawloon": "mokawloon", "National Bank of Egypt": "nbe", "Smouha SC": "smouha", "Ghazl El Mehalla": "ghazl-mahalla", "Wadi Degla": "wadi-degla",
         "Olympic El Qanah": "canal", "El Geish": "talaea-elgaish", "Abu Qair Semad": "abuqir", "Petrojet": "montakhab-suez", "Asyut Petrol": "petrol-asyut", "El Gouna FC": "gouna", "Egypt": "egypt"}
 SHORT = {"enppi": "إنبي", "ceramica": "سيراميكا", "egypt": "منتخب مصر"}
+VENUE = {1649987: "Al Salam Stadium"}      # where the data service has the wrong ground
 LEAGUES = {233, 714, 895, 12, 20, 6, 29, 1, 10}
 
 
@@ -113,7 +114,7 @@ def data(get, season, now=None):
         for x in r:
             f = {"home": x["teams"]["home"]["name"], "away": x["teams"]["away"]["name"], "league_id": x["league"]["id"]}
             if ours(f):
-                rows[x["fixture"]["id"]] = [x["fixture"]["id"], x["fixture"]["timestamp"], f["home"], f["away"], x["fixture"]["status"]["short"], x["goals"]["home"], x["goals"]["away"], f["league_id"], (x["fixture"].get("venue") or {}).get("name") or ""]
+                rows[x["fixture"]["id"]] = [x["fixture"]["id"], x["fixture"]["timestamp"], f["home"], f["away"], x["fixture"]["status"]["short"], x["goals"]["home"], x["goals"]["away"], f["league_id"], VENUE.get(x["fixture"]["id"]) or (x["fixture"].get("venue") or {}).get("name") or ""]
     if bad or not rows:      # keep the last good file, ask again at the next poll
         return False
     names = {t: name(t) for r in rows.values() for t in (r[2], r[3])}
