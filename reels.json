@@ -1,5 +1,36 @@
 [
 {
+"id": "ahly-refuse-to-pay-reda-slim-to-leave-january-sale-offer-or-stay-until-contract-ends-june-500000-dollars-price-800000-demand-free-to-sign-now",
+"title": "يريدون رحيله ولا يدفعون ثمن رحيله.. معركة أعصاب بين الأهلي ورضا سليم، والوقت يلعب مع اللاعب",
+"h1": "الأهلي لرضا سليم<br>لا فسخ.. هات عرضًا",
+"sub": "أو البقاء حتى نهاية العقد",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2027-01-01T09:44:16+02:00"
+},
+{
+"id": "salah-fourth-marmoush-fifth-highest-paid-african-players-17-million-euros-trabzonspor-15-5-tottenham-mane-40-koulibaly-osimhen-hakimi-behind-them",
+"title": "ماني يتقاضى أكثر من ضعف راتب صلاح.. ملك الأرقام رابعًا ومرموش خلفه، وحكيمي بعد المصريين",
+"h1": "محمد صلاح رابعًا ومرموش خامسًا<br>أعلى رواتب الأفارقة",
+"sub": "وماني على القمة بـ40 مليون يورو",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"trabzonspor",
+"tottenham"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2027-01-01T09:44:16+02:00"
+},
+{
 "id": "omar-fayed-frosinone-hard-to-leave-italy-for-egypt-ahly-honour-agent-handles-talks-115-minutes-four-matches-gazzar-deal-yassin-marei-stays-roma-tomorrow",
 "title": "«شرف لأي حد».. لكن ليس الآن! عمر فايد يغلق باب العودة أمام الأهلي، وياسين مرعي أكبر الرابحين",
 "h1": "عمر فايد يرد على الأهلي<br>صعب أترك إيطاليا الآن",
@@ -582,36 +613,5 @@
 "hero": false,
 "section": "pros",
 "time": "2026-12-30T20:42:21+02:00"
-},
-{
-"id": "sami-qamsan-first-seven-matches-same-record-mosimane-koller-six-wins-one-draw-20-goals-vs-14-13-five-conceded-three-clean-sheets-assistant-to-both",
-"title": "التلميذ يكرر بداية أستاذيه.. قمصان يعادل موسيماني وكولر بالنقطة، ويتفوق عليهما في الأهداف، ويخسر أمامهما في رقم واحد",
-"h1": "قمصان يكرر بداية<br>موسيماني وكولر",
-"sub": "20 هدفًا في أول سبع مباريات",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-30T19:42:04+02:00"
-},
-{
-"id": "egyptian-super-cup-plan-pyramids-masry-ismailia-january-20-21-winner-faces-zamalek-doha-january-27-28-pyramids-not-agreed-official-letter",
-"title": "الزمالك في النهائي قبل أن يلعب، وبيراميدز يقول: أرونا خطابًا رسميًا.. السوبر يولد من جديد بمواعيد وخلاف",
-"h1": "السوبر المصري بثلاثة<br>فرق والنهائي في الدوحة",
-"sub": "بيراميدز لم يوافق حتى الآن",
-"big": "",
-"tag": "السوبر المصري",
-"clubs": [
-"zamalek",
-"pyramids"
-],
-"club": "",
-"hero": false,
-"section": "cup",
-"time": "2026-12-30T19:42:04+02:00"
 }
 ]
