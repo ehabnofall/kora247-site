@@ -488,3 +488,11 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - Free, used by hand. The ready Egyptian voices and Voice Design need billing: never turn billing on, never make or ask for a key.
 - Write the script in Egyptian with numbers as words. THE SITE NAME IS ALWAYS READ "Kora twenty-four seven dot online" (BOBOS, 1 Jan 10:03): write it in the script in Latin letters exactly so, never ميتين سبعة وأربعين. 25 s of speech = about 60 words.
 - APPROVED as a trial (1 Jan 10:02; he also approved downloading its voice files to the Mac Downloads folder), made 20:45 Cairo: one evening bulletin «نشرة كورة 247», 1.5 to 2 min, 6-7 stories, this voice + his music, our own pictures, no match or TV footage. Send it to him before publishing.
+
+## APP VOICES ARE RECORDINGS (1 Jan 2027, 10:05 UK, BOBOS: «عاوزها في التجريب … القراءة الغبيه بتاعت النموذج الحالي»)
+- The phone's own reading (TextToSpeech) is OUT of the app from the build of 1 Jan 10:16. Alerts are spoken from recordings: app assets/voice/<raneem|basel>/<id>.pcm (24 kHz mono 16 bit), 52 each. باسل = Google voice Riko, رنيم = Enya, both free list (see ANNOUNCER VOICE).
+- The words come with the alert in field «q» (tools/push_app.py clips()): ids in order, «_200» = silence in ms. Order and silences change there, no new app. News alerts say «خبر جديد عن <club>», the headline is not read.
+- NEW CLUB (promoted, or a new African opponent): record it in BOTH voices, put <id>.pcm in kora247-site/m/v/<voice>/, add the name to SAYS in push_app.py. The app fetches it once. Without a recording only the event is said.
+- Sources and tools: gen/appvoice (clips.py cuts by silence, hear.py = speech recognition check, mix.py = sample). «هدف» etc. must stay free of man/woman words.
+- QAF: in club names it is a real ق, never a glottal stop (BOBOS: «القناه مش الأناه»). Write القَناة، المُقاولون، and for رنيم «أبو قَير»; say so in the Style box. Check by hear.py.
+- Google Play: testers must get THIS build, not 54.

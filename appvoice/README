@@ -1,0 +1,1 @@
+sources: src/*.flac (ffmpeg back to .wav before clips.py)
