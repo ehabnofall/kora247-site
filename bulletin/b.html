@@ -1,0 +1,41 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><style>
+@font-face{font-family:C;src:url(cairo-arabic-900-normal.woff2);font-weight:900;unicode-range:U+600-6FF,U+200C-200F,U+FE70-FEFF}
+@font-face{font-family:C;src:url(cairo-latin-900-normal.woff2);font-weight:900;unicode-range:U+0-5FF}
+@font-face{font-family:C;src:url(cairo-arabic-700-normal.woff2);font-weight:700;unicode-range:U+600-6FF,U+200C-200F,U+FE70-FEFF}
+@font-face{font-family:C;src:url(cairo-latin-700-normal.woff2);font-weight:700;unicode-range:U+0-5FF}
+*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#0b0203;font-family:C;color:#fff;font-weight:900}
+.a{position:absolute;left:0;right:0}.red{inset:0;background:radial-gradient(95% 60% at 50% 40%,#a3121b 0%,#4a070c 50%,#0b0203 100%)}
+.ray{left:50%;top:40%;right:auto;width:3200px;height:3200px;margin:-1600px;background:repeating-conic-gradient(from -4.5deg,#ff5a5a22 0 9deg,#0000 9deg 18deg);-webkit-mask:radial-gradient(circle,#000,#0008 25%,transparent 55%)}
+.t,.chip,.sc{direction:rtl}.t{text-align:center;white-space:nowrap;line-height:1.35;text-shadow:0 6px 26px #000,0 0 4px #000}.g{color:#ffd21f}
+.chip{text-align:center}.chip span{display:inline-block;min-width:420px;padding:0 54px 12px;height:96px;line-height:86px;font-size:50px;border-radius:48px;background:linear-gradient(#ff3d49,#a90613);border:4px solid #ffd27a;box-shadow:0 14px 34px #000a,inset 0 4px 0 #fff5}
+.cr{position:absolute;width:330px;height:380px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 18px 34px #000c)}.cr img{width:330px;height:380px;object-fit:contain}
+.cr img[src*=hilal]{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 0 10px #fff8)}.sc{position:absolute;width:150px;text-align:center;font-size:190px;line-height:380px;text-shadow:0 8px 30px #000}
+#w i{position:absolute;width:14px;border-radius:8px;background:linear-gradient(#fff,#ff3b46);box-shadow:0 0 20px #ff2e3c}#p i{position:absolute;top:0;width:118px;height:12px;border-radius:6px;background:#fff3;overflow:hidden}#p b{position:absolute;right:0;top:0;height:12px;background:#ffd21f;border-radius:6px}
+#fl{inset:0;background:#fff;z-index:9}
+</style></head><body><div class="a red"></div><div class="a" style="inset:0;overflow:hidden"><div class="a ray"></div></div>
+<div id="N"><img id="lg" src="logo.png" style="position:absolute;left:290px;width:500px;top:96px;filter:drop-shadow(0 12px 24px #000)"><div class="a t" style="top:292px;font-size:46px;font-weight:700;opacity:.85">نشرة الجمعة 1 يناير 2027</div>
+<div class="a chip" id="tg" style="top:416px"><span></span></div><div id="m" class="a" style="top:590px;height:400px"></div>
+<div class="a t" id="t1" style="top:1046px;font-size:104px"></div><div class="a t g" id="t2" style="top:1190px;font-size:122px"></div><div class="a t" id="t3" style="top:1384px;font-size:60px;font-weight:700"></div></div>
+<div id="E"><img id="e0" src="logo.png" style="position:absolute;left:110px;width:860px;top:560px;filter:drop-shadow(0 20px 40px #000)"><div class="a t g" id="e1" style="top:1010px;font-size:132px"></div><div class="a t" id="e2" style="top:1210px;font-size:72px"></div></div>
+<div class="a" id="w" style="top:1540px;height:170px"></div><div class="a" id="p" style="top:1790px"></div><div class="a" id="fl"></div>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),bk=x=>{x=cl(x);return 1+2.4*(x-1)**3+1.4*(x-1)**2};
+const S=[['كأس مصر','ahly','montakhab-suez','2','0','الشحات وبن جديدة','ينقذان الأهلي','بعد 115 دقيقة من القلق'],['الزمالك','zamalek','','','','بدر حامد وحسين السيد','اعتذاران في يوم واحد','والمجلس يدرس الطلب الثاني'],
+['سوق الانتقالات','ahly','fayha','?','','عرض سعودي لبن شرقي','2.8 مليون دولار','في الموسم الواحد'],['سوق الانتقالات','ahly','masry','?','','أحمد رضا','يتفق مع المصري','والأهلي لم يوافق بعد'],
+['كأس مصر للسيدات','ahly','mokawloon','7','0','نادين غازي','خمسة أهداف وحدها','وسيدات الأهلي في نصف النهائي'],['الدوري السعودي','nassr','hilal','0','1','الهلال يكسب','ديربي الرياض','بهدف سلطان مندش']];
+let A,K,V,cur=-9;async function init(a,v){A=a;V=v;K=['I','S1','S2','S3','S4','S5','S6','Z'].map(k=>a[k]-.25);K[0]=0;K.push(a.end+9);
+ $('w').innerHTML=Array.from({length:41},(_,i)=>`<i style="left:${533+(i-20)*24}px"></i>`).join('');$('p').innerHTML=S.map((_,i)=>`<i style="right:${151+i*132}px"><b></b></i>`).join('');
+ const L=[...new Set(S.flatMap(s=>[s[1],s[2]]).filter(Boolean))];await Promise.all(L.map(c=>{const m=new Image;m.src=`c/${c}.png`;return m.decode()}));
+ document.body.insertAdjacentHTML('beforeend','<div id="ft" style="position:absolute;opacity:0;font-size:20px">أ1<span style="font-weight:700">أ1</span></div>');await document.fonts.load('900 90px C','أ1');await document.fonts.load('700 90px C','أ1');await document.fonts.ready}
+const pop=(e,t,d=.34)=>{e.style.opacity=cl(t/.1);e.style.transform=`scale(${.5+.5*bk(t/d)})`};
+function set(n){const s=S[n-1];$('tg').firstChild.textContent=s[0];const im=(c,x)=>`<div class="cr" style="left:${x}px;top:10px"><img src="c/${c}.png"></div>`;
+ $('m').innerHTML=!s[2]?im(s[1],375):im(s[1],690)+im(s[2],60)+(s[3]=='?'?`<div class="sc g" style="left:465px;font-size:220px">؟</div>`:`<div class="sc" style="left:550px;font-size:170px;width:120px">${s[3]}</div><div class="sc g" style="left:490px;width:100px;font-size:110px;line-height:360px">:</div><div class="sc" style="left:410px;font-size:170px;width:120px">${s[4]}</div>`);
+ for(const[i,j]of[['t1',5],['t2',6],['t3',7]]){const e=$(i);e.textContent=s[j];e.style.fontSize={t1:104,t2:122,t3:60}[i]+'px';const r=document.createRange();r.selectNodeContents(e);const w=r.getBoundingClientRect().width/(e.getBoundingClientRect().width/1080);if(w>960)e.style.fontSize=parseFloat(e.style.fontSize)*960/w+'px'}}
+function R(t){let n=0;while(t>=K[n+1])n++;const u=t-K[n],nw=n>0&&n<7;for(const e of['tg','m','t1','t2','t3'])$(e).style.transform='none';if(cur!=n){cur=n;if(nw)set(n)}
+ $('N').style.display=nw?'block':'none';$('E').style.display=nw?'none':'block';document.querySelectorAll('.ray').forEach(r=>r.style.transform=`scale(${1+.03*Math.sin(t*1.1)})`);
+ if(nw){pop($('tg'),u-.02);pop($('m'),u-.1,.4);pop($('t1'),u-.3);pop($('t2'),u-.55);pop($('t3'),u-.85);if(u>.6)$('m').style.transform=`scale(${1+.018*Math.sin((u-.6)*3)})`}
+ else{$('e1').textContent=n?'kora247.online':'نشرة كورة 247';$('e2').textContent=n?'كل التفاصيل على الموقع':'أهم أخبار أول يوم في السنة';$('e1').style.direction=n?'ltr':'rtl';pop($('e0'),n?u:u+.1,.4);pop($('e1'),u-.3);pop($('e2'),u-.6)}
+ const e=V[Math.min(V.length-1,Math.round(t*30))]||0,e2=V[Math.max(0,Math.round(t*30)-2)]||0;[...$('w').children].forEach((b,i)=>{const d=Math.abs(i-20),h=12+150*(d%2?e:e2)*(1-d/22)*(.55+.45*Math.abs(Math.sin(t*9+d*1.3)));b.style.height=h+'px';b.style.top=85-h/2+'px'});
+ $('p').style.display=nw?'block':'none';[...$('p').children].forEach((b,i)=>b.firstChild.style.width=118*(i<n-1?1:i==n-1?cl(u/(K[n+1]-K[n])):0)+'px');
+ $('fl').style.opacity=n?.55*Math.exp(-u*12):0}
+</script></body></html>
