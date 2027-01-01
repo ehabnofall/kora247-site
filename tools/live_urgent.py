@@ -18,4 +18,4 @@ def soon():
     return False
 
 
-print(hashlib.md5(json.dumps([(f["id"], f["status"], f["gh"], f["ga"]) for f in F]).encode()).hexdigest()[:8], 12 if soon() else 25 if on else 120)
+print(hashlib.md5(json.dumps([(f["id"], f["status"], f["gh"], f["ga"]) for f in F]).encode()).hexdigest()[:8], 40 if soon() or on else 120)

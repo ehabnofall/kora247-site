@@ -48,7 +48,8 @@ jobs:
               bash tools/live_sync.sh push || true
               last=$SECONDS; LU=$U
             fi
-            sleep "${NAP:-120}"
+            # while a match is on: every 5 seconds, the app's alerts first (tools/live_fast.py)
+            if [ "${NAP:-120}" -le 60 ]; then python3 tools/live_fast.py "$NAP" || sleep 10; else sleep "$NAP"; fi
           done
           git add live
           if ! git diff --cached --quiet; then

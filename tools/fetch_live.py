@@ -28,6 +28,13 @@ try:      # extra time: our own minute, the API's runs ahead by the length of th
     for f in out["fixtures"]: f["elapsed"] = _mn(f["id"], f["status"], f["elapsed"])
 except Exception as e:
     print("extra time clock:", e)
+# 1a) the app's alerts FIRST (BOBOS 1 Jan 2027: the goal came more than a minute late: they were sent after Facebook, the news and the tables)
+try:
+    if out["fixtures"]:
+        import push_app as _pf
+        print("app pushes (first):", _pf.push(out["fixtures"], get, os.environ.get("ONESIGNAL_API_KEY", "").strip() or None, now.strftime("%Y-%m-%d")))
+except Exception as e:
+    print("app pushes first failed:", e)
 # 1b) Arabic name for every team (ar_names.py first, then automatic transliteration) so no Latin name ever shows
 try:
     import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
