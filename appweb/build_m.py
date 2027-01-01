@@ -4,6 +4,17 @@ from PIL import Image
 H = '/home/claude/gen'
 
 
+def rim(im):
+    """a crest that is dark at its edge (Tottenham, Juventus, Al Hilal) gets a thin white rim, or it disappears on the dark and blue looks; on white nobody sees it"""
+    from PIL import ImageFilter, ImageChops
+    im = im.crop(im.getbbox()); im.thumbnail((150, 150), Image.LANCZOS)
+    b = Image.new('RGBA', (160, 160)); b.paste(im, ((160 - im.width) // 2, (160 - im.height) // 2)); a = b.getchannel('A').point(lambda v: 255 if v > 110 else 0)
+    edge = ImageChops.subtract(a, a.filter(ImageFilter.MinFilter(7))); g = b.convert('L')
+    px = [l for l, e in zip(g.getdata(), edge.getdata()) if e]
+    if not px or sum(l < 90 for l in px) / len(px) < .3: return b
+    w = Image.new('RGBA', b.size, (255, 255, 255, 255)); w.putalpha(a.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(.9))); return Image.alpha_composite(w, b)
+
+
 def make(SITE, stories, tags):
     sys.path.insert(0, f'{SITE}/tools')
     import push_app as P
@@ -15,6 +26,15 @@ def make(SITE, stories, tags):
         o = f"{SITE}/m/c/{c['s']}.webp"
         if not os.path.exists(o):
             im = Image.open(f"{H}/club_logos/{'flag-egypt' if c['s'] == 'egypt' else c['s']}.png").convert('RGBA'); im = im.crop(im.getbbox()); im.thumbnail((200, 200), Image.LANCZOS); im.save(o, quality=88, method=6)
+    # the 132 clubs of the seven big leagues (BOBOS 1 Jan 2027); their crests are not carried inside the app, the phone fetches them
+    os.makedirs(f'{SITE}/m/w', exist_ok=True); big = []
+    for e, w in P.WORLD.items():
+        o = f"{SITE}/m/w/{w[0]}.webp"
+        if not os.path.exists(o): im = Image.open(f"{SITE}/assets/clubs/{w[2] if len(w) > 2 else w[0]}.png").convert('RGBA'); rim(im).save(o, quality=86, method=6)
+        big.append({"e": e, "s": w[0], "a": P.name(e), "l": w[1]})
+    by = {(w[2] if len(w) > 2 else w[0]): w[0] for w in P.WORLD.values()}
+    # names in headlines: long ones only, and never the Saudi ones (الاتحاد، النصر، الهلال are other clubs too); the crests of the card count for all
+    wn = [(c['a'], c['s']) for c in big if c['l'] != 307 and len(c['a']) > 4] + [('كونيا سبور', 'konyaspor'), ('غلطة سراي', 'galatasaray'), ('طرابزون', 'trabzonspor'), ('الأهلي السعودي', by.get('ahli-saudi', '')), ('باريس سان جيرمان', by.get('psg', '')), ('بايرن ميونخ', by.get('bayern', ''))]
     ok = {c['s'] for c in clubs}
     names = sorted(((c['a'], c['s']) for c in clubs), key=lambda x: -len(x[0]))
     extra = [('الشرقية إنبي', 'enppi'), ('البنك الأهلي', 'nbe'), ('الأهلي السعودي', ''), ('الأهلي طرابلس', ''), ('المصري', ''), ('زد', ''), ('القناة', '')]   # plain words: only through the card's own club list
@@ -29,6 +49,7 @@ def make(SITE, stories, tags):
             if n in t:
                 if s: found.append(s)
                 t = t.replace(n, ' ')
+        found += [by[x] for x in (a.get('cardspec') or {}).get('clubs') or [] if x in by and x not in ok] + [s for n, s in wn if s and re.search(r'(?<!\w)[وبل]?%s(?!\w)' % re.escape(n), a['title'])]
         if a.get('section') == 'national' or 'منتخب' in a['title']: found.append('egypt')
         m = re.search(r'<meta property="og:image" content="https://kora247\.online/([^"?]+)', open(f, encoding='utf-8').read())
         rows.append({"i": a['id'], "t": a['title'], "d": a.get('date_ar', ''), "c": sorted(set(found)), "p": m.group(1) if m else '', **({"s": "pros"} if a.get('section') == 'pros' or a['id'] in PROS else {})})
@@ -65,7 +86,7 @@ def make(SITE, stories, tags):
     # real crests or plain discs in the clubs' colours (29 Dec 2026, in case a club or Google Play objects): one word in appweb/CRESTS, «real» or «disc», then publish
     disc = json.load(open(f'{H}/appweb/disc.json')) if open(f'{H}/appweb/CRESTS').read().strip() == 'disc' else None
     json.dump({"on": 1 if disc else 0, "c": disc or {}}, open(f'{SITE}/m/disc.json', 'w'), separators=(',', ':'))
-    js = 'var CLUBS=' + json.dumps(clubs, ensure_ascii=False) + ';\nvar DISC=' + json.dumps(disc, separators=(',', ':')) + ';\n' + js
+    js = 'var CLUBS=' + json.dumps(clubs + big, ensure_ascii=False) + ';\nvar DISC=' + json.dumps(disc, separators=(',', ':')) + ';\n' + js
     for n, s in (('app.css', css), ('app.js', js)): open(f'{SITE}/m/{n}', 'w', encoding='utf-8').write(s)
     ver = lambda s: hashlib.md5(s.encode()).hexdigest()[:8]
     core = ver(open(f'{SITE}/assets/live-core.js', encoding='utf-8').read())

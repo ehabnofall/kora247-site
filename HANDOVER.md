@@ -509,3 +509,9 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 
 - 1 Jan 14:20 UK: GOOGLE APPROVED the closed test (about 2.5 hours after sending). Tester link: https://play.google.com/apps/testing/online.kora247.app ; BOBOS sends it himself. Watch the number of opted-in testers (12 for 14 days without a break). The UK is not in the countries: a tester whose Google account is British sees "not available".
 - 1 Jan 14:36 UK, BOBOS «اه ياريت»: United Kingdom ADDED to the CLOSED TEST ONLY (so he can install on his own devices; Play goes by the country of the Google account, VPN does not help) and sent for review. PRODUCTION must still be «كل العالم ماعدا انجلترا»: untick the UK there.
+
+## CLUBS OF THE BIG LEAGUES IN THE APP (1 Jan 2027, 14:47 UK, BOBOS: «فين باقي فرق الدوريات الكبرى احنا هنهزر»)
+- «بتشجع مين؟» has eight leagues (4 x 2 buttons) and 153 clubs: 21 Egyptian + 132 of England, Spain, Italy, Germany, France, Saudi Arabia, Turkey. Everything works for them: matches in all their competitions, table numbers, news, alerts with the recorded name, widget, lock screen. No new app was needed.
+- List: kora247-site/tools/world_clubs.py (API name -> id of letters and «-» only, league, crest file). Promoted club: add it there + crest in assets/clubs + two recordings. Crests: m/w/<id>.webp, made by build_m.py (rim() = white rim for dark ones, or they vanish on the blue and dark looks).
+- Data: live/world.json every 2 hours (push_app.world), read by the phone only when a big club is followed. push_app.sides(f) = who can follow a match. match_data.light() = numbers of these matches, file only. At most 30 clubs a person (the two Supabase functions take letters and 30/40 clubs).
+- FIXED: /m/ without the Android app (iPhone, browser) was broken since 1 Jan 10:39 («APP.intro» without a phone). Test /m/ without APP too.
