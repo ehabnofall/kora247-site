@@ -60,6 +60,14 @@ if __name__ == "__main__":
         club = sys.argv[2]; M = "https://kora247.online/m/?a=2#match/1612327"; V = "الأهلي %d، القناة %d"
         A, B = "الأهلي ضد القناة", {"hs": "ahly", "as": "canal", "hn": "الأهلي", "an": "القناة"}
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from push_app import clips
+        if club.endswith("+world"):      # three alerts with clubs of the big leagues: their voices come from the site
+            club = club[:-6]
+            for k, t, h, hn, hs, x, xn, xs, m, sub in [("g", "⚽ تجربة: هدف ليفربول!", "Liverpool", "ليفربول", "liverpool", "Real Madrid", "ريال مدريد", "real-madrid", "1 - 2", "د75"),
+                                                       ("s", "🏁 تجربة: انتهت المباراة", "Barcelona", "برشلونة", "barcelona", "Bayern München", "بايرن ميونخ", "bayern", "2 - 3", "النتيجة النهائية"),
+                                                       ("s", "🟢 تجربة: بدأت المباراة", "Atalanta", "أطلانطا", "atalanta", "Juventus", "يوفنتوس", "juventus", "0 - 0", "الشوط الأول")]:
+                y, z = m.split(" - ")
+                print(k, bool(send(k, [club], t, "%s %s، %s %s" % (hn, z, xn, y), M, "w" + hs[:3], ttl=600, card={"hs": hs, "as": xs, "hn": hn, "an": xn, "m": m, "s": sub, "q": clips(k, t, h, x, m)})), flush=True); time.sleep(float(sys.argv[3]))
+            sys.exit()
         for k, t, b, g, m, sub in [("b", "⏰ تجربة: باقي 30 دقيقة", A, "t1", "×", ""), ("l", "📋 تجربة: التشكيل الرسمي", A, "t2", "×", ""), ("s", "🟢 تجربة: بدأت المباراة", A, "t3", "0 - 0", "الشوط الأول"),
                                    ("g", "⚽ تجربة: هدف الأهلي!", V % (1, 0) + " • د23", "t4", "0 - 1", "د23"), ("g", "🚫 تجربة: أُلغي الهدف", V % (0, 0), "t4", "0 - 0", "د24"), ("s", "🏁 تجربة: انتهت المباراة", V % (1, 0), "t5", "0 - 1", "النتيجة النهائية")]:
             print(k, bool(send(k, [club], t, b, M, g, ttl=600, card=dict(B, m=m, s=sub, q=clips(k, t, "Al Ahly", "Olympic El Qanah", m)))), flush=True); time.sleep(float(sys.argv[3]) if len(sys.argv) > 3 else 8)

@@ -76,7 +76,11 @@ SAYS = {"ASC Kara": "asc-kara", "Raja Casablanca": "raja", "Maghreb Fès": "fes"
 
 def clips(kind, title, home, away, mid):
     """the same words as voice(), as ids of the recordings. A club without a recording: only what happened is said"""
-    h, a = (SLUG.get(x) or SAYS.get(x) for x in (home, away))
+    try:
+        from say_world import SAY
+    except Exception:
+        SAY = {}
+    h, a = (SLUG.get(x) or SAYS.get(x) or SAY.get(x) for x in (home, away))
     head = "cancel" if "أُلغي" in title else "goal" if "هدف " in title else "lineup" if kind == "l" else "start" if "بدأت" in title else "end" if "انتهت" in title else "soon"
     if kind == "b" and int((re.findall(r"\d+", title) or [0])[0]) >= 26:
         head = "half"
