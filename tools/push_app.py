@@ -97,7 +97,7 @@ def clips(kind, title, home, away, mid):
     except Exception:
         SAY = {}
     h, a = (SLUG.get(x) or SAYS.get(x) or SAY.get(x) for x in (home, away))
-    head = "cancel" if "أُلغي" in title else "goal" if "هدف " in title else "lineup" if kind == "l" else "start" if "بدأت" in title else "end" if "انتهت" in title else "soon"
+    head = "cancel" if "أُلغي" in title else "goal" if "هدف " in title else "lineup" if kind == "l" else "et-wait" if "انتظار" in title else "et1" if "الإضافي الأول" in title else "et2" if "الإضافي الثاني" in title else "pens" if "بدء ركلات" in title else "start" if "بدأت" in title else "end" if "انتهت" in title else "soon"
     if kind == "b" and int((re.findall(r"\d+", title) or [0])[0]) >= 26:
         head = "half"
     q = "brand _180 " + head
@@ -252,6 +252,13 @@ def events(fixtures, st, get, now, today):
                 c["g"], c["st"] = g, s; continue          # we join a match that is already on: no old news
             if not seen:
                 c["g"] = [0, 0]; add("s", "🟢 بدأت المباراة", "%s ضد %s" % (h, a), "0 - 0", "الشوط الأول")
+            # extra time and penalties, each once (BOBOS 1 Jan 2027: «في انتظار شوطين إضافيين، الشوط الإضافي الأول، الشوط الإضافي الثاني»)
+            el = f.get("elapsed") or 0
+            x = "w" if s == "BT" and not set(c.get("x", "")) & set("12p") else "1" if s == "ET" and el <= 105 and "2" not in c.get("x", "") else "2" if s == "ET" else "p" if s == "P" else ""
+            if x and x not in c.get("x", ""):
+                if seen:
+                    add("s", {"w": "⏳ في انتظار شوطين إضافيين", "1": "🟢 بداية الشوط الإضافي الأول", "2": "🟢 بداية الشوط الإضافي الثاني", "p": "🥅 بدء ركلات الترجيح"}[x], "%s %d، %s %d" % (h, g[0], a, g[1]), "%d - %d" % (g[1], g[0]), {"w": "وقت إضافي", "1": "الشوط الإضافي الأول", "2": "الشوط الإضافي الثاني", "p": "ركلات الترجيح"}[x])
+                c["x"] = c.get("x", "") + x
             if g != c["g"]:
                 up = sum(g) > sum(c["g"])
                 if up:
@@ -272,7 +279,14 @@ def events(fixtures, st, get, now, today):
                     add("g", "🚫 أُلغي الهدف", "%s %d، %s %d" % (h, g[0], a, g[1]), "%d - %d" % (g[1], g[0]), "د%s" % f["elapsed"] if f.get("elapsed") else "")
                 c["g"] = g
             if s in DONE and c.get("st") not in DONE:
-                add("s", "🏁 انتهت المباراة", "%s %d، %s %d" % (h, g[0], a, g[1]), "%d - %d" % (g[1], g[0]), "النتيجة النهائية")
+                pen = ""
+                if s == "PEN":      # the score alone would say a draw
+                    try:
+                        w = ((get("fixtures?id=%s" % k).get("response") or [{}])[0].get("score") or {}).get("penalty") or {}
+                        if w.get("home") is not None: pen = "%s فاز بركلات الترجيح %d-%d" % (ch if w["home"] > w["away"] else ca, max(w["home"], w["away"]), min(w["home"], w["away"]))
+                    except Exception as e:
+                        print("app penalties:", e)
+                add("s", "🏁 انتهت المباراة", "%s %d، %s %d" % (h, g[0], a, g[1]) + (" • " + pen if pen else ""), "%d - %d" % (g[1], g[0]), pen or ("بعد وقت إضافي" if s == "AET" else "النتيجة النهائية"))
             c["st"] = s
     st["ready"] = 1
     for k in [k for k, v in fx.items() if v.get("d", today) < (datetime.datetime.strptime(today, "%Y-%m-%d") - datetime.timedelta(days=2)).strftime("%Y-%m-%d")]:
