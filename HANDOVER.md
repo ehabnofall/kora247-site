@@ -481,3 +481,10 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - App bug fixed (build 54): on Android 13+ the sheet «الإشعارات مقفولة» stayed after he pressed Allow. shots.sh now presses Allow like a person.
 - 1 Jan 2027 09:35 UK (BOBOS: «موسيقى مخصوصة للاخبار وفيديوهاتنا»): his two tracks are now the music of ALL our videos, not only the daily reels: weekly video, its Short, year review, h2h races (weekly/his_music.py replaces the synthesised beds in make_week.py and short.py). Videos already published stay as they are.
 - 1 Jan 2027 09:38 UK: REEL STORIES of today (match day Ahly + morning) done by MAIN: profile, Really ? (facebook.com), 3 Kora247 pages (API). Fast way for the pages, story only: branch `stories` with weekly-clip-01..NN.mp4 (+ dummy weekly files), then `gh workflow run weekly.yml --ref main -f sha=<sha> -f parts=clips,noig`.
+
+## ANNOUNCER VOICE (1 Jan 2027, 10:00 UK)
+- BOBOS heard it and likes it («حلو الصوت ده شغال»). This replaces "do not offer the synthetic voice again" of 25 Dec for THIS voice only.
+- Where: Google AI Studio in his Mac Chrome, aistudio.google.com/generate-speech?model=gemini-3.8-flash-tts, voice "Riko" (free list). Style box: "Native Egyptian male sports news presenter, age 40-45. Deep, rich, authoritative voice. Authentic Cairo Egyptian Arabic accent (ar-EG), hard G for jeem. Confident, energetic but controlled, quick news pace. Not Modern Standard Arabic, no Gulf accent, no Levantine accent."
+- Free, used by hand. The ready Egyptian voices and Voice Design need billing: never turn billing on, never make or ask for a key.
+- Write the script in Egyptian with numbers as words (247 = ميتين سبعة وأربعين). 25 s of speech = about 60 words.
+- IDEA waiting for his yes: one evening bulletin «نشرة كورة 247», 1.5 to 2 min, 6-7 stories, this voice + his music, our own pictures, no match or TV footage. Send it to him before publishing.
