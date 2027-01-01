@@ -14,7 +14,16 @@ def get(path):
 
 out = {"updated": now.strftime("%Y-%m-%d %H:%M"), "errors": {}}
 # 1) all of today's matches worldwide (one call)
-d = get(f"fixtures?date={now:%Y-%m-%d}&timezone=Africa/Cairo")
+# while matches are on, the scores the function kora-live has just asked for are used (at most 20 s old): the calls are for the 5-second watcher
+d, _kl = None, None
+try:
+    with urllib.request.urlopen(urllib.request.Request("https://jhgowslwawyoiqevhivz.supabase.co/functions/v1/kora-live", headers={"User-Agent": "kora247-live"}), timeout=8) as _r:
+        _kl = json.load(_r)
+    if not (_kl.get("source") == "api" and _kl.get("fixtures") and time.time() - (_kl.get("ts") or 0) / 1000 < 20 and str(_kl.get("updated"))[:10] == now.strftime("%Y-%m-%d")): _kl = None
+except Exception as e:
+    print("kora-live:", type(e).__name__); _kl = None
+if not _kl: d = get(f"fixtures?date={now:%Y-%m-%d}&timezone=Africa/Cairo")
+else: d = {"errors": [], "response": []}; print("scores from kora-live, calls left today:", _kl.get("left"))
 out["errors"]["fixtures"] = d.get("errors")
 out["fixtures"] = [{
     "id": f["fixture"]["id"], "time": f["fixture"]["date"][11:16], "status": f["fixture"]["status"]["short"],
@@ -22,6 +31,7 @@ out["fixtures"] = [{
     "country": f["league"]["country"], "round": f["league"].get("round"),
     "home": f["teams"]["home"]["name"], "away": f["teams"]["away"]["name"],
     "gh": f["goals"]["home"], "ga": f["goals"]["away"]} for f in d.get("response", [])]
+if _kl: out["fixtures"] = [{k: f.get(k) for k in ("id", "time", "status", "elapsed", "league_id", "league", "country", "round", "home", "away", "gh", "ga")} for f in _kl["fixtures"]]
 try:      # extra time: our own minute, the API's runs ahead by the length of the break
     import sys as _s0; _s0.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from et_clock import minute as _mn
@@ -63,7 +73,14 @@ except Exception as e:
     print("names failed:", e)
 # 2) Egyptian Premier League table (league 233); try the current season
 season = now.year if now.month >= 8 else now.year - 1
-t = get(f"standings?league=233&season={season}")
+# every 10 minutes is enough: live_tables.py adds the running and just finished matches by itself
+try: _pv = json.load(open("live/data.json"))
+except Exception: _pv = {}
+try: _ta = json.load(open("live/table_at.json"))["t"]
+except Exception: _ta = 0
+_tab = bool(_pv.get("egypt_raw")) and _pv.get("egypt_season") == season and time.time() - _ta < 600
+t = {"errors": {"standings": "kept"}, "response": []} if _tab else get(f"standings?league=233&season={season}")
+if not _tab and t.get("response"): json.dump({"t": int(time.time())}, open("live/table_at.json", "w"))
 out["errors"]["standings"] = t.get("errors")
 rows = []
 for lg in t.get("response", []):
@@ -84,6 +101,7 @@ if not out["fixtures"] and out["errors"].get("fixtures"):
 if not rows and out["errors"].get("standings"):
     out["egypt_table"] = prev.get("egypt_raw") or prev.get("egypt_table", [])
     out["egypt_season"] = prev.get("egypt_season", season)
+if _tab: out["errors"]["standings"] = []
 # 2b) live tables: one more match played from the first whistle, green crest while playing, result added at the final whistle (live_tables.py)
 out["egypt_raw"] = out["egypt_table"]
 try:
