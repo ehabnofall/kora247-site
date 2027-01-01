@@ -7,7 +7,7 @@ H = '/home/claude/gen'
 def rim(im):
     """a crest that is dark at its edge (Tottenham, Juventus, Al Hilal) gets a thin white rim, or it disappears on the dark and blue looks; on white nobody sees it"""
     from PIL import ImageFilter, ImageChops
-    im = im.crop(im.getbbox()); im.thumbnail((150, 150), Image.LANCZOS)
+    im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox()); k = 150 / max(im.size); im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)   # always fills its box: small files came out half size (BOBOS's tablet, 1 Jan 2027)
     b = Image.new('RGBA', (160, 160)); b.paste(im, ((160 - im.width) // 2, (160 - im.height) // 2)); a = b.getchannel('A').point(lambda v: 255 if v > 110 else 0)
     edge = ImageChops.subtract(a, a.filter(ImageFilter.MinFilter(7))); g = b.convert('L')
     px = [l for l, e in zip(g.getdata(), edge.getdata()) if e]
@@ -30,7 +30,7 @@ def make(SITE, stories, tags):
     os.makedirs(f'{SITE}/m/w', exist_ok=True); big = []
     for e, w in P.WORLD.items():
         o = f"{SITE}/m/w/{w[0]}.webp"
-        if not os.path.exists(o): im = Image.open(f"{SITE}/assets/clubs/{w[2] if len(w) > 2 else w[0]}.png").convert('RGBA'); rim(im).save(o, quality=86, method=6)
+        if not os.path.exists(o): n = f"{w[2] if len(w) > 2 else w[0]}.png"; im = Image.open(next(x for x in (f"{H}/club_logos/{n}", f"{SITE}/assets/clubs/{n}") if os.path.exists(x))).convert('RGBA'); rim(im).save(o, quality=86, method=6)   # the big file first
         big.append({"e": e, "s": w[0], "a": P.name(e), "l": w[1]})
     by = {(w[2] if len(w) > 2 else w[0]): w[0] for w in P.WORLD.values()}
     # names in headlines: long ones only, and never the Saudi ones (الاتحاد، النصر، الهلال are other clubs too); the crests of the card count for all
