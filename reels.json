@@ -1,5 +1,36 @@
 [
 {
+"id": "mohamed-salah-ready-fenerbahce-super-cup-5-january-trabzonspor-official-confirms-first-group-training-today-four-days-street-named-after-him-yomra",
+"title": "ناديه يؤكد: محمد صلاح جاهز لفنربخشة.. أربعة أيام تفصله عن أول لقب، وشارع يحمل اسمه ينتظره في طرابزون",
+"h1": "محمد صلاح جاهز<br>لمواجهة فنربخشة",
+"sub": "السوبر التركي، الثلاثاء 5 يناير",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"trabzonspor"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2027-01-01T15:44:17+02:00"
+},
+{
+"id": "marmoush-banned-by-loan-rule-manchester-city-tottenham-sunday-3-january-stops-him-after-brighton-goal-14-runs-16-lost-balls-maresca-35-points",
+"title": "وجد قدمه أخيرًا فأوقفته اللائحة! مرموش ممنوع من مواجهة مانشستر سيتي الأحد بعد هدفه في برايتون",
+"h1": "مرموش ممنوع<br>من مواجهة سيتي",
+"sub": "اللائحة توقفه بعد هدف برايتون",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"tottenham",
+"man-city"
+],
+"club": "",
+"hero": false,
+"section": "pros",
+"time": "2027-01-01T15:44:17+02:00"
+},
+{
 "id": "barcelona-happy-birthday-hamza-abdelkarim-19-candles-lyon-closest-french-report-endrick-path-ajax-out-back-training-january-six-goals-ten-matches-reserves",
 "title": "شموع الرقم 19 ورسالة من برشلونة.. هل يقضي حمزة عبد الكريم بقية الموسم في ليون؟",
 "h1": "برشلونة يهنئ حمزة<br>وليون في الانتظار",
@@ -576,37 +607,5 @@
 "hero": true,
 "section": "league",
 "time": "2026-12-31T09:44:14+02:00"
-},
-{
-"id": "pyramids-defend-egypt-cup-national-bank-today-five-absent-zico-still-pays-last-final-red-card-assem-salah-first-match-el-gazzar-meets-old-ahly-link",
-"title": "بطاقة حمراء من نهائي مايو ما زالت تُدفع اليوم.. بيراميدز يدافع عن الكأس بخمسة غيابات أمام مدرب في يومه الأول",
-"h1": "بيراميدز يدافع عن الكأس<br>بخمسة غيابات",
-"sub": "البنك الأهلي بمدرب جديد اليوم",
-"big": "",
-"tag": "كأس مصر",
-"clubs": [
-"pyramids",
-"nbe"
-],
-"club": "pyramids",
-"hero": false,
-"section": "cup",
-"time": "2026-12-31T09:44:14+02:00"
-},
-{
-"id": "zamalek-last-match-of-2026-sharkia-enppi-cup-today-3pm-awad-returns-goal-instead-of-mahdi-soliman-farag-right-back-mansy-or-sherif",
-"title": "آخر ليلة في 2026 بلا فرصة ثانية.. الزمالك أمام إنبي اليوم، وتغيير منتظر يبدأ من حراسة المرمى",
-"h1": "الزمالك أمام إنبي اليوم<br>آخر ليلة في 2026",
-"sub": "عواد يقترب من حراسة المرمى",
-"big": "",
-"tag": "كأس مصر",
-"clubs": [
-"zamalek",
-"enppi"
-],
-"club": "zamalek",
-"hero": true,
-"section": "cup",
-"time": "2026-12-31T08:44:10+02:00"
 }
 ]
