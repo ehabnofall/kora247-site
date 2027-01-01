@@ -88,7 +88,7 @@ window.K247Sky=function(host,o){o=o||{};
  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?1:0,last=0,slow=0,drawn=0,cx=null,frames=0;
  function seen(){var b=c.getBoundingClientRect();return b.bottom>0&&b.top<(window.innerHeight||900);}
  function draw(){var now=(o.time?o.time():(Date.now()/1000)%7200);if(cx===null)cx=(now*.055)%600;
-  g.uniform1f(U.SX,o.sx||(W<700?.215:.52));g.uniform1f(U.CX,cx);g.uniform1f(U.calm,calm);g.uniform2f(U.R,c.width,c.height);g.uniform1f(U.T,now);N.forEach(function(k){g.uniform1f(U[k],cur[k]);});g.drawArrays(g.TRIANGLES,0,3);}
+  g.uniform1f(U.SX,o.px?o.px/W:o.sx||(W<700?.215:.52));g.uniform1f(U.CX,cx);g.uniform1f(U.calm,calm);g.uniform2f(U.R,c.width,c.height);g.uniform1f(U.T,now);N.forEach(function(k){g.uniform1f(U[k],cur[k]);});g.drawArrays(g.TRIANGLES,0,3);}
  function step(t){if(document.hidden||!cur||!seen())return;var dt=t-last;if(dt<(cur.rain>.01||cur.snow>.01||cur.storm>.01?15:30))return;last=t;
   if(dt<400&&drawn++<240&&drawn>20){if(dt>48)slow++;if(slow>25&&Q>.5){Q*=.7;slow=0;drawn=0;size();}}
   var d=Math.min(dt,100),e=1-Math.exp(-d/900);N.forEach(function(k){cur[k]+=(to[k]-cur[k])*e;});if(cx!==null)cx+=d/1000*(.035+.065*cur.W);draw();}
@@ -110,7 +110,7 @@ function go(){if(!wx||typeof wx.weather_code!=='number')return;
  if(!sky){if(getComputedStyle(h).position==='static')h.style.position='relative';
   [].forEach.call(h.children,function(e){if(getComputedStyle(e).position==='static'){e.style.position='relative';e.style.zIndex='2';}});
   /* the phone app: the sky is drawn at the site's full size and the header shows its top part, with the sun and the moon left of the bell (30 Dec 2026) */
-  sky=K247Sky(h,window.K247APPBOT?{height:function(){return 250;},sx:.0694}:{height:zone});if(!sky)return;H.classList.add('k-skyon');window.K247_SKYON=true;}
+  sky=K247Sky(h,window.K247APPBOT?{height:function(){return 250;},px:28.5}:{height:zone});if(!sky)return;H.classList.add('k-skyon');window.K247_SKYON=true;}
  var l=light(wx),dark=H.getAttribute('data-theme')==='dark';sky.set({code:wx.weather_code,wind:wx.wind_speed_10m,day:l[0],dusk:l[1],dim:dark?.72:1});}
 window.K247_SKY=function(w){wx=w;go();};
 try{var o=JSON.parse(localStorage.getItem('k247-wx')||'null');if(o&&Date.now()-o.t<18e5)wx=o.v;}catch(e){}
