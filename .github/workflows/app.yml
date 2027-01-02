@@ -1,5 +1,5 @@
-name: Android app
-on: { push: { branches: [app] } }
+name: Android app test
+on: { push: { branches: [app-test] } }
 permissions: { contents: write, id-token: write }
 jobs:
   build:
@@ -12,16 +12,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.13' }
       - run: curl -sfo fcm.py https://raw.githubusercontent.com/ehabnofall/kora247-site/main/tools/fcm.py && python3 fcm.py config google-services.json
-      - run: gradle --no-daemon assembleRelease bundleRelease assembleDebug
+      - run: gradle --no-daemon assembleDebug
       - run: |
-          mkdir -p out; cp build/outputs/apk/release/*.apk out/kora247-unsigned.apk; cp build/outputs/bundle/release/*.aab out/kora247-unsigned.aab
-          cp "$(ls -d $ANDROID_HOME/build-tools/3*/lib/apksigner.jar | tail -1)" out/
+          mkdir -p out;
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         continue-on-error: true
         with: { api-level: 34, target: google_apis, arch: x86_64, profile: pixel_6, emulator-options: "-no-window -gpu swiftshader_indirect -noaudio -no-boot-anim", script: "bash shots.sh" }
       - if: always()
         run: |
-          mkdir -p out; cd out; for f in *.apk *.aab; do openssl cms -encrypt -binary -aes256 -stream -outform DER -in $f -out $f.enc ../box.crt; rm $f; done   # sealed: only the main chat can open them
-          git init -q -b app-build; git config user.name Kora247; git config user.email noreply@kora247.online; git add -A; git commit -qm "Build $VCODE"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" app-build
+          mkdir -p out; cd out
+          git init -q -b app-test-out; git config user.name Kora247; git config user.email noreply@kora247.online; git add -A; git commit -qm "Build $VCODE"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" app-test-out
