@@ -1,5 +1,37 @@
 [
 {
+"id": "fifa-registration-ban-seven-egyptian-clubs-13-cases-zamalek-five-mosaddak-808-thousand-dollars-mahalla-escape-wrong-bank-account-toure-ismaily-modern-sport-pharco-january-2027",
+"title": "السوق مفتوح وأقلامهم ممنوعة! 7 أندية مصرية لا تستطيع قيد لاعب واحد.. وثامن نجا بعد أزمة حساب بنكي",
+"h1": "7 أندية مصرية<br>ممنوعة من السوق",
+"sub": "13 قضية، والزمالك أولًا بخمس",
+"big": "",
+"tag": "القيد الشتوي",
+"clubs": [
+"zamalek",
+"ismaily"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2027-01-02T11:43:25+02:00"
+},
+{
+"id": "aliou-dieng-valencia-agree-to-end-contract-after-six-months-12-minutes-league-under-aguirre-hamstring-free-again-mid-january-ahly-source-outside-plans-never-discussed",
+"title": "اختار إسبانيا على الأهلي فلعب 12 دقيقة! فالنسيا ينهي عقد أليو ديانج بعد نصف سنة، والباب القديم مغلق",
+"h1": "فالنسيا ينهي<br>عقد أليو ديانج",
+"sub": "12 دقيقة في الدوري مع أجيري",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"valencia",
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "pros",
+"time": "2027-01-02T11:43:25+02:00"
+},
+{
 "id": "official-egyptian-super-cup-three-clubs-pyramids-masry-20-january-ismailia-suez-canal-stadium-winner-faces-zamalek-doha-27-january-azzam-no-punishment-ahly-invited",
 "title": "رسميًا.. السوبر المصري بثلاثة فرق: بيراميدز والمصري يوم 20، والزمالك ينتظر في الدوحة، ولا عقوبة على الأهلي",
 "h1": "رسميًا: السوبر المصري<br>20 و27 يناير",
@@ -583,36 +615,5 @@
 "hero": true,
 "section": "league",
 "time": "2027-01-01T08:51:37+02:00"
-},
-{
-"id": "zamalek-badr-hamed-returns-head-of-football-sectors-hazem-emam-emad-el-mandouh-deputies-ahmed-gaafar-youth-technical-director-night-of-cup-exit-transfer-ban",
-"title": "ساعات بعد السقوط في الكأس.. الزمالك يعيد رجلًا رحل قبل عام ويسلمه المفتاح الوحيد الذي لا يستطيع فيفا إغلاقه",
-"h1": "رسميًا في الزمالك<br>بدر حامد يعود إلى قطاعات الكرة",
-"sub": "وحازم إمام والمندوه نائبان.. وجعفر للناشئين",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2027-01-01T08:51:37+02:00"
-},
-{
-"id": "ahly-national-bank-agree-mahmoud-el-gazzar-deal-clubs-agreement-player-not-signed-yet-four-and-half-years-second-winter-signing-lost-to-pyramids-hours-before",
-"title": "لعب ضد بيراميدز عصرًا وجاءه الخبر ليلًا: الأهلي يتفق مع البنك على ضم محمود الجزار.. ولم يبق سوى التوقيع",
-"h1": "الأهلي يتفق مع البنك<br>على ضم محمود الجزار",
-"sub": "4 سنوات ونصف.. ولم يبق سوى التوقيع",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"nbe"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-31T20:48:26+02:00"
 }
 ]
