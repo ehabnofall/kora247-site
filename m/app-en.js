@@ -323,6 +323,7 @@ function phoneRows(){if(!APP||!APP.opt)return '';function t(k,i,a,b){return '<bu
 function toast(t){var x=document.createElement('div');x.className='tst';x.setAttribute('role','status');x.textContent=t;document.body.appendChild(x);setTimeout(function(){x.remove();},5000);}
 
 if(APP&&APP.lang)APP.lang(EN?'en':'ar');
+if(APP&&APP.english)APP.english('en-us-x-iog','en-gb-x-rjs');   
 if(APP&&APP.intro){APP.intro('raneem','أنا رنيم، وهقرا التنبيهات من كورا توينتي فور سِفِن.');APP.intro('basel','أنا باسل، وهقرا التنبيهات من كورا توينتي فور سِفِن.');}
 window.k247Say=function(ok){if(!ok)toast(APP.opt('say')?'This voice is not on your phone, so the Arabic voice you have will read':'Your phone has no Arabic voice. Download it from the page that opens, then come back and turn this on');if((route()[0])==='alerts')paint(1);};
 
