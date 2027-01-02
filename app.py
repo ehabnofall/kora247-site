@@ -335,25 +335,12 @@ _sh.copyfile('/home/claude/gen/ticker.js', f'{SITE}/assets/ticker.js')   # movin
 BOTTAG += '<script src="/assets/ticker.js?v=%s" defer></script>\n' % _hl.md5(open('/home/claude/gen/ticker.js', 'rb').read()).hexdigest()[:8]
 NTBAR = '<div id="k-nt" role="region" aria-label="آخر الأخبار" style="position: relative; z-index: 1; height: 38px; overflow: hidden; background: black"></div>\n'
 
-# BOBOS 24 Dec: the WhatsApp ad stands in a fixed card on the home page, right under the social icons (tap the picture = plays with sound)
+# BOBOS 2 Jan 2027: his "coming soon" app picture stands where the WhatsApp video card was (the floating WhatsApp button stays)
+_sh.copy(f'{os.path.dirname(os.path.abspath(__file__))}/soon-app.webp', f'{SITE}/assets/soon-app.webp')
 for _n in ('wa-ad.mp4', 'wa-ad.jpg'):
     _sh.copy(f'{os.path.dirname(os.path.abspath(__file__))}/{_n}', f'{SITE}/assets/{_n}')
 WACARD = """<!--wa-card--><section id="k247-wacard" style="background:#0d0d0f;padding:14px 12px">
-<div style="max-width:720px;margin:0 auto;display:flex;align-items:center;gap:16px;background:linear-gradient(115deg,#0d3a20,#0b2416 55%,#1a0a0c);border:1.5px solid #2fae5a;border-radius:18px;padding:12px;box-shadow:0 8px 26px rgba(0,0,0,.45)">
-<button type="button" id="k247-waplay" aria-label="شاهد الفيديو" style="position:relative;flex:0 0 auto;width:clamp(108px,30vw,150px);aspect-ratio:9/16;padding:0;border:0;border-radius:12px;overflow:hidden;background:#000;cursor:pointer;display:block">
-<video src="/assets/wa-ad.mp4?v=1" poster="/assets/wa-ad.jpg?v=1" muted loop playsinline preload="none" style="width:100%;height:100%;object-fit:cover;display:block"></video>
-<span aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.6);border:2px solid #fff;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#fff" d="M8 5v14l11-7z"/></svg></span></button>
-<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:8px">
-<strong style="font-size:clamp(20px,6vw,30px);font-weight:900;line-height:1.3;color:#fff">كل الكورة على واتساب</strong>
-<span style="font-size:clamp(14px,3.9vw,18px);font-weight:700;line-height:1.7;color:#cfeedd">مواعيد المباريات وجداول الدوريات وآخر الأخبار، مجانًا</span>
-<a id="k247-wacta" href="https://wa.me/447348548385?text=%D8%A7%D8%A8%D8%AF%D8%A3" target="_blank" rel="noopener" style="display:block;line-height:0;margin-top:4px"><img src="/assets/wa-ar.png?v=1" alt="Kora247 على واتس اب" width="480" height="102" style="width:100%;max-width:300px;height:auto;display:block"></a>
-<a href="/share.html" target="_blank" rel="noopener" style="display:block;line-height:0"><img id="k247-share" src="/assets/share-ar.webp?v=1" alt="ابعته لصاحبك" width="560" height="107" style="width:100%;max-width:300px;height:auto;display:block"></a></div></div></section>
-<script>(function(){var n=["447348548385","447348548384","447541303581","447522741504","447522741505","447522741506","447522741507","447522741508","447522741503","447541303580"],a=document.getElementById("k247-wacta"),b=document.getElementById("k247-waplay"),v=b.querySelector("video");
-a.href="https://wa.me/"+n[Math.floor(Math.random()*n.length)]+"?text=%D8%A7%D8%A8%D8%AF%D8%A3";
-try{if(localStorage.getItem("k247lang")==="en"||/[?&]lang=en/.test(location.search)){var i=a.querySelector("img");i.src="/assets/wa-en.png?v=1";i.alt="Kora247 on WhatsApp";i=document.getElementById("k247-share");i.src="/assets/share-en.webp?v=1";i.alt="Share with a friend";}}catch(e){}
-b.onclick=function(){var d=document.createElement("div");d.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.93);display:flex;align-items:center;justify-content:center";
-d.innerHTML='<video src="/assets/wa-ad.mp4?v=1" poster="/assets/wa-ad.jpg?v=1" controls autoplay playsinline style="max-width:96vw;max-height:88vh;border-radius:14px"></video><button type="button" aria-label="إغلاق" style="position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:#c40d12;color:#fff;font:900 22px/1 sans-serif;cursor:pointer">✕</button>';
-function x(e){if(e.target===d||e.target.tagName==="BUTTON")d.remove();}d.onclick=x;document.body.appendChild(d);};})();</script><!--/wa-card-->
+<img src="/assets/soon-app.webp?v=1" alt="تطبيق كورة 247 قادم إليكم قريبًا" width="1440" height="810" style="width:100%;max-width:720px;height:auto;display:block;margin:0 auto;border-radius:18px"></section><!--/wa-card-->
 """
 
 def inject_app():

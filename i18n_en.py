@@ -285,3 +285,4 @@ STR.update({"ميمز الكورة": "Football Memes", "كل الميمز": "All
     "طيارة الدوحة بتنادي.. والأهلي رده جاهز 😂✈️": "The Doha flight is calling.. and Al Ahly have their answer ready 😂✈️"})
 STR.update({"خسرتوا ليه يا زملكاوي؟ 😂": "So why did you lose, Zamalek fan? 😂", "أهلاوي بيتفرج على ماتش الزمالك وبيراميدز 😂": "An Al Ahly fan watching Zamalek v Pyramids 😂",
  "الأهلي اعتذر عن السوبر.. تيجي تلعب مكانه؟ 😂": "Al Ahly pulled out of the Super Cup.. want their place? 😂", "32 دقيقة بدل ضائع.. زي مديري بالظبط 😂": "32 minutes of stoppage time.. just like my boss 😂"})
+STR.update({"تطبيق كورة 247 قادم إليكم قريبًا":"The Kora247 app is coming soon"})

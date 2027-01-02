@@ -616,3 +616,5 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 2 Jan 15:10: the home-screen shortcut reloads itself when he comes back after 10 minutes (app.py, refresh button block); before, it showed the old page until closed.
 ### 2 Jan 15:40 run done
 - Zamalek attack 15 goals in 13 (mental session), final Ahly-Ceramica meeting for Qalawa today. English part 274; next = 275. Nothing official on Qalawa/Gazzar/Tawfik yet.
+### 2 Jan 15:56 (BOBOS): WhatsApp video card on HOME replaced by HIS picture "قريبًا / Coming Soon"
+- app.py WACARD = gen/soon-app.webp only, no link, nothing added. Floating WhatsApp button + bot stay. wa-ad.mp4 stays in assets (share.html uses it). When the app is public on Google Play: ask him for the launch picture and link it to the store.
