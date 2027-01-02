@@ -62,6 +62,22 @@
 "time": "2027-01-02T11:43:25+02:00"
 },
 {
+"id": "who-goes-where-and-for-how-much-january-2027-transfer-market-ahly-abdel-nasser-25-million-gazzar-qalawa-bekham-pyramids-jj-gabriel-real-madrid-richarlison-trabzonspor-de-bruyne-psv",
+"title": "مين هيروح فين وبكام",
+"h1": "مين هيروح<br>فين وبكام",
+"sub": "كل صفقة ورقمها في مكان واحد",
+"big": "",
+"tag": "الانتقالات",
+"clubs": [
+"ahly",
+"real-madrid"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2027-01-02T10:47:32+02:00"
+},
+{
 "id": "official-egyptian-super-cup-three-clubs-pyramids-masry-20-january-ismailia-suez-canal-stadium-winner-faces-zamalek-doha-27-january-azzam-no-punishment-ahly-invited",
 "title": "رسميًا.. السوبر المصري بثلاثة فرق: بيراميدز والمصري يوم 20، والزمالك ينتظر في الدوحة، ولا عقوبة على الأهلي",
 "h1": "رسميًا: السوبر المصري<br>20 و27 يناير",
@@ -599,20 +615,5 @@
 "hero": true,
 "section": "cup",
 "time": "2027-01-01T10:43:45+02:00"
-},
-{
-"id": "ahly-refuse-to-pay-reda-slim-to-leave-january-sale-offer-or-stay-until-contract-ends-june-500000-dollars-price-800000-demand-free-to-sign-now",
-"title": "يريدون رحيله ولا يدفعون ثمن رحيله.. معركة أعصاب بين الأهلي ورضا سليم، والوقت يلعب مع اللاعب",
-"h1": "الأهلي لرضا سليم<br>لا فسخ.. هات عرضًا",
-"sub": "أو البقاء حتى نهاية العقد",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2027-01-01T09:44:16+02:00"
 }
 ]
