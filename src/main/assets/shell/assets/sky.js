@@ -101,7 +101,7 @@ window.K247Sky=function(host,o){o=o||{};
 /* the site: header background = the visitor's weather (app.js keeps it in localStorage k247-wx). No weather or no WebGL = the plain header stays. */
 (function(){
 var h=document.querySelector('header');if(!h||!window.K247Sky||document.getElementById('k-sky'))return;var H=document.documentElement,sky=null,wx=null;
-function zone(){var n=h.querySelector('nav'),t=h.getBoundingClientRect().top;return n?Math.max(120,n.getBoundingClientRect().top-t):h.clientHeight;}
+function zone(){var n=document.getElementById('k-nt')||h.querySelector('nav'),t=h.getBoundingClientRect().top;return n?Math.max(120,n.getBoundingClientRect().top-t):h.clientHeight;}
 function ss(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);}
 /* minutes from sunrise and sunset -> how much day, how much sunset colour */
 function light(w){var n=Date.now()/1000,d=w.is_day?1:0,k=0;if(w.sr&&w.ss){var D=86400,m=function(s){var x=((n-s)%D+D)%D;return(x>D/2?x-D:x)/60;},r=m(w.sr),s=m(w.ss);
