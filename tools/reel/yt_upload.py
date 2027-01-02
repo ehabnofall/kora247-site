@@ -22,7 +22,36 @@ def access_token():
         return json.load(r)["access_token"]
 
 
+# Names searched for in the title and the caption; (found in the text, tag written).
+NAMES = ["الأهلي", "الزمالك", "بيراميدز", "الإسماعيلي", "المصري", "الاتحاد السكندري", "سيراميكا كليوباترا", "سموحة", "غزل المحلة",
+         "المقاولون العرب", "مودرن سبورت", "البنك الأهلي", "زد", "إنبي", "بتروجت", "طلائع الجيش", "الجونة", "حرس الحدود", "وادي دجلة", "كهرباء الإسماعيلية",
+         "منتخب مصر", "محمد صلاح", "عمر مرموش", "إمام عاشور", "مروان عطية", "تريزيجيه", "زيزو", "حسين الشحات", "محمد الشناوي", "سامي قمصان", "قمصان",
+         "ليفربول", "مانشستر سيتي", "مانشستر يونايتد", "آرسنال", "تشيلسي", "ليدز", "إيفرتون", "برشلونة", "ريال مدريد", "أتلتيكو مدريد", "بايرن ميونخ",
+         "يوفنتوس", "ميلان", "إنتر", "نابولي", "باريس سان جيرمان", "الدوري المصري", "كأس مصر", "كأس الرابطة", "السوبر المصري", "دوري أبطال أفريقيا",
+         "الكونفدرالية", "دوري أبطال أوروبا", "الدوري الإنجليزي", "الدوري الإسباني", "الدوري الإيطالي", "الدوري الألماني", "الدوري الفرنسي",
+         "الانتقالات", "كرة السلة", "الكرة النسائية"]
+
+
+def video_tags(title, description, tags):
+    """Tags of THIS video (BOBOS, 2 Jan 2027): its hashtags, the clubs, players and competitions named in it, then the channel's own.
+    A club that is not in the video is never a tag. YouTube allows 500 characters in all (a tag with a space counts 2 more)."""
+    import re
+    text = " " + re.sub(r"https?://\S+", " ", title + " \n " + description) + " "
+    has = lambda n: re.search(r"(?<![\w])[وفبل]?" + re.escape(n) + r"(?![\w])", text.replace("_", " "))
+    out = [h.replace("_", " ") for h in re.findall(r"#(\w+)", text)] + [n for n in NAMES if has(n)]
+    out += [t for t in tags if t not in NAMES or has(t)]
+    out += ["Kora247", "كورة 247", "الكرة المصرية", "أخبار الكرة المصرية", "كرة القدم", "أخبار الرياضة", "Egyptian football"]
+    good, used, seen = [], 0, set()
+    for t in out:
+        n = len(t) + (2 if " " in t else 0) + 1
+        if t.lower() in seen or len(t) < 2 or used + n > 480: continue
+        seen.add(t.lower()); good.append(t); used += n
+    return good
+
+
 def upload(path, title, description, tags):
+    tags = video_tags(title, description, tags)
+    print("tags:", " | ".join(tags))
     tok = access_token()
     meta = {
         "snippet": {"title": title[:100], "description": description[:4900], "tags": tags,
