@@ -329,6 +329,10 @@ BOTTAG += '<script src="/assets/sky.js?v=%s" defer></script>\n' % _hl.md5(open('
 _sh.copyfile('/home/claude/gen/sounds.js', f'{SITE}/assets/sounds.js')   # the app's sounds on the home-screen shortcut
 BOTTAG += '<script src="/assets/sounds.js?v=%s" defer></script>\n' % _hl.md5(open('/home/claude/gen/sounds.js', 'rb').read()).hexdigest()[:8]
 
+_sh.copyfile('/home/claude/gen/ticker.js', f'{SITE}/assets/ticker.js')   # moving news line under the header, as in the app (2 Jan 2027); its headlines: assets/ticker.json (appweb/build_m.py)
+BOTTAG += '<script src="/assets/ticker.js?v=%s" defer></script>\n' % _hl.md5(open('/home/claude/gen/ticker.js', 'rb').read()).hexdigest()[:8]
+NTBAR = '<div id="k-nt" role="region" aria-label="آخر الأخبار" style="position: relative; z-index: 1; height: 38px; overflow: hidden; background: black"></div>\n'
+
 # BOBOS 24 Dec: the WhatsApp ad stands in a fixed card on the home page, right under the social icons (tap the picture = plays with sound)
 for _n in ('wa-ad.mp4', 'wa-ad.jpg'):
     _sh.copy(f'{os.path.dirname(os.path.abspath(__file__))}/{_n}', f'{SITE}/assets/{_n}')
@@ -404,7 +408,9 @@ def inject_app():
         s = s.replace('<a href="about.html" style="color: #cfcfcf">من نحن</a>', APPLINK + '<a href="about.html" style="color: #cfcfcf">من نحن</a>', 1)
     s = re.sub(r'<a id="k247-wa".*?</script>\n', '', s, flags=re.S)
     if '</body>' in s:
-        s = re.sub(r'<script src="/assets/(?:bot|sky)\.js[^>]*></script>\n', '', s)
+        s = re.sub(r'<script src="/assets/(?:bot|sky|sounds|ticker)\.js[^>]*></script>\n', '', s)
+        if 'id="k-nt"' not in s and '<header' in s and '<nav' in s[s.index('<header'):]:
+            _k = s.index('<nav', s.index('<header')); s = s[:_k] + NTBAR + s[_k:]
         s = s.replace('</body>', WABTN + (BOTTAG if '<header' in s else '') + '</body>', 1)
     s = _defer_old_video(s)
     open(f, 'w', encoding='utf-8').write(s)

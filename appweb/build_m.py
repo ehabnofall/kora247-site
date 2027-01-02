@@ -77,6 +77,7 @@ def make(SITE, stories, tags):
                 if not os.path.exists(f'{SITE}/{o}'): im = Image.open(f'{SITE}/{g}').convert('RGB'); im.thumbnail((720, 720), Image.LANCZOS); im.save(f'{SITE}/{o}', quality=78, method=6)
         elif 'q' in r: q['q'] = r['q']
         enr.append(q)
+    json.dump({'ar': [[x['i'], x['t']] for x in rows[:12]], 'en': [[x['i'], x['t']] for x in enr[:12]]}, open(f'{SITE}/assets/ticker.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))   # the site's moving line
     json.dump(enr, open(f'{SITE}/m/news-en.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     old = [x for x in os.listdir(f'{SITE}/m/p') if x not in keep]
     for x in sorted(old, key=lambda x: os.path.getmtime(f'{SITE}/m/p/{x}'))[:-60]: os.remove(f'{SITE}/m/p/{x}')      # the last 60 stay: a phone may still hold the list before

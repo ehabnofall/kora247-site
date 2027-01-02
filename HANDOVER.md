@@ -611,3 +611,4 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 2 Jan 14:45, BOBOS: bell + language buttons lower, on the line of the logo's foot and the bot's feet, same gap to the logo as the bot (app.css, last block). Switch proven on an Android emulator (branch app-test, output app-test-out; dummy google config).
 ### 2 Jan 14:40 run done (BOBOS sent the Super Cup story himself)
 - Ahly not excluded from the next Super Cup; Tawfik MRI THIS EVENING (result goes into the news + evening video), Koka expected at left back v Gouna. English part 273; next = 274. Qalawa/Gazzar not official.
+- 2 Jan 14:55, BOBOS: the app's moving news line is on the WEBSITE too, under the sky header on every page: ticker.js, strip NTBAR + tag in app.py, headlines assets/ticker.json (build_m.py, 12 newest, Arabic and English). sky.js measures the sky down to the strip.
