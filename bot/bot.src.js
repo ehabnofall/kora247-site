@@ -1,7 +1,7 @@
 // Kora247 site bot (26 Dec 2026, BOBOS). Answers ONLY from our own site files: live/data.json (+ kora-live), live/tables.json, search.json. No outside AI, no key, no cost.
 // Built by gen/bot/make_bot.py (it fills NAMES and LEAGUES). Animations: assets/bot/*.webp cut from BOBOS's own video.
 (function(){'use strict';
-var en=false;try{en=localStorage.getItem('k247lang')==='en'||/[?&]lang=en/.test(location.search);}catch(e){}
+var en=false;try{en=localStorage.getItem('k247lang')==='en'||/[?&]lang=en/.test(location.search);}catch(e){}if(window.K247APPEN!==undefined)en=window.K247APPEN;
 if(window.K247BOT)return;window.K247BOT=1;
 function S(a,e){return en?e:a;}
 var A='/assets/bot/',V='?v=3',NAMES=en?__NAMESEN__:__NAMES__,CR=__CR__,COMP=en?__COMPEN__:__COMP__;

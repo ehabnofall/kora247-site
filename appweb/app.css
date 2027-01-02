@@ -109,3 +109,13 @@ img.er{opacity:0}
 /* taller header so the sky can be seen as on the site (BOBOS 30 Dec 2026: «مش حلو زي اللي على الموقع») */
 .k #top>img{height:68px;width:auto;top:16px}.k #kb#kb{right:36px}@media(max-width:375px){.k #top>img{height:56px;top:22px}.k #kb#kb{width:70px;height:79px;top:12px;right:38px}}
 .hv{font-size:14px;font-weight:700;margin-top:5px;color:#fff}
+
+/* ENGLISH (2 Jan 2027): the same screens as in a mirror; html[dir=ltr] */
+.lgb{display:block;margin:0 auto 8px;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:22px;background:var(--card);font-weight:900;font-size:15px}
+[dir=ltr] h2{border-right:0;border-left:5px solid var(--red);padding:0 0 0 10px}[dir=ltr] .k h2,[dir=ltr].k h2{border:0;border-bottom:2px solid var(--p2);border-radius:12px 0 0 0;padding:3px 0 4px 14px;background:linear-gradient(to right,var(--p1) 0,var(--p2) 190px,var(--p3) 191px,transparent)}[dir=ltr].k .tx h2,[dir=ltr].k .tx h3{background:none;border:0;padding:0}
+[dir=ltr] .dot{margin:0 6px 0 0}[dir=ltr] .m>span{text-align:left}[dir=ltr] .m>span:last-child{text-align:right}[dir=ltr] .ev img{margin:0 0 0 auto}[dir=ltr] .xi h3 em{margin:0 0 0 auto}
+[dir=ltr] td.t,[dir=ltr] .tx td,[dir=ltr] .row,[dir=ltr] .sv,[dir=ltr] .wg button:first-child,[dir=ltr] .lks .pv{text-align:left}[dir=ltr] .wg{padding:9px 4px 9px 11px}[dir=ltr] .lk i{margin:0 0 0 4px}
+[dir=ltr] .tg::after{right:auto;left:4px;transition:left .15s}[dir=ltr] .tg.on::after{right:auto;left:28px}
+[dir=ltr].k #top .en{margin:0 35px 0 auto}[dir=ltr] #top.sub{padding:0 14px 0 0}[dir=ltr] #top.sub .bk{padding:0 0 0 3px}[dir=ltr] #top .bk svg{transform:scaleX(-1)}[dir=ltr] #kb#kb{right:auto;left:36px}@media(max-width:375px){[dir=ltr] #kb#kb{right:auto;left:38px}}
+[dir=ltr] #nt>div{animation-name:nte}@keyframes nte{to{transform:translateX(calc(-1*var(--w)))}}
+[dir=ltr] .tx.in th:nth-child(2){text-align:left!important}[dir=ltr] .tx td img{margin:0 7px 0 0!important}

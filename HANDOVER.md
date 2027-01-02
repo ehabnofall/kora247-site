@@ -600,3 +600,9 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 
 ### 2 Jan 13:40 run done
 - Yasser Ibrahim renewal talks (Ahly), Marmoush 7th worst signing (pros). English part 272; next = 273. Ahly/Zamalek pages: nothing new since last night. Tawfik scan result NOT out yet; Qalawa and Gazzar NOT official: noon video stays correct.
+
+### 2 Jan 14:10 Cairo: THE APP IN ENGLISH (BOBOS: «اوك ابتدي»)
+- One structure: app.js stays the only code. build_m.py makes m/app-en.js from it with the words in appweb/en_app.py (a new Arabic phrase needs its English there, the build prints «app phrases without English»), plus m/news-en.json. Language kept in localStorage k247app-lang; switch in «المزيد» and on the first screen. Arabic is the default. No new APK needed (shell.json carries app-en.js).
+- Pages and stories are turned with the site's lang-en.json + en-news/<id>.json. Mirror rules for English = end of app.css ([dir=ltr]).
+- Still Arabic: alerts, voice, widget, videos, the articles of /maqalat, meme pictures. 
+- TO DO tonight after the last match (never during matches): tools/push_app.py lines 340-341 add the Latin player name as 4th element ([num, ar, pos, latin]; bench [num, ar, "", latin]) so English line-ups show English names; app.js already reads p[3].
