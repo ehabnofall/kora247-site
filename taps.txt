@@ -1,0 +1,16 @@
+tap الأهلي 885 1234
+tap المصري 541 1664
+tap يلا بينا 540 2121
+tap Allow 540 1304
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="voice">basel</string>
+    <boolean name="o_say" value="true" />
+    <string name="t">ahly:glbn,masry:g</string>
+    <string name="en_basel">en-gb-x-rjs</string>
+    <string name="intro_raneem">أنا رنيم، وهقرا التنبيهات من كورا توينتي فور سِفِن.</string>
+    <string name="en_raneem">en-us-x-iog</string>
+    <boolean name="ls" value="true" />
+    <string name="intro_basel">أنا باسل، وهقرا التنبيهات من كورا توينتي فور سِفِن.</string>
+    <set name="on" />
+</map>

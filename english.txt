@@ -1,0 +1,4 @@
+01-02 15:43:42.037  7350  7676 I Kora247 : english said by en-us-x-iog-network true: Kora twenty-four seven. Goal! Al Ahly, one. El Gouna, nil.
+01-02 15:43:51.887  7350  7676 I Kora247 : english said by en-us-x-iog-network true: Kora twenty-four seven. Full-time. Al Ahly, two. El Gouna, one.
+01-02 15:44:01.500  7350  7676 I Kora247 : english said by en-us-x-iog-network true: Kora twenty-four seven. 30 minutes to go. Al Ahly against El Gouna.
+01-02 15:44:16.248  7350  7676 I Kora247 : english said by en-us-x-iog-network true: Kora twenty-four seven. News. Only Two Points Lost out of 39: Pyramids Return to Training Tonight, and Al Mokawloon Come Without the Star They Sold

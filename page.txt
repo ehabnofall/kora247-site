@@ -1,0 +1,28 @@
+01-02 15:36:29.545  2377  2540 E Kora247 : preview
+01-02 15:36:29.545  2377  2540 E Kora247 : java.lang.IllegalArgumentException: width and height must be > 0
+01-02 15:36:29.545  2377  2540 E Kora247 : 	at android.graphics.Bitmap.createBitmap(Bitmap.java:1197)
+01-02 15:36:29.545  2377  2540 E Kora247 : 	at android.graphics.Bitmap.createBitmap(Bitmap.java:1163)
+01-02 15:36:29.545  2377  2540 E Kora247 : 	at android.graphics.Bitmap.createBitmap(Bitmap.java:1111)
+01-02 15:36:29.545  2377  2540 E Kora247 : 	at android.graphics.Bitmap.createBitmap(Bitmap.java:1070)
+01-02 15:36:29.545  2377  2540 E Kora247 : 	at online.kora247.app.MatchesWidget.row(MatchesWidget.java:113)
+01-02 15:36:29.545  2377  2540 E Kora247 : 	at online.kora247.app.MatchesWidget.build(MatchesWidget.java:91)
+01-02 15:36:29.545  2377  2540 E Kora247 : 	at online.kora247.app.WidgetPreview.lambda$onCreate$1(WidgetPreview.java:9)
+01-02 15:36:29.545  2377  2540 E Kora247 : 	at online.kora247.app.WidgetPreview.$r8$lambda$J9L3_pTer1b8-YhW9fAvixmqKpE(Unknown Source:0)
+01-02 15:36:29.545  2377  2540 E Kora247 : 	at online.kora247.app.WidgetPreview$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+01-02 15:36:29.545  2377  2540 E Kora247 : 	at java.lang.Thread.run(Thread.java:1012)
+01-02 15:37:59.003  2377  2377 I Kora247 : +gouna-x
+01-02 15:37:59.590  2377  2377 I Kora247 : +ahly-x
+01-02 15:38:00.043  2377  2377 I Kora247 : +gouna-x
+01-02 15:38:00.278  2377  2377 I Kora247 : +ahly-x
+01-02 15:38:47.813  6323  6323 I Kora247 : +ahly-l
+01-02 15:38:48.537  6323  6323 I Kora247 : +masry-x
+01-02 15:38:48.754  6323  6323 I Kora247 : +ahly-n
+01-02 15:38:48.978  6323  6323 I Kora247 : +masry-g
+01-02 15:38:49.186  6323  6323 I Kora247 : +ahly-b
+01-02 15:38:49.373  6323  6323 I Kora247 : +ahly-g
+01-02 15:38:49.622  6323  6323 I Kora247 : +ahly-x
+01-02 15:39:35.819  6323  6911 I Kora247 : voice raneem 3890 ms, missing 0: intro
+01-02 15:39:41.972  6323  6911 I Kora247 : voice said 186720 of 186720, heard 0
+01-02 15:39:51.099  6323  6932 I Kora247 : voice basel 3780 ms, missing 0: intro
+01-02 15:39:57.274  6323  6932 I Kora247 : voice said 181440 of 181440, heard 0
+01-02 15:41:53.173  7350  7462 I Kora247 : screens: java.net.UnknownHostException: Unable to resolve host "kora247.online": No address associated with hostname

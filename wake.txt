@@ -1,0 +1,5 @@
+  mWakefulness=Awake
+01-02 15:39:35.819  6323  6911 I Kora247 : voice raneem 3890 ms, missing 0: intro
+01-02 15:39:41.972  6323  6911 I Kora247 : voice said 186720 of 186720, heard 0
+01-02 15:39:51.099  6323  6932 I Kora247 : voice basel 3780 ms, missing 0: intro
+01-02 15:39:57.274  6323  6932 I Kora247 : voice said 181440 of 181440, heard 0
