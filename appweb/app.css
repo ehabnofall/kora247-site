@@ -111,7 +111,7 @@ img.er{opacity:0}
 .hv{font-size:14px;font-weight:700;margin-top:5px;color:#fff}
 
 /* ENGLISH (2 Jan 2027): the same screens as in a mirror; html[dir=ltr] */
-.lgb{display:block;margin:0 auto 8px;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:22px;background:var(--card);font-weight:900;font-size:15px}
+.lgb{display:block;margin:0 auto 6px}.lgb img{display:block;width:64px;height:64px}
 [dir=ltr] h2{border-right:0;border-left:5px solid var(--red);padding:0 0 0 10px}[dir=ltr] .k h2,[dir=ltr].k h2{border:0;border-bottom:2px solid var(--p2);border-radius:12px 0 0 0;padding:3px 0 4px 14px;background:linear-gradient(to right,var(--p1) 0,var(--p2) 190px,var(--p3) 191px,transparent)}[dir=ltr].k .tx h2,[dir=ltr].k .tx h3{background:none;border:0;padding:0}
 [dir=ltr] .dot{margin:0 6px 0 0}[dir=ltr] .m>span{text-align:left}[dir=ltr] .m>span:last-child{text-align:right}[dir=ltr] .ev img{margin:0 0 0 auto}[dir=ltr] .xi h3 em{margin:0 0 0 auto}
 [dir=ltr] td.t,[dir=ltr] .tx td,[dir=ltr] .row,[dir=ltr] .sv,[dir=ltr] .wg button:first-child,[dir=ltr] .lks .pv{text-align:left}[dir=ltr] .wg{padding:9px 4px 9px 11px}[dir=ltr] .lk i{margin:0 0 0 4px}
@@ -120,6 +120,6 @@ img.er{opacity:0}
 [dir=ltr] #nt>div{animation-name:nte}@keyframes nte{to{transform:translateX(calc(-1*var(--w)))}}
 [dir=ltr] .tx.in th:nth-child(2){text-align:left!important}[dir=ltr] .tx td img{margin:0 7px 0 0!important}
 /* language button beside the bell (BOBOS 2 Jan 2027); the two together are as wide as the bot and as far from the edge, so the header stays a mirror */
-.k #top .en{position:absolute;left:34px;top:26px;width:72px;min-width:0;margin:0;direction:ltr;display:flex;justify-content:space-between;align-items:center}[dir=ltr].k #top .en{left:auto;right:34px;margin:0;flex-direction:row-reverse}
-.k #top .en button{min-width:0;width:36px;height:48px;padding:0;display:flex;align-items:center;justify-content:center}#lg b{display:block;width:34px;height:34px;line-height:31px;border:1.5px solid #fff;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:14px;font-weight:900;text-align:center}#lg[lang=ar] b{font-size:19px;line-height:28px}
-@media(max-width:375px){.k #top .en{left:32px;width:64px}[dir=ltr].k #top .en{left:auto;right:32px}.k #top .en button{width:32px}#lg b{width:31px;height:31px;line-height:28px}#lg[lang=ar] b{line-height:25px}}
+.k #top .en{position:absolute;left:30px;top:26px;width:75px;min-width:0;margin:0;direction:ltr;display:flex;justify-content:space-between;align-items:center}[dir=ltr].k #top .en{left:auto;right:30px;margin:0;flex-direction:row-reverse}
+.k #top .en button{min-width:0;width:36px;height:48px;padding:0;display:flex;align-items:center;justify-content:center}.k #top .en img{position:static;transform:none;width:36px;height:36px}
+@media(max-width:375px){.k #top .en{left:28px;width:66px}[dir=ltr].k #top .en{left:auto;right:28px}.k #top .en button{width:32px}.k #top .en img{width:32px;height:32px}}

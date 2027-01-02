@@ -9,6 +9,7 @@ CLUBS = {'pyramids': 'Pyramids', 'ahly': 'Al Ahly', 'zamalek': 'Zamalek', 'ittih
 # whole pieces of the code, before the words
 RAW = {"</b>هدف</span>": "</b>Goals</span>", "</b>لعب</span>": "</b>Played</span>", "'باقي يوم و'+ar(h)+' ساعة'": "'In 1 day, '+ar(h)+' h'", "'الميم'": "'this meme'", "'الخبر'": "'this story'"}
 W = {
+'اقفل التطبيق وافتحه تاني واللغة هتتغير': 'Close the app and open it again to change the language',
 '⚽ الأهداف': '⚽ Goals', '👕 التشكيل': '👕 Line-up', '⏰ قبل الماتش': '⏰ Before the match', '🏁 البداية والنهاية': '🏁 Start and end', '📰 الأخبار': '📰 News',
 'الدوري المصري': 'Egyptian League', 'كأس مصر': 'Egypt Cup', 'كأس الرابطة': 'League Cup', 'دوري أبطال أفريقيا': 'CAF Champions League', 'الكونفدرالية الأفريقية': 'CAF Confederation Cup', 'دوري أبطال أوروبا': 'Champions League',
 'الدوري الأوروبي': 'Europa League', 'الدوري الإنجليزي': 'Premier League', 'كأس الرابطة الإنجليزية': 'English League Cup', 'كأس الاتحاد الإنجليزي': 'FA Cup', 'كأس ملك إسبانيا': 'Copa del Rey', 'كأس إيطاليا': 'Coppa Italia',
