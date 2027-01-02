@@ -591,3 +591,9 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 13:12 Cairo: BOBOS: JJ Gabriel was read with a hard G in the video = wrong. RULE: the hard Egyptian G is for Arabic words and names with ج; English names/initials keep their English sound: type them in Latin letters in AI Studio (Jay Jay Gabriel). Line re-recorded, video re-rendered (37.6 s), sent; still waits for his yes to post.
 - BOBOS asked if the app has a language switch: NO, app /m/ is Arabic only (the site has English). Not ordered yet.
 - 13:13 Cairo, BOBOS: «جي جي بيتكتب اسمه مرتين فوق بعض». RULE for d.py videos: a name or sentence is on screen ONCE. If the big title or the name plate shows it, leave that phrase empty in `w` (''). Fixed in the transfers video and in the 16:00 video (branch reels + story copy replaced). Transfers video still waits for his yes to post.
+- 13:26 Cairo, BOBOS on captions of EVERY video: «انت بتحط التفاصيل في الكابشن طب اتفرج على الفيديو ليه ما انا قريت اللي فيه». RULE: a video caption only TEASES (questions, half a surprise, «اتفرج للآخر»); never the answers, prices or who went where.
+- 13:24 BOBOS said YES to post the transfers video: 3 pages + Instagram + YouTube + linked stories (pages, Really ?) + his own profile («وعندي كمان»).
+
+### 2 Jan 13:45 Cairo: transfers video is out everywhere
+- Big page reel 2312926129659072, Kora247 Online 2441327646271688, Kora247Online 1656036342400408, Instagram 18127236311051028, YouTube Short qYg9WcwPX80, YouTube video xi_mN5Ce7jo.
+- Stories with the article link: 3 pages + Instagram + Really ?. His profile: story + feed share of the big page's reel. Do NOT post it again.
