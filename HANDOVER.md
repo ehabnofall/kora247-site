@@ -618,3 +618,5 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - Zamalek attack 15 goals in 13 (mental session), final Ahly-Ceramica meeting for Qalawa today. English part 274; next = 275. Nothing official on Qalawa/Gazzar/Tawfik yet.
 ### 2 Jan 15:56 (BOBOS): WhatsApp video card on HOME replaced by HIS picture "قريبًا / Coming Soon"
 - app.py WACARD = gen/soon-app.webp only, no link, nothing added. Floating WhatsApp button + bot stay. wa-ad.mp4 stays in assets (share.html uses it). When the app is public on Google Play: ask him for the launch picture and link it to the store.
+### 2 Jan 16:40 run
+- Noon reel OK (hand-made cut, Instagram 18117867980233938, Shorts bEZEr3vJM9w + video sM_G9ljKMRE). Stories: Bakrar leaves ($2m), Pyramids 2 points lost of 39. English part 275; next = 276. No result yet for women's cup Zamalek v Degla; Qalawa not official; Tawfik MRI not out.
