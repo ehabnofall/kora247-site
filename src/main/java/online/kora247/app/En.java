@@ -13,7 +13,8 @@ class En {
   /** a woman's and a man's voice, in the same order as رنيم and باسل; Google keeps each twice: -network (natural, needs the internet) and -local */
   static final String[] WOMAN = {"en-gb-x-gba", "en-gb-x-gbc", "en-gb-x-gbg", "en-us-x-sfg", "en-us-x-tpf"}, MAN = {"en-gb-x-rjs", "en-gb-x-gbb", "en-gb-x-gbd", "en-us-x-iom", "en-us-x-tpd"};
   static List<Voice> voices(Context c, TextToSpeech t) { List<Voice> l = new ArrayList<>(); try { Map<String, Voice> m = new HashMap<>(); Set<Voice> all = t.getVoices(); if (all != null) for (Voice v : all) m.put(v.getName(), v);
-      for (String b : "basel".equals(Loud.who(c)) ? MAN : WOMAN) for (String k : new String[]{"-network", "-local"}) if (m.containsKey(b + k)) l.add(m.get(b + k)); } catch (RuntimeException e) { /* an engine without a list */ } return l.size() > 3 ? l.subList(0, 3) : l; }
+      List<String> names = new ArrayList<>(Arrays.asList("basel".equals(Loud.who(c)) ? MAN : WOMAN)); String own = Prefs.p(c).getString("en_" + Loud.who(c), ""); if (!own.isEmpty()) { names.remove(own); names.add(0, own); }
+      for (String b : names) for (String k : new String[]{"-network", "-local"}) if (m.containsKey(b + k)) l.add(m.get(b + k)); } catch (RuntimeException e) { /* an engine without a list */ } return l.size() > 3 ? l.subList(0, 3) : l; }
   static void speak(Context c, String text) { synchronized (Loud.LINE) { CountDownLatch up = new CountDownLatch(1); int[] ok = {-9}; TextToSpeech[] v = new TextToSpeech[1];
     try { String g = "com.google.android.tts"; boolean has = false; try { has = c.getPackageManager().getApplicationInfo(g, 0).enabled; } catch (android.content.pm.PackageManager.NameNotFoundException e) { /* the phone's own voice */ }
       TextToSpeech.OnInitListener r = s -> { ok[0] = s; up.countDown(); }; v[0] = has ? new TextToSpeech(c.getApplicationContext(), r, g) : new TextToSpeech(c.getApplicationContext(), r);

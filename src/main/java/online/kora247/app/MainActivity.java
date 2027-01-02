@@ -74,6 +74,8 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void voice(String n) { if (!"raneem".equals(n) && !"basel".equals(n)) return; Prefs.p(MainActivity.this).edit().putString("voice", n).commit(); Loud.first(MainActivity.this); }
     /** the language of the screens; alerts, widget, lock screen and the voice follow it */
     @JavascriptInterface public void lang(String l) { if (!"en".equals(l) && !"ar".equals(l) || l.equals(Prefs.p(MainActivity.this).getString("lang", "ar"))) return; Prefs.p(MainActivity.this).edit().putString("lang", l).commit(); runOnUiThread(() -> { if (!no()) PushMessage.channels(MainActivity.this); MatchesWidget.later(MainActivity.this, 500); }); }
+    /** the English voices BOBOS chose (Google names without -network/-local): written in gen/appweb/app.js, so they can change with no new app */
+    @JavascriptInterface public void english(String woman, String man) { if (woman != null && man != null && woman.matches("[a-z-]{6,20}") && man.matches("[a-z-]{6,20}")) Prefs.p(MainActivity.this).edit().putString("en_raneem", woman).putString("en_basel", man).apply(); }
     /** «subscriptions made / wanted»: is this phone signed up with Google for its alerts */
     @JavascriptInterface public String signed() { java.util.Set<String> want = PushMessage.want(MainActivity.this), have = Prefs.own(MainActivity.this).getStringSet("have", new java.util.HashSet<>()); int n = 0; for (String t : want) if (have.contains(t)) n++; if (n < want.size()) PushMessage.topics(getApplicationContext()); return n + "/" + want.size(); }
     /** an alert made by the phone itself, 8 seconds later: he can lock the screen first */
