@@ -1,6 +1,6 @@
 mkdir -p out; S(){ adb exec-out screencap -p > out/$1.png; }
 adb logcat -G 8M; adb install -r build/outputs/apk/debug/*.apk; adb shell pm grant online.kora247.app android.permission.POST_NOTIFICATIONS
-
+adb shell am start -n online.kora247.app/.VoiceList; for i in $(seq 25); do sleep 8; adb logcat -d | grep -q 'vl END' && break; done; mkdir -p out/voices; for f in $(adb shell run-as online.kora247.app ls files | tr -d '\r' | grep '^v_'); do adb exec-out run-as online.kora247.app cat files/$f > out/voices/$f; done
 adb shell am start -n online.kora247.app/.EnPreview --es l en; for i in $(seq 14); do sleep 8; adb logcat -d | grep -q 'en END' && break; done; S en-heads; adb logcat -d | grep "Kora247 :" > out/english.txt; adb logcat -c; adb shell am start -n online.kora247.app/.EnPreview --es l en --es v basel; for i in $(seq 14); do sleep 8; adb logcat -d | grep -q "en END" && break; done
 adb shell input keyevent HOME; adb shell cmd statusbar expand-notifications; sleep 3; S en-shade; adb shell cmd statusbar collapse
 adb shell am start -n online.kora247.app/.WidgetPreview; sleep 22; S en-widget; adb shell cmd statusbar expand-notifications; sleep 3; S en-lock; adb shell cmd statusbar collapse
