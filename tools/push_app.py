@@ -369,6 +369,16 @@ def old_lineups(st, get, most=5):
         tried.pop(i)
 
 
+def said(c):
+    """«خبر جديد عن الأهلي والجونة»: the second club comes with its «و» (BOBOS 2 Jan 2027; recordings and-<club>, and = the letter alone)"""
+    q = "brand"
+    if c:
+        q += " _180 news _30 " + WSAY.get(c[0], c[0])
+    if len(c) > 1:
+        q += " _50 and-" + c[1] if c[1] in CLUB and c[1] != "abuqir" else " _50 and _20 " + WSAY.get(c[1], c[1])
+    return q
+
+
 def news(st, now):
     """club stories: 5 minutes after they are on the site, 3 at most each time"""
     out, seen = [], st.setdefault("news", {})
@@ -381,7 +391,7 @@ def news(st, now):
         if now - t0 >= 300:
             seen[r["i"]] = 1
             if r.get("c") and len(out) < 3:
-                out.append(("n", r["c"], "Kora247", r["t"], SITE + "/news/%s.html" % r["i"], None, SITE + "/" + r["p"] if r.get("p") else None, {"v": BRAND + "خبر جديد. " + r["t"].replace("..", "،"), "q": "brand" + "".join((" _180 news _30 " if not i else " _120 ") + s for i, s in enumerate([WSAY.get(s, s) for s in r["c"] if s in CLUB or s in WSAY][:2]))}))
+                out.append(("n", r["c"], "Kora247", r["t"], SITE + "/news/%s.html" % r["i"], None, SITE + "/" + r["p"] if r.get("p") else None, {"v": BRAND + "خبر جديد. " + r["t"].replace("..", "،"), "q": said([s for s in r["c"] if s in CLUB or s in WSAY])}))
     ids = {r["i"] for r in rows}
     for i in [i for i in seen if i not in ids]:
         seen.pop(i)
