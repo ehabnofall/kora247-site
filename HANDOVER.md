@@ -625,3 +625,5 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - SENDER NOT LIVE YET: gen/push_app_en_tonight.py = the new kora247-site/tools/push_app.py (english(), ensay(), Latin names of line-ups too). Put it in place ONLY after the last match tonight: diff against the live file first, copy, commit, check one live.yml run. Then the APK (new file name) to BOBOS and the .aab for the closed test.
 - BOBOS 15:24 UK: never «nil», always «zero» in the English voice. Ten women's voices sent to him to choose; the choice goes into app.js: APP.english&&APP.english('en-gb-x-gba','en-gb-x-rjs') (no new APK needed).
 - BOBOS 15:32 UK chose woman's voice number 8 = en-us-x-iog (app.js APP.english + default in En.java). Man stays en-gb-x-rjs.
+### 2 Jan 17:40 run
+- Trezeguet off injured in tears (hamstring, 53'), El Shenawy official Pyramids player of December. English part 276; next = 277. Man's English voices (8) sent to BOBOS, waiting for his number. Next: Trezeguet scan; Brighton 4-2 Man United not written.
