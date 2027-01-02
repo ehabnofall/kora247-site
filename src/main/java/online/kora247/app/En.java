@@ -11,7 +11,7 @@ class En {
   static void over(Context c, Map<String, String> d) { d.put("ch", "" + PushMessage.channel(d.get("k"), d.get("t"))); String e = d.get("en"); if (!on(c) || e == null) return;
     try { JSONObject j = new JSONObject(e); for (String k : new String[]{"t", "b", "hn", "an", "s", "v", "i"}) if (j.has(k)) d.put(k, j.getString(k)); d.put("say", j.optString("v")); } catch (org.json.JSONException x) { android.util.Log.e("Kora247", "en", x); } }
   /** a woman's and a man's voice, in the same order as رنيم and باسل; Google keeps each twice: -network (natural, needs the internet) and -local */
-  static final String[] WOMAN = {"en-gb-x-gba", "en-gb-x-gbc", "en-gb-x-gbg", "en-us-x-sfg", "en-us-x-tpf"}, MAN = {"en-gb-x-rjs", "en-gb-x-gbb", "en-gb-x-gbd", "en-us-x-iom", "en-us-x-tpd"};
+  static final String[] WOMAN = {"en-us-x-iog", "en-gb-x-gba", "en-gb-x-gbc", "en-gb-x-gbg", "en-us-x-sfg", "en-us-x-tpf"}, MAN = {"en-gb-x-rjs", "en-gb-x-gbb", "en-gb-x-gbd", "en-us-x-iom", "en-us-x-tpd"};
   static List<Voice> voices(Context c, TextToSpeech t) { List<Voice> l = new ArrayList<>(); try { Map<String, Voice> m = new HashMap<>(); Set<Voice> all = t.getVoices(); if (all != null) for (Voice v : all) m.put(v.getName(), v);
       List<String> names = new ArrayList<>(Arrays.asList("basel".equals(Loud.who(c)) ? MAN : WOMAN)); String own = Prefs.p(c).getString("en_" + Loud.who(c), ""); if (!own.isEmpty()) { names.remove(own); names.add(0, own); }
       for (String b : names) for (String k : new String[]{"-network", "-local"}) if (m.containsKey(b + k)) l.add(m.get(b + k)); } catch (RuntimeException e) { /* an engine without a list */ } return l.size() > 3 ? l.subList(0, 3) : l; }

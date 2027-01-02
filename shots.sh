@@ -25,6 +25,7 @@ sleep 45; adb shell dumpsys notification --noredact | grep 'NotificationRecord' 
 # an older set inside the app must take the site's set by itself after a short leave
 adb shell input keyevent HOME; sleep 5; adb shell am start -n online.kora247.app/.MainActivity; sleep 5; adb exec-out screencap -p > out/renew.png
 adb logcat -d | grep -i "kora247\|AndroidRuntime" | tail -80 > out/log.txt
+adb shell am start -n online.kora247.app/.EnPreview --es l en; for i in $(seq 12); do sleep 8; adb logcat -d | grep -q 'en END' && break; done; adb logcat -d | grep 'Kora247.*english' > out/english.txt; adb shell cmd statusbar expand-notifications; sleep 3; adb exec-out screencap -p > out/english.png; adb shell cmd statusbar collapse
 # the real (shrunk) build, signed here with a throw-away key: opens, and its widget lands on the home screen
 adb uninstall online.kora247.app; sleep 2; adb shell input keyevent BACK
 keytool -genkeypair -keystore /tmp/t.jks -storepass android -alias t -keyalg RSA -dname CN=t
