@@ -1,5 +1,36 @@
 [
 {
+"id": "zamalek-attack-15-goals-13-matches-nine-clubs-scored-more-moatamed-gamal-mental-session-saturday-two-1-0-defeats-wadi-degla-monday-8pm-seven-absent",
+"title": "تسعة فرق سجلت أكثر من الزمالك! معتمد جمال يجلس مع لاعبيه، والمشكلة ليست في الرأس وحده",
+"h1": "15 هدفًا فقط<br>في 13 مباراة",
+"sub": "معتمد جمال يجلس مع لاعبي الزمالك",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2027-01-02T15:42:53+02:00"
+},
+{
+"id": "ahly-ceramica-final-session-saturday-qalawa-el-batawy-essam-serag-player-agreed-three-and-half-seasons-free-in-summer-mohamed-abdallah-loan-knot",
+"title": "اليوم يجلس الطرفان! جلسة أخيرة بين الأهلي وسيراميكا، واسم واحد يفصل قلاوة عن القميص الأحمر",
+"h1": "جلسة أخيرة<br>لحسم صفقة قلاوة",
+"sub": "اسم واحد يعطل الاتفاق مع سيراميكا",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ceramica"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2027-01-02T15:42:53+02:00"
+},
+{
 "id": "egyptian-fa-ahly-not-excluded-from-next-super-cup-no-rule-to-punish-azzam-no-official-claim-unpaid-money-golden-card-cancelled",
 "title": "اعتذر ولن يُغلق الباب خلفه! اتحاد الكرة: الأهلي لن يُستبعد من السوبر المقبل، ولا لائحة تعاقبه",
 "h1": "الأهلي لن يُستبعد<br>من السوبر المقبل",
@@ -583,36 +614,5 @@
 "hero": true,
 "section": "cup",
 "time": "2027-01-01T13:42:54+02:00"
-},
-{
-"id": "egyptian-super-cup-final-doha-january-27-same-day-three-clubs-league-matches-zed-zamalek-canal-pyramids-enppi-masry-details-tomorrow-pyramids-five-matches-19-days",
-"title": "نهائي السوبر يوم 27 يناير.. وفي اليوم نفسه للأندية الثلاثة مباريات في الدوري! فمن سيغير موعده؟",
-"h1": "نهائي السوبر 27 يناير<br>والدوري في اليوم نفسه!",
-"sub": "التفاصيل الرسمية غدًا السبت",
-"big": "",
-"tag": "السوبر المصري",
-"clubs": [
-"zamalek",
-"pyramids"
-],
-"club": "",
-"hero": true,
-"section": "cup",
-"time": "2027-01-01T12:43:30+02:00"
-},
-{
-"id": "pyramids-away-19-points-of-21-only-draw-smouha-borg-el-arab-home-18-of-18-ahly-unbeaten-away-14-gouna-home-two-points-zamalek-12-league-table-road",
-"title": "نقطتان فقط ضاعتا من بيراميدز في 13 مباراة، وفي ملعب واحد.. جدول «خارج الأرض» يشرح سر الصدارة",
-"h1": "نقطتان فقط ضاعتا<br>من بيراميدز في 13 مباراة",
-"sub": "19 نقطة من 21 خارج أرضه",
-"big": "",
-"tag": "الدوري المصري",
-"clubs": [
-"pyramids"
-],
-"club": "pyramids",
-"hero": true,
-"section": "league",
-"time": "2027-01-01T12:43:30+02:00"
 }
 ]
