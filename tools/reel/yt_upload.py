@@ -55,7 +55,7 @@ def upload(path, title, description, tags):
     tok = access_token()
     meta = {
         "snippet": {"title": title[:100], "description": description[:4900], "tags": tags,
-                    "categoryId": "17", "defaultLanguage": "ar"},       # 17 = Sports
+                    "categoryId": "17", "defaultLanguage": "ar", "defaultAudioLanguage": "ar"},       # 17 = Sports
         "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
                    "containsSyntheticMedia": bool(os.environ.get("YT_AI"))},
     }
