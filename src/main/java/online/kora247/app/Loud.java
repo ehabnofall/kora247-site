@@ -23,9 +23,9 @@ class Loud {
       byte[] b = all(h.getInputStream()); if (b.length % 2 == 0 && b.length > 4000) { try (java.io.FileOutputStream o = new java.io.FileOutputStream(f)) { o.write(b); } return b; } } catch (java.io.IOException e) { android.util.Log.i("Kora247", "voice: no " + id); }
     return new byte[0]; }
   /** waits for our own sound, then speaks; runs on the thread of the alert, so one after the other */
-  static void say(Context c, String k, String t, String q) { AudioManager a = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE); if (!on(c, "say") || a.getRingerMode() != AudioManager.RINGER_MODE_NORMAL || quiet(c)) return;
+  static void say(Context c, String k, String t, String q, String en) { AudioManager a = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE); if (!on(c, "say") || a.getRingerMode() != AudioManager.RINGER_MODE_NORMAL || quiet(c)) return;
     PowerManager.WakeLock w = ((PowerManager) c.getSystemService(Context.POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "kora247:say"); w.acquire(26000);
-    try { SystemClock.sleep("g".equals(k) ? 3200 : 2200); speak(c, ids(q) ? q : plain(k, t)); } finally { if (w.isHeld()) w.release(); } }
+    try { SystemClock.sleep("g".equals(k) ? 3200 : 2200); if (en != null && !en.isEmpty() && En.on(c)) En.speak(c, en); else speak(c, ids(q) ? q : plain(k, t)); } finally { if (w.isHeld()) w.release(); } }
   static void speak(Context c, String q) { synchronized (LINE) { AudioTrack t = null; AudioManager a = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE); String v = who(c);
     try { java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream(); int miss = 0;
       for (String x : q.trim().split(" +")) if (x.startsWith("_")) { try { o.write(new byte[48 * Math.min(1000, Integer.parseInt(x.substring(1)))]); } catch (NumberFormatException e) { /* no silence */ } } else { byte[] b = clip(c, v, x); if (b.length == 0) miss++; o.write(b); }
@@ -37,8 +37,9 @@ class Loud {
       for (int i = 0; i < 40 && t.getPlaybackHeadPosition() < s.length / 2; i++) SystemClock.sleep(60); SystemClock.sleep(120); android.util.Log.i("Kora247", "voice said " + n + " of " + s.length + ", heard " + t.getPlaybackHeadPosition() * 2);
     } catch (java.io.IOException | RuntimeException e) { android.util.Log.e("Kora247", "voice", e); } finally { a.abandonAudioFocus(null); if (t != null) t.release(); } } }
   /** the switch was just turned on, or another voice was chosen: it introduces itself */
-  static void first(MainActivity m) { new Thread(() -> { m.runOnUiThread(() -> m.js("window.k247Say&&k247Say(true)")); String q = Prefs.p(m).getString("intro_" + who(m), ""); speak(m.getApplicationContext(), ids(q) ? q : "intro"); }).start(); }
+  static void first(MainActivity m) { new Thread(() -> { m.runOnUiThread(() -> m.js("window.k247Say&&k247Say(true)")); if (En.on(m)) { En.speak(m, "This is your alert voice, from Kora twenty-four seven."); return; } String q = Prefs.p(m).getString("intro_" + who(m), ""); speak(m.getApplicationContext(), ids(q) ? q : "intro"); }).start(); }
   static void test(Context c, String v) { PowerManager.WakeLock w = ((PowerManager) c.getSystemService(Context.POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "kora247:test"); w.acquire(40000);
     new Thread(() -> { SystemClock.sleep(8000); Map<String, String> d = new HashMap<>(); String[] x = {"hs", "ahly", "as", "ittihad", "hn", "الأهلي", "an", "الاتحاد", "m", "0 - 1", "s", "د23"}; for (int i = 0; i < x.length; i += 2) d.put(x[i], x[i + 1]);
-      String t = "⚽ تجربة: هدف الأهلي!", b = "الأهلي 1، الاتحاد 0 • د23"; PushMessage.show(c, "g", t, b, null, "try", null, d); Loud.wake(c); Loud.say(c, "g", t, ids(v) ? v : "brand _180 goal _250 ahly _40 n1 _200 ittihad _40 n0"); if (w.isHeld()) w.release(); }).start(); }
+      String t = "⚽ تجربة: هدف الأهلي!", b = "الأهلي 1، الاتحاد 0 • د23"; d.put("k", "g"); d.put("t", t); d.put("b", b); d.put("en", "{\"t\":\"⚽ Test: goal for Al Ahly!\",\"b\":\"Al Ahly 1, Al Ittihad 0 • 23'\",\"hn\":\"Al Ahly\",\"an\":\"Al Ittihad\",\"s\":\"23'\",\"v\":\"Kora twenty-four seven. Goal! Al Ahly, one. Al Ittihad, nil.\"}"); En.over(c, d);
+      PushMessage.show(c, "g", d.get("t"), d.get("b"), null, "try", null, d); Loud.wake(c); Loud.say(c, "g", t, ids(v) ? v : "brand _180 goal _250 ahly _40 n1 _200 ittihad _40 n0", d.get("say")); if (w.isHeld()) w.release(); }).start(); }
 }
