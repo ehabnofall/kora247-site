@@ -96,5 +96,7 @@ window.addEventListener('resize',function(){if(box.style.display==='block')place
 if(!app&&!matchMedia('(pointer:coarse)').matches)return;var b=document.createElement('button');b.id='k247-refresh';b.setAttribute('aria-label','تحديث');b.innerHTML='&#x21bb;';
 b.style.cssText='position:fixed;left:12px;bottom:calc(16px + env(safe-area-inset-bottom));opacity:.92;z-index:9998;width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(#ff4a4a,#c40d0d);color:#fff;font-size:26px;font-weight:900;line-height:46px;box-shadow: 0 3px 12px rgba(20,20,40,.16),0 0 0 3px rgba(255,255,255,.12);cursor:pointer;padding:0';
 b.onclick=function(){b.style.transition='transform .6s';b.style.transform='rotate(360deg)';setTimeout(function(){location.reload();},250);};
+/* the shortcut stays in the phone's memory and shows the old page: back after 10 minutes = a fresh page (BOBOS 2 Jan 2027), never over a playing video or something being typed */
+if(app){var gone=0;document.addEventListener('visibilitychange',function(){if(document.hidden){gone=Date.now();return;}var a=document.activeElement;if(gone&&Date.now()-gone>6e5&&navigator.onLine!==false&&!(a&&/INPUT|TEXTAREA/.test(a.tagName)&&a.value)&&![].some.call(document.querySelectorAll('video'),function(v){return !v.muted&&v.currentTime>0&&!v.ended;}))location.reload();});}
 document.body.appendChild(b);var q=document.getElementById('q');})();
 })();
