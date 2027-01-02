@@ -614,3 +614,5 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - 2 Jan 14:55, BOBOS: the app's moving news line is on the WEBSITE too, under the sky header on every page: ticker.js, strip NTBAR + tag in app.py, headlines assets/ticker.json (build_m.py, 12 newest, Arabic and English). sky.js measures the sky down to the strip.
 - 2 Jan 15:00, BOBOS: a news alert with two clubs said «عن الأهلي الجونة» without «و». Now push_app.said(): the second club = recording and-<club> («والجونة», both voices, appvoice/andclips.py), big world clubs and أبو قير = «and» + their own clip. Two AI Studio runs (7 today). AI Studio left on Riko.
 - 2 Jan 15:10: the home-screen shortcut reloads itself when he comes back after 10 minutes (app.py, refresh button block); before, it showed the old page until closed.
+### 2 Jan 15:40 run done
+- Zamalek attack 15 goals in 13 (mental session), final Ahly-Ceramica meeting for Qalawa today. English part 274; next = 275. Nothing official on Qalawa/Gazzar/Tawfik yet.
