@@ -9,14 +9,17 @@ if not all(os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_R
 import yt_upload
 
 
-def subscribe(mp4):
+SUB_H = 148   # height of yt-subscribe.png
+
+
+def subscribe(mp4, top=1466):
     """YouTube copy (BOBOS 24 Dec): the last line «تابعنا للمزيد» becomes a red «اشترك في القناة» button. Falls back to the original."""
     out = mp4[:-4] + "-sub.mp4"
     try:
         d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4], check=True, capture_output=True, text=True).stdout)
         at = d - 1.35
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp4, "-loop", "1", "-t", f"{d:.2f}", "-i", os.path.join(os.path.dirname(os.path.abspath(__file__)), "yt-subscribe.png"),
-                        "-filter_complex", f"[1:v]format=rgba,fade=in:st={at:.2f}:d=0.2:alpha=1[s];[0:v][s]overlay=(W-w)/2:1466:enable='gte(t,{at:.2f})':shortest=1,format=yuv420p[v]",
+                        "-filter_complex", f"[1:v]format=rgba,fade=in:st={at:.2f}:d=0.2:alpha=1[s];[0:v][s]overlay=(W-w)/2:{top}:enable='gte(t,{at:.2f})':shortest=1,format=yuv420p[v]",
                         "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "copy", "-movflags", "+faststart", out], check=True)
         return out
     except Exception as e:
@@ -33,9 +36,10 @@ for local in files[1::2]:
         d = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2))).date().isoformat()
         u = f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY', 'ehabnofall/kora247-site')}/reels/yt-own-{d}-{slot_name}.mp4"
         js = urllib.request.urlopen(u + ".json", timeout=30).read(); mp4 = urllib.request.urlopen(u, timeout=180).read()
-        open(cut, "wb").write(mp4); open(cut + ".json", "wb").write(js); print("yt_post: hand-made cut", u)
+        open(cut, "wb").write(mp4); open(cut + ".json", "wb").write(js); open(cut + ".hand", "w").write("1"); print("yt_post: hand-made cut", u)
     except Exception as e:
         print("yt_post: no hand-made cut for", slot_name, e)
+    hand = os.path.exists(cut + ".hand")
     own = os.path.exists(cut) and os.path.exists(cut + ".json")     # the 19 s YouTube cut (make_reel.py, BOBOS 2 Jan 2027)
     if own: local = cut
     try:
@@ -60,7 +64,7 @@ for local in files[1::2]:
                         "[0:v]scale=-2:720[fg];[bg][fg]overlay=(W-w)/2:0", "-frames:v", "1", "-q:v", "3", wide_jpg], check=True)
     except Exception as e:
         print("yt_post cover make failed:", e); tall = wide_jpg = None
-    src = subscribe(local)
+    src = subscribe(local, 1386 - 1 - SUB_H // 2 if hand else 1466)   # the new ending has its follow line higher
     try:
         short = src
         if tall and not own:  # the Short opens on our cover for half a second (the API cannot set a Shorts cover)
