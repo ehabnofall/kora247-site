@@ -1,5 +1,35 @@
 [
 {
+"id": "egyptian-fa-ahly-not-excluded-from-next-super-cup-no-rule-to-punish-azzam-no-official-claim-unpaid-money-golden-card-cancelled",
+"title": "اعتذر ولن يُغلق الباب خلفه! اتحاد الكرة: الأهلي لن يُستبعد من السوبر المقبل، ولا لائحة تعاقبه",
+"h1": "الأهلي لن يُستبعد<br>من السوبر المقبل",
+"sub": "اتحاد الكرة: لا لائحة تعاقبه",
+"big": "",
+"tag": "السوبر المصري",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "cup",
+"time": "2027-01-02T14:38:36+02:00"
+},
+{
+"id": "tawfik-mohamed-mri-saturday-evening-wael-gomaa-koka-left-back-el-gouna-tuesday-ahly-bruise-first-diagnosis",
+"title": "الجواب الليلة! رنين مغناطيسي يحسم ركبة توفيق محمد، وكوكا يستعد لمكانه أمام الجونة",
+"h1": "رنين الليلة يحسم<br>إصابة توفيق محمد",
+"sub": "وكوكا يستعد لمكانه أمام الجونة",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2027-01-02T14:38:36+02:00"
+},
+{
 "id": "ahly-reopen-yasser-ibrahim-renewal-talks-deadline-mid-january-free-to-sign-now-55-million-pounds-offer-adverts-25-million-salary-second-defender-depends-on-him-gazzar",
 "title": "يستطيع أن يوقع لغيرهم اليوم! الأهلي يعود إلى ياسر إبراهيم قبل أن تنتهي المهلة",
 "h1": "الأهلي يعود إلى<br>ياسر إبراهيم",
@@ -584,36 +614,5 @@
 "hero": true,
 "section": "league",
 "time": "2027-01-01T12:43:30+02:00"
-},
-{
-"id": "ronaldo-eight-goals-from-1000-riyadh-derby-tonight-nassr-hilal-43-40-points-level-if-win-watkins-11-goals-6-assists-xg-54-34-first-match-2027",
-"title": "ثمانية أهداف ويدخل الألف.. رونالدو يبدأ 2027 بأصعب امتحان: الهلال الليلة، والفوز وحده يمسح الفارق",
-"h1": "رونالدو ينتظر الألف<br>والهلال أول امتحان",
-"sub": "النصر والهلال الليلة 6:30 مساءً",
-"big": "",
-"tag": "الدوري السعودي",
-"clubs": [
-"nassr",
-"hilal"
-],
-"club": "",
-"hero": false,
-"section": "world",
-"time": "2027-01-01T11:43:02+02:00"
-},
-{
-"id": "zamalek-october-gardens-branch-ministerial-decree-65-feddans-half-of-129-withdrawn-june-2025-assiut-land-tuesday-second-and-third-branch",
-"title": "خسر 129 فدانًا فعاد بنصفها وقرار وزاري.. الزمالك يقترب من البناء في أكتوبر بعد سنة ونصف من الصدمة",
-"h1": "الزمالك وفرع أكتوبر<br>القرار الوزاري وصل",
-"sub": "65 فدانًا بدلًا من 129 سُحبت في 2025",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "league",
-"time": "2027-01-01T11:43:02+02:00"
 }
 ]
