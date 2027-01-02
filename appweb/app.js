@@ -279,6 +279,7 @@ function phoneRows(){if(!APP||!APP.opt)return '';function t(k,i,a,b){return '<bu
 function toast(t){var x=document.createElement('div');x.className='tst';x.setAttribute('role','status');x.textContent=t;document.body.appendChild(x);setTimeout(function(){x.remove();},5000);}
 /* alerts, widget, lock screen and the phone's voice speak the language of the screens (build 58, En.java) */
 if(APP&&APP.lang)APP.lang(EN?'en':'ar');
+if(APP&&APP.english)APP.english('en-us-x-iog','en-gb-x-rjs');   /* BOBOS 2 Jan 2027: woman's voice number 8 of his ten */
 if(APP&&APP.intro){APP.intro('raneem','أنا رنيم، وهقرا التنبيهات من كورا توينتي فور سِفِن.');APP.intro('basel','أنا باسل، وهقرا التنبيهات من كورا توينتي فور سِفِن.');}
 window.k247Say=function(ok){if(!ok)toast(APP.opt('say')?'الصوت ده مش موجود على موبايلك، فهيقرا بالصوت العربي اللي عندك':'مفيش صوت عربي على موبايلك. نزّله من الصفحة اللي هتفتح وارجع شغّلها');if((route()[0])==='alerts')paint(1);};
 /* clock, city, weather of the header (same sources as the site) */
