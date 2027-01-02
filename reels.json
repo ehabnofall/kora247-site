@@ -1,5 +1,35 @@
 [
 {
+"id": "arthur-sales-mamelodi-sundowns-dies-at-24-head-injury-training-cape-town-19-december-two-operations-intercontinental-final-psg-last-match-pyramids-condolences",
+"title": "لعب نهائي كأس القارات ثم لم يعد من التدريب.. وفاة آرثر سيلز مهاجم صن داونز عن 24 عامًا",
+"h1": "وفاة آرثر سيلز<br>مهاجم صن داونز",
+"sub": "24 عامًا، بعد إصابة في التدريب",
+"big": "",
+"tag": "أفريقيا والعالم",
+"clubs": [
+"mamelodi-sundowns"
+],
+"club": "",
+"hero": true,
+"section": "world",
+"time": "2027-01-02T08:45:32+02:00"
+},
+{
+"id": "chico-banza-asks-zamalek-to-extend-leave-not-back-from-angola-before-wadi-degla-monday-shobeir-says-fit-club-unhappy-hussein-el-sayed-condition-first-team-only",
+"title": "الإجازة انتهت وبانزا يريد غيرها! الزمالك غاضب قبل دجلة بيومين، واللاعب ما زال في أنجولا",
+"h1": "بانزا يطلب<br>إجازة جديدة",
+"sub": "وما زال في أنجولا قبل مباراة دجلة",
+"big": "",
+"tag": "الزمالك",
+"clubs": [
+"zamalek"
+],
+"club": "zamalek",
+"hero": true,
+"section": "league",
+"time": "2027-01-02T08:45:32+02:00"
+},
+{
 "id": "qamsan-wrong-lineup-bench-saves-him-eight-matches-22-goals-17-after-break-not-leading-five-half-times-ceramica-minute-35-same-midfield-mahalla-marwan-attia",
 "title": "هل يبدأ قمصان بالتشكيل الخاطئ وتنقذه الدكة كل مرة قبل فوات الأوان؟ ثماني مباريات تجيب بالأرقام",
 "h1": "هل تنقذ الدكة<br>قمصان كل مرة؟",
@@ -581,35 +611,5 @@
 "hero": false,
 "section": "league",
 "time": "2026-12-31T19:42:21+02:00"
-},
-{
-"id": "moatamed-gamal-nobody-is-slacking-zamalek-fatigue-no-rotation-after-enppi-cup-exit-barakat-same-tired-legs-young-africans-9-january-not-throwing-towel",
-"title": "معتمد جمال يدافع عن لاعبيه: «مفيش حد بيتدلع».. ومدرب إنبي اشتكى من الإجهاد نفسه!",
-"h1": "معتمد جمال بعد وداع الكأس<br>«مفيش حد بيتدلع»",
-"sub": "ومدرب إنبي اشتكى من الإجهاد نفسه",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": true,
-"section": "cup",
-"time": "2026-12-31T18:44:55+02:00"
-},
-{
-"id": "ahly-road-to-egypt-cup-final-after-zamalek-exit-no-derby-semi-final-suez-petrojet-mokawloon-enppi-or-ittihad-pyramids-other-half-no-cup-since-march-2024",
-"title": "خروج الزمالك يلغي قمة نصف النهائي.. ماذا بقي في طريق الأهلي إلى كأس لم يلمسها منذ 2024؟",
-"h1": "لا قمة في كأس مصر<br>طريق الأهلي بعد خروج الزمالك",
-"sub": "المقاولون ثم إنبي أو الاتحاد.. إن عبر الغد",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": false,
-"section": "cup",
-"time": "2026-12-31T18:44:55+02:00"
 }
 ]
