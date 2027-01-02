@@ -324,6 +324,16 @@ def fb_reel(token, mp4, caption, cover=None, page=None):
     return vid, fin
 
 
+def hand_made(slot, now):
+    """own-<date>-<slot>.mp4 + .mp4.json {title, caption, items} on branch reels -> (bytes, meta) or None"""
+    u = f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY', 'ehabnofall/kora247-site')}/reels/own-{now.date().isoformat()}-{slot}.mp4"
+    try:
+        m = json.loads(urllib.request.urlopen(u + '.json', timeout=30).read()); b = urllib.request.urlopen(u, timeout=240).read()
+        print('reel: hand-made video', u, len(b) // 1024, 'KB'); return b, m
+    except Exception as e:
+        print('reel: no hand-made video for', slot, e); return None
+
+
 def main():
     args = sys.argv[1:]
     slot = args[0]
@@ -333,6 +343,7 @@ def main():
     crest_dir = os.path.abspath(args[args.index('--crests') + 1] if '--crests' in args else os.path.join(ROOT, '..', 'gen', 'club_logos'))
     now = dt.datetime.fromisoformat(args[args.index('--now') + 1]) if '--now' in args else dt.datetime.now(CAIRO)
     items = pick(slot, now, crest_dir)
+    own = hand_made(slot, now)
     if len(items) < 2:
         print('reel: not enough stories for', slot, len(items)); return
     d = now
@@ -340,10 +351,15 @@ def main():
     data = dict(big=big, slot=SLOTS[slot][0], date=f'{DAYS[d.weekday()]} {d.day} {MONTHS[d.month - 1]} {d.year}', items=items, item=3.84, wa=True)
     if slot == 'evening': data['matches'] = matches_today(now, crest_dir)
     out = os.path.join(ROOT, f'reel-{slot}.mp4')
-    total = render(data, out)
+    if own:   # BOBOS 1 Jan 2027: the spoken video in the new look, made by hand before the slot
+        open(out, 'wb').write(own[0]); total = 0
+    else: total = render(data, out)
     print('reel rendered', out, round(total, 1), 's', os.path.getsize(out) // 1024, 'KB', [a['id'] for a in items])
     cap = f'{big} {SLOTS[slot][0]} من Kora247 ⚽\n\n' + '\n'.join('• ' + a['title'] for a in items) + '\n\nالتفاصيل كاملة 👇\nhttps://kora247.online\n\n' + ' '.join(dict.fromkeys([{'ahly': '#الأهلي', 'zamalek': '#الزمالك', 'pyramids': '#بيراميدز'}.get(a.get('club'), '') for a in items if a.get('club') in ('ahly', 'zamalek', 'pyramids')])) + ' #الكرة_المصرية #Kora247'
     meta(out, cap, f'{big} {SLOTS[slot][0]} | {data["date"]} | Kora247', items)
+    if own:
+        cap = own[1].get('caption') or cap
+        json.dump(dict(own[1], caption=cap, items=own[1].get('items') or [dict(id=a['id'], title=a['title']) for a in items]), open(out + '.json', 'w', encoding='utf-8'), ensure_ascii=False)
     # BOBOS 2 Jan 2027: YouTube gets its own short cut: the 3 strongest stories, no title card, no WhatsApp scene, 19 s
     # (news Shorts of 19-23 s had 400-1000 views, the 37 s ones under 70). yt_post.py takes yt-<slot>.mp4 when it exists.
     try:
