@@ -612,3 +612,4 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 ### 2 Jan 14:40 run done (BOBOS sent the Super Cup story himself)
 - Ahly not excluded from the next Super Cup; Tawfik MRI THIS EVENING (result goes into the news + evening video), Koka expected at left back v Gouna. English part 273; next = 274. Qalawa/Gazzar not official.
 - 2 Jan 14:55, BOBOS: the app's moving news line is on the WEBSITE too, under the sky header on every page: ticker.js, strip NTBAR + tag in app.py, headlines assets/ticker.json (build_m.py, 12 newest, Arabic and English). sky.js measures the sky down to the strip.
+- 2 Jan 15:00, BOBOS: a news alert with two clubs said «عن الأهلي الجونة» without «و». Now push_app.said(): the second club = recording and-<club> («والجونة», both voices, appvoice/andclips.py), big world clubs and أبو قير = «and» + their own clip. Two AI Studio runs (7 today). AI Studio left on Riko.
