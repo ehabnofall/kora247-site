@@ -583,3 +583,4 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 ## Sat 2 Jan, 10:50 Cairo
 - 10:40 run DONE (part_268: official Super Cup, Qalawa), both pages checked live. Next English part = 269.
 - Article «مين هيروح فين وبكام» (his order, exact title): DRAFT ONLY, sent to him 10:50. Files figures/mercato (make.py tables, draft.py text, shot.py, pdf.py). Run `make.py "حتى 40 مليون جنيه"`. Publish only after his yes: copy the 3 png to site assets/news/in/mercato-*-2027-01-02.webp, run draft.py, write the English part, publish.sh. RE-CHECK De Bruyne, Dovbyk, Fernandez, Lukaku, Gazzar, Qalawa first. Then the video (important players only, new look).
+- 11:00 morning video posted with the hand-made new look: FB reel 1150759927777307, Instagram ok, YouTube Short ZJk7Oej1qy8 + video 3LyeNy0MnpQ (own tags). Linked stories (site link) on Kora247.Online + Instagram, Kora247 Online, Kora247Online, Really ? and his profile story. Run took 18 min.
