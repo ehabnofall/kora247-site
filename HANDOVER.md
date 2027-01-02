@@ -606,3 +606,4 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 - Pages and stories are turned with the site's lang-en.json + en-news/<id>.json. Mirror rules for English = end of app.css ([dir=ltr]).
 - Still Arabic: alerts, voice, widget, videos, the articles of /maqalat, meme pictures. 
 - TO DO tonight after the last match (never during matches): tools/push_app.py lines 340-341 add the Latin player name as 4th element ([num, ar, pos, latin]; bench [num, ar, "", latin]) so English line-ups show English names; app.js already reads p[3].
+- 2 Jan 14:20, BOBOS: the language button stands in the HEADER beside the bell on every screen (round «EN» / «ع»; he who reads no Arabic must find it), not in «المزيد». Bell + button mirror the bot.

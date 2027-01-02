@@ -119,3 +119,7 @@ img.er{opacity:0}
 [dir=ltr].k #top .en{margin:0 35px 0 auto}[dir=ltr] #top.sub{padding:0 14px 0 0}[dir=ltr] #top.sub .bk{padding:0 0 0 3px}[dir=ltr] #top .bk svg{transform:scaleX(-1)}[dir=ltr] #kb#kb{right:auto;left:36px}@media(max-width:375px){[dir=ltr] #kb#kb{right:auto;left:38px}}
 [dir=ltr] #nt>div{animation-name:nte}@keyframes nte{to{transform:translateX(calc(-1*var(--w)))}}
 [dir=ltr] .tx.in th:nth-child(2){text-align:left!important}[dir=ltr] .tx td img{margin:0 7px 0 0!important}
+/* language button beside the bell (BOBOS 2 Jan 2027); the two together are as wide as the bot and as far from the edge, so the header stays a mirror */
+.k #top .en{position:absolute;left:34px;top:26px;width:72px;min-width:0;margin:0;direction:ltr;display:flex;justify-content:space-between;align-items:center}[dir=ltr].k #top .en{left:auto;right:34px;margin:0;flex-direction:row-reverse}
+.k #top .en button{min-width:0;width:36px;height:48px;padding:0;display:flex;align-items:center;justify-content:center}#lg b{display:block;width:34px;height:34px;line-height:31px;border:1.5px solid #fff;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:14px;font-weight:900;text-align:center}#lg[lang=ar] b{font-size:19px;line-height:28px}
+@media(max-width:375px){.k #top .en{left:32px;width:64px}[dir=ltr].k #top .en{left:auto;right:32px}.k #top .en button{width:32px}#lg b{width:31px;height:31px;line-height:28px}#lg[lang=ar] b{line-height:25px}}
