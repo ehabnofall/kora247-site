@@ -1,5 +1,37 @@
 [
 {
+"id": "official-egyptian-super-cup-three-clubs-pyramids-masry-20-january-ismailia-suez-canal-stadium-winner-faces-zamalek-doha-27-january-azzam-no-punishment-ahly-invited",
+"title": "رسميًا.. السوبر المصري بثلاثة فرق: بيراميدز والمصري يوم 20، والزمالك ينتظر في الدوحة، ولا عقوبة على الأهلي",
+"h1": "رسميًا: السوبر المصري<br>20 و27 يناير",
+"sub": "بثلاثة فرق، ولا عقوبة على الأهلي",
+"big": "",
+"tag": "السوبر المصري",
+"clubs": [
+"zamalek",
+"pyramids"
+],
+"club": "",
+"hero": true,
+"section": "cup",
+"time": "2027-01-02T10:42:34+02:00"
+},
+{
+"id": "qalawa-signs-ahly-contract-ceramica-agree-in-principle-want-player-swap-announcement-within-hours-three-and-half-seasons-second-signing-agent-denied-three-days-ago",
+"title": "قبل ثلاثة أيام قال وكيله: لم يوقّع. واليوم يقولون إنه وقّع! عمرو قلاوة على بعد ساعات من الأهلي",
+"h1": "عمرو قلاوة يقترب<br>من الأهلي",
+"sub": "التوقيع تم بحسب تقارير، والإعلان ينتظر",
+"big": "",
+"tag": "الأهلي",
+"clubs": [
+"ahly",
+"ceramica"
+],
+"club": "ahly",
+"hero": true,
+"section": "league",
+"time": "2027-01-02T10:42:34+02:00"
+},
+{
 "id": "salah-arsenal-loan-six-months-reports-denied-no-contact-with-representatives-trabzonspor-contract-june-2028-fenerbahce-super-cup-tuesday-5-january",
 "title": "صلاح في أرسنال لستة أشهر؟ الإشاعة جرت أسرع منه، والنفي جاء قبل أن تكمل يومًا واحدًا",
 "h1": "صلاح إلى أرسنال؟<br>النفي جاء سريعًا",
@@ -582,36 +614,5 @@
 "hero": true,
 "section": "league",
 "time": "2026-12-31T20:48:26+02:00"
-},
-{
-"id": "ahly-official-mohamed-abdel-nasser-mokawloon-five-seasons-first-winter-signing-qamsan-recommended-him-in-august-now-his-coach-shirt-74-trains-tetsh-cup-draw-irony",
-"title": "رسميًا: الأهلي يعلن أولى صفقات الشتاء.. رشحه قمصان وهو مدرب المقاولون فوجده الآن في انتظاره!",
-"h1": "رسميًا في الأهلي<br>محمد عبد الناصر",
-"sub": "5 مواسم.. وأولى صفقات الشتاء",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly",
-"mokawloon"
-],
-"club": "ahly",
-"hero": true,
-"section": "league",
-"time": "2026-12-31T20:43:54+02:00"
-},
-{
-"id": "trabzonspor-president-dogan-denies-salah-late-salary-paid-a-month-early-tells-istanbul-clubs-mind-own-business-super-cup-fenerbahce-5-january",
-"title": "رئيس طرابزون يرد على شائعة راتب صلاح: ندفع قبل الموعد.. ورسالة حادة إلى كبار إسطنبول قبل السوبر",
-"h1": "رئيس طرابزون<br>يرد على شائعة راتب محمد صلاح",
-"sub": "الرواتب تُدفع قبل موعدها.. ورسالة إلى إسطنبول",
-"big": "",
-"tag": "المحترفون",
-"clubs": [
-"trabzonspor"
-],
-"club": "",
-"hero": false,
-"section": "pros",
-"time": "2026-12-31T20:43:54+02:00"
 }
 ]
