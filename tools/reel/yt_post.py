@@ -25,11 +25,26 @@ def subscribe(mp4):
 
 files = sys.argv[2:]
 for local in files[1::2]:
+    slot_name = os.path.basename(local)[5:-4]                      # reel-morning.mp4 -> morning
+    cut = os.path.join(os.path.dirname(local), f"yt-{slot_name}.mp4")
+    # A hand-made cut in the new look wins: yt-own-<date>-<slot>.mp4 (+ .json) on branch reels, put there before the slot.
+    try:
+        import urllib.request
+        d = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2))).date().isoformat()
+        u = f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY', 'ehabnofall/kora247-site')}/reels/yt-own-{d}-{slot_name}.mp4"
+        js = urllib.request.urlopen(u + ".json", timeout=30).read(); mp4 = urllib.request.urlopen(u, timeout=180).read()
+        open(cut, "wb").write(mp4); open(cut + ".json", "wb").write(js); print("yt_post: hand-made cut", u)
+    except Exception as e:
+        print("yt_post: no hand-made cut for", slot_name, e)
+    own = os.path.exists(cut) and os.path.exists(cut + ".json")     # the 19 s YouTube cut (make_reel.py, BOBOS 2 Jan 2027)
+    if own: local = cut
     try:
         meta = json.load(open(local + ".json", encoding="utf-8"))
     except Exception:
         meta = {}
-    title = (meta.get("title") or "أخبار الكرة المصرية | Kora247").replace(" | Kora247", "")[:85] + " | Kora247 #Shorts"
+    title = (meta.get("title") or "أخبار الكرة المصرية | Kora247").replace(" | Kora247", "")
+    if len(title) > 82: title = title[:82].rsplit(" ", 1)[0].rstrip(" .،:") + ".."
+    title += " | Kora247 #Shorts"
     desc = (meta.get("caption") or "") + "\n\nالتفاصيل كاملة على https://kora247.online\n#Kora247 #الكرة_المصرية #Shorts"
     tags = ["Kora247", "الكرة المصرية", "الأهلي", "الزمالك"]
     # The cover BOBOS made the look of: «أخبار الصباح» / «أخبار الظهيرة» / «حصيلة اليوم» / «يوم المباراة» + the day (cover.py).
@@ -48,7 +63,7 @@ for local in files[1::2]:
     src = subscribe(local)
     try:
         short = src
-        if tall:  # the Short opens on our cover for half a second (the API cannot set a Shorts cover)
+        if tall and not own:  # the Short opens on our cover for half a second (the API cannot set a Shorts cover)
             try:
                 short = local[:-4] + "-yt.mp4"
                 subprocess.run(["bash", os.path.join(os.path.dirname(__file__), "tiktok_copy.sh"), src, tall, short], check=True)

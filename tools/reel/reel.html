@@ -121,7 +121,7 @@ const eo=x=>1-Math.pow(1-x,4), ei=x=>x*x*x, eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+
 const back=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
 const wipeIn=k=>`inset(-30% -2% -30% ${(1-k)*100}%)`;
 function T(e,{o=1,x=0,y=0,s=1,r=0,b=0,base=''}={}){e.style.opacity=o;e.style.transform=`${base}translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;e.style.filter=b?`blur(${b}px)`:'';}
-const D=window.DATA, INTRO=2.4, ITEM=D.item||3.36, END=2.88, WA=D.wa?7.2:0, MT=D.matches||[], ML=5.6;
+const D=window.DATA, NOI=!!D.noIntro, INTRO=NOI?0:2.4, ITEM=D.item||3.36, END=2.88, WA=D.wa?7.2:0, MT=D.matches||[], ML=5.6;
 const N=D.items.length; const M0=INTRO+N*ITEM, TOTAL=M0+MT.length*ML+WA+END; window.TOTAL=TOTAL;
 // build
 $('iBig').textContent=D.big||'أخبار'; $('iBig2').textContent=D.slot; $('iDate').textContent=D.date; $('iCount').textContent=D.count||`أهم ${['','','خبرين','3 أخبار','4 أخبار','5 أخبار'][N]||N+' أخبار'}`;
@@ -147,7 +147,7 @@ MT.forEach((m,i)=>{const d=document.createElement('div');d.className='abs scene 
  d.innerHTML=`<div class="abs pill tagp" style="top:190px">${esc(m.tag)}</div><div class="abs mS"><div><img src="${m.crests[0]}"><b>${esc(m.ha)}</b></div><u>${m.ga}-${m.gh}</u><div><img src="${m.crests[1]}"><b>${esc(m.aa)}</b></div></div><div class="abs mR">${m.rows.map(r=>`<div class="rw"><div class="rl"><b>${r[1]}${r[3]||''}</b><span>${esc(r[0])}</span><b>${r[2]}${r[3]||''}</b></div><div class="rb"><i data-w="${100*r[1]/((r[1]+r[2])||1)}" style="background:${m.kit[0]}"></i><i style="background:${m.kit[1]}"></i></div></div>`).join('')}</div>`;$('mts').appendChild(d);});
 if(WA)$('wBot').innerHTML='<h5>📰 آخر الأخبار</h5>'+D.items.slice(0,3).map(a=>`<p>${esc(a.title)}</p>`).join('');
 // progress segments
-for(let i=0;i<N+MT.length+2+(WA?1:0);i++){const s=document.createElement('i');s.innerHTML='<b></b>';$('top').appendChild(s);}
+for(let i=0;i<N+MT.length+(NOI?1:2)+(WA?1:0);i++){const s=document.createElement('i');s.innerHTML='<b></b>';$('top').appendChild(s);}
 // fit text widths
 function fit(){document.querySelectorAll('.h1').forEach(h=>{let fs=130;h.style.fontSize=fs+'px';
   const w=()=>Math.max(...[...h.querySelectorAll('.ln')].map(l=>l.getBoundingClientRect().width));
@@ -156,7 +156,7 @@ function fit(){document.querySelectorAll('.h1').forEach(h=>{let fs=130;h.style.f
  [['w1',104],['w2',104]].forEach(([id,fs])=>{const e=$(id),x=e.firstElementChild;while(x.getBoundingClientRect().width>1000&&fs>50){fs-=2;e.style.fontSize=fs+'px';}});
  [['iBig2',190],['iDate',62]].forEach(([id,fs])=>{const e=$(id);e.style.whiteSpace='nowrap';e.innerHTML='<span>'+e.textContent+'</span>';const sp=e.firstChild;e.style.fontSize=fs+'px';while(sp.getBoundingClientRect().width>1000&&fs>40){fs-=4;e.style.fontSize=fs+'px';}});}
 window.fit=fit;
-const segs=[[0,INTRO]];for(let i=0;i<N;i++)segs.push([INTRO+i*ITEM,INTRO+(i+1)*ITEM]);for(let i=0;i<MT.length;i++)segs.push([M0+i*ML,M0+(i+1)*ML]);if(WA)segs.push([TOTAL-END-WA,TOTAL-END]);segs.push([TOTAL-END,TOTAL]);
+const segs=NOI?[]:[[0,INTRO]];for(let i=0;i<N;i++)segs.push([INTRO+i*ITEM,INTRO+(i+1)*ITEM]);for(let i=0;i<MT.length;i++)segs.push([M0+i*ML,M0+(i+1)*ML]);if(WA)segs.push([TOTAL-END-WA,TOTAL-END]);segs.push([TOTAL-END,TOTAL]);
 window.SEGS=segs;
 function render(t){
  $('rays').style.transform=`rotate(${t*6}deg)`;$('stripes').style.transform=`translateX(${(t*60)%90}px)`;
@@ -165,8 +165,8 @@ function render(t){
  [...$('top').children].forEach((s,i)=>{s.firstChild.style.transform=`scaleX(${p(t,segs[i][0],segs[i][1])})`});
  let fl=0; $('wipeP').style.opacity=0;
  // intro
- const I=$('intro'); I.style.opacity=t<INTRO+.15?1:0;
- if(t<INTRO+.15){const out=eio(p(t,INTRO-.4,INTRO+.05));
+ const I=$('intro'); I.style.opacity=!NOI&&t<INTRO+.15?1:0;
+ if(!NOI&&t<INTRO+.15){const out=eio(p(t,INTRO-.4,INTRO+.05));
   T($('iTag'),{base:'translateX(-50%) ',o:p(t,.1,.25),y:(1-back(p(t,.1,.55)))*-160,x:out*-1100});
   const k=eo(p(t,.35,.8));const sh=t>.75&&t<1?Math.sin(t*120)*12*(1-t)/.25:0;
   T($('iBig'),{o:p(t,.35,.5),s:2.4-1.4*k,b:(1-k)*36,x:sh+out*1300});
@@ -177,7 +177,7 @@ function render(t){
  // items
  for(let i=0;i<N;i++){const a=INTRO+i*ITEM,b=a+ITEM,E=$('it'+i);
   if(t<a-.1||t>b+.1){E.style.opacity=0;continue;} E.style.opacity=1;
-  const lt=t-a, out=ei(p(t,b-.38,b)); const odd=i%2;
+  const lt=t-a+(NOI&&i===0?.8:0), out=ei(p(t,b-.38,b)); const odd=i%2;
   const q=s=>E.querySelector(s);
   T(q('.idx'),{o:p(lt,.1,.5)*(1-out),s:1.1-.1*eo(p(lt,.1,1.6)),y:-25*lt});
   T(q('.pill'),{base:'translateX(-50%) ',o:p(lt,.1,.22)*(1-out),y:(1-back(p(lt,.1,.5)))*-140});
@@ -211,7 +211,7 @@ function render(t){
  // transitions
  if(WA&&Math.abs(t-(TOTAL-END))<.3)fl=Math.max(fl,.8*(1-Math.abs(t-(TOTAL-END))/.3));
  for(let i=1;i<=MT.length;i++){const at=M0+i*ML;if(Math.abs(t-at)<.3)fl=Math.max(fl,.8*(1-Math.abs(t-at)/.3));}
- for(let i=0;i<=N;i++){const at=INTRO+i*ITEM; if(Math.abs(t-at)<.4){
+ for(let i=NOI?1:0;i<=N;i++){const at=INTRO+i*ITEM; if(Math.abs(t-at)<.4){
   if(i%2===0){const k=eio(p(t,at-.35,at+.35));$('wipeP').style.opacity=1;$('wipeP').style.transform=`translateX(${-1500+k*3200}px) rotate(18deg)`;}
   else fl=Math.max(fl,1-Math.abs(t-at)/.3);}}
  // end

@@ -344,6 +344,14 @@ def main():
     print('reel rendered', out, round(total, 1), 's', os.path.getsize(out) // 1024, 'KB', [a['id'] for a in items])
     cap = f'{big} {SLOTS[slot][0]} من Kora247 ⚽\n\n' + '\n'.join('• ' + a['title'] for a in items) + '\n\nالتفاصيل كاملة 👇\nhttps://kora247.online\n\n' + ' '.join(dict.fromkeys([{'ahly': '#الأهلي', 'zamalek': '#الزمالك', 'pyramids': '#بيراميدز'}.get(a.get('club'), '') for a in items if a.get('club') in ('ahly', 'zamalek', 'pyramids')])) + ' #الكرة_المصرية #Kora247'
     meta(out, cap, f'{big} {SLOTS[slot][0]} | {data["date"]} | Kora247', items)
+    # BOBOS 2 Jan 2027: YouTube gets its own short cut: the 3 strongest stories, no title card, no WhatsApp scene, 19 s
+    # (news Shorts of 19-23 s had 400-1000 views, the 37 s ones under 70). yt_post.py takes yt-<slot>.mp4 when it exists.
+    try:
+        top = items[:3]; yt = os.path.join(ROOT, f'yt-{slot}.mp4')
+        t = render(dict(data, items=top, item=5.28, wa=False, matches=[], noIntro=True), yt)
+        meta(yt, '\n'.join('⚽ ' + a['title'] for a in top) + '\n\nأنهي خبر يهمك أكتر؟ اكتبلنا في الكومنتات 👇\n\n' + cap.split('\n\n')[-1], top[0]['title'], top)
+        print('youtube cut', yt, round(t, 1), 's', [a['id'] for a in top])
+    except Exception as e: print('youtube cut failed, the full reel is used:', e)
     if '--post' in args:
         token = os.environ.get('FACEBOOK_PAGE_TOKEN')
         if not token: print('no FACEBOOK_PAGE_TOKEN'); return
