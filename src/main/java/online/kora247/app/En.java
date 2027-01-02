@@ -9,10 +9,10 @@ class En {
   static String club(String n) { String k = CLUB.get(n); return k == null ? n : k; }
   /** the English words take the place of the Arabic ones; the kind of sound is chosen before, from the Arabic title */
   static void over(Context c, Map<String, String> d) { d.put("ch", "" + PushMessage.channel(d.get("k"), d.get("t"))); String e = d.get("en"); if (!on(c) || e == null) return;
-    try { JSONObject j = new JSONObject(e); for (String k : new String[]{"t", "b", "hn", "an", "s", "v"}) if (j.has(k)) d.put(k, j.getString(k)); d.put("say", j.optString("v")); } catch (org.json.JSONException x) { android.util.Log.e("Kora247", "en", x); } }
+    try { JSONObject j = new JSONObject(e); for (String k : new String[]{"t", "b", "hn", "an", "s", "v", "i"}) if (j.has(k)) d.put(k, j.getString(k)); d.put("say", j.optString("v")); } catch (org.json.JSONException x) { android.util.Log.e("Kora247", "en", x); } }
   /** a woman's and a man's voice, in the same order as رنيم and باسل; Google keeps each twice: -network (natural, needs the internet) and -local */
   static final String[] WOMAN = {"en-gb-x-gba", "en-gb-x-gbc", "en-gb-x-gbg", "en-us-x-sfg", "en-us-x-tpf"}, MAN = {"en-gb-x-rjs", "en-gb-x-gbb", "en-gb-x-gbd", "en-us-x-iom", "en-us-x-tpd"};
-  static List<Voice> voices(Context c, TextToSpeech t) { List<Voice> l = new ArrayList<>(); try { Map<String, Voice> m = new HashMap<>(); Set<Voice> all = t.getVoices(); if (all != null) for (Voice v : all) if (!v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) m.put(v.getName(), v);
+  static List<Voice> voices(Context c, TextToSpeech t) { List<Voice> l = new ArrayList<>(); try { Map<String, Voice> m = new HashMap<>(); Set<Voice> all = t.getVoices(); if (all != null) for (Voice v : all) m.put(v.getName(), v);
       for (String b : "basel".equals(Loud.who(c)) ? MAN : WOMAN) for (String k : new String[]{"-network", "-local"}) if (m.containsKey(b + k)) l.add(m.get(b + k)); } catch (RuntimeException e) { /* an engine without a list */ } return l.size() > 3 ? l.subList(0, 3) : l; }
   static void speak(Context c, String text) { synchronized (Loud.LINE) { CountDownLatch up = new CountDownLatch(1); int[] ok = {-9}; TextToSpeech[] v = new TextToSpeech[1];
     try { String g = "com.google.android.tts"; boolean has = false; try { has = c.getPackageManager().getApplicationInfo(g, 0).enabled; } catch (android.content.pm.PackageManager.NameNotFoundException e) { /* the phone's own voice */ }
