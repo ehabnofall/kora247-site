@@ -120,6 +120,7 @@ img.er{opacity:0}
 [dir=ltr] #nt>div{animation-name:nte}@keyframes nte{to{transform:translateX(calc(-1*var(--w)))}}
 [dir=ltr] .tx.in th:nth-child(2){text-align:left!important}[dir=ltr] .tx td img{margin:0 7px 0 0!important}
 /* language button beside the bell (BOBOS 2 Jan 2027); the two together are as wide as the bot and as far from the edge, so the header stays a mirror */
-.k #top .en{position:absolute;left:30px;top:26px;width:75px;min-width:0;margin:0;direction:ltr;display:flex;justify-content:space-between;align-items:center}[dir=ltr].k #top .en{left:auto;right:30px;margin:0;flex-direction:row-reverse}
-.k #top .en button{min-width:0;width:36px;height:48px;padding:0;display:flex;align-items:center;justify-content:center}.k #top .en img{position:static;transform:none;width:36px;height:36px}
-@media(max-width:375px){.k #top .en{left:28px;width:66px}[dir=ltr].k #top .en{left:auto;right:28px}.k #top .en button{width:32px}.k #top .en img{width:32px;height:32px}}
+/* lower, on the line of the logo's foot and the bot's feet, and as far from the logo as the bot is (BOBOS) */
+.k #top .en{--x:min(calc(50% - 170px),30px);position:absolute;left:var(--x);top:45px;width:72px;min-width:0;margin:0;direction:ltr;display:flex;justify-content:space-between;align-items:center}[dir=ltr].k #top .en{left:auto;right:var(--x);margin:0;flex-direction:row-reverse}
+.k #top .en button{min-width:0;width:35px;height:48px;padding:0;display:flex;align-items:center;justify-content:center}.k #top .en img{position:static;transform:none;width:35px;height:35px}
+@media(max-width:375px){.k #top .en{--x:min(calc(50% - 148px),32px);top:43px;width:66px}.k #top .en button{width:32px}.k #top .en img{width:32px;height:32px}}
