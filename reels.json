@@ -1,5 +1,37 @@
 [
 {
+"id": "salah-arsenal-loan-six-months-reports-denied-no-contact-with-representatives-trabzonspor-contract-june-2028-fenerbahce-super-cup-tuesday-5-january",
+"title": "صلاح في أرسنال لستة أشهر؟ الإشاعة جرت أسرع منه، والنفي جاء قبل أن تكمل يومًا واحدًا",
+"h1": "صلاح إلى أرسنال؟<br>النفي جاء سريعًا",
+"sub": "وموعده الحقيقي يوم الثلاثاء",
+"big": "",
+"tag": "المحترفون",
+"clubs": [
+"trabzonspor",
+"arsenal"
+],
+"club": "",
+"hero": true,
+"section": "pros",
+"time": "2027-01-02T09:42:53+02:00"
+},
+{
+"id": "pyramids-close-to-ahmed-ramadan-beckham-ceramica-defender-agrees-terms-former-ahly-loan-option-not-used-contract-ends-summer-bassiouny-not-official",
+"title": "الأهلي أعاره ولم يشتره، فاقترب منه المتصدر.. أحمد رمضان بيكهام على باب بيراميدز",
+"h1": "بيكهام يقترب<br>من بيراميدز",
+"sub": "اتفق مع اللاعب، والإعلان لم يأتِ",
+"big": "",
+"tag": "الانتقالات",
+"clubs": [
+"pyramids",
+"ceramica"
+],
+"club": "pyramids",
+"hero": false,
+"section": "league",
+"time": "2027-01-02T09:42:53+02:00"
+},
+{
 "id": "arthur-sales-mamelodi-sundowns-dies-at-24-head-injury-training-cape-town-19-december-two-operations-intercontinental-final-psg-last-match-pyramids-condolences",
 "title": "لعب نهائي كأس القارات ثم لم يعد من التدريب.. وفاة آرثر سيلز مهاجم صن داونز عن 24 عامًا",
 "h1": "وفاة آرثر سيلز<br>مهاجم صن داونز",
@@ -581,35 +613,5 @@
 "hero": false,
 "section": "pros",
 "time": "2026-12-31T20:43:54+02:00"
-},
-{
-"id": "ahly-squad-suez-petrojet-egypt-cup-21-players-bakrar-hany-mahmoud-salah-afsha-out-omar-moawad-in-yasser-saey-back-three-strikers-qamsan",
-"title": "كان مرشحًا لقيادة الهجوم فخرج من القائمة كلها.. قمصان يستبعد بقرار ويفتح الباب لعمر معوض",
-"h1": "بقرار خارج قائمة الأهلي<br>قبل مباراة الكأس",
-"sub": "وعمر معوض ينضم إلى قائمة الـ21",
-"big": "",
-"tag": "الأهلي",
-"clubs": [
-"ahly"
-],
-"club": "ahly",
-"hero": true,
-"section": "cup",
-"time": "2026-12-31T19:42:21+02:00"
-},
-{
-"id": "dabbagh-two-shirt-numbers-one-match-fined-10000-zamalek-100000-water-bottles-referee-omar-gaber-shehata-suspended-wadi-degla-right-back-farag-calf-round-13-sanctions",
-"title": "الدباغ لعب برقمين في مباراة واحدة فدفع الثمن.. والزمالك بلا ظهير أيمن أمام وادي دجلة؟",
-"h1": "رقمان في مباراة واحدة<br>غرامة على عدي الدباغ",
-"sub": "وإيقاف جابر وشحاتة أمام وادي دجلة",
-"big": "",
-"tag": "الزمالك",
-"clubs": [
-"zamalek"
-],
-"club": "zamalek",
-"hero": false,
-"section": "league",
-"time": "2026-12-31T19:42:21+02:00"
 }
 ]
