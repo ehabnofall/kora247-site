@@ -597,3 +597,6 @@ BOBOS asked for a 2026 year review from January: national team, clubs, Egypt and
 ### 2 Jan 13:45 Cairo: transfers video is out everywhere
 - Big page reel 2312926129659072, Kora247 Online 2441327646271688, Kora247Online 1656036342400408, Instagram 18127236311051028, YouTube Short qYg9WcwPX80, YouTube video xi_mN5Ce7jo.
 - Stories with the article link: 3 pages + Instagram + Really ?. His profile: story + feed share of the big page's reel. Do NOT post it again.
+
+### 2 Jan 13:40 run done
+- Yasser Ibrahim renewal talks (Ahly), Marmoush 7th worst signing (pros). English part 272; next = 273. Ahly/Zamalek pages: nothing new since last night. Tawfik scan result NOT out yet; Qalawa and Gazzar NOT official: noon video stays correct.
